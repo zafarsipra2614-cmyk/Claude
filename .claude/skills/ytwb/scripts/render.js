@@ -54,6 +54,7 @@ const { findChrome } = require("./chrome");
   if (errors.length || !info) { console.error("ERROR in scenes.js:\n  " + errors.join("\n  ")); await browser.close(); process.exit(1); }
   console.log(`${info.items} drawing items, ${tl.scenes.length} scenes, ${tl.total.toFixed(2)}s`);
   info.warn.forEach(w => console.log("WARN", w));
+  if (mode === "check" && info.warn.length) process.exitCode = 1;   // so "check && full" never renders a video with warnings
 
   if (mode === "preview" || mode === "sheet") {
     const dir = path.join(project, "previews");

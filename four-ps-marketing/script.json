@@ -1,0 +1,77 @@
+[
+ {
+  "id": "intro",
+  "lines": [
+   {
+    "t": "Every product you buy was planned around four choices.",
+    "secs": 3.8
+   },
+   {
+    "t": "Marketers call them the 4Ps.",
+    "secs": 3.3
+   }
+  ]
+ },
+ {
+  "id": "product",
+  "lines": [
+   {
+    "t": "Product is what you sell, and the problem it solves.",
+    "secs": 5.6
+   }
+  ]
+ },
+ {
+  "id": "price",
+  "lines": [
+   {
+    "t": "Price is what customers pay, and it shapes how they see you.",
+    "secs": 5.2
+   }
+  ]
+ },
+ {
+  "id": "place",
+  "lines": [
+   {
+    "t": "Place is where people find and buy it, online or in stores.",
+    "secs": 5.4
+   }
+  ]
+ },
+ {
+  "id": "promotion",
+  "lines": [
+   {
+    "t": "Promotion is how people hear about it: ads, social posts, word of mouth.",
+    "secs": 6.4
+   }
+  ]
+ },
+ {
+  "id": "mix",
+  "lines": [
+   {
+    "t": "Change one P and the others have to fit.",
+    "secs": 4.8
+   },
+   {
+    "t": "A luxury price needs premium stores and premium ads.",
+    "secs": 4.6
+   }
+  ]
+ },
+ {
+  "id": "remember",
+  "lines": [
+   {
+    "t": "E. Jerome McCarthy proposed the 4Ps in 1960, and marketers still use them.",
+    "secs": 5.4
+   },
+   {
+    "t": "Product, price, place, promotion: plan all four together.",
+    "secs": 4.6
+   }
+  ]
+ }
+]

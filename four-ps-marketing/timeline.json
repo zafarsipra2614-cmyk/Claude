@@ -1,0 +1,104 @@
+{
+ "total": 56.9,
+ "scenes": [
+  {
+   "id": "intro",
+   "start": 0.0,
+   "end": 8.233,
+   "lines": [
+    {
+     "text": "Every product you buy was planned around four choices.",
+     "start": 0.35,
+     "end": 4.15
+    },
+    {
+     "text": "Marketers call them the 4Ps.",
+     "start": 4.37,
+     "end": 7.67
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "start": 8.233,
+   "end": 14.733,
+   "lines": [
+    {
+     "text": "Product is what you sell, and the problem it solves.",
+     "start": 8.583,
+     "end": 14.183
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "start": 14.733,
+   "end": 20.833,
+   "lines": [
+    {
+     "text": "Price is what customers pay, and it shapes how they see you.",
+     "start": 15.083,
+     "end": 20.283
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "start": 20.833,
+   "end": 27.133,
+   "lines": [
+    {
+     "text": "Place is where people find and buy it, online or in stores.",
+     "start": 21.183,
+     "end": 26.583
+    }
+   ]
+  },
+  {
+   "id": "promotion",
+   "start": 27.133,
+   "end": 34.433,
+   "lines": [
+    {
+     "text": "Promotion is how people hear about it: ads, social posts, word of mouth.",
+     "start": 27.483,
+     "end": 33.883
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "start": 34.433,
+   "end": 44.967,
+   "lines": [
+    {
+     "text": "Change one P and the others have to fit.",
+     "start": 34.783,
+     "end": 39.583
+    },
+    {
+     "text": "A luxury price needs premium stores and premium ads.",
+     "start": 39.803,
+     "end": 44.403
+    }
+   ]
+  },
+  {
+   "id": "remember",
+   "start": 44.967,
+   "end": 56.9,
+   "lines": [
+    {
+     "text": "E. Jerome McCarthy proposed the 4Ps in 1960, and marketers still use them.",
+     "start": 45.317,
+     "end": 50.717
+    },
+    {
+     "text": "Product, price, place, promotion: plan all four together.",
+     "start": 50.937,
+     "end": 55.537
+    }
+   ]
+  }
+ ]
+}

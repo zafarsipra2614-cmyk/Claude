@@ -26,7 +26,7 @@ Paths below are relative to this skill's folder. Engine and tools are in `script
 - **No expressions that show teeth.** `peep.js` refuses them and suggests one without teeth.
 
 **Objects**
-- Bold line art in the same style: black strokes 11-16 px on a ~600 px canvas, white and `#4D96FF` fills, grey `#8a8f98` for "off/old". Start from `assets/library/` (eye, bulb-on, bulb-off, factory, chart-up, chart-flat, clipboard, survey, review, magnifier); draw new ones the same way (see `scripts/library_art.py`), with at least 20 px of empty canvas around the art.
+- Bold line art in the same style: black strokes 11-16 px on a ~600 px canvas, white and `#4D96FF` fills, grey `#8a8f98` for "off/old". Start from `assets/library/` (eye, bulb-on, bulb-off, factory, chart-up, chart-flat, clipboard, survey, review, magnifier, sneaker, price-tag, shop, phone-pin, megaphone); draw new ones the same way (see `scripts/library_art.py`), with at least 20 px of empty canvas around the art.
 
 **Layout**
 - Nothing overlaps; nothing touches the board edges or the caption strip. A deliberate overlap (a red X over a picture, a magnifier over a chart, a "?" in a lens) is marked `{ over: true }`.
@@ -83,7 +83,7 @@ scripts/new_project.sh <project-dir>              # 1920x1080 (or --vertical for
 ### 5. Check, preview, render
 
 ```bash
-node scripts/render.js <project> check     # must print no WARN
+node scripts/render.js <project> check     # must print no WARN (exits 1 when it does, so `check && full` stops)
 node scripts/render.js <project> sheet     # previews/sheet.png: the end of every scene
 node scripts/render.js <project> full      # <project>/out/<name>.mp4
 ```
