@@ -20,16 +20,16 @@ Paths below are relative to this skill's folder. Engine and tools are in `script
 - **Fonts: Permanent Marker for titles, Indie Flower for everything else** (`"titleFont"` / `"font"` in the template). Every board has a title written with `{ font: TITLE_FONT }`. Pictures draw fast (about 1.6-1.8 s for a character, 0.8 s for an object); text is written at handwriting pace (about 0.08-0.1 s per character).
 
 **Characters: the locked cast**
-- Four named recurring characters, each with a fixed look, skin tone and signature outfit (`references/cast.png`, one sheet per character in `references/cast-<name>.png`):
-  - **James** (lead): 25, Gen Z, volume quiff, clean-shaven, light skin, blue tee and white trousers.
-  - **Maya** (co-lead): 27, long hair, medium skin, white tee and blue trousers.
-  - **Leo** (mentor): 45, grey hair and moustache, round glasses, fair skin, white blazer over a blue tee.
-  - **Zara** (the expert): 34, big natural hair, deep skin, white collared shirt.
-- Build them only by name and pose: `node scripts/peep.js <project>/assets/james-happy.png '{"cast":"james","pose":"happy"}'`. Poses include calm, happy, worried, thinking, serious, explain, stand, walk, celebrate and relaxed (each character's list: `node scripts/peep.js`). `peep.js` refuses any change to a locked character's look and any body outside their outfit. Skin tones are painted onto the face, neck, arms and hands, so a cast member is written as a PNG.
+- Four named recurring characters, each with a fixed look and a solid-colour signature outfit (`references/cast.png`, one sheet per character in `references/cast-<name>.png`). No skin-tone colouring: skin stays white, and the colour goes into the clothes.
+  - **James** (lead): 25, Gen Z, volume quiff, clean-shaven, solid blue tee. Broad, boxy poses only.
+  - **Maya** (co-lead): 27, long hair, solid blue top.
+  - **Leo** (mentor): 45, grey hair and moustache, round glasses, solid blue turtleneck.
+  - **Zara** (the expert): 34, big natural hair, blue polo sweater.
+- Build them only by name and pose: `node scripts/peep.js <project>/assets/james-happy.svg '{"cast":"james","pose":"happy"}'` (each character's poses: `node scripts/peep.js`). `peep.js` refuses any change to a locked character's look and any body outside their outfit.
 - James leads by default; give Maya the lead in some videos, and use Leo and Zara for advice and expertise. Include both men and women whenever a video has more than one character.
 - Extras for crowds and one-off roles: `man2`-`man4`, `woman1`-`woman4` (always with `"accent": "#4D96FF"`). Detailed Open Peeps people, never stick figures.
 - **No expressions that show teeth.** `peep.js` refuses them and suggests one without teeth.
-- Adding a pose or character: map its skin regions in `scripts/skin-seeds.json` (seed points in the pose's own coordinates), add it to `LOCKED` in `peep.js`, then run `python3 scripts/cast_sheets.py` to redraw the reference sheets.
+- Adding a pose or character: add it to `LOCKED` in `peep.js` (solid-colour outfits only, so the colour fills the clothes), then run `python3 scripts/cast_sheets.py` to redraw the reference sheets.
 
 **Objects**
 - Bold line art in the same style: black strokes 11-16 px on a ~600 px canvas, white and `#4D96FF` fills, grey `#8a8f98` for "off/old". Start from `assets/library/` (eye, bulb-on, bulb-off, factory, chart-up, chart-flat, clipboard, survey, review, magnifier, sneaker, price-tag, shop, phone-pin, megaphone); draw new ones the same way (see `scripts/library_art.py`), with at least 20 px of empty canvas around the art.
@@ -80,7 +80,7 @@ Read `references/voice-options.md`. Options: captions only (no voice), the user'
 scripts/new_project.sh <project-dir>              # 1920x1080 (or --vertical for 1080x1920)
 ```
 
-- Characters: `node scripts/peep.js <project>/assets/<name>.png '{"cast":"maya","pose":"explain"}'` (run with no arguments for the cast, their poses and every body and face).
+- Characters: `node scripts/peep.js <project>/assets/<name>.svg '{"cast":"maya","pose":"explain"}'` (run with no arguments for the cast, their poses and every body and face).
 - Objects: copy from `assets/library/` into `<project>/assets/`, or draw new ones in the same style.
 - `node scripts/prep.js <project>` traces every picture (sketch, line-art, colour, outline and shadow layers).
 - `script.json`: one entry per scene, one sentence per line. `scenes.js`: one function per scene; read `references/drawing-api.md` first and copy the patterns in `examples/hawthorne-effect/scenes.js` (a cursor `c` that runs items one after another, `title()`, `write()`, `draw()`).

@@ -21,10 +21,17 @@ TITLE, LABEL = font("permanent-marker-400.woff2", 64), font("indie-flower-400.wo
 SMALL = font("indie-flower-400.woff2", 30)
 
 tmp = tempfile.mkdtemp()
+RASTER = """const p=require('puppeteer-core'),{findChrome}=require('./chrome'),fs=require('fs');(async()=>{const[s,o]=process.argv.slice(1);
+const svg=fs.readFileSync(s,'utf8'),w=+svg.match(/width="([\\d.]+)"/)[1],h=+svg.match(/height="([\\d.]+)"/)[1],k=1000/h;
+const b=await p.launch({executablePath:findChrome(),args:['--no-sandbox']}),pg=await b.newPage();await pg.setViewport({width:Math.round(w*k),height:1000});
+await pg.setContent('<html><body style="margin:0;background:transparent">'+svg.replace(/width="[^"]*" height="[^"]*"/,`width="${Math.round(w*k)}" height="1000"`)+'</body></html>');
+await pg.screenshot({path:o,omitBackground:true});await b.close();})();"""
 def peep(name, pose):
-    out = os.path.join(tmp, f"{name}-{pose}.png")
+    out = os.path.join(tmp, f"{name}-{pose}.svg")
     subprocess.run(["node", os.path.join(HERE, "peep.js"), out, json.dumps({"cast": name, "pose": pose})], check=True, capture_output=True)
-    return Image.open(out).convert("RGBA")
+    png = out[:-4] + ".png"
+    subprocess.run(["node", "-e", RASTER, out, png], check=True, cwd=HERE)
+    return Image.open(png).convert("RGBA")
 
 overview = []
 for name, about in names:
