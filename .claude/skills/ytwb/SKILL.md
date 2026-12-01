@@ -19,11 +19,17 @@ Paths below are relative to this skill's folder. Engine and tools are in `script
 - **Brandonomics blue `#4D96FF` in every scene**: clothes, key words, underlines, ticks, arrows. Black ink for lines, red only for "wrong/warning".
 - **Fonts: Permanent Marker for titles, Indie Flower for everything else** (`"titleFont"` / `"font"` in the template). Every board has a title written with `{ font: TITLE_FONT }`. Pictures draw fast (about 1.6-1.8 s for a character, 0.8 s for an object); text is written at handwriting pace (about 0.08-0.1 s per character).
 
-**Characters**
-- Detailed hand-drawn people from Open Peeps, built with `scripts/peep.js`, always with `"accent": "#4D96FF"` (clothes blue, head black). Never stick figures.
-- **James is the recurring lead**: a 25-year-old Gen Z man, dark volume quiff, clean-shaven, no glasses, blue clothes. Build him only with `"cast":"james"`; only `body` (pose) and `face` (expression) may change, and `peep.js` refuses anything else. Reference: `references/cast-james.png`.
-- **Men and women.** Alternate the lead's gender across videos when James is not the lead, and include both when a video has more than one character. Ready-made cast: `james`, `man2`-`man4`, `woman1`-`woman4`.
+**Characters: the locked cast**
+- Four named recurring characters, each with a fixed look, skin tone and signature outfit (`references/cast.png`, one sheet per character in `references/cast-<name>.png`):
+  - **James** (lead): 25, Gen Z, volume quiff, clean-shaven, light skin, blue tee and white trousers.
+  - **Maya** (co-lead): 27, long hair, medium skin, white tee and blue trousers.
+  - **Leo** (mentor): 45, grey hair and moustache, round glasses, fair skin, white blazer over a blue tee.
+  - **Zara** (the expert): 34, big natural hair, deep skin, white collared shirt.
+- Build them only by name and pose: `node scripts/peep.js <project>/assets/james-happy.png '{"cast":"james","pose":"happy"}'`. Poses include calm, happy, worried, thinking, serious, explain, stand, walk, celebrate and relaxed (each character's list: `node scripts/peep.js`). `peep.js` refuses any change to a locked character's look and any body outside their outfit. Skin tones are painted onto the face, neck, arms and hands, so a cast member is written as a PNG.
+- James leads by default; give Maya the lead in some videos, and use Leo and Zara for advice and expertise. Include both men and women whenever a video has more than one character.
+- Extras for crowds and one-off roles: `man2`-`man4`, `woman1`-`woman4` (always with `"accent": "#4D96FF"`). Detailed Open Peeps people, never stick figures.
 - **No expressions that show teeth.** `peep.js` refuses them and suggests one without teeth.
+- Adding a pose or character: map its skin regions in `scripts/skin-seeds.json` (seed points in the pose's own coordinates), add it to `LOCKED` in `peep.js`, then run `python3 scripts/cast_sheets.py` to redraw the reference sheets.
 
 **Objects**
 - Bold line art in the same style: black strokes 11-16 px on a ~600 px canvas, white and `#4D96FF` fills, grey `#8a8f98` for "off/old". Start from `assets/library/` (eye, bulb-on, bulb-off, factory, chart-up, chart-flat, clipboard, survey, review, magnifier, sneaker, price-tag, shop, phone-pin, megaphone); draw new ones the same way (see `scripts/library_art.py`), with at least 20 px of empty canvas around the art.
@@ -37,7 +43,7 @@ Paths below are relative to this skill's folder. Engine and tools are in `script
 
 1. `node scripts/prep.js <project>` prints no `WARNING` (art cut off at its canvas edge, or ink the marker would never reach).
 2. `node scripts/render.js <project> check` prints no `WARN` (overlaps, edges, caption strip, scene without a title in the title font, scene without brand blue, marker on, items running past a scene cut).
-3. Look at `previews/sheet.png` (`render.js sheet`): every board finished neatly, nothing crossing inside a picture, James looking like James, no teeth, blue in every scene.
+3. Look at `previews/sheet.png` (`render.js sheet`): every board finished neatly, nothing crossing inside a picture, every cast member looking like their reference sheet, no teeth, blue in every scene.
 4. After the full render, grab the last frame of every scene from the MP4 and look at them once more.
 
 ## Workflow
@@ -74,7 +80,7 @@ Read `references/voice-options.md`. Options: captions only (no voice), the user'
 scripts/new_project.sh <project-dir>              # 1920x1080 (or --vertical for 1080x1920)
 ```
 
-- Characters: `node scripts/peep.js <project>/assets/<name>.svg '{"cast":"james","body":"Paper","face":"Suspicious"}'` (run with no arguments for every body, face and cast member).
+- Characters: `node scripts/peep.js <project>/assets/<name>.png '{"cast":"maya","pose":"explain"}'` (run with no arguments for the cast, their poses and every body and face).
 - Objects: copy from `assets/library/` into `<project>/assets/`, or draw new ones in the same style.
 - `node scripts/prep.js <project>` traces every picture (sketch, line-art, colour, outline and shadow layers).
 - `script.json`: one entry per scene, one sentence per line. `scenes.js`: one function per scene; read `references/drawing-api.md` first and copy the patterns in `examples/hawthorne-effect/scenes.js` (a cursor `c` that runs items one after another, `title()`, `write()`, `draw()`).
@@ -97,7 +103,7 @@ Send the MP4 (and the final-frames still). Say its length, the voice or captions
 ## Reference
 
 - `references/drawing-api.md`: `IMG`, `T`, `P`, path builders, icons, fonts, layout rules.
-- `references/font-options.png`: all 21 built-in fonts. `references/cast-james.png`: James.
+- `references/font-options.png`: all 21 built-in fonts. `references/cast.png` and `references/cast-<name>.png`: the locked cast and every pose.
 - `examples/hawthorne-effect/`: a complete 63-second video in the house style (run `prep.js` on it first; its assets are the source SVGs).
 
 Based on [whiteboard-video-skill](https://github.com/Matteoikarieth96/whiteboard-video-skill) by Matteoikarieth96 (MIT, see `LICENSE`). Characters: Open Peeps by Pablo Stanley (CC0). Fonts: see `assets/fonts/` licence files.

@@ -198,6 +198,10 @@ def main():
 
     # ---- the ink layer: the picture as black line art (lines + outlines of every solid shape) ----
     line_px = ink & ~fill
+    # thin black lines inside coloured areas (eyes and mouth on a skin tone, folds on a sweater) are line art too
+    black = (g < 110) & (sat < 45)
+    thin_black = black & (ndimage.distance_transform_edt(black) <= T) & ~ndimage.binary_opening(black, iterations=int(T))
+    line_px |= thin_black & fill
     edge_w = max(2, int(0.0025 * S))
     edges_px = np.zeros((H, W), bool)
     for m, c in parts:
