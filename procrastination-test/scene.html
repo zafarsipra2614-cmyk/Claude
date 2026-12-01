@@ -1,0 +1,312 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Corm;src:url(fonts/CormorantGaramond-normal.woff2)}
+@font-face{font-family:Corm;font-style:italic;src:url(fonts/CormorantGaramond-italic.woff2)}
+@font-face{font-family:Inter;src:url(fonts/Inter-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const TL = {"total": 35.5, "title": [31.0, 35.5], "lines": [{"i": 0, "scene": "night", "say": "Every night, he made the same promise.", "v0": 1.6, "v1": 4.484291000000001, "s0": 0, "s1": 5.2, "words": [{"w": "Every", "t0": 1.708, "t1": 2.086}, {"w": "night", "t0": 2.101, "t1": 2.493}, {"w": "he", "t0": 2.813, "t1": 2.929}, {"w": "made", "t0": 2.944, "t1": 3.22}, {"w": "the", "t0": 3.234, "t1": 3.336}, {"w": "same", "t0": 3.351, "t1": 3.699}, {"w": "promise", "t0": 3.714, "t1": 4.484}]}, {"i": 1, "scene": "tomorrow", "say": "Tomorrow. I'll start tomorrow.", "v0": 5.4, "v1": 8.568624, "s0": 5.2, "s1": 9.3, "words": [{"w": "Tomorrow", "t0": 5.508, "t1": 6.293}, {"w": "I'll", "t0": 7.29, "t1": 7.537}, {"w": "start", "t0": 7.551, "t1": 7.9}, {"w": "tomorrow", "t0": 7.915, "t1": 8.569}]}, {"i": 2, "scene": "timelapse", "say": "But tomorrow came... and it looked exactly like today.", "v0": 9.9, "v1": 13.467457, "s0": 9.3, "s1": 16.2, "words": [{"w": "But", "t0": 10.008, "t1": 10.212}, {"w": "tomorrow", "t0": 10.226, "t1": 10.749}, {"w": "came", "t0": 10.764, "t1": 11.215}, {"w": "and", "t0": 11.505, "t1": 11.607}, {"w": "it", "t0": 11.622, "t1": 11.752}, {"w": "looked", "t0": 11.767, "t1": 12.029}, {"w": "exactly", "t0": 12.043, "t1": 12.61}, {"w": "like", "t0": 12.624, "t1": 12.915}, {"w": "today", "t0": 12.93, "t1": 13.467}]}, {"i": 3, "scene": "dawn", "say": "Until one morning, he finally saw it.", "v0": 16.6, "v1": 19.513375, "s0": 16.2, "s1": 20.6, "words": [{"w": "Until", "t0": 16.708, "t1": 17.173}, {"w": "one", "t0": 17.188, "t1": 17.42}, {"w": "morning", "t0": 17.435, "t1": 17.9}, {"w": "he", "t0": 18.176, "t1": 18.307}, {"w": "finally", "t0": 18.322, "t1": 18.874}, {"w": "saw", "t0": 18.888, "t1": 19.237}, {"w": "it", "t0": 19.252, "t1": 19.513}]}, {"i": 4, "scene": "card", "say": "Tomorrow isn't a day. It's a hiding place.", "v0": 21.2, "v1": 25.25525, "s0": 20.6, "s1": 26.0, "words": [{"w": "Tomorrow", "t0": 21.308, "t1": 21.919}, {"w": "isn't", "t0": 21.933, "t1": 22.238}, {"w": "a", "t0": 22.253, "t1": 22.34}, {"w": "day", "t0": 22.355, "t1": 22.805}, {"w": "It's", "t0": 23.816, "t1": 24.049}, {"w": "a", "t0": 24.063, "t1": 24.136}, {"w": "hiding", "t0": 24.151, "t1": 24.616}, {"w": "place", "t0": 24.63, "t1": 25.255}]}, {"i": 5, "scene": "rise", "say": "So he put the phone down... and started.", "v0": 26.4, "v1": 29.269790999999998, "s0": 26.0, "s1": 31.0, "words": [{"w": "So", "t0": 26.508, "t1": 26.784}, {"w": "he", "t0": 26.799, "t1": 26.959}, {"w": "put", "t0": 26.973, "t1": 27.206}, {"w": "the", "t0": 27.22, "t1": 27.322}, {"w": "phone", "t0": 27.337, "t1": 27.7}, {"w": "down", "t0": 27.715, "t1": 28.165}, {"w": "and", "t0": 28.427, "t1": 28.601}, {"w": "started", "t0": 28.616, "t1": 29.27}]}]};
+const W = 1920, H = 1080, FLOOR = 860, BAR = 60;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+const eio = k => (k = clamp(k), k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixc = (a, b, k) => a.map((v, i) => lerp(v, b[i], clamp(k)));
+const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const lerpPose = (a, b, k) => { const o = {}; for (const key in a) o[key] = typeof a[key] === 'number' ? lerp(a[key], b[key], k) : a[key]; return o; };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- grain ----------
+const GR = [];
+function makeGrain() {
+  for (let g = 0; g < 8; g++) {
+    const c = document.createElement('canvas'); c.width = 960; c.height = 540;
+    const x = c.getContext('2d'), im = x.createImageData(960, 540);
+    for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0); GR.push(c);
+  }
+}
+
+// ---------- the figure (jointed silhouette, faces right) ----------
+// angles: torso/head 0 = up, limbs 0 = straight down; positive = towards +x
+function joints(p) {
+  const up = (a, L) => [Math.sin(a) * L, -Math.cos(a) * L], dn = (a, L) => [Math.sin(a) * L, Math.cos(a) * L];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+  const hip = [p.x, p.y], sh = add(hip, up(p.t, 120)), nk = add(sh, up(p.h, 20)), hd = add(nk, up(p.h, 27));
+  const J = { hip, sh, nk, hd, h: p.h };
+  for (const s of ['n', 'f']) {
+    J[s + 'el'] = add(sh, dn(p[s + 'ua'], 62)); J[s + 'ha'] = add(J[s + 'el'], dn(p[s + 'fa'], 58));
+    J[s + 'kn'] = add(hip, dn(p[s + 'th'], 82));
+    let shin = p[s + 'sh'];
+    if (p.ground) { const dy = FLOOR - 4 - J[s + 'kn'][1]; shin = dy >= 80 ? 0 : -Math.acos(clamp(dy / 80, -1, 1)) * (s === 'f' ? 1.05 : 1); if (dy < 80) shin = Math.min(shin, p[s + 'sh']); }
+    J[s + 'ft'] = add(J[s + 'kn'], dn(shin, 80));
+  }
+  return J;
+}
+function limb(pts, w, col) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(...pts[0]); for (const q of pts.slice(1)) ctx.lineTo(...q); ctx.stroke(); }
+function drawFigure(J, near, far, grow = 0, ox = 0, oy = 0) {
+  ctx.save(); ctx.translate(ox, oy); ctx.lineCap = ctx.lineJoin = 'round';
+  limb([J.hip, J.fkn, J.fft], 30 + grow, far); limb([J.sh, J.fel, J.fha], 24 + grow, far);
+  limb([J.hip, J.sh], 58 + grow, near);
+  limb([J.sh, J.nk], 22 + grow, near);
+  ctx.fillStyle = near; ctx.beginPath(); ctx.arc(J.hd[0], J.hd[1], 26 + grow / 2, 0, 7); ctx.fill();
+  // hair tuft at the back of the head, nose bump at the front
+  const a = J.h; ctx.beginPath(); ctx.ellipse(J.hd[0] - 6 * Math.cos(a), J.hd[1] - 8, 24 + grow / 2, 18 + grow / 2, a - .3, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(J.hd[0] + 25 * Math.cos(a) + 2 * Math.sin(a), J.hd[1] + 25 * Math.sin(a) + 3, 5 + grow / 2, 0, 7); ctx.fill();
+  limb([J.hip, J.nkn, J.nft], 32 + grow, near); limb([J.sh, J.nel, J.nha], 25 + grow, near);
+  ctx.restore();
+}
+function figure(p, L) {
+  const J = joints(p);
+  // rim light: the same silhouette, slightly fatter, nudged toward each light, then the dark body over it
+  if (L.phone > 0) drawFigure(J, rgb([150, 205, 255], .55 * L.phone), rgb([150, 205, 255], .35 * L.phone), 3, 2.5, -1);
+  if (L.sun > 0) drawFigure(J, rgb([255, 190, 120], .75 * L.sun), rgb([255, 190, 120], .5 * L.sun), 3, 3.5, -1.5);
+  drawFigure(J, '#05060a', '#0d1018');
+  return J;
+}
+
+// ---------- poses ----------
+const P = {
+  lying: { x: 650, y: 676, t: -1.45, h: -1.35, nua: 2.64, nfa: 3.9, fua: 1.5, ffa: 1.62, nth: 1.62, nsh: 1.57, fth: 1.6, fsh: 1.57, ground: false },
+  phone: { x: 1380, y: 780, t: .38, h: .95, nua: .35, nfa: 2.3, fua: .28, ffa: 2.36, nth: 1.5, nsh: .12, fth: 1.45, fsh: .05, ground: true },
+  look:  { x: 1380, y: 780, t: .2, h: .12, nua: .3, nfa: 1.95, fua: .24, ffa: 2.0, nth: 1.5, nsh: .12, fth: 1.45, fsh: .05, ground: true },
+  down:  { x: 1380, y: 780, t: .3, h: .3, nua: .62, nfa: 1.42, fua: .2, ffa: 1.2, nth: 1.5, nsh: .12, fth: 1.45, fsh: .05, ground: true },
+  mid:   { x: 1392, y: 738, t: .55, h: .35, nua: .3, nfa: .55, fua: .25, ffa: .5, nth: .8, nsh: 0, fth: .75, fsh: 0, ground: true },
+  stand: { x: 1400, y: 698, t: .03, h: .02, nua: .06, nfa: .14, fua: -.06, ffa: .04, nth: .03, nsh: 0, fth: -.04, fsh: 0, ground: true },
+};
+
+// ---------- sky + light model ----------
+const C = {
+  nightTop: hex('#04070f'), nightBot: hex('#12203f'), dawnTop: hex('#33406e'), dawnBot: hex('#ff9a55'),
+  dayTop: hex('#6fa5dc'), dayBot: hex('#d9ecfb'), wallN: hex('#10172a'), wallD: hex('#5d4a42'), wallDawn: hex('#3a2a35'),
+};
+function skyCols(d) {
+  const dawn = Math.exp(-Math.pow((d - .38) / .16, 2));
+  return [mixc(mixc(C.nightTop, C.dayTop, d), C.dawnTop, dawn * .8), mixc(mixc(C.nightBot, C.dayBot, d), C.dawnBot, dawn), dawn];
+}
+function drawWindow(x, y, w, h, L) {
+  const [top, bot, dawn] = skyCols(L.d);
+  const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, rgb(top)); g.addColorStop(1, rgb(bot));
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  // moon fades as the sky brightens; sun rises from below the sill
+  if (L.d < .35 && L.sunY === undefined) { ctx.fillStyle = rgb([235, 240, 255], 1 - L.d / .35); ctx.beginPath(); ctx.arc(x + w * .7, y + h * .28, Math.min(w, h) * .09, 0, 7); ctx.fill(); }
+  if (L.sunY !== undefined) {
+    const sx = x + w * .45, sy = lerp(y + h + 60, y + h * .3, L.sunY), r = Math.min(w, h) * .13;
+    const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 6); sg.addColorStop(0, 'rgba(255,215,150,.95)'); sg.addColorStop(.2, 'rgba(255,170,90,.5)'); sg.addColorStop(1, 'rgba(255,150,80,0)');
+    ctx.fillStyle = sg; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#ffe2a8'; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill();
+  }
+  // distant city line
+  ctx.fillStyle = rgb(mixc([6, 8, 16], [70, 70, 90], L.d * .6)); seed = 99;
+  for (let bx = x - 10; bx < x + w; bx += 26 + rnd() * 30) { const bh = 30 + rnd() * h * .3; ctx.fillRect(bx, y + h - bh, 22 + rnd() * 20, bh); }
+  ctx.restore();
+  ctx.strokeStyle = '#06070c'; ctx.lineWidth = 16; ctx.strokeRect(x, y, w, h);
+  ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h); ctx.moveTo(x, y + h * .42); ctx.lineTo(x + w, y + h * .42); ctx.stroke();
+  ctx.fillStyle = '#06070c'; ctx.fillRect(x - 24, y + h + 4, w + 48, 16);
+}
+
+// ---------- the room ----------
+function room(L, dayIdx, phoneDesk, propsAlpha) {
+  const wall = mixc(mixc(C.wallN, C.wallD, L.d), C.wallDawn, skyCols(L.d)[2] * .5);
+  const wg = ctx.createLinearGradient(0, 0, 0, FLOOR); wg.addColorStop(0, rgb(mixc(wall, [0, 0, 0], .35))); wg.addColorStop(1, rgb(wall));
+  ctx.fillStyle = wg; ctx.fillRect(-500, -400, 3800, FLOOR + 400);
+  ctx.fillStyle = rgb(mixc(wall, [0, 0, 0], .62)); ctx.fillRect(-500, FLOOR, 3800, 500);
+  ctx.fillStyle = rgb(mixc(wall, [0, 0, 0], .75)); ctx.fillRect(-500, FLOOR - 14, 3800, 14);
+
+  drawWindow(600, 210, 260, 230, L);          // small bedroom window
+  drawWindow(1960, 190, 400, 410, L);         // big window by the desk
+
+  // daylight beam from the big window across the floor
+  if (L.d > .02) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const k = L.d * (L.beam ?? 1), warm = mixc([255, 205, 150], [255, 236, 210], L.d);
+    const bg = ctx.createLinearGradient(1960, 0, 1200, 0); bg.addColorStop(0, rgb(warm, .22 * k)); bg.addColorStop(1, rgb(warm, 0));
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(1960, 190); ctx.lineTo(1960, 600); ctx.lineTo(1700, FLOOR + 120); ctx.lineTo(1150, FLOOR + 120); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = rgb(warm, .16 * k); ctx.beginPath(); ctx.moveTo(1700, FLOOR); ctx.lineTo(1960, FLOOR); ctx.lineTo(1880, FLOOR + 120); ctx.lineTo(1500, FLOOR + 120); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  const dark = rgb(mixc([7, 8, 13], wall, .18)), dark2 = rgb(mixc([12, 13, 20], wall, .28));
+
+  // shelf with books and a plant on the left wall
+  ctx.fillStyle = dark; ctx.fillRect(120, 300, 330, 12);
+  seed = 5; for (let bx = 135; bx < 330; bx += 22) { const bh = 50 + rnd() * 30; ctx.fillStyle = rnd() > .5 ? dark : dark2; ctx.fillRect(bx, 300 - bh, 18, bh); }
+  ctx.fillStyle = dark; ctx.beginPath(); ctx.moveTo(370, 300); ctx.lineTo(420, 300); ctx.lineTo(412, 262); ctx.lineTo(378, 262); ctx.fill();
+  for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(395 + Math.cos(i) * 22, 240 - i * 6, 24, 8, -.6 + i * .3, 0, 7); ctx.fill(); }
+
+  // bed
+  ctx.fillStyle = dark; ctx.fillRect(290, 560, 26, FLOOR - 560); ctx.fillRect(290, 700, 780, 60); ctx.fillRect(1044, 640, 26, FLOOR - 640);
+  ctx.fillStyle = dark2; ctx.fillRect(316, 690, 728, 22);
+  ctx.fillStyle = rgb(mixc([30, 34, 48], wall, .3)); ctx.beginPath(); ctx.ellipse(440, 680, 80, 22, 0, 0, 7); ctx.fill();
+  // nightstand + digital clock
+  ctx.fillStyle = dark; ctx.fillRect(1100, 720, 130, FLOOR - 720);
+  ctx.fillStyle = '#05060a'; ctx.fillRect(1125, 688, 82, 34);
+  ctx.fillStyle = rgb([255, 80, 60], .9); ctx.font = '600 22px Inter'; ctx.textAlign = 'center'; ctx.fillText(L.clock, 1166, 713);
+
+  // calendar on the wall above the desk
+  calendar(1580, 250, dayIdx, L);
+
+  // chair (behind the figure), desk
+  ctx.fillStyle = dark; ctx.fillRect(1318, 520, 18, 290); ctx.fillRect(1325, 792, 110, 16); ctx.fillRect(1370, 806, 12, FLOOR - 806);
+  ctx.fillRect(1440, 720, 520, 18); ctx.fillRect(1460, 738, 16, FLOOR - 738); ctx.fillRect(1920, 738, 16, FLOOR - 738);
+  ctx.fillStyle = dark2; ctx.fillRect(1700, 676, 110, 44); ctx.fillRect(1710, 650, 92, 26);        // books
+  ctx.fillStyle = dark; ctx.fillRect(1840, 690, 34, 30); ctx.beginPath(); ctx.arc(1878, 704, 10, -1.4, 1.4); ctx.lineWidth = 6; ctx.strokeStyle = dark; ctx.stroke(); // mug
+  if (phoneDesk) { ctx.fillStyle = '#030305'; ctx.fillRect(phoneDesk[0] - 20, 714, 42, 6); }
+}
+function calendar(x, y, days, L) {
+  const w = 160, h = 190, base = new Date(2026, 2, 14);
+  const pageOf = n => { const dt = new Date(base); dt.setDate(base.getDate() + n); return [dt.toLocaleString('en', { month: 'short' }).toUpperCase(), dt.getDate()]; };
+  const n = Math.floor(days), flip = clamp((days - n) / .14);
+  const paper = rgb(mixc([120, 125, 140], [235, 225, 210], L.d)), ink = '#14161e', red = rgb(mixc([90, 30, 30], [190, 50, 40], L.d));
+  ctx.fillStyle = '#06070c'; ctx.fillRect(x + w / 2 - 3, y - 18, 6, 18);
+  const page = (m, d, sy) => {
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, sy);
+    ctx.fillStyle = paper; ctx.fillRect(0, 0, w, h); ctx.fillStyle = red; ctx.fillRect(0, 0, w, 44);
+    ctx.fillStyle = paper; ctx.font = '600 24px Inter'; ctx.textAlign = 'center'; ctx.fillText(m, w / 2, 31);
+    ctx.fillStyle = ink; ctx.font = '500 104px Corm'; ctx.fillText(d, w / 2, 152); ctx.restore();
+  };
+  page(...pageOf(n), 1);
+  if (flip < 1 && n > 0) page(...pageOf(n - 1), 1 - flip);   // yesterday's page tearing away upwards
+  ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+}
+function phoneGlow(J, k, size = 300) {
+  if (k <= 0) return;
+  const [px, py] = J.nha;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createRadialGradient(px, py, 0, px, py, size); g.addColorStop(0, `rgba(150,205,255,${.45 * k})`); g.addColorStop(.35, `rgba(90,150,230,${.16 * k})`); g.addColorStop(1, 'rgba(60,100,200,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, size, 0, 7); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(px, py); ctx.rotate(J.h - .6); ctx.fillStyle = '#020203'; ctx.fillRect(-9, -17, 18, 34);
+  ctx.fillStyle = `rgba(200,230,255,${.9 * k})`; ctx.fillRect(-7, -14, 14, 28); ctx.restore();
+}
+function blanket(L) {
+  ctx.fillStyle = rgb(mixc([20, 24, 38], mixc(C.wallN, C.wallD, L.d), .35));
+  ctx.beginPath(); ctx.moveTo(556, 716); ctx.quadraticCurveTo(560, 640, 625, 628); ctx.quadraticCurveTo(700, 618, 760, 622);
+  ctx.quadraticCurveTo(810, 596, 870, 622); ctx.quadraticCurveTo(980, 630, 1046, 648); ctx.lineTo(1056, 724); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(150,205,255,.12)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(562, 660); ctx.quadraticCurveTo(570, 634, 625, 628); ctx.quadraticCurveTo(700, 618, 760, 622); ctx.stroke();
+}
+
+// ---------- timing ----------
+const SCN = {}; TL.lines.forEach(l => SCN[l.scene] = l);
+const T_TL0 = SCN.timelapse.s0, T_TL1 = SCN.timelapse.s1, D0 = .985, D1 = 36.2;
+function dayClock(t) {           // days elapsed (fractional) across the time-lapse and dawn
+  if (t < T_TL0) return D0;
+  if (t < T_TL1) return D0 + (D1 - D0) * eio((t - T_TL0) / (T_TL1 - T_TL0));
+  return D1 + .1 * eio((t - T_TL1) / (SCN.dawn.s1 - T_TL1));
+}
+function lightFrom(days, t) {
+  const frac = days - Math.floor(days), cyc = .5 - .5 * Math.cos(2 * Math.PI * frac);
+  const dt = 1 / 60, speed = Math.abs(dayClock(t + dt) - dayClock(t - dt)) / (2 * dt);
+  const blur = ss(1.2, 4, speed);                       // fast spin: average the light instead of strobing
+  const mins = Math.floor(frac * 1440); let hh = Math.floor(mins / 60), mm = mins % 60;
+  return { d: lerp(cyc, .42, blur), clock: `${(hh % 12) || 12}:${String(mm).padStart(2, '0')}`, frac };
+}
+const word = (line, i) => SCN[line].words[i];
+
+// ---------- frame ----------
+function cam(cx, cy, z) { ctx.setTransform(z, 0, 0, z, W / 2 - cx * z, H / 2 - cy * z); }
+function seek(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  let black = 0;
+  const S = TL.lines.find(l => t >= l.s0 && t < l.s1);
+  const scene = S ? S.scene : 'title';
+  const breathe = Math.sin(t * 2.1) * .012, scroll = Math.max(0, Math.sin(t * 3.3)) ** 6 * .05;
+
+  if (scene === 'night' || scene === 'tomorrow') {
+    const L = { d: 0, phone: 1, sun: 0, clock: t < 3.2 ? '11:47' : '11:48' };
+    if (scene === 'night') { const k = ss(0, 5.2, t); cam(lerp(720, 610, k), lerp(560, 600, k), lerp(1.28, 1.55, k)); black = 1 - ss(0, 1.2, t); }
+    else { const k = ss(S.s0, S.s1, t); cam(lerp(600, 585, k), lerp(605, 600, k), lerp(2.7, 3.05, k)); }
+    room(L, 0);
+    const p = { ...P.lying, t: P.lying.t + breathe, nfa: P.lying.nfa + scroll };
+    const J = figure(p, L); blanket(L); phoneGlow(J, 1, 340);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (scene === 'tomorrow') {
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(0, 0, W, H);
+      const a1 = ss(word('tomorrow', 0).t0 - .1, word('tomorrow', 0).t0 + .5, t), a2 = ss(word('tomorrow', 1).t0 - .1, word('tomorrow', 1).t0 + .6, t);
+      const out = 1 - ss(S.s1 - .5, S.s1 - .05, t);
+      ctx.textAlign = 'left'; ctx.shadowColor = 'rgba(150,205,255,.6)'; ctx.shadowBlur = 30;
+      ctx.fillStyle = `rgba(235,242,255,${a1 * out})`; ctx.font = '500 120px Corm'; ctx.fillText('Tomorrow.', 1130 + (1 - a1) * 20, 520);
+      ctx.fillStyle = `rgba(200,215,240,${a2 * out * .9})`; ctx.font = 'italic 500 58px Corm'; ctx.fillText("I'll start tomorrow.", 1138 + (1 - a2) * 20, 600);
+      ctx.shadowBlur = 0;
+    }
+  } else if (scene === 'timelapse' || scene === 'dawn') {
+    const days = dayClock(t), Lt = lightFrom(days, t);
+    let pose = P.phone, phone = 1, sunY;
+    if (scene === 'timelapse') { const k = ss(S.s0, S.s1, t); cam(lerp(1680, 1700, k), lerp(560, 562, k), lerp(1.15, 1.2, k)); black = Math.max(0, 1 - Math.abs(t - S.s0) / .18) * (t < S.s0 + .2 ? 1 : 0); }
+    else {
+      const k = eio((t - S.s0) / (S.s1 - S.s0)); cam(lerp(1700, 1790, k), lerp(562, 585, k), lerp(1.2, 1.48, k));
+      const look = ss(word('dawn', 4).t0 - .3, word('dawn', 6).t1 + .2, t);           // "...he finally saw it"
+      pose = lerpPose(P.phone, P.look, look); phone = lerp(1, .55, look);
+      sunY = .45 * ss(S.s0, S.s1 + .8, t);
+    }
+    const L = { d: Lt.d, phone: phone * lerp(1, .4, Lt.d), sun: scene === 'dawn' ? ss(S.s0 + .5, S.s1, t) * .9 : Lt.d * .4, clock: Lt.clock, sunY, beam: 1 };
+    room(L, days);
+    const p = { ...pose, t: pose.t + breathe, nfa: pose.nfa - scroll * (scene === 'timelapse' ? 1 : 0) };
+    const J = figure(p, L); phoneGlow(J, L.phone, 260);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (scene === 'dawn') { black = ss(S.s1 - .45, S.s1, t); }
+  } else if (scene === 'card') {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const w = S.words, z = 1 + .04 * ss(S.s0, S.s1, t), out = 1 - ss(S.s1 - .6, S.s1 - .1, t);
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z);
+    const rowsDef = [{ y: -40, font: '500 92px Corm', col: [225, 228, 236], idx: [0, 1, 2, 3] }, { y: 80, font: 'italic 500 104px Corm', col: [255, 196, 130], idx: [4, 5, 6, 7] }];
+    for (const r of rowsDef) {
+      ctx.font = r.font; const parts = r.idx.map(i => w[i].w + (i === 3 || i === 7 ? '.' : ''));
+      const widths = parts.map(s => ctx.measureText(s + ' ').width), tot = widths.reduce((a, b) => a + b, 0) - ctx.measureText(' ').width;
+      let x = -tot / 2; ctx.textAlign = 'left';
+      parts.forEach((s, j) => {
+        const a = ss(w[r.idx[j]].t0 - .08, w[r.idx[j]].t0 + .35, t) * out;
+        ctx.fillStyle = rgb(r.col, a); ctx.shadowColor = rgb(r.col, .35 * a); ctx.shadowBlur = 24; ctx.fillText(s, x, r.y + (1 - a) * 10); x += widths[j];
+      });
+    }
+    ctx.restore(); ctx.shadowBlur = 0;
+  } else if (scene === 'rise') {
+    const L = { d: .52, phone: 0, sun: 1, clock: '7:09', sunY: .5, beam: 1.3 };
+    const wd = S.words;                                     // "So he put the phone down... and started."
+    const tDown0 = wd[2].t0 - .1, tDown1 = wd[5].t1 + .05, tUp0 = wd[6].t0 + .1, tUp1 = tUp0 + 1.5;
+    let pose, held = true;
+    if (t < tDown1) pose = lerpPose(P.look, P.down, eio((t - tDown0) / (tDown1 - tDown0)));
+    else if (t < tUp0) { pose = P.down; held = false; }
+    else { held = false; const k = (t - tUp0) / (tUp1 - tUp0); pose = k < .5 ? lerpPose(P.down, P.mid, eio(k * 2)) : lerpPose(P.mid, P.stand, eio(k * 2 - 1)); }
+    const pull = eio((t - (tUp1 - .3)) / (S.s1 - tUp1 + .3)), k0 = ss(S.s0, tUp1, t);
+    cam(lerp(lerp(1735, 1720, k0), 1760, pull), lerp(lerp(590, 575, k0), 520, pull), lerp(lerp(1.4, 1.32, k0), 1.02, pull));
+    const pd = joints(P.down).nha;
+    room(L, D1 + .4, held ? null : pd);
+    const J = figure({ ...pose, t: pose.t + breathe * .6 }, L);
+    if (held) phoneGlow(J, lerp(.55, 0, ss(tDown0, tDown1, t)), 200);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    black = Math.max(1 - ss(S.s0, S.s0 + .6, t), ss(S.s1 - .55, S.s1, t));
+  } else {                                                    // title card
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const [a0, a1] = TL.title, k = ss(a0 + .2, a0 + 1.6, t), out = 1 - ss(a1 - .8, a1 - .1, t);
+    ctx.textAlign = 'center';
+    ctx.save(); ctx.translate(W / 2, H / 2 - 20); const z = lerp(1.06, 1, eio((t - a0) / 3)); ctx.scale(z, z);
+    ctx.font = '500 118px Corm'; ctx.letterSpacing = lerp(40, 22, eio((t - a0) / 3)) + 'px';
+    ctx.fillStyle = rgb([238, 232, 222], k * out); ctx.shadowColor = rgb([255, 190, 120], .35 * k * out); ctx.shadowBlur = 40; ctx.fillText('PROCRASTINATION', 11, 0);
+    ctx.shadowBlur = 0; ctx.letterSpacing = '0px';
+    const k2 = ss(a0 + 1.2, a0 + 2.4, t);
+    ctx.fillStyle = rgb([255, 196, 130], .8 * k2 * out); ctx.fillRect(-lerp(0, 120, k2), 48, lerp(0, 240, k2), 2);
+    ctx.font = 'italic 500 46px Corm'; ctx.fillStyle = rgb([200, 200, 210], k2 * out); ctx.fillText('an animated short film', 0, 118);
+    ctx.restore();
+  }
+
+  // grade: vignette, grain, black dips, letterbox
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const vg = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * 1.05); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.72)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (black > 0) { ctx.fillStyle = `rgba(0,0,0,${clamp(black)})`; ctx.fillRect(0, 0, W, H); }
+  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .09; ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(GR[Math.floor(t * 24) % GR.length], 0, 0, W, H);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, BAR); ctx.fillRect(0, H - BAR, W, BAR);
+}
+window.seek = seek;
+window.ready = document.fonts.load('500 40px Corm').then(() => document.fonts.load('italic 500 40px Corm')).then(() => document.fonts.load('600 20px Inter')).then(() => { makeGrain(); seek(0); return true; });
+</script></body></html>
