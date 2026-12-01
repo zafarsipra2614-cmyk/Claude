@@ -24,8 +24,8 @@ const TEETH = { Concerned: "Solemn or ConcernedFear", Explaining: "Smile or Awe"
 // THE LOCKED CAST: named recurring characters. Each has a fixed look and a signature outfit, and a set of
 // ready-made poses. Only "pose" (or a body from the outfit plus a face) may be chosen; nothing else can change.
 const LOCKED = {
-  james: { about: "25, Gen Z lead: volume quiff, clean-shaven, solid blue tee",
-    look: { hair: "ShortVolumed", facialHair: "None", accessory: "None" },
+  james: { about: "25, Gen Z lead: short classic cut, clean-shaven, solid blue tee",
+    look: { hair: "Short", facialHair: "None", accessory: "None" },
     poses: { calm: ["ShirtFilled", "Calm"], happy: ["ShirtFilled", "Smile"], worried: ["ShirtFilled", "ConcernedFear"],
       thinking: ["ArmsCrossed", "Suspicious"], serious: ["ArmsCrossed", "Serious"], shrug: ["Whatever", "Blank"],
       stand: ["CrossedArmsBW", "Calm"], walk: ["WalkingFilled", "Calm"] } },

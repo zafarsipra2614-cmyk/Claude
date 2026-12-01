@@ -21,7 +21,7 @@ Paths below are relative to this skill's folder. Engine and tools are in `script
 
 **Characters: the locked cast**
 - Four named recurring characters, each with a fixed look and a solid-colour signature outfit (`references/cast.png`, one sheet per character in `references/cast-<name>.png`). No skin-tone colouring: skin stays white, and the colour goes into the clothes.
-  - **James** (lead): 25, Gen Z, volume quiff, clean-shaven, solid blue tee. Broad, boxy poses only.
+  - **James** (lead): 25, Gen Z, short classic cut, clean-shaven, solid blue tee. Broad, boxy poses only.
   - **Maya** (co-lead): 27, long hair, solid blue top.
   - **Leo** (mentor): 45, grey hair and moustache, round glasses, solid blue turtleneck.
   - **Zara** (the expert): 34, big natural hair, blue polo sweater.
