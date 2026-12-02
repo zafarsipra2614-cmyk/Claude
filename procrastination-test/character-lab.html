@@ -90,7 +90,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 
   <section>
     <h2>Later, the villain</h2>
-    <p>Kit's own shadow. It's his exact shape, hoodie and all, in near-black, with only faint red eyes and a thin mouth line showing. It follows him around, leans in, puts an arm around his shoulders and whispers in amber. When Kit gets up, it shrinks.</p>
+    <p>Kit's own shadow. It's his exact shape, hoodie and all, in near-black, with only faint red eyes and a thin mouth line showing. It follows him around, leans in, puts an arm around his shoulders and whispers in red. When Kit gets up, it shrinks.</p>
     <div class="grid vill" id="g-vill"></div>
   </section>
 
@@ -116,7 +116,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <tr><td>Lead</td><td>Bald beige bean, head and body one shape, no clothes</td><td>Round head on a separate body, hoodie and sneakers</td></tr>
           <tr><td>Eyes</td><td>White eyes, dot pupils, heavy lid line</td><td>Solid dark ovals with two highlights, lids cut the shape</td></tr>
           <tr><td>Villain</td><td>Black shadow with a glowing red outline and red eyes</td><td>Kit's own silhouette in near-black, no outline glow, faint red eyes</td></tr>
-          <tr><td>Villain's words</td><td>Red, scrawled, aggressive</td><td>Amber, small, sweet-sounding whispers</td></tr>
+          <tr><td>Villain's words</td><td>Red, scrawled, aggressive</td><td>Red, but small, neat and sweet-sounding whispers</td></tr>
           <tr><td>Room</td><td>Neutral black, four-pane window, mattress on the floor</td><td>Indigo night, round window, wall clock, bed with headboard</td></tr>
           <tr><td>Captions</td><td>Comic-style typeface</td><td>Rounded handwritten face (Gaegu)</td></tr>
           <tr><td>Title card</td><td>White capitals with a red underline</td><td>Lowercase handwriting with an amber clock-hand underline</td></tr>
@@ -420,7 +420,7 @@ function frame(now) {
       if (whisperT > 2.6) { whisperT = 0; whisperIdx++; }
       const txt = lines[whisperIdx % lines.length], a = Math.min(1, whisperT / .5) * Math.min(1, (2.6 - whisperT) / .5);
       G.font = '700 26px Gaegu, "Patrick Hand", cursive'; G.textAlign = 'center';
-      G.fillStyle = `rgba(255,181,71,${.95 * a * vc.vis})`; G.shadowColor = 'rgba(255,150,40,.6)'; G.shadowBlur = 12;
+      G.fillStyle = `rgba(232,64,54,${.95 * a * vc.vis})`; G.shadowColor = 'rgba(220,40,30,.55)'; G.shadowBlur = 12;
       G.fillText(txt, Math.min(W - 160, Math.max(160, eyes[0] + faceDir * 30)), eyes[1] - 60 * s - whisperT * 10);
       G.shadowBlur = 0;
     }
@@ -513,7 +513,7 @@ function drawSheets() {
     g.save(); g.translate(130, 272); g.scale(sc * .95, sc * .95); drawLater(g, v, 1.3, id === 'draped' ? [-96, -150] : null, -1); g.restore();
     const gr = g.createRadialGradient(118, 272 - 222 * sc * .95, 0, 118, 272 - 222 * sc * .95, 50); gr.addColorStop(0, 'rgba(235,55,45,.2)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(0, 0, 240, 300); g.restore();
-    if (v.lines[0]) { g.font = '700 17px Gaegu, cursive'; g.fillStyle = '#ffb547'; g.textAlign = 'center'; g.fillText(v.lines[0], 120, 30); }
+    if (v.lines[0]) { g.font = '700 17px Gaegu, cursive'; g.fillStyle = '#e84036'; g.textAlign = 'center'; g.fillText(v.lines[0], 120, 30); }
     gl.appendChild(cardEl(c, v.name, v.note, id, () => setVill(id)));
   }
   syncUI();
