@@ -1,14 +1,13 @@
-# Places each narration line and scene on the clock -> timeline.json
+# Scenes + inner-voice lines on the clock -> timeline.json
 import json
-words = json.load(open("audio/words.json")); script = json.load(open("script.json"))
-V0 = [1.6, 5.4, 9.9, 16.6, 21.2, 26.4]          # when each line starts speaking
-SC = [(0, 5.2), (5.2, 9.3), (9.3, 16.2), (16.2, 20.6), (20.6, 26.0), (26.0, 31.0)]
-TOTAL = 35.5                                     # title card runs 31.0 -> 35.5
-lines = []
-for i, (w, s) in enumerate(zip(words, script)):
-    lines.append({"i": i, "scene": s["scene"], "say": s["say"], "v0": V0[i], "v1": V0[i] + w[-1]["t1"],
-                  "s0": SC[i][0], "s1": SC[i][1],
-                  "words": [{"w": x["w"], "t0": round(V0[i] + x["t0"], 3), "t1": round(V0[i] + x["t1"], 3)} for x in w]})
-    assert lines[-1]["v1"] < SC[i][1], (i, lines[-1]["v1"])
-json.dump({"total": TOTAL, "title": [31.0, TOTAL], "lines": lines}, open("timeline.json", "w"), indent=1)
-for l in lines: print(l["scene"], l["s0"], l["s1"], "speech", l["v0"], round(l["v1"], 2))
+words = json.load(open("audio/words.json")); items = json.load(open("script.json"))
+SCENES = [("night", 0, 5.0), ("tomorrow", 5.0, 9.3), ("timelapse", 9.3, 16.4), ("dawn", 16.4, 21.4), ("card", 21.4, 26.8), ("rise", 26.8, 31.8)]
+TITLE = [31.8, 36.2]
+sc = {n: (a, b) for n, a, b in SCENES}; out = []
+for it in items:
+    w = words[it["id"]]; v0 = it["v0"]
+    o = dict(it, v1=round(v0 + w[-1]["t1"], 3), words=[{"w": x["w"], "t0": round(v0 + x["t0"], 3), "t1": round(v0 + x["t1"], 3)} for x in w])
+    a, b = sc[it["scene"]]; assert a <= v0 and o["v1"] < b, (it["id"], o["v1"], b)
+    out.append(o); print(f'{it["id"]:3} {it["scene"]:9} {v0:5} -> {o["v1"]:6}  {it["say"]}')
+for p, q in zip(out, out[1:]): assert p["v1"] + .15 < q["v0"], ("overlap", p["id"], q["id"])
+json.dump({"total": TITLE[1], "title": TITLE, "scenes": [{"scene": n, "s0": a, "s1": b} for n, a, b in SCENES], "items": out}, open("timeline.json", "w"), indent=1)

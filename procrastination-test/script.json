@@ -1,8 +1,15 @@
 [
- {"say": "Every night, he made the same promise.", "scene": "night"},
- {"say": "Tomorrow. I'll start tomorrow.", "scene": "tomorrow"},
- {"say": "But tomorrow came... and it looked exactly like today.", "scene": "timelapse"},
- {"say": "Until one morning, he finally saw it.", "scene": "dawn"},
- {"say": "Tomorrow isn't a day. It's a hiding place.", "scene": "card"},
- {"say": "So he put the phone down... and started.", "scene": "rise"}
+ {"id": "n1", "scene": "night",     "v0": 1.6,  "say": "Just five more minutes."},
+ {"id": "t1", "scene": "tomorrow",  "v0": 5.5,  "say": "I'll start tomorrow."},
+ {"id": "t2", "scene": "tomorrow",  "v0": 7.3,  "say": "For real this time."},
+ {"id": "e1", "scene": "timelapse", "v0": 10.1, "say": "Tomorrow.",          "echo": true, "pan": -0.55},
+ {"id": "e2", "scene": "timelapse", "v0": 11.6, "say": "Next week.",         "echo": true, "pan": 0.55},
+ {"id": "e3", "scene": "timelapse", "v0": 13.0, "say": "Monday. For sure.",  "echo": true, "pan": -0.35},
+ {"id": "e4", "scene": "timelapse", "v0": 14.8, "say": "Tomorrow...",        "echo": true, "pan": 0.3, "rate": "-28%"},
+ {"id": "d1", "scene": "dawn",      "v0": 17.1, "say": "Wait..."},
+ {"id": "d2", "scene": "dawn",      "v0": 18.3, "say": "How long have I been saying that?"},
+ {"id": "c1", "scene": "card",      "v0": 22.0, "say": "Tomorrow isn't a day."},
+ {"id": "c2", "scene": "card",      "v0": 24.2, "say": "It's where I hide."},
+ {"id": "r1", "scene": "rise",      "v0": 27.2, "say": "Not tomorrow."},
+ {"id": "r2", "scene": "rise",      "v0": 29.2, "say": "Today."}
 ]

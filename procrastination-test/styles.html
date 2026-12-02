@@ -1,0 +1,281 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Corm;src:url(fonts/CormorantGaramond-normal.woff2)}
+@font-face{font-family:Corm;font-style:italic;src:url(fonts/CormorantGaramond-italic.woff2)}
+@font-face{font-family:Inter;src:url(fonts/Inter-normal.woff2)}
+html,body{margin:0;background:#0d0f14}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="2700" height="1300"></canvas>
+<script>
+// Style board: one story moment (zoned out on the phone at night) rendered in six 2D animation styles,
+// each with an inset of the "realization" face. Same composition, different treatment per style.
+const cv = document.getElementById('c'), G = cv.getContext('2d');
+const PW = 860, PH = 484;
+
+// ---------- geometry helpers ----------
+const mul = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const ell = (cx, cy, rx, ry, n = 48) => [...Array(n)].map((_, i) => [cx + rx * Math.cos(i / n * 6.2832), cy + ry * Math.sin(i / n * 6.2832)]);
+const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+function bar(a, b, w) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * w / 2, ny = dx / L * w / 2; return [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]]; }
+function resample(pts, step) {
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / step));
+    for (let k = 0; k < n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+  }
+  return out;
+}
+const jit = (pts, a, r) => pts.map(p => [p[0] + (r() - .5) * 2 * a, p[1] + (r() - .5) * 2 * a]);
+function path(g, pts, curve) {
+  const n = pts.length; g.beginPath(); g.moveTo(...pts[0]);
+  if (!curve) { for (const p of pts.slice(1)) g.lineTo(...p); g.closePath(); return; }
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    g.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+  }
+  g.closePath();
+}
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const dk = (h, k) => { const c = hx(h); return `rgb(${c[0] * k | 0},${c[1] * k | 0},${c[2] * k | 0})`; };
+
+// ---------- the shared composition (front view, 860x484) ----------
+const HC = [430, 200];
+function shapes(o = {}) {
+  const hr = o.headR || [66, 76], spiky = o.spiky;
+  const hair = spiky
+    ? [[364, 222], [354, 160], [372, 122], [430, 106], [490, 120], [508, 162], [496, 222], [488, 176], [470, 186], [462, 150], [446, 182], [430, 146], [414, 182], [396, 150], [388, 186], [372, 176]]
+    : [[366, 215], [358, 160], [378, 126], [430, 114], [482, 126], [502, 160], [494, 215], [482, 172], [462, 160], [448, 174], [430, 158], [412, 174], [396, 160], [380, 172]];
+  const S = [
+    { r: 'wall', p: rect(0, 0, PW, PH) },
+    { r: 'sky', p: rect(70, 60, 220, 200) },
+    { r: 'moon', p: ell(232, 104, 17, 17), c: 1 },
+    ...[[78, 190, 30, 70], [112, 160, 26, 100], [142, 205, 34, 55], [180, 150, 24, 110], [208, 185, 34, 75], [246, 170, 40, 90]].map(b => ({ r: 'city', p: rect(...b) })),
+    { r: 'frame', p: rect(62, 52, 236, 10) }, { r: 'frame', p: rect(62, 258, 236, 12) }, { r: 'frame', p: rect(62, 52, 10, 212) }, { r: 'frame', p: rect(288, 52, 10, 212) }, { r: 'frame', p: rect(176, 56, 8, 206) }, { r: 'frame', p: rect(66, 150, 228, 7) },
+    { r: 'shelf', p: rect(610, 150, 190, 10) },
+    ...[[622, 92, 18, 58], [642, 104, 16, 46], [660, 86, 20, 64], [684, 110, 14, 40]].map(b => ({ r: 'book', p: rect(...b) })),
+    { r: 'plant', p: ell(752, 128, 30, 24), c: 1 }, { r: 'pot', p: [[734, 150], [770, 150], [764, 128], [740, 128]] },
+    { r: 'torso', p: [[296, 486], [306, 400], [316, 334], [334, 300], [372, 288], [430, 284], [488, 288], [526, 300], [544, 334], [554, 400], [564, 486], [430, 492]], c: 1 },
+    { r: 'neck', p: rect(410, 248, 40, 46) },
+    { r: 'ear', p: ell(366, 206, 12, 18), c: 1 }, { r: 'ear', p: ell(494, 206, 12, 18), c: 1 },
+    { r: 'head', p: ell(430, 198, hr[0], hr[1]), c: 1 },
+    { r: 'hair', p: hair, c: !spiky },
+    { r: 'desk', p: rect(-10, 412, PW + 20, 80) },
+    { r: 'mug', p: rect(640, 360, 44, 54) },
+    { r: 'arm', p: bar([336, 472], [404, 356], 40) }, { r: 'arm', p: bar([524, 472], [456, 356], 40) },
+    { r: 'phone', p: [[404, 296], [456, 296], [460, 380], [400, 380]] },
+    { r: 'hand', p: ell(406, 360, 19, 17), c: 1 }, { r: 'hand', p: ell(454, 360, 19, 17), c: 1 },
+  ];
+  return S;
+}
+const HEADROLES = ['neck', 'ear', 'head', 'hair'];
+const ZONED = { lid: .5, brow: 0, mc: -.12, mo: 0, gy: .75, bags: .7 };
+const REAL = { lid: 0, brow: -1, mc: 0, mo: .65, gy: -.1, bags: .3 };
+
+// generic face: eyes at (406,206)/(454,206), brows, nose, mouth; each style passes its own look
+function face(g, e, st, r) {
+  const ex = [406, 454], ey = 208;
+  for (const [i, x] of ex.entries()) {
+    const w = st.ew, h = st.eh;
+    if (st.eye === 'dot') {
+      g.fillStyle = st.ink; g.beginPath(); g.ellipse(x, ey + e.gy * 3, w * (1 + (e.mo > 0 ? .2 : 0)), h * (1 - e.lid * .75), 0, 0, 7); g.fill();
+      if (e.lid < .3) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 2, ey - 2, 2, 0, 7); g.fill(); }
+    } else {
+      const almond = () => { g.beginPath(); g.ellipse(x, ey, w, h, 0, 0, 7); };
+      g.save(); almond(); g.clip();
+      g.fillStyle = st.white; g.fillRect(x - w, ey - h, w * 2, h * 2);
+      const ir = st.eye === 'big' ? w * .78 : h * .62, iy = ey + e.gy * h * .45;
+      if (st.eye === 'big') { const ig = g.createLinearGradient(0, iy - ir * 1.2, 0, iy + ir * 1.2); ig.addColorStop(0, st.iris2); ig.addColorStop(1, st.iris); g.fillStyle = ig; g.beginPath(); g.ellipse(x, iy, ir, ir * 1.25, 0, 0, 7); g.fill(); }
+      else { g.fillStyle = st.iris; g.beginPath(); g.arc(x, iy, ir, 0, 7); g.fill(); }
+      g.fillStyle = st.pupil || '#0a0a0a'; g.beginPath(); g.arc(x, iy, ir * (e.mo > 0 ? .38 : .5), 0, 7); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.arc(x - ir * .35, iy - ir * .45, ir * .3, 0, 7); g.fill();
+      if (st.eye === 'big') { g.beginPath(); g.arc(x + ir * .35, iy + ir * .4, ir * .14, 0, 7); g.fill(); }
+      g.fillStyle = st.lidc; g.fillRect(x - w - 1, ey - h - 1, w * 2 + 2, h * 2 * e.lid * .95 + 1);
+      g.restore();
+      g.strokeStyle = st.ink; g.lineWidth = st.lash; g.lineCap = 'round';
+      const ly = ey - h + h * 2 * e.lid * .95;
+      g.beginPath(); if (e.lid > .05) { g.moveTo(x - w, ly); g.lineTo(x + w, ly); } else g.ellipse(x, ey, w, h, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+      if (st.outlineEye) { g.lineWidth = st.lash * .5; g.beginPath(); g.ellipse(x, ey, w, h, 0, 0, Math.PI); g.stroke(); }
+    }
+    // brows
+    g.strokeStyle = st.brow; g.lineWidth = st.browW; g.lineCap = 'round';
+    const s = i ? 1 : -1, by = ey - st.eh - 14 + e.brow * 12;
+    g.beginPath(); g.moveTo(x - s * 4, by + (e.brow < 0 ? -4 : 2)); g.quadraticCurveTo(x + s * 10, by - 6, x + s * 22, by + 3); g.stroke();
+    if (e.bags > 0 && st.bags) { g.strokeStyle = st.bags; g.globalAlpha = e.bags; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 12, ey + st.eh + 5); g.quadraticCurveTo(x, ey + st.eh + 10, x + 12, ey + st.eh + 5); g.stroke(); g.globalAlpha = 1; }
+  }
+  if (st.nose) { g.strokeStyle = st.nose; g.lineWidth = 2.5; g.beginPath(); g.moveTo(432, 222); g.quadraticCurveTo(438, 236, 428, 238); g.stroke(); }
+  const my = 254, mw = 18, cy = my - e.mc * 10;
+  if (e.mo > .05) { g.fillStyle = st.mouthIn; g.beginPath(); g.ellipse(430, my + 4, 9, 12 * e.mo, 0, 0, 7); g.fill(); g.strokeStyle = st.ink; g.lineWidth = st.lash * .6; g.stroke(); }
+  else { g.strokeStyle = st.mouth; g.lineWidth = st.mouthW; g.lineCap = 'round'; g.beginPath(); g.moveTo(430 - mw, cy); g.quadraticCurveTo(430, my + e.mc * 6, 430 + mw, cy); g.stroke(); }
+  if (st.blush) { g.fillStyle = st.blush; for (const x of [392, 468]) { g.beginPath(); g.ellipse(x, 236, 12, 6, 0, 0, 7); g.fill(); } }
+}
+
+// ---------- styles ----------
+const STYLES = [];
+
+// 1. Ink noir: heavy brush outlines, near-monochrome, halftone shadows, phone as the only light
+STYLES.push({
+  name: 'Ink Noir', note: 'Graphic-novel ink and halftone. Gritty, serious themes like discipline and addiction.',
+  pal: { wall: '#1a1b20', sky: '#2a2c33', moon: '#efeae0', city: '#09090b', frame: '#050505', shelf: '#060607', book: '#2a2b30', plant: '#0b0b0c', pot: '#202024', torso: '#121214', neck: '#cfc8bb', ear: '#e3ddd1', head: '#e3ddd1', hair: '#060606', desk: '#0b0b0c', mug: '#26272b', arm: '#121214', phone: '#020202', hand: '#e3ddd1' },
+  face: { eye: 'almond', ew: 12, eh: 7, white: '#f4f0e6', iris: '#111', lidc: '#bcb5a8', ink: '#050505', lash: 5, brow: '#050505', browW: 7, mouth: '#050505', mouthW: 4, mouthIn: '#050505', bags: '#3a3630', nose: '#050505' },
+  render(g, r, S, which) {
+    for (const s of S) {
+      if (which && !which.includes(s.r)) continue;
+      const pts = s.c ? s.p : resample(s.p, 30);
+      g.fillStyle = this.pal[s.r]; path(g, s.p, s.c); g.fill();
+      if (['torso', 'head', 'hair', 'arm', 'hand', 'ear', 'phone', 'desk', 'mug', 'neck'].includes(s.r))
+        for (let k = 0; k < 2; k++) { g.strokeStyle = '#000'; g.lineWidth = 5 - k * 2; path(g, jit(pts, 1.4, r), s.c); g.stroke(); }
+      if (s.r === 'wall' && !which) halftone(g, (x, y) => .25 + .75 * Math.min(1, Math.hypot(x - 430, y - 330) / 520), 'rgba(0,0,0,.65)');
+      if (s.r === 'head') { g.save(); path(g, s.p, 1); g.clip(); halftone(g, (x, y) => y < 175 ? 1 : y < 205 ? (205 - y) / 30 : 0, '#000', 5); g.fillStyle = 'rgba(0,0,0,.9)'; g.fillRect(340, 100, 180, 62); g.restore(); }
+    }
+    if (!which) glow(g, 'rgba(225,240,255,.42)', 170);
+  },
+});
+function halftone(g, f, col, step = 7) { g.fillStyle = col; for (let y = 0; y < PH; y += step) for (let x = (y / step) % 2 ? step / 2 : 0; x < PW; x += step) { const k = f(x, y); if (k > .02) { g.beginPath(); g.arc(x, y, step * .55 * k, 0, 7); g.fill(); } } }
+function glow(g, col, R, at = [430, 320]) { g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(...at, 0, ...at, R); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, PW, PH); g.restore(); }
+
+// 2. Paper cut-out: layered paper with soft drop shadows and torn edges
+STYLES.push({
+  name: 'Paper Cut-Out', note: 'Layered paper with real depth. Warm, handmade, very shareable.',
+  pal: { wall: '#2d3a5e', sky: '#1b2643', moon: '#f4e6c2', city: '#121a31', frame: '#e9dcc0', shelf: '#c08552', book: '#e3a64a', plant: '#4f8a5b', pot: '#c96b3c', torso: '#d65a3f', neck: '#d9a07a', ear: '#e9b48b', head: '#ebb68d', hair: '#3b2418', desk: '#a8683f', mug: '#f0c24b', arm: '#d65a3f', phone: '#26262b', hand: '#ebb68d' },
+  face: { eye: 'oval', ew: 10, eh: 11, white: '#fbf6ea', iris: '#2b1d16', lidc: '#d79f78', ink: '#2b1d16', lash: 3, brow: '#3b2418', browW: 6, mouth: '#8f3a2e', mouthW: 4, mouthIn: '#5a1f1a', blush: 'rgba(225,110,95,.45)' },
+  render(g, r, S, which) {
+    for (const s of S) {
+      if (which && !which.includes(s.r)) continue;
+      const pts = s.r === 'wall' ? s.p : jit(resample(s.p, 7), 1.1, r);
+      g.save(); if (s.r !== 'wall') { g.shadowColor = 'rgba(0,0,0,.42)'; g.shadowBlur = 9; g.shadowOffsetX = 4; g.shadowOffsetY = 6; }
+      g.fillStyle = this.pal[s.r]; path(g, pts, false); g.fill(); g.restore();
+      if (s.r === 'torso') { g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 3; for (let x = 330; x < 540; x += 16) { g.beginPath(); g.moveTo(x, 470); g.lineTo(x, 486); g.stroke(); } }
+    }
+    if (!which) glow(g, 'rgba(255,236,190,.28)', 190);
+    grain(g, r, .1);
+  },
+});
+function grain(g, r, a) { const im = g.getImageData(0, 0, 1, 1); g.save(); g.globalAlpha = a; for (let i = 0; i < 9000; i++) { g.fillStyle = r() > .5 ? '#fff' : '#000'; g.fillRect(r() * PW, r() * PH, 1.6, 1.6); } g.restore(); }
+
+// 3. Clean cel: thin even outlines, flat colour plus hard-edged cel shadow, big expressive eyes
+STYLES.push({
+  name: 'Clean Cel', note: 'Anime-inspired cel shading and big expressive eyes. Strong emotion close-ups.',
+  pal: { wall: '#2b3157', sky: '#24205a', moon: '#fff6dc', city: '#14173a', frame: '#171433', shelf: '#1f1b40', book: '#6b5aa8', plant: '#3d7a7a', pot: '#8a5a8f', torso: '#cfd6f0', neck: '#e9bfa9', ear: '#f6d3bd', head: '#f6d3bd', hair: '#2b2342', desk: '#463a62', mug: '#e98aa8', arm: '#cfd6f0', phone: '#1a1830', hand: '#f6d3bd' },
+  face: { eye: 'big', ew: 13, eh: 17, white: '#ffffff', iris: '#3a2a6e', iris2: '#140c30', lidc: '#e4b9a3', ink: '#1a1430', lash: 4.5, brow: '#2b2342', browW: 3.5, mouth: '#7a3a4a', mouthW: 3, mouthIn: '#6e2a3a', blush: 'rgba(240,120,140,.35)', nose: '#d59a86', outlineEye: true },
+  spiky: true,
+  render(g, r, S, which) {
+    if (!which) { const sk = g.createLinearGradient(0, 60, 0, 260); sk.addColorStop(0, '#16123f'); sk.addColorStop(1, '#5a3a78'); }
+    for (const s of S) {
+      if (which && !which.includes(s.r)) continue;
+      g.fillStyle = this.pal[s.r];
+      if (s.r === 'sky') { const sk = g.createLinearGradient(0, 60, 0, 260); sk.addColorStop(0, '#16123f'); sk.addColorStop(1, '#6a3e80'); g.fillStyle = sk; }
+      path(g, s.p, s.c); g.fill();
+      if (s.r === 'sky') { g.fillStyle = '#fff'; for (let i = 0; i < 18; i++) { g.beginPath(); g.arc(80 + r() * 200, 66 + r() * 80, r() * 1.6 + .4, 0, 7); g.fill(); } }
+      // hard cel shadows: light comes from the phone below, so tops of forms fall into shadow
+      if (['head', 'torso', 'neck', 'arm', 'hand'].includes(s.r)) {
+        g.save(); path(g, s.p, s.c); g.clip(); g.fillStyle = 'rgba(60,30,110,.32)';
+        if (s.r === 'head') { g.beginPath(); g.moveTo(350, 100); g.lineTo(520, 100); g.lineTo(520, 178); g.quadraticCurveTo(430, 196, 350, 178); g.fill(); }
+        else if (s.r === 'torso') { g.fillRect(280, 280, 300, 34); g.fillRect(280, 280, 52, 220); g.fillRect(528, 280, 52, 220); }
+        else if (s.r === 'neck') g.fillRect(400, 240, 60, 34);
+        else g.fillRect(0, 0, PW, PH * .0 + 340);
+        g.restore();
+      }
+      if (['torso', 'head', 'hair', 'arm', 'hand', 'ear', 'phone', 'desk', 'mug', 'neck', 'pot', 'plant'].includes(s.r)) { g.strokeStyle = '#1a1430'; g.lineWidth = 3; g.lineJoin = 'round'; path(g, s.p, s.c); g.stroke(); }
+      if (s.r === 'hair') { g.strokeStyle = 'rgba(160,140,230,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(392, 128); g.quadraticCurveTo(430, 118, 470, 128); g.stroke(); }
+    }
+    if (!which) { glow(g, 'rgba(120,220,255,.35)', 160); }
+  },
+});
+
+// 4. Pencil sketch: graphite lines drawn in several loose passes, cross-hatched shadows, one colour wash
+STYLES.push({
+  name: 'Pencil Sketch', note: 'Hand-drawn storyboard look with a boiling line. Raw, intimate, diary-like.',
+  pal: {},
+  face: { eye: 'almond', ew: 12, eh: 7, white: '#f3ecdc', iris: '#45423c', lidc: '#efe7d6', ink: '#2e2c28', lash: 2.2, brow: '#2e2c28', browW: 2.6, mouth: '#2e2c28', mouthW: 2.2, mouthIn: '#5a5650', bags: '#6b665d', nose: '#4a4740' },
+  render(g, r, S, which) {
+    if (!which) { g.fillStyle = '#f1ead9'; g.fillRect(0, 0, PW, PH); }
+    const wash = { hair: 'rgba(60,55,50,.55)', torso: 'rgba(90,110,140,.18)', sky: 'rgba(40,50,80,.2)', city: 'rgba(40,40,45,.35)', desk: 'rgba(110,80,60,.15)', phone: 'rgba(30,30,30,.6)', head: '#f1ead9', neck: '#f1ead9', ear: '#f1ead9', hand: '#f1ead9', arm: 'rgba(90,110,140,.18)' };
+    for (const s of S) {
+      if (which && !which.includes(s.r)) continue;
+      if (s.r === 'wall') continue;
+      if (wash[s.r]) { g.fillStyle = wash[s.r]; path(g, s.p, s.c); g.fill(); }
+      if (s.r === 'hair' || s.r === 'city') hatch(g, s.p, s.c, 5, .8, r);
+      const pts = resample(s.p, 18);
+      for (let k = 0; k < 3; k++) { g.strokeStyle = `rgba(46,44,40,${.55 - k * .12})`; g.lineWidth = 1.6; path(g, jit(pts, 1.6, r), s.c); g.stroke(); }
+    }
+    if (!which) {
+      g.save(); g.beginPath(); g.rect(0, 412, PW, 80); g.clip(); hatchRect(g, 0, 412, PW, 80, 9, -.9, r); g.restore();
+      g.save(); g.globalCompositeOperation = 'multiply'; const gr = g.createRadialGradient(430, 320, 0, 430, 320, 170); gr.addColorStop(0, 'rgba(120,190,255,.45)'); gr.addColorStop(1, 'rgba(120,190,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, PW, PH); g.restore();
+    }
+  },
+});
+function hatch(g, p, c, step, ang, r) { g.save(); path(g, p, c); g.clip(); hatchRect(g, 0, 0, PW, PH, step, ang, r); g.restore(); }
+function hatchRect(g, x0, y0, w, h, step, ang, r) { g.strokeStyle = 'rgba(46,44,40,.45)'; g.lineWidth = 1; for (let k = -h; k < w + h; k += step) { g.beginPath(); g.moveTo(x0 + k + (r() - .5) * 2, y0); g.lineTo(x0 + k + h * ang, y0 + h); g.stroke(); } }
+
+// 5. Geometric flat: pure shapes, no outlines, bold limited palette, long shadows, dot eyes
+STYLES.push({
+  name: 'Geometric Flat', note: 'Bold vector shapes and dot eyes. Clean explainer energy, fastest to produce.',
+  pal: { wall: '#1d3a4c', sky: '#0f2838', moon: '#f7e3a1', city: '#16384a', frame: '#f1ece1', shelf: '#f1ece1', book: '#e07a5f', plant: '#81b29a', pot: '#e07a5f', torso: '#f2cc8f', neck: '#d4946a', ear: '#e8a87c', head: '#e8a87c', hair: '#3d405b', desk: '#e07a5f', mug: '#81b29a', arm: '#f2cc8f', phone: '#2b2d42', hand: '#e8a87c' },
+  face: { eye: 'dot', ew: 6, eh: 7, ink: '#2b2d42', lash: 3, brow: '#3d405b', browW: 4, mouth: '#2b2d42', mouthW: 3.5, mouthIn: '#2b2d42', blush: 'rgba(224,122,95,.55)' },
+  headR: [68, 72],
+  render(g, r, S, which) {
+    for (const s of S) {
+      if (which && !which.includes(s.r)) continue;
+      if (s.r === 'torso' && !which) { g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.moveTo(316, 334); g.lineTo(544, 300); g.lineTo(860, 600); g.lineTo(560, 600); g.closePath(); g.fill(); }
+      g.fillStyle = this.pal[s.r]; path(g, s.p, false); g.fill();
+      if (s.r === 'torso') { g.fillStyle = 'rgba(0,0,0,.1)'; g.beginPath(); g.moveTo(430, 284); g.lineTo(564, 486); g.lineTo(430, 492); g.fill(); }
+      if (s.r === 'head') { g.fillStyle = 'rgba(0,0,0,.1)'; g.beginPath(); g.ellipse(430, 198, 68, 72, 0, -Math.PI / 2, Math.PI / 2); g.fill(); }
+    }
+    if (!which) for (const [R, a] of [[170, .07], [115, .08], [65, .1]]) { g.fillStyle = `rgba(240,248,255,${a})`; g.beginPath(); g.arc(430, 320, R, 0, 7); g.fill(); }
+  },
+});
+
+// 6. Watercolour: layered translucent washes with soft blooms, thin ink line on top
+STYLES.push({
+  name: 'Watercolour', note: 'Soft painted washes with a light ink line. Gentle, emotional, cinematic.',
+  pal: { wall: '#5d6f99', sky: '#34466f', moon: '#f6e8c2', city: '#2a3354', frame: '#3b3a45', shelf: '#7a5a48', book: '#b8644a', plant: '#6f9a72', pot: '#b8644a', torso: '#7d9c80', neck: '#d9a383', ear: '#e3b494', head: '#e3b494', hair: '#4a3a33', desk: '#9a6c55', mug: '#d9a441', arm: '#7d9c80', phone: '#34343c', hand: '#e3b494' },
+  face: { eye: 'almond', ew: 11, eh: 7, white: '#f6f0e3', iris: '#3a2c26', lidc: '#d8a888', ink: '#2a2a33', lash: 2.4, brow: '#4a3a33', browW: 3.5, mouth: '#8a4a42', mouthW: 2.6, mouthIn: '#5a2a28', bags: '#8a6a80', nose: '#b07a64', blush: 'rgba(220,120,110,.3)' },
+  render(g, r, S, which) {
+    if (!which) { g.fillStyle = '#f4efe4'; g.fillRect(0, 0, PW, PH); }
+    for (const s of S) {
+      if (which && !which.includes(s.r)) continue;
+      const base = s.r === 'wall' ? rect(-20, -20, PW + 40, PH + 40) : s.p, res = resample(base, 10);
+      g.save(); g.globalCompositeOperation = 'multiply';
+      const layers = ['head', 'hand', 'ear', 'neck'].includes(s.r) ? 3 : 6;
+      for (let k = 0; k < layers; k++) { g.globalAlpha = .2; g.fillStyle = this.pal[s.r]; path(g, jit(res, 3.5, r), true); g.fill(); }
+      g.globalAlpha = .12; g.strokeStyle = this.pal[s.r]; g.lineWidth = 3; path(g, jit(res, 2, r), true); g.stroke();
+      g.restore();
+      if (['torso', 'head', 'hair', 'arm', 'hand', 'ear', 'phone', 'mug'].includes(s.r)) { g.strokeStyle = 'rgba(42,42,51,.75)'; g.lineWidth = 1.4; path(g, jit(resample(s.p, 16), .7, r), s.c); g.stroke(); }
+    }
+    if (!which) {
+      g.save(); const gr = g.createRadialGradient(430, 320, 0, 430, 320, 150); gr.addColorStop(0, 'rgba(250,246,236,.7)'); gr.addColorStop(1, 'rgba(250,246,236,0)'); g.fillStyle = gr; g.globalCompositeOperation = 'screen'; g.fillRect(0, 0, PW, PH); g.restore();
+    }
+    grain(g, r, .06);
+  },
+});
+
+// ---------- board ----------
+function panel(st, i) {
+  const col = i % 3, row = Math.floor(i / 3), x = 30 + col * (PW + 30), y = 140 + row * (PH + 92);
+  const r = mul(1000 + i * 77), S = shapes({ headR: st.headR, spiky: st.spiky });
+  G.save(); G.translate(x, y); G.beginPath(); G.roundRect(0, 0, PW, PH, 10); G.clip();
+  st.render(G, r, S);
+  face(G, ZONED, st.face, r);
+  // inset: realization close-up
+  const R = 92, cx = PW - R - 18, cy = R + 18;
+  G.save(); G.beginPath(); G.arc(cx, cy, R, 0, 7); G.clip();
+  G.fillStyle = st.name === 'Pencil Sketch' || st.name === 'Watercolour' ? '#ece4d2' : st.pal.wall; G.fillRect(cx - R, cy - R, R * 2, R * 2);
+  G.translate(cx, cy + 14); G.scale(.95, .95); G.translate(-HC[0], -HC[1]);
+  st.render(G, mul(5 + i), S, HEADROLES); face(G, REAL, st.face, r);
+  G.restore();
+  G.strokeStyle = 'rgba(255,255,255,.85)'; G.lineWidth = 4; G.beginPath(); G.arc(cx, cy, R, 0, 7); G.stroke();
+  G.fillStyle = 'rgba(0,0,0,.55)'; G.beginPath(); G.roundRect(cx - 56, cy + R - 6, 112, 26, 13); G.fill();
+  G.fillStyle = '#fff'; G.font = '500 15px Inter'; G.textAlign = 'center'; G.fillText('realization', cx, cy + R + 12);
+  G.restore();
+  G.textAlign = 'left'; G.fillStyle = '#ece6da'; G.font = '600 28px Inter'; G.fillText(`${i + 1}. ${st.name}`, x + 2, y + PH + 38);
+  G.fillStyle = '#9aa0ad'; G.font = 'italic 500 26px Corm'; G.fillText(st.note, x + 2, y + PH + 70);
+}
+function draw() {
+  G.fillStyle = '#0d0f14'; G.fillRect(0, 0, cv.width, cv.height);
+  G.fillStyle = '#ece6da'; G.font = '500 62px Corm'; G.fillText('PROCRASTINATION: 2D animation style options', 30, 82);
+  G.fillStyle = '#9aa0ad'; G.font = '24px Inter'; G.fillText('The same moment (zoned out on the phone at night) in six styles. The inset shows each style\'s "realization" face.', 30, 118);
+  STYLES.forEach(panel);
+}
+window.ready = Promise.all(['500 40px Corm', 'italic 500 40px Corm', '600 20px Inter', '20px Inter'].map(f => document.fonts.load(f))).then(() => { draw(); return true; });
+</script></body></html>

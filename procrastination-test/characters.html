@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Corm;src:url(fonts/CormorantGaramond-normal.woff2)}
+@font-face{font-family:Corm;font-style:italic;src:url(fonts/CormorantGaramond-italic.woff2)}
+@font-face{font-family:Inter;src:url(fonts/Inter-normal.woff2)}
+html,body{margin:0;background:#0d0f14}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="2600" height="1660"></canvas>
+<script src="character.js"></script>
+<script>
+// Character sheet: one row per design variation, full body + seven expressions.
+const g = document.getElementById('c').getContext('2d');
+const W = 2600, H = 1660, TOP = 150, ROW = 372, BODYW = 430, CELL = 295, X0 = 50;
+const LIGHT = { amb: [1, 1, 1], add: [0, 0, 0] };
+const STAND = { x: 0, y: 0, t: .03, h: .02, nua: .06, nfa: .14, fua: -.06, ffa: .04, nth: .03, nsh: 0, fth: -.12, fsh: 0, ground: false };
+function draw() {
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#151925'); bg.addColorStop(1, '#0b0d12'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#ece6da'; g.font = '500 64px Corm'; g.textAlign = 'left'; g.fillText('PROCRASTINATION: lead character options', X0, 92);
+  g.fillStyle = '#9aa0ad'; g.font = '24px Inter'; g.fillText('Four design variations, each with the seven expressions the film uses. Pick one and it becomes the lead.', X0, 130);
+  const keys = Object.keys(EXPR_LABELS);
+  Object.values(CHARS).forEach((c, r) => {
+    const y0 = TOP + r * ROW + 12;
+    g.fillStyle = 'rgba(255,255,255,.035)'; g.beginPath(); g.roundRect(X0 - 14, y0, W - 2 * X0 + 28, ROW - 22, 18); g.fill();
+    // full body
+    g.save(); g.translate(X0 + 320, y0 + ROW - 52); g.scale(.86, .86); g.translate(0, -2 - 160);
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(14, 162, 70, 10, 0, 0, 7); g.fill();
+    drawCharacter(g, c, STAND, EXPR.neutral, LIGHT, 162); g.restore();
+    g.fillStyle = '#ece6da'; g.font = '600 30px Inter'; g.textAlign = 'left'; g.fillText(c.name, X0 + 4, y0 + 44);
+    g.fillStyle = '#8d93a0'; g.font = 'italic 500 26px Corm'; g.fillText(c.tag, X0 + 4, y0 + 74);
+    // expressions
+    keys.forEach((k, i) => {
+      const cx = X0 + BODYW + i * CELL + CELL / 2, cy = y0 + 160;
+      g.save(); g.beginPath(); g.roundRect(cx - CELL / 2 + 10, y0 + 18, CELL - 20, ROW - 92, 14); g.clip();
+      g.fillStyle = 'rgba(255,255,255,.04)'; g.fillRect(cx - CELL / 2, y0, CELL, ROW);
+      // shoulders + neck so the head sits on a body
+      g.fillStyle = shade(LIGHT, c.top); g.beginPath(); g.roundRect(cx - 120, cy + 118, 230, 160, 60); g.fill();
+      g.fillStyle = shade(LIGHT, c.skin, .85); g.fillRect(cx - 4, cy + 80, 48, 50);
+      g.save(); g.translate(cx - 10, cy); g.scale(1.12, 1.12); drawHead(g, c, EXPR[k], LIGHT); g.restore();
+      g.restore();
+      g.fillStyle = '#c9c4ba'; g.font = '500 22px Inter'; g.textAlign = 'center'; g.fillText(EXPR_LABELS[k], cx, y0 + ROW - 44);
+    });
+  });
+}
+window.ready = Promise.all(['500 40px Corm', 'italic 500 40px Corm', '600 20px Inter', '20px Inter'].map(f => document.fonts.load(f))).then(() => { draw(); return true; });
+</script></body></html>

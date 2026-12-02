@@ -1,0 +1,399 @@
+<title>Procrastination Character Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Patrick+Hand&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one dark "night room" column. The live stage leads, controls sit under it, then the expression and variation sheets. */
+:root {
+  --bg: #0e0e10;          /* the room at 2 am */
+  --panel: #17171b;
+  --line: #2a2a30;
+  --fg: #e8e3d4;          /* the bean's skin, reused as text */
+  --muted: #8f8b80;
+  --glow: #9fd4ff;        /* phone light, the one accent */
+  --display: 'Patrick Hand', 'Comic Neue', 'Comic Sans MS', cursive;
+  --caption: 'Comic Neue', 'Comic Sans MS', cursive;
+  --ui: 'Inter', system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 36px }
+header { display: grid; gap: 6px }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; margin: 0; text-wrap: balance }
+h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0; text-wrap: balance }
+.lede { color: var(--muted); max-width: 66ch; margin: 0 }
+.stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000 }
+.stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9 }
+.controls { display: grid; gap: 14px; margin-top: 16px }
+.row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: start }
+.row > span { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding-top: 8px }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0 }
+button.chip { font: 500 14px var(--ui); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer }
+button.chip:hover { border-color: #45454e }
+button.chip[aria-pressed="true"] { background: var(--fg); color: #141416; border-color: var(--fg) }
+button.chip:focus-visible, button.play:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px }
+button.play { font: 600 14px var(--ui); color: #0b1620; background: var(--glow); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between }
+.toolbar .hint { color: var(--muted); font-size: 13px }
+.grid { display: grid; gap: 14px }
+.grid.expr { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.grid.vars { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; cursor: pointer; text-align: left; padding: 0; color: inherit; font: inherit }
+.card canvas { display: block; width: 100%; height: auto; background: #111114 }
+.card .cap { padding: 10px 12px 12px; display: grid; gap: 2px }
+.card b { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.1 }
+.card small { color: var(--muted); font-family: var(--caption); font-size: 13px }
+.card[aria-pressed="true"] { border-color: var(--fg) }
+.card:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px }
+section { display: grid; gap: 14px }
+section > p { color: var(--muted); margin: 0; max-width: 66ch }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px }
+@media (max-width: 760px) {
+  .grid.expr { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .grid.vars { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .row { grid-template-columns: 1fr; gap: 6px }
+  .row > span { padding-top: 0 }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Procrastination Character Lab</h1>
+    <p class="lede">The lead for the <i>Procrastination</i> short, drawn in the doodle style of your reference. Pick a design, an expression and a pose, and the stage animates it live, inner-voice caption included. Press <b>Play story</b> to run the whole arc from 2 am scrolling to the first step.</p>
+  </header>
+
+  <div>
+    <div class="stage"><canvas id="stage" width="1280" height="720" aria-label="Animated character on stage"></canvas></div>
+    <div class="controls">
+      <div class="toolbar">
+        <button class="play" id="play" type="button">▶ Play story</button>
+        <span class="hint" id="status">Free mode: pick anything below.</span>
+      </div>
+      <div class="row"><span>Design</span><div class="chips" id="c-var"></div></div>
+      <div class="row"><span>Expression</span><div class="chips" id="c-expr"></div></div>
+      <div class="row"><span>Pose</span><div class="chips" id="c-pose"></div></div>
+      <div class="row"><span>Scene</span><div class="chips" id="c-scene"></div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Expressions</h2>
+    <p>Eight faces the film needs, built from the same parts as your reference: heavy lids, short brows, a small mouth and under-eye bags that come and go. Click one to put it on stage.</p>
+    <div class="grid expr" id="g-expr"></div>
+  </section>
+
+  <section>
+    <h2>Design variations</h2>
+    <p>Six takes on the lead. Same bean body and face, with different silhouettes, hair, skin tones and one signature item each, so the character stays recognisable at thumbnail size.</p>
+    <div class="grid vars" id="g-vars"></div>
+  </section>
+
+  <footer>Everything here is drawn in code, frame by frame, so the chosen design, expressions and poses drop straight into the video renderer with no redrawing.</footer>
+</div>
+
+<script>
+// ===================== data =====================
+const VARS = [
+  { id: 'bean',   name: 'Bean',   note: 'The reference, as is', skin: '#e3ddca', w: 1, h: 1 },
+  { id: 'hoodie', name: 'Hoodie', note: 'Grey hoodie, hood up behind', skin: '#e3ddca', w: 1.04, h: 1, hoodie: '#5c6271' },
+  { id: 'sprout', name: 'Sprout', note: 'Shorter, rounder, a hair tuft', skin: '#dcc4a3', w: 1.12, h: .9, hair: 'tuft', hairCol: '#3a302b' },
+  { id: 'specs',  name: 'Specs',  note: 'Tall and thin, round glasses', skin: '#c3a07f', w: .9, h: 1.07, glasses: true },
+  { id: 'bun',    name: 'Bun',    note: 'Hair bun and lashes', skin: '#efd4bf', w: 1, h: .97, hair: 'bun', hairCol: '#4b3324', lashes: true },
+  { id: 'cap',    name: 'Cap',    note: 'Backwards cap, darker skin', skin: '#8f6449', w: 1.02, h: 1, cap: '#a9443a' },
+];
+// lid 0 open..1 shut | tilt: + angry (inner low), - sad (outer low) | bi/bo: brow inner/outer y (neg up)
+// gx/gy gaze | mc smile(+)/frown(-) | mo open | mw width | bags, tear, sweat, blush 0..1 | pupil size
+const EXPR = {
+  tired:      { label: 'Tired',      line: '2:14 am. Just one more video.',          lid: .52, tilt: -.1, bi: -3, bo: 1,  gx: -.55, gy: .35, mc: -.35, mo: 0,   mw: .9,  bags: 1,  tear: 0, sweat: 0, blush: 0,  pupil: 1 },
+  zoned:      { label: 'Zoned out',  line: 'Wait... what was I even looking for?',   lid: .62, tilt: 0,   bi: 0,  bo: 0,  gx: -.5,  gy: .45, mc: -.05, mo: .12, mw: .7,  bags: .8, tear: 0, sweat: 0, blush: 0,  pupil: .7 },
+  guilty:     { label: 'Guilty',     line: "I said I'd start today.",                lid: .35, tilt: -.35, bi: -9, bo: 2, gx: .65,  gy: .55, mc: -.3,  mo: 0,   mw: .65, bags: .5, tear: 0, sweat: 1, blush: .35, pupil: 1 },
+  shocked:    { label: 'Shocked',    line: "It's been three weeks.",                 lid: 0,   tilt: 0,   bi: -12, bo: -10, gx: 0,  gy: -.05, mc: 0,   mo: .9,  mw: .55, bags: .4, tear: 0, sweat: 0, blush: 0,  pupil: .55 },
+  sad:        { label: 'Sad',        line: 'Why do I keep doing this?',              lid: .38, tilt: -.6, bi: -12, bo: 4, gx: .1,   gy: .55, mc: -.65, mo: 0,   mw: .8,  bags: .6, tear: 1, sweat: 0, blush: .2, pupil: 1 },
+  frustrated: { label: 'Frustrated', line: 'Every. Single. Night.',                  lid: .3,  tilt: .55, bi: 8,  bo: -4, gx: 0,   gy: .1,  mc: -.45, mo: .15, mw: .8,  bags: .6, tear: 0, sweat: 0, blush: 0,  pupil: .9 },
+  determined: { label: 'Determined', line: 'Not tomorrow. Today.',                   lid: .22, tilt: .3,  bi: 6,  bo: -3, gx: .25, gy: -.05, mc: -.05, mo: 0,   mw: .85, bags: .3, tear: 0, sweat: 0, blush: 0,  pupil: 1 },
+  hopeful:    { label: 'Hopeful',    line: 'Okay. First step.',                      lid: .08, tilt: -.1, bi: -6, bo: -3, gx: .3,  gy: -.25, mc: .7,  mo: .15, mw: 1.05, bags: .1, tear: 0, sweat: 0, blush: .35, pupil: 1.05 },
+};
+const POSES = [{ id: 'scroll', name: 'Scrolling' }, { id: 'idle', name: 'Standing' }, { id: 'walk', name: 'Walking' }, { id: 'lying', name: 'Lying in bed' }];
+const SCENES = [{ id: 'night', name: 'Night' }, { id: 'dawn', name: 'Dawn' }];
+const STORY = [
+  ['tired', 'scroll', 'night', 3.4], ['zoned', 'scroll', 'night', 3.2], ['guilty', 'lying', 'night', 3.2], ['shocked', 'idle', 'night', 2.8],
+  ['sad', 'idle', 'night', 3.2], ['frustrated', 'idle', 'night', 2.8], ['determined', 'idle', 'dawn', 3.0], ['hopeful', 'walk', 'dawn', 3.6],
+];
+
+// ===================== state =====================
+const S = { v: VARS[0], e: 'tired', pose: 'scroll', scene: 'night', story: -1, storyT: 0, lineT: 0 };
+const cur = { ...EXPR.tired };                 // live, eased toward the target expression
+let dawnMix = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===================== drawing helpers =====================
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgba = (h, k = 1, a = 1) => { const c = hx(h); return `rgba(${c[0] * k | 0},${c[1] * k | 0},${c[2] * k | 0},${a})`; };
+const lerp = (a, b, k) => a + (b - a) * k;
+function smooth(g, pts) {
+  const n = pts.length; g.beginPath(); g.moveTo(...pts[0]);
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    g.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+  }
+  g.closePath();
+}
+function tube(g, pts, w, fill, line) {
+  g.lineCap = g.lineJoin = 'round';
+  g.strokeStyle = line; g.lineWidth = w + 5; g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.stroke();
+  g.strokeStyle = fill; g.lineWidth = w; g.stroke();
+}
+
+// ===================== pose rig =====================
+// local coords: feet centre at (0,0), up is negative. Character faces slightly to screen-left.
+function rig(pose, t) {
+  const sway = Math.sin(t * 1.3) * 1.5, breathe = Math.sin(t * 2.1) * .012;
+  const P = { bob: 0, lean: sway * .004, breathe, phone: null, fx: -6 };
+  if (pose === 'scroll' || pose === 'lying') {
+    const thumb = Math.max(0, Math.sin(t * 3.1)) ** 8 * 3;
+    P.near = [[-30, -190], [-36, -140], [-40 + thumb * .3, -202 - thumb]];
+    P.far = [[30, -190], [36, -150], [34, -118]];
+    P.legs = [[[-14, -110], [-16, 0]], [[14, -110], [17, 0]]];
+    P.phone = P.near[2]; P.fx = -10;
+    if (pose === 'lying') { P.near = [[30, -190], [62, -176], [72 + thumb * .3, -226 - thumb]]; P.far = [[-30, -190], [-38, -150], [-30, -122]]; P.phone = P.near[2]; P.fx = 8; }
+  } else if (pose === 'idle') {
+    const sw = Math.sin(t * 1.3) * 2;
+    P.near = [[-30, -190], [-40, -150], [-42 + sw, -116]];
+    P.far = [[30, -190], [40, -150], [42 - sw, -116]];
+    P.legs = [[[-14, -110], [-17, 0]], [[14, -110], [17, 0]]];
+    P.fx = 0;
+  } else if (pose === 'walk') {
+    const ph = t * 5.2, s = Math.sin(ph), c = Math.cos(ph);
+    P.bob = -Math.abs(c) * 6;
+    P.legs = [[[-12, -110], [-12 + s * 26, -Math.max(0, c) * 10]], [[12, -110], [12 - s * 26, -Math.max(0, -c) * 10]]];
+    P.near = [[-30, -190], [-34 - s * 12, -152], [-34 - s * 24, -118]];
+    P.far = [[30, -190], [34 + s * 12, -152], [34 + s * 24, -118]];
+    P.fx = 4;
+  }
+  return P;
+}
+
+// ===================== the character =====================
+function drawCharacter(g, V, E, pose, t, light = 0) {
+  const P = rig(pose, t), skin = V.skin, line = rgba(skin, .45, .85), shadeCol = rgba(skin, .82);
+  g.save();
+  g.translate(0, P.bob); g.rotate(P.lean); g.scale(V.w, V.h * (1 + P.breathe));
+  const W = 1 / V.w;   // keep limbs and face round when the body is stretched
+  // far arm (behind body)
+  g.save(); g.scale(W, 1); tube(g, P.far.map(p => [p[0] * V.w, p[1]]), 13, rgba(skin, .8), line); g.restore();
+  // legs
+  g.save(); g.scale(W, 1);
+  P.legs.forEach((L, i) => { const pts = L.map(p => [p[0] * V.w, p[1] / V.h * V.h]); tube(g, pts, 17, i === 1 ? rgba(skin, .78) : skin, line);
+    g.fillStyle = i === 1 ? rgba(skin, .78) : skin; g.beginPath(); g.ellipse(pts[1][0] + (i ? 5 : -5), pts[1][1] - 3, 13, 7, 0, 0, 7); g.fill(); g.strokeStyle = line; g.lineWidth = 2.5; g.stroke(); });
+  g.restore();
+  // hood behind head
+  if (V.hoodie) { g.fillStyle = rgba(V.hoodie, .8); g.beginPath(); g.ellipse(4, -250, 54 * W + 6, 58, 0, 0, 7); g.fill(); g.strokeStyle = rgba(V.hoodie, .5); g.lineWidth = 2.5; g.stroke(); }
+  if (V.hair === 'bun') { g.save(); g.scale(W, 1); g.fillStyle = V.hairCol; g.beginPath(); g.arc(14, -306, 19, 0, 7); g.fill(); g.strokeStyle = rgba(V.hairCol, .6); g.lineWidth = 2.5; g.stroke(); g.restore(); }
+  // the bean: head and body as one soft shape
+  const bean = [[0, -300], [30, -292], [46, -268], [46, -240], [37, -216], [33, -205], [41, -180], [47, -150], [45, -125], [33, -107], [0, -101], [-33, -107], [-45, -125], [-47, -150], [-41, -180], [-33, -205], [-37, -216], [-46, -240], [-46, -268], [-30, -292]];
+  g.fillStyle = skin; smooth(g, bean); g.fill();
+  const sg = g.createLinearGradient(-50, 0, 50, 0); sg.addColorStop(0, 'rgba(0,0,0,0)'); sg.addColorStop(.6, 'rgba(0,0,0,0)'); sg.addColorStop(1, 'rgba(40,30,20,.22)');
+  g.fillStyle = sg; smooth(g, bean); g.fill();
+  if (V.hoodie) {
+    g.save(); smooth(g, bean); g.clip(); g.fillStyle = V.hoodie; g.fillRect(-60, -206, 120, 120);
+    g.fillStyle = rgba(V.hoodie, .78); g.beginPath(); g.roundRect(-22, -150, 44, 26, 8); g.fill();
+    g.strokeStyle = '#d9d4c7'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(-8, -204); g.lineTo(-9, -184); g.moveTo(8, -204); g.lineTo(9, -184); g.stroke(); g.restore();
+  }
+  g.strokeStyle = line; g.lineWidth = 2.6; smooth(g, bean); g.stroke();
+  // face (counter-scaled so the features never stretch)
+  g.save(); g.translate(P.fx, 0); g.scale(W, 1); drawFace(g, V, E, line, pose === 'lying'); g.restore();
+  // hair, cap, glasses
+  g.save(); g.scale(W, 1);
+  if (V.hair === 'tuft') { g.strokeStyle = V.hairCol; g.lineWidth = 4.5; g.lineCap = 'round'; for (const [a, b, c, d] of [[-4, -298, -22, -332], [2, -299, 6, -336], [8, -298, 26, -326]]) { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo((a + c) / 2 - 8, (b + d) / 2, c, d); g.stroke(); } }
+  if (V.cap) {
+    g.fillStyle = V.cap; g.beginPath(); g.moveTo(-47, -268); g.quadraticCurveTo(-44, -312, 2, -312); g.quadraticCurveTo(46, -312, 47, -268); g.quadraticCurveTo(0, -276, -47, -268); g.fill();
+    g.beginPath(); g.ellipse(52, -270, 24, 6, -.12, 0, 7); g.fill(); g.strokeStyle = rgba(V.cap, .6); g.lineWidth = 2.4; g.stroke();
+    g.fillStyle = rgba(V.cap, .7); g.beginPath(); g.arc(2, -311, 4, 0, 7); g.fill();
+  }
+  g.restore();
+  // near arm in front, then the phone
+  g.save(); g.scale(W, 1); tube(g, P.near.map(p => [p[0] * V.w, p[1]]), 13, skin, line);
+  const hand = [P.near[2][0] * V.w, P.near[2][1]];
+  g.fillStyle = skin; g.beginPath(); g.arc(...hand, 9.5, 0, 7); g.fill(); g.strokeStyle = line; g.lineWidth = 2.4; g.stroke();
+  if (P.phone) { g.save(); g.translate(hand[0] + (pose === 'lying' ? 0 : 4), hand[1] - 8); g.rotate(pose === 'lying' ? 1.2 : -.25); g.fillStyle = '#1b1d22'; g.beginPath(); g.roundRect(-9, -15, 18, 30, 4); g.fill();
+    g.fillStyle = `rgba(190,228,255,${.9 * (1 - light * .5)})`; g.beginPath(); g.roundRect(-7, -12, 14, 24, 3); g.fill(); g.restore(); }
+  g.restore();
+  g.restore();
+  return P.phone ? [P.phone[0] * V.w, P.phone[1] * V.h + P.bob] : null;
+}
+function drawFace(g, V, E, line, lying) {
+  const ey = -258, ex = [-17, 17], gx = E.gx * 5, gy = E.gy * 3.5;
+  g.lineCap = 'round';
+  // bags
+  if (E.bags > .02) { g.strokeStyle = rgba(V.skin, .55, .75 * E.bags); g.lineWidth = 2.2; for (const x of ex) { g.beginPath(); g.moveTo(x - 10, ey + 13); g.quadraticCurveTo(x, ey + 18, x + 10, ey + 13); g.stroke(); } }
+  for (const [i, x] of ex.entries()) {
+    const w = 11, h = 10, inner = i === 0 ? 1 : -1;
+    g.save(); g.beginPath(); g.ellipse(x, ey, w, h, 0, 0, 7); g.clip();
+    g.fillStyle = '#f7f5ef'; g.fillRect(x - w, ey - h, 2 * w, 2 * h);
+    g.fillStyle = '#17140f'; g.beginPath(); g.arc(x + gx, ey + gy + 1, 4.2 * E.pupil, 0, 7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(x + gx - 1.5, ey + gy - 1, 1.3, 0, 7); g.fill();
+    // upper lid: a flat edge whose height and tilt carry most of the emotion
+    const base = ey - h + E.lid * 2 * h, tl = E.tilt * 7;
+    const yIn = base + tl, yOut = base - tl;
+    const xIn = x + inner * w, xOut = x - inner * w;
+    g.fillStyle = rgba(V.skin, .9); g.beginPath(); g.moveTo(xOut - inner * 2, ey - h - 2); g.lineTo(xIn + inner * 2, ey - h - 2); g.lineTo(xIn + inner * 2, yIn); g.lineTo(xOut - inner * 2, yOut); g.closePath(); g.fill();
+    g.restore();
+    g.strokeStyle = '#2a241c'; g.lineWidth = 2.6;
+    g.beginPath(); g.ellipse(x, ey, w, h, 0, 0, 7); g.stroke();
+    const yIn2 = Math.min(ey + h, Math.max(ey - h, yIn)), yOut2 = Math.min(ey + h, Math.max(ey - h, yOut));
+    if (E.lid > .03 || Math.abs(E.tilt) > .05) { g.lineWidth = 3; g.beginPath(); g.moveTo(x - inner * w * .98, yOut2); g.lineTo(x + inner * w * .98, yIn2); g.stroke(); }
+    if (V.lashes) { g.lineWidth = 2.4; g.beginPath(); g.moveTo(x - inner * w, yOut2); g.lineTo(x - inner * (w + 5), yOut2 - 4); g.stroke(); }
+    // brows
+    g.strokeStyle = V.hairCol || '#2a241c'; g.lineWidth = 3.4;
+    g.beginPath(); g.moveTo(x + inner * 3, ey - 18 + E.bi); g.lineTo(x - inner * 11, ey - 17 + E.bo); g.stroke();
+  }
+  if (V.glasses) { g.strokeStyle = '#1e1b17'; g.lineWidth = 2.6; for (const x of ex) { g.beginPath(); g.arc(x, ey, 15, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(-2, ey - 2); g.lineTo(2, ey - 2); g.moveTo(32, ey - 3); g.lineTo(44, ey - 6); g.moveTo(-32, ey - 3); g.lineTo(-44, ey - 6); g.stroke(); }
+  if (E.blush > .02) { g.fillStyle = `rgba(230,120,110,${.35 * E.blush})`; for (const x of [-26, 26]) { g.beginPath(); g.ellipse(x, ey + 18, 8, 4.5, 0, 0, 7); g.fill(); } }
+  // mouth
+  const my = -230, mw = 10 * E.mw, cy = my - E.mc * 6, mid = my + E.mc * 4;
+  if (E.mo > .05) {
+    g.fillStyle = '#3a1f1c'; g.beginPath(); g.moveTo(-mw, cy); g.quadraticCurveTo(0, mid - 3, mw, cy); g.quadraticCurveTo(0, mid + E.mo * 16, -mw, cy); g.fill();
+    g.strokeStyle = '#2a241c'; g.lineWidth = 2.4; g.stroke();
+  } else { g.strokeStyle = '#2a241c'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(-mw, cy); g.quadraticCurveTo(0, mid, mw, cy); g.stroke(); }
+  if (E.tear > .02) { g.fillStyle = `rgba(160,205,255,${.9 * E.tear})`; g.beginPath(); g.moveTo(-26, ey + 12); g.quadraticCurveTo(-20, ey + 24, -26, ey + 28); g.quadraticCurveTo(-32, ey + 24, -26, ey + 12); g.fill(); }
+  if (E.sweat > .02) { g.fillStyle = `rgba(170,215,255,${.85 * E.sweat})`; g.beginPath(); g.moveTo(40, -290); g.quadraticCurveTo(47, -276, 40, -272); g.quadraticCurveTo(33, -276, 40, -290); g.fill(); }
+}
+
+// ===================== the room =====================
+function drawRoom(g, W, H, dawn, t) {
+  const fy = H * .835;
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, rgba('#141416', lerp(1, 1.5, dawn))); bg.addColorStop(1, rgba('#0b0b0c', lerp(1, 1.6, dawn)));
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // window
+  const wx = W * .47, wy = H * .12, ww = W * .2, wh = H * .34;
+  const sky = g.createLinearGradient(0, wy, 0, wy + wh);
+  sky.addColorStop(0, `rgb(${lerp(16, 120, dawn)},${lerp(20, 110, dawn)},${lerp(30, 150, dawn)})`); sky.addColorStop(1, `rgb(${lerp(20, 255, dawn)},${lerp(24, 170, dawn)},${lerp(36, 110, dawn)})`);
+  g.fillStyle = sky; g.beginPath(); g.roundRect(wx, wy, ww, wh, 18); g.fill();
+  g.save(); g.beginPath(); g.roundRect(wx, wy, ww, wh, 18); g.clip();
+  const mx = wx + ww * .74, my = lerp(wy + wh * .22, wy + wh * .72, dawn);
+  g.fillStyle = dawn > .5 ? `rgba(255,224,160,${dawn})` : `rgba(226,228,244,${1 - dawn})`;
+  const gl = g.createRadialGradient(mx, my, 0, mx, my, 90); gl.addColorStop(0, dawn > .5 ? 'rgba(255,200,120,.35)' : 'rgba(210,215,255,.18)'); gl.addColorStop(1, 'rgba(0,0,0,0)');
+  g.save(); g.fillStyle = gl; g.fillRect(wx, wy, ww, wh); g.restore();
+  g.beginPath(); g.arc(mx, my, 27, 0, 7); g.fill();
+  g.restore();
+  g.strokeStyle = '#8c8c94'; g.lineWidth = 5; g.beginPath(); g.roundRect(wx, wy, ww, wh, 18); g.stroke();
+  g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.moveTo(wx, wy + wh / 2); g.lineTo(wx + ww, wy + wh / 2); g.stroke();
+  // light from the window onto the floor
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = dawn > 0 ? `rgba(255,190,120,${.07 * dawn + .02})` : 'rgba(200,210,255,.025)';
+  g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx + ww, wy + wh); g.lineTo(wx + ww * .7, fy); g.lineTo(wx - ww * .9, fy); g.closePath(); g.fill(); g.restore();
+  // mattress on the floor
+  const mt = (y, h, col) => { g.fillStyle = col; g.beginPath(); g.roundRect(-30, y, W * .45, h, 22); g.fill(); g.strokeStyle = '#6e7588'; g.lineWidth = 3; g.stroke(); };
+  mt(fy - 56, 56, '#1e2534'); mt(fy - 118, 66, '#2a3344');
+  g.strokeStyle = 'rgba(140,150,170,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(W * .12, fy - 104); g.quadraticCurveTo(W * .17, fy - 96, W * .21, fy - 100); g.stroke();
+  // floor line
+  g.strokeStyle = '#4a4a50'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, fy); g.lineTo(W, fy); g.stroke();
+  return fy;
+}
+function vignette(g, W, H) { const v = g.createRadialGradient(W / 2, H * .45, H * .3, W / 2, H * .5, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.7)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+function phoneGlow(g, at, k) {
+  if (!at || k <= 0) return;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const gr = g.createRadialGradient(at[0], at[1], 0, at[0], at[1], 190); gr.addColorStop(0, `rgba(150,205,255,${.36 * k})`); gr.addColorStop(.4, `rgba(90,150,230,${.1 * k})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(at[0] - 200, at[1] - 200, 400, 400); g.restore();
+}
+
+// ===================== stage =====================
+const cv = document.getElementById('stage'), G = cv.getContext('2d');
+function sizeStage() { const d = Math.min(2, devicePixelRatio || 1); cv.width = 1280 * d; cv.height = 720 * d; G.setTransform(d, 0, 0, d, 0, 0); }
+sizeStage();
+let blinkAt = 2, last = performance.now(), T = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; if (!reduce) T += dt;
+  // story playback
+  if (S.story >= 0) {
+    S.storyT += dt; const st = STORY[S.story];
+    if (S.storyT > st[3]) { S.story++; S.storyT = 0; if (S.story >= STORY.length) { S.story = -1; setStatus('Story finished. Free mode: pick anything below.'); playBtn.textContent = '▶ Play story'; } else applyStory(); }
+  }
+  // ease the face toward the target expression
+  const tgt = EXPR[S.e], k = reduce ? 1 : 1 - Math.pow(.0005, dt);
+  for (const key in cur) if (typeof cur[key] === 'number') cur[key] = lerp(cur[key], tgt[key], k);
+  dawnMix = lerp(dawnMix, S.scene === 'dawn' ? 1 : 0, reduce ? 1 : 1 - Math.pow(.05, dt));
+  const E = { ...cur };
+  if (!reduce && S.e !== 'shocked') { blinkAt -= dt; if (blinkAt < 0) { const b = -blinkAt; E.lid = Math.max(E.lid, b < .14 ? 1 : E.lid); if (b > .14) blinkAt = 2.6 + Math.random() * 2.2; } }
+  S.lineT += dt;
+  // draw
+  const W = 1280, H = 720;
+  const fy = drawRoom(G, W, H, dawnMix, T);
+  let glowAt = null;
+  G.save();
+  if (S.pose === 'lying') { G.translate(W * .24, fy - 112); G.rotate(-Math.PI / 2); G.scale(.82, .82); }
+  else { G.translate(W * .56, fy + 2); }
+  const local = drawCharacter(G, S.v, E, S.pose, T, dawnMix);
+  if (local) { const m = G.getTransform(), d = Math.min(2, devicePixelRatio || 1); glowAt = [(m.a * local[0] + m.c * local[1] + m.e) / d, (m.b * local[0] + m.d * local[1] + m.f) / d]; }
+  G.restore();
+  phoneGlow(G, glowAt, (1 - dawnMix * .6) * (.9 + .1 * Math.sin(T * 7)));
+  vignette(G, W, H);
+  // caption, typed out like a thought
+  const text = EXPR[S.e].line, shown = text.slice(0, Math.floor(S.lineT * 32));
+  G.font = '700 34px "Comic Neue", "Comic Sans MS", cursive'; G.textAlign = 'center';
+  G.fillStyle = 'rgba(0,0,0,.6)'; G.fillText(shown, W / 2 + 2, H - 38); G.fillStyle = '#d9d6cc'; G.fillText(shown, W / 2, H - 40);
+  requestAnimationFrame(frame);
+}
+
+// ===================== controls =====================
+const playBtn = document.getElementById('play'), statusEl = document.getElementById('status');
+const setStatus = s => statusEl.textContent = s;
+function chips(el, items, key, onPick) {
+  el.innerHTML = '';
+  for (const it of items) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = it.name || it.label; b.id = `${el.id}-${it.id}`;
+    b.onclick = () => { stopStory(); onPick(it); syncUI(); };
+    el.appendChild(b);
+  }
+}
+function setExpr(id) { if (S.e !== id) S.lineT = 0; S.e = id; }
+chips(document.getElementById('c-var'), VARS, 'v', it => { S.v = it; drawSheets(); });
+chips(document.getElementById('c-expr'), Object.entries(EXPR).map(([id, e]) => ({ id, label: e.label })), 'e', it => setExpr(it.id));
+chips(document.getElementById('c-pose'), POSES, 'pose', it => S.pose = it.id);
+chips(document.getElementById('c-scene'), SCENES, 'scene', it => S.scene = it.id);
+function syncUI() {
+  const on = (sel, id) => document.querySelectorAll(`#${sel} .chip`).forEach(b => b.setAttribute('aria-pressed', b.id === `${sel}-${id}`));
+  on('c-var', S.v.id); on('c-expr', S.e); on('c-pose', S.pose); on('c-scene', S.scene);
+  document.querySelectorAll('#g-expr .card').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === S.e));
+  document.querySelectorAll('#g-vars .card').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === S.v.id));
+}
+function applyStory() { const [e, p, sc] = STORY[S.story]; setExpr(e); S.pose = p; S.scene = sc; setStatus(`Story ${S.story + 1} / ${STORY.length}: ${EXPR[e].label}`); syncUI(); }
+function stopStory() { if (S.story >= 0) { S.story = -1; playBtn.textContent = '▶ Play story'; setStatus('Free mode: pick anything below.'); } }
+playBtn.onclick = () => { if (S.story >= 0) return stopStory(); S.story = 0; S.storyT = 0; playBtn.textContent = '■ Stop'; applyStory(); };
+
+// ===================== sheets =====================
+function sheetCanvas(w, h) { const c = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d); return [c, g]; }
+function drawSheets() {
+  const ge = document.getElementById('g-expr'); ge.innerHTML = '';
+  for (const [id, e] of Object.entries(EXPR)) {
+    const [c, g] = sheetCanvas(320, 240);
+    g.fillStyle = '#121215'; g.fillRect(0, 0, 320, 240);
+    const glow = g.createRadialGradient(110, 200, 0, 110, 200, 200); glow.addColorStop(0, 'rgba(150,205,255,.12)'); glow.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = glow; g.fillRect(0, 0, 320, 240);
+    g.save(); g.translate(160, 640); g.scale(1.9, 1.9); drawCharacter(g, S.v, e, 'idle', 0); g.restore();
+    const card = cardEl(c, e.label, `“${e.line}”`, id); card.onclick = () => { stopStory(); setExpr(id); syncUI(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+    ge.appendChild(card);
+  }
+  const gv = document.getElementById('g-vars'); gv.innerHTML = '';
+  for (const v of VARS) {
+    const [c, g] = sheetCanvas(360, 300);
+    g.fillStyle = '#121215'; g.fillRect(0, 0, 360, 300);
+    g.strokeStyle = '#34343a'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 268); g.lineTo(360, 268); g.stroke();
+    g.save(); g.translate(180, 268); g.scale(.78, .78); drawCharacter(g, v, EXPR.tired, 'idle', 0); g.restore();
+    g.save(); g.translate(300, 140); g.scale(.95, .95); g.translate(0, 240);
+    g.restore();
+    const card = cardEl(c, v.name, v.note, v.id); card.onclick = () => { stopStory(); S.v = v; drawSheets(); syncUI(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+    gv.appendChild(card);
+  }
+  syncUI();
+}
+function cardEl(canvas, title, sub, id) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.dataset.id = id;
+  const cap = document.createElement('div'); cap.className = 'cap'; cap.innerHTML = `<b></b><small></small>`; cap.querySelector('b').textContent = title; cap.querySelector('small').textContent = sub;
+  canvas.setAttribute('aria-hidden', 'true'); b.append(canvas, cap); return b;
+}
+
+// fonts first so the canvas caption uses the handwritten face, then start
+Promise.race([document.fonts.load('700 34px "Comic Neue"'), new Promise(r => setTimeout(r, 1500))]).finally(() => { drawSheets(); syncUI(); requestAnimationFrame(frame); });
+</script>
