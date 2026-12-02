@@ -90,7 +90,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 
   <section>
     <h2>Later, the villain</h2>
-    <p>Kit's own shadow. It's his exact shape as a plain black silhouette, with no clothes or details, only faint red eyes and a thin mouth line. It follows him around, leans in and puts an arm around his shoulders. Its words always appear in red in the top bar, Kit's in white in the bottom bar, so you always know who is talking. When Kit gets up, it shrinks.</p>
+    <p>Kit's own shadow. It's his exact shape as a plain black silhouette, with no clothes or details, only faint red eyes and a thin mouth line. It follows him around, leans in and puts an arm around his shoulders. It speaks first, in red, in a small box beside its head; Kit answers in white with thought dots. One speaker at a time, never over a face. When Kit gets up, it shrinks.</p>
     <div class="grid vill" id="g-vill"></div>
   </section>
 
@@ -159,9 +159,9 @@ const VILL = {
 const POSES = [{ id: 'scroll', name: 'Scrolling' }, { id: 'idle', name: 'Standing' }, { id: 'walk', name: 'Walking' }, { id: 'lying', name: 'In bed' }];
 const SCENES = [{ id: 'night', name: 'Night' }, { id: 'dawn', name: 'Dawn' }];
 const STORY = [
-  ['tired', 'scroll', 'night', 'lurking', 3.6], ['zoned', 'scroll', 'night', 'whispering', 3.4], ['guilty', 'lying', 'night', 'draped', 3.4],
-  ['shocked', 'idle', 'night', 'draped', 3.0], ['sad', 'idle', 'night', 'draped', 3.2], ['frustrated', 'idle', 'night', 'whispering', 3.0],
-  ['determined', 'idle', 'dawn', 'losing', 3.2], ['hopeful', 'walk', 'dawn', 'losing', 3.4], ['title', null, 'dawn', 'hidden', 4.2],
+  ['tired', 'scroll', 'night', 'lurking', 2.5], ['zoned', 'scroll', 'night', 'whispering', 2.5], ['guilty', 'lying', 'night', 'draped', 2.5],
+  ['shocked', 'idle', 'night', 'draped', 2.5], ['sad', 'idle', 'night', 'draped', 2.5], ['frustrated', 'idle', 'night', 'whispering', 2.5],
+  ['determined', 'idle', 'dawn', 'losing', 2.5], ['hopeful', 'walk', 'dawn', 'losing', 2.5], ['title', null, 'dawn', 'hidden', 4.2],
 ];
 
 // ===================== state =====================
@@ -196,23 +196,23 @@ function rig(pose, t, slump) {
   const sh = 12 * slump;
   if (pose === 'scroll' || pose === 'lying') {
     const th = Math.max(0, Math.sin(t * 3.1)) ** 8 * 3;
-    P.near = [[-34, -160 + sh], [-44, -118 + sh], [-34 + th * .3, -190 - th + sh]];
+    P.near = [[-34, -160 + sh], [-54, -122 + sh], [-44 + th * .3, -146 - th + sh]];
     P.far = [[34, -160 + sh], [42, -120], [40, -88]];
     P.legs = [[[-15, -62], [-16, -6]], [[15, -62], [17, -6]]];
     P.phone = P.near[2]; P.fx = -10;
     if (pose === 'lying') { P.near = [[34, -160], [66, -150], [70 + th * .3, -200 - th]]; P.far = [[-34, -160], [-44, -124], [-36, -92]]; P.phone = P.near[2]; P.fx = 9; }
   } else if (pose === 'idle') {
     const sw = Math.sin(t * 1.3) * 2;
-    P.near = [[-34, -160 + sh], [-46, -122 + sh], [-46 + sw, -86 + sh]];
-    P.far = [[34, -160 + sh], [46, -122 + sh], [46 - sw, -86 + sh]];
+    P.near = [[-36, -160 + sh], [-56, -124 + sh], [-58 + sw, -88 + sh]];
+    P.far = [[36, -160 + sh], [56, -124 + sh], [58 - sw, -88 + sh]];
     P.legs = [[[-15, -62], [-17, -6]], [[15, -62], [17, -6]]];
     P.fx = 0;
   } else if (pose === 'walk') {
     const ph = t * 5.4, s = Math.sin(ph), c = Math.cos(ph);
     P.bob = -Math.abs(c) * 5;
     P.legs = [[[-13, -62], [-13 + s * 20, -6 - Math.max(0, c) * 8]], [[13, -62], [13 - s * 20, -6 - Math.max(0, -c) * 8]]];
-    P.near = [[-34, -160], [-40 - s * 10, -122], [-40 - s * 22, -88]];
-    P.far = [[34, -160], [40 + s * 10, -122], [40 + s * 22, -88]];
+    P.near = [[-36, -160], [-52 - s * 10, -124], [-54 - s * 22, -90]];
+    P.far = [[36, -160], [52 + s * 10, -124], [54 + s * 22, -90]];
     P.fx = 5;
   }
   return P;
@@ -417,13 +417,63 @@ function glowAt(g, at, k, col, R = 190) {
   g.fillStyle = gr; g.fillRect(at[0] - R, at[1] - R, 2 * R, 2 * R); g.restore();
 }
 
+// ===================== speech: one speaker at a time =====================
+// Later tempts, then Kit answers. Words appear one by one; each line holds long enough to read for its length.
+const SP = { q: [], cur: null, t: 0, key: '', cycle: 0, idle: 0 };
+const lineDur = txt => .25 + txt.split(' ').length * .16 + Math.max(1.6, .9 + txt.length * .055) + .35;
+function refill() {
+  const v = VILL[S.vill], L = [];
+  if (v.vis && v.lines.length) L.push({ who: 'later', text: v.lines[SP.cycle % v.lines.length] });
+  if (S.title <= 0) L.push({ who: 'kit', text: EXPR[S.e].line });
+  SP.q = L; SP.cycle++;
+}
+function speechTick(dt) {
+  const key = S.e + '|' + S.vill + '|' + S.story;
+  if (key !== SP.key) { SP.key = key; SP.cycle = 0; SP.cur = null; refill(); SP.idle = .45; }
+  if (SP.cur) { SP.t += dt; if (SP.t > SP.cur.dur) { SP.cur = null; SP.idle = .4; } }
+  else if (SP.idle > 0) SP.idle -= dt;
+  else if (SP.q.length) { SP.cur = SP.q.shift(); SP.cur.dur = lineDur(SP.cur.text); SP.t = 0; }
+  else if (S.story < 0) { SP.idle = 1.6; refill(); }          // free mode keeps the exchange going
+}
+const speechDone = () => !SP.cur && !SP.q.length && SP.idle <= 0;
+function wrapText(g, text, maxW) { const out = []; let cur = ''; for (const w of text.split(' ')) { const t = cur ? cur + ' ' + w : w; if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; } out.push(cur); return out; }
+function drawSpeech(g, W, H, kitHead, kitR, laterHead, laterR) {
+  const c = SP.cur; if (!c) return;
+  const ct = SP.t;   // the line's own clock lives on SP
+  const isKit = c.who === 'kit', head = isKit ? kitHead : laterHead, r = isKit ? kitR : laterR, other = isKit ? laterHead : kitHead, otherR = isKit ? laterR : kitR;
+  if (!head) return;
+  g.font = '700 36px Gaegu, "Patrick Hand", cursive'; g.textAlign = 'left';
+  const lines = wrapText(g, c.text, 520), lh = 40, padX = 20, padY = 14;
+  const w = Math.max(...lines.map(l => g.measureText(l).width)) + padX * 2, h = lines.length * lh + padY * 2 - 4;
+  // beside the head, on the side away from the other character; above the head if there is no room
+  const side = other ? (other[0] > head[0] ? -1 : 1) : (isKit ? -1 : 1);
+  const hitsOther = (x, y) => other && Math.hypot(Math.max(x, Math.min(other[0], x + w)) - other[0], Math.max(y, Math.min(other[1], y + h)) - other[1]) < otherR + 18;
+  let x0 = side < 0 ? head[0] - r - 36 - w : head[0] + r + 36, y0 = head[1] - h / 2 - 26, above = false;
+  if (x0 < 24 || x0 + w > W - 24 || hitsOther(x0, y0)) { above = true; x0 = Math.min(W - 24 - w, Math.max(24, head[0] - w / 2)); y0 = head[1] - r - 40 - h; }
+  y0 = Math.max(BAR + 14, y0);
+  const a = Math.min(1, ct / .25) * Math.min(1, (c.dur - ct) / .35), rise = (1 - Math.min(1, ct / .25)) * 8;
+  const col = isKit ? '235,231,242' : '255,92,78';
+  g.save(); g.globalAlpha = Math.max(0, a); g.translate(0, rise);
+  g.fillStyle = isKit ? 'rgba(12,13,26,.84)' : 'rgba(24,6,8,.86)'; g.strokeStyle = `rgba(${col},.42)`; g.lineWidth = 2;
+  // pointer toward the speaker: thought dots for Kit, a small wedge for Later
+  const ax = above ? Math.min(x0 + w - 30, Math.max(x0 + 30, head[0])) : (side < 0 ? x0 + w : x0), ay = above ? y0 + h : Math.min(y0 + h - 18, Math.max(y0 + 18, head[1] - 12));
+  const tx = above ? head[0] : head[0] + (side < 0 ? -r - 8 : r + 8), ty = above ? head[1] - r - 8 : head[1] - 12;
+  if (isKit) for (const k of [.4, .72]) { g.beginPath(); g.arc(lerp(ax, tx, k), lerp(ay, ty, k), lerp(7, 3.5, k), 0, 7); g.fill(); g.stroke(); }
+  else { const n = above ? [1, 0] : [0, 1]; g.beginPath(); g.moveTo(ax - n[0] * 11, ay - n[1] * 11); g.lineTo(lerp(ax, tx, .7), lerp(ay, ty, .7)); g.lineTo(ax + n[0] * 11, ay + n[1] * 11); g.closePath(); g.fill(); }
+  g.beginPath(); g.roundRect(x0, y0, w, h, 16); g.fill(); g.stroke();
+  const shown = Math.floor(Math.max(0, ct - .1) / .16) + 1; let n = 0;
+  g.fillStyle = `rgb(${col})`;
+  lines.forEach((ln, i) => { const ws = ln.split(' '), vis = ws.slice(0, Math.max(0, shown - n)).join(' '); n += ws.length; if (vis) g.fillText(vis, x0 + padX, y0 + padY + 29 + i * lh); });
+  g.restore();
+}
+
 // ===================== stage =====================
 const cv = document.getElementById('stage'), G = cv.getContext('2d'), DPR = Math.min(2, devicePixelRatio || 1);
 cv.width = 1280 * DPR; cv.height = 720 * DPR;
 const OFF = document.createElement('canvas'); OFF.width = cv.width; OFF.height = cv.height; const O = OFF.getContext('2d');
 const GRAIN = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = 320; c.height = 180; const x = c.getContext('2d'), im = x.createImageData(320, 180);
   for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); return c; });
-const BAR = 64;                      // cinematic letterbox; captions live in the bottom bar
+const BAR = 52;                      // cinematic letterbox
 let blinkAt = 2, last = performance.now(), T = 0, whisperIdx = 0, whisperT = 0, camK = 1;
 const toWorld = (g, p) => { const m = g.getTransform(); return [(m.a * p[0] + m.c * p[1] + m.e) / DPR, (m.b * p[0] + m.d * p[1] + m.f) / DPR]; };
 const unCam = (p, W, H) => [(p[0] - W / 2) / camK + W / 2, (p[1] - H * .55) / camK + H * .55];
@@ -431,7 +481,7 @@ function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; if (!reduce) T += dt;
   if (S.story >= 0) {
     S.storyT += dt; const st = STORY[S.story];
-    if (S.storyT > st[4]) { S.story++; S.storyT = 0; if (S.story >= STORY.length) { S.story = -1; S.title = 0; setStatus('Story finished. Free mode: pick anything below.'); playBtn.textContent = '▶ Play story'; } else applyStory(); }
+    if (S.storyT > st[4] && (st[0] === 'title' || speechDone())) { S.story++; S.storyT = 0; if (S.story >= STORY.length) { S.story = -1; S.title = 0; setStatus('Story finished. Free mode: pick anything below.'); playBtn.textContent = '▶ Play story'; } else applyStory(); }
   }
   const k = reduce ? 1 : 1 - Math.pow(.0005, dt), kv = reduce ? 1 : 1 - Math.pow(.02, dt);
   const tgt = EXPR[S.e]; for (const key in cur) if (typeof cur[key] === 'number') cur[key] = lerp(cur[key], tgt[key], k);
@@ -442,7 +492,7 @@ function frame(now) {
   dawnMix = lerp(dawnMix, S.scene === 'dawn' ? 1 : 0, reduce ? 1 : 1 - Math.pow(.05, dt));
   const E = { ...cur };
   if (!reduce && S.e !== 'shocked') { blinkAt -= dt; if (blinkAt < 0) { if (-blinkAt < .13) E.lid = 1; else blinkAt = 2.6 + Math.random() * 2.2; } }
-  S.lineT += dt; whisperT += dt;
+  S.lineT += dt; whisperT += dt; speechTick(dt);
   const W = 1280, H = 720;
 
   // ---- scene, drawn off-screen with a slow camera breathe ----
@@ -453,13 +503,14 @@ function frame(now) {
   const kitTf = () => { if (lying) { O.translate(W * .25, fy - 150); O.rotate(-Math.PI / 2); O.scale(.84, .84); } else O.translate(kitX, fy + 2); };
   let phone = null;
   O.save(); kitTf();
+  const kitHead = toWorld(O, [0, -222]), kitR = 52 * camK * (lying ? .84 : 1);
   if (lying) drawKit(O, S.v, E, 'lying', T, dawnMix, 0, { part: 'body' });
   else { const l = drawKit(O, S.v, E, S.pose, T, dawnMix, vc.drape); if (l) phone = toWorld(O, l); }
   const shoulder = toWorld(O, lying ? [0, -150] : [30, -150 + 10 * vc.drape]);
   O.restore();
   drawBlanket(O, W, fy, lying);
   if (lying) { O.save(); kitTf(); const l = drawKit(O, S.v, E, 'lying', T, dawnMix, 0, { part: 'arm' }); if (l) phone = toWorld(O, l); O.restore(); }
-  let eyes = null;
+  let eyes = null, laterR = 0;
   if (vc.vis > .02) {
     O.save(); O.globalAlpha = Math.min(1, vc.vis);
     const Vx = W * vc.x, s = vc.s, sc = unCam(shoulder, W, H);
@@ -468,7 +519,7 @@ function frame(now) {
     const faceDir = Vx > sc[0] ? -1 : 1;
     const armTo = vc.drape > .05 ? [lerp(faceDir * 46, (sc[0] - Vx) / s, vc.drape), lerp(-86, (sc[1] - fy) / s, vc.drape)] : null;
     drawLater(O, vc, T, armTo, faceDir);
-    eyes = toWorld(O, [faceDir * 12, -222]);
+    eyes = toWorld(O, [faceDir * 12, -222]); laterR = 52 * camK * s;
     O.restore();
   }
   O.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -489,18 +540,8 @@ function frame(now) {
   G.save(); G.globalAlpha = .07; G.globalCompositeOperation = 'overlay'; G.drawImage(GRAIN[Math.floor(T * 12) % 4], 0, 0, W, H); G.restore();
   G.fillStyle = '#000'; G.fillRect(0, 0, W, BAR); G.fillRect(0, H - BAR, W, BAR);
 
-  // ---- text stays crisp: drawn after the wave, never over a head ----
-  const lines = VILL[S.vill].lines;
-  if (eyes && lines.length && vc.vis > .3) {
-    if (whisperT > 2.8) { whisperT = 0; whisperIdx++; }
-    const txt = lines[whisperIdx % lines.length], a = Math.min(1, whisperT / .45) * Math.min(1, (2.8 - whisperT) / .45) * vc.vis;
-    G.font = '700 40px Gaegu, "Patrick Hand", cursive'; G.textAlign = 'center';
-    // Later speaks in the top bar (red on black), lined up over Later; Kit's caption sits in the bottom bar
-    const tw = G.measureText(txt).width, x = Math.min(W - tw / 2 - 36, Math.max(tw / 2 + 36, eyes[0])), y = BAR / 2 + 13;
-    G.fillStyle = `rgba(255,86,72,${a})`; G.shadowColor = 'rgba(230,40,30,.5)'; G.shadowBlur = 12; G.fillText(txt, x, y); G.shadowBlur = 0;
-  }
-  const text = EXPR[S.e].line, shown = text.slice(0, Math.floor(S.lineT * 30));
-  G.font = '700 40px Gaegu, "Patrick Hand", cursive'; G.textAlign = 'center'; G.fillStyle = '#ebe7f2'; G.fillText(shown, W / 2, H - BAR / 2 + 13);
+  // ---- speech stays crisp: drawn after the wave, beside the speaker, never over a head ----
+  if (S.title <= 0) drawSpeech(G, W, H, kitHead, kitR, vc.vis > .3 ? eyes : null, laterR);
   if (S.title > 0) {
     S.title += dt; const a = Math.min(1, S.title / .8);
     G.fillStyle = `rgba(9,10,20,${a})`; G.fillRect(0, 0, W, H);
