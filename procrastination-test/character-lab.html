@@ -90,7 +90,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 
   <section>
     <h2>Later, the villain</h2>
-    <p>Kit's own shadow. It's his exact shape, hoodie and all, in near-black, with only faint red eyes and a thin mouth line showing. It follows him around, leans in, puts an arm around his shoulders and whispers in red. When Kit gets up, it shrinks.</p>
+    <p>Kit's own shadow. It's his exact shape as a plain black silhouette, with no clothes or details, only faint red eyes and a thin mouth line. It follows him around, leans in and puts an arm around his shoulders. Its words always appear in red in the top bar, Kit's in white in the bottom bar, so you always know who is talking. When Kit gets up, it shrinks.</p>
     <div class="grid vill" id="g-vill"></div>
   </section>
 
@@ -115,7 +115,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
         <tbody>
           <tr><td>Lead</td><td>Bald beige bean, head and body one shape, no clothes</td><td>Round head on a separate body, hoodie and sneakers</td></tr>
           <tr><td>Eyes</td><td>White eyes, dot pupils, heavy lid line</td><td>Solid dark ovals with two highlights, lids cut the shape</td></tr>
-          <tr><td>Villain</td><td>Black shadow with a glowing red outline and red eyes</td><td>Kit's own silhouette in near-black, no outline glow, faint red eyes</td></tr>
+          <tr><td>Villain</td><td>Black shadow with a glowing red outline and red eyes</td><td>Kit's own silhouette in plain black, no outline glow, faint red eyes</td></tr>
           <tr><td>Villain's words</td><td>Red, scrawled, aggressive</td><td>Red, but small, neat and sweet-sounding whispers</td></tr>
           <tr><td>Room</td><td>Neutral black, four-pane window, mattress on the floor</td><td>Indigo night, round window, wall clock, bed with headboard</td></tr>
           <tr><td>Captions</td><td>Comic-style typeface</td><td>Rounded handwritten face (Gaegu)</td></tr>
@@ -139,7 +139,7 @@ const VARS = [
 ];
 // lid 0 open..1 shut | tilt + angry / - sad | bi, bo brow inner/outer y | gx, gy gaze | mc smile/frown | mo open | eh eye height
 const EXPR = {
-  tired:      { label: 'Tired',      line: '2:14 am. Just one more video.',        lid: .5,  tilt: -.1,  bi: -2,  bo: 1,  gx: -.6, gy: .4,  mc: -.3,  mo: 0,   eh: 1,    bags: 1,  tear: 0, sweat: 0, blush: 0 },
+  tired:      { label: 'Tired',      line: '1:50 am. Just one more video.',        lid: .5,  tilt: -.1,  bi: -2,  bo: 1,  gx: -.6, gy: .4,  mc: -.3,  mo: 0,   eh: 1,    bags: 1,  tear: 0, sweat: 0, blush: 0 },
   zoned:      { label: 'Zoned out',  line: 'Wait. What was I even looking for?',   lid: .6,  tilt: 0,    bi: 0,   bo: 0,  gx: -.5, gy: .5,  mc: -.05, mo: .12, eh: .9,   bags: .8, tear: 0, sweat: 0, blush: 0 },
   guilty:     { label: 'Guilty',     line: "I said I'd start today.",              lid: .32, tilt: -.4,  bi: -8,  bo: 2,  gx: .7,  gy: .55, mc: -.3,  mo: 0,   eh: 1,    bags: .5, tear: 0, sweat: 1, blush: .4 },
   shocked:    { label: 'Shocked',    line: "It's been three weeks.",               lid: 0,   tilt: 0,    bi: -11, bo: -9, gx: 0,   gy: 0,   mc: 0,    mo: .9,  eh: 1.25, bags: .4, tear: 0, sweat: 0, blush: 0 },
@@ -157,7 +157,7 @@ const VILL = {
   losing:     { name: 'Losing',     note: 'Shrinking as he gets up',       x: .87,  s: .55, lid: 0,  smile: -.6, vis: 1, lines: ['wait...', 'later! do it later!'] },
 };
 const POSES = [{ id: 'scroll', name: 'Scrolling' }, { id: 'idle', name: 'Standing' }, { id: 'walk', name: 'Walking' }, { id: 'lying', name: 'In bed' }];
-const SCENES = [{ id: 'night', name: '2 am' }, { id: 'dawn', name: 'Dawn' }];
+const SCENES = [{ id: 'night', name: 'Night' }, { id: 'dawn', name: 'Dawn' }];
 const STORY = [
   ['tired', 'scroll', 'night', 'lurking', 3.6], ['zoned', 'scroll', 'night', 'whispering', 3.4], ['guilty', 'lying', 'night', 'draped', 3.4],
   ['shocked', 'idle', 'night', 'draped', 3.0], ['sad', 'idle', 'night', 'draped', 3.2], ['frustrated', 'idle', 'night', 'whispering', 3.0],
@@ -218,49 +218,64 @@ function rig(pose, t, slump) {
   return P;
 }
 function drawKit(g, V, E, pose, t, light = 0, slump = 0, opts = {}) {
-  const P = rig(pose, t, slump), skin = V.skin, skinLine = V.shadow ? '#05040a' : rgba(skin, .5, .9), hood = V.hood, hoodLine = V.shadow ? '#05040a' : rgba(hood, .5), hoodD = V.shadow ? '#0a0910' : rgba(hood, .8);
+  const P = rig(pose, t, slump), part = opts.part || 'all', SH = !!V.shadow;
+  const skin = V.skin, hood = V.hood, rim = 'rgba(150,160,230,.18)';
+  const skinLine = SH ? rim : rgba(skin, .42), bodyLine = SH ? rim : rgba(hood, .45);
+  const sleeve = SH ? hood : rgba(hood, 1.12), sleeveFar = SH ? hood : rgba(hood, .7), armLine = SH ? rim : rgba(hood, .3);
   if (opts.armTo) { const A = opts.armTo; P.near = [[-34, -160], [(-34 + A[0]) / 2, Math.min(-160, A[1]) - 26], A]; P.phone = null; }
   g.save(); g.translate(0, P.bob); g.rotate(P.lean); g.scale(1, V.h);
-  // far arm
-  tube(g, P.far.slice(0, 3), 17, hoodD, hoodLine);
-  g.fillStyle = rgba(skin, .85); g.beginPath(); g.arc(...P.far[2], 9.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2.2; g.stroke();
-  // legs + sneakers
-  P.legs.forEach((L, i) => {
-    tube(g, L, 20, i ? rgba(V.pants, .8) : V.pants, rgba(V.pants, .55));
-    const f = L[1]; g.fillStyle = V.shadow ? '#0a0910' : i ? '#d9d6e0' : '#f2f0f5'; g.beginPath(); g.roundRect(f[0] - 13 + (i ? 3 : -3), f[1] - 4, 26, 12, [6, 7, 3, 3]); g.fill();
-    g.strokeStyle = V.shadow ? '#05040a' : '#8e8aa0'; g.lineWidth = 2; g.stroke();
-  });
-  // hood (behind head) and hoodie body
   const sh = 10 * P.slump;
-  g.fillStyle = hoodD; g.beginPath(); g.ellipse(0, -172 + sh, 46, 20, 0, 0, 7); g.fill();
-  const body = [[-34, -172 + sh], [34, -172 + sh], [45, -150 + sh], [50, -96], [48, -62], [0, -56], [-48, -62], [-50, -96], [-45, -150 + sh]];
-  g.fillStyle = hood; smooth(g, body); g.fill();
-  const bg = g.createLinearGradient(-50, 0, 50, 0); bg.addColorStop(0, 'rgba(0,0,0,0)'); bg.addColorStop(.62, 'rgba(0,0,0,0)'); bg.addColorStop(1, 'rgba(20,10,30,.25)');
-  g.fillStyle = bg; smooth(g, body); g.fill();
-  g.strokeStyle = hoodLine; g.lineWidth = 2.6; smooth(g, body); g.stroke();
-  g.fillStyle = rgba(hood, .84); g.beginPath(); g.roundRect(-22, -110, 44, 26, 9); g.fill();
-  g.strokeStyle = V.shadow ? 'rgba(0,0,0,0)' : '#efeaf4'; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(-8, -168 + sh); g.lineTo(-9, -146 + sh); g.moveTo(8, -168 + sh); g.lineTo(9, -146 + sh); g.stroke();
-  // head: a round, separate shape
-  const hy = -222 + sh * 1.2;
-  g.save(); g.translate(0, hy); g.rotate(-P.lean * .5);
-  if (V.hair === 'bob') { g.fillStyle = V.hairCol; g.beginPath(); g.ellipse(0, 4, 58, 52, 0, 0, 7); g.fill(); }
-  g.fillStyle = skin; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.fill();
-  const hg = g.createLinearGradient(-52, 0, 52, 0); hg.addColorStop(0, 'rgba(0,0,0,0)'); hg.addColorStop(.6, 'rgba(0,0,0,0)'); hg.addColorStop(1, 'rgba(30,20,50,.2)');
-  g.fillStyle = hg; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.fill();
-  g.strokeStyle = skinLine; g.lineWidth = 2.6; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.stroke();
-  drawHair(g, V);
-  g.translate(P.fx, 0); drawFace(g, V, E);
-  g.restore();
-  // near arm in front, then the phone
-  tube(g, P.near, 17, hood, hoodLine);
-  g.fillStyle = skin; g.beginPath(); g.arc(...P.near[2], 10, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2.2; g.stroke();
-  if (P.phone) {
-    g.save(); g.translate(P.near[2][0] + (pose === 'lying' ? 0 : 3), P.near[2][1] - 9); g.rotate(pose === 'lying' ? 1.2 : -.22);
-    g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-9, -15, 18, 30, 4); g.fill();
-    g.fillStyle = `rgba(190,226,255,${.9 * (1 - light * .5)})`; g.beginPath(); g.roundRect(-7, -12, 14, 24, 3); g.fill(); g.restore();
+  const hand = (p, k) => { g.fillStyle = SH ? skin : rgba(skin, k); g.beginPath(); g.arc(...p, 11.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2.6; g.stroke(); };
+  const cuff = (a, b) => {
+    if (SH) return;
+    const d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...d) || 1, u = [d[0] / L, d[1] / L], c = [b[0] - u[0] * 10, b[1] - u[1] * 10];
+    g.strokeStyle = rgba(hood, .55); g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(c[0] - u[1] * 9, c[1] + u[0] * 9); g.lineTo(c[0] + u[1] * 9, c[1] - u[0] * 9); g.stroke();
+  };
+  if (part !== 'arm') {
+    // far arm: darker than the body so it sits behind
+    tube(g, P.far, 17, sleeveFar, armLine); cuff(P.far[1], P.far[2]); hand(P.far[2], .82);
+    // legs + feet
+    P.legs.forEach((L, i) => {
+      tube(g, L, 20, SH ? V.pants : (i ? rgba(V.pants, .8) : V.pants), SH ? rim : rgba(V.pants, .5));
+      const f = L[1];
+      if (SH) { g.fillStyle = V.pants; g.beginPath(); g.ellipse(f[0] + (i ? 3 : -3), f[1] + 2, 13, 7, 0, 0, 7); g.fill(); }
+      else { g.fillStyle = i ? '#d9d6e0' : '#f2f0f5'; g.beginPath(); g.roundRect(f[0] - 13 + (i ? 3 : -3), f[1] - 4, 26, 12, [6, 7, 3, 3]); g.fill(); g.strokeStyle = '#8e8aa0'; g.lineWidth = 2; g.stroke(); }
+    });
+    // body
+    const body = [[-34, -172 + sh], [34, -172 + sh], [45, -150 + sh], [50, -96], [48, -62], [0, -56], [-48, -62], [-50, -96], [-45, -150 + sh]];
+    if (!SH) { g.fillStyle = rgba(hood, .8); g.beginPath(); g.ellipse(0, -172 + sh, 46, 20, 0, 0, 7); g.fill(); }
+    g.fillStyle = hood; smooth(g, body); g.fill();
+    if (!SH) {
+      const bg = g.createLinearGradient(-50, 0, 50, 0); bg.addColorStop(0, 'rgba(0,0,0,0)'); bg.addColorStop(.62, 'rgba(0,0,0,0)'); bg.addColorStop(1, 'rgba(20,10,30,.25)');
+      g.fillStyle = bg; smooth(g, body); g.fill();
+      g.fillStyle = rgba(hood, .84); g.beginPath(); g.roundRect(-22, -110, 44, 26, 9); g.fill();
+      g.strokeStyle = '#efeaf4'; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(-8, -168 + sh); g.lineTo(-9, -146 + sh); g.moveTo(8, -168 + sh); g.lineTo(9, -146 + sh); g.stroke();
+    }
+    g.strokeStyle = bodyLine; g.lineWidth = 2.6; smooth(g, body); g.stroke();
+    // head
+    g.save(); g.translate(0, -222 + sh * 1.2); g.rotate(-P.lean * .5);
+    if (V.hair === 'bob') { g.fillStyle = V.hairCol; g.beginPath(); g.ellipse(0, 4, 58, 52, 0, 0, 7); g.fill(); }
+    g.fillStyle = skin; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.fill();
+    if (!SH) { const hg = g.createLinearGradient(-52, 0, 52, 0); hg.addColorStop(0, 'rgba(0,0,0,0)'); hg.addColorStop(.6, 'rgba(0,0,0,0)'); hg.addColorStop(1, 'rgba(30,20,50,.2)'); g.fillStyle = hg; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.fill(); }
+    g.strokeStyle = skinLine; g.lineWidth = 2.6; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.stroke();
+    drawHair(g, V);
+    g.translate(P.fx, 0); drawFace(g, V, E);
+    g.restore();
+  }
+  if (part !== 'body') {
+    // near arm: a soft contact shadow on the body, a lighter sleeve and a dark outline keep it separate from the hoodie
+    if (!SH) { g.save(); g.translate(3, 4); g.strokeStyle = 'rgba(10,6,20,.28)'; g.lineWidth = 25; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...P.near[0]); for (const p of P.near.slice(1)) g.lineTo(...p); g.stroke(); g.restore(); }
+    tube(g, P.near, 17, sleeve, armLine); cuff(P.near[1], P.near[2]); hand(P.near[2], 1);
+    if (P.phone) {
+      g.save(); g.translate(P.near[2][0] + (pose === 'lying' ? 0 : 3), P.near[2][1] - 10); g.rotate(pose === 'lying' ? 1.2 : -.22);
+      g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-10, -16, 20, 32, 4); g.fill();
+      g.fillStyle = `rgba(190,226,255,${.92 * (1 - light * .5)})`; g.beginPath(); g.roundRect(-8, -13, 16, 26, 3); g.fill(); g.restore();
+      // thumb over the phone so the grip reads
+      g.fillStyle = skin; g.beginPath(); g.arc(P.near[2][0] - 3, P.near[2][1] - 4, 6, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2; g.stroke();
+    }
   }
   g.restore();
-  return P.phone ? [P.phone[0], (P.phone[1] - 9) * V.h + P.bob] : null;
+  return P.phone ? [P.phone[0], (P.phone[1] - 10) * V.h + P.bob] : null;
 }
 function drawHair(g, V) {
   g.fillStyle = V.hairCol; g.strokeStyle = V.hairCol; g.lineCap = 'round';
@@ -304,8 +319,8 @@ function drawFace(g, V, E) {
 }
 
 // ===================== Later: Kit's shadow =====================
-// Exactly Kit's shape, as a dark silhouette. Only faint amber eyes and a thin mouth line show on it.
-const SHADOW = { id: 'shadow', skin: '#0d0c14', hood: '#0d0c14', pants: '#0d0c14', hair: 'none', hairCol: '#0d0c14', h: 1, shadow: true };
+// Exactly Kit's shape as a plain black silhouette (no clothing details), lit only by a faint cool rim from the window. Red eyes, thin mouth.
+const SHADOW = { id: 'shadow', skin: '#07060b', hood: '#07060b', pants: '#07060b', hair: 'none', hairCol: '#07060b', h: 1, shadow: true };
 function drawLater(g, st, t, armTo, faceDir = -1) {
   g.save();
   if (faceDir === 1) { g.scale(-1, 1); if (armTo) armTo = [-armTo[0], armTo[1]]; }
@@ -342,27 +357,59 @@ function drawRoom(g, W, H, dawn, t) {
   g.restore();
   g.strokeStyle = '#7f84a3'; g.lineWidth = 6; g.beginPath(); g.arc(wx, wy, R, 0, 7); g.stroke();
   g.lineWidth = 4; g.beginPath(); g.moveTo(wx - R, wy); g.lineTo(wx + R, wy); g.moveTo(wx, wy - R); g.lineTo(wx, wy + R); g.stroke();
-  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = dawn > 0 ? `rgba(255,190,120,${.06 * dawn + .02})` : 'rgba(190,200,255,.025)';
-  g.beginPath(); g.moveTo(wx - R * .7, wy + R * .7); g.lineTo(wx + R * .7, wy + R * .7); g.lineTo(wx + R * .2, fy); g.lineTo(wx - R * 2.2, fy); g.closePath(); g.fill(); g.restore();
-  // wall clock: the show's other clock
-  const ck = [W * .43, H * .2];
-  g.fillStyle = '#1c1f33'; g.beginPath(); g.arc(...ck, 34, 0, 7); g.fill(); g.strokeStyle = '#7f84a3'; g.lineWidth = 4; g.stroke();
-  const hrs = dawn > .5 ? 6 + 10 / 60 : 2 + 14 / 60, ha = (hrs / 12) * Math.PI * 2 - Math.PI / 2, ma = ((hrs % 1) * 60 / 60) * Math.PI * 2 - Math.PI / 2;
-  g.strokeStyle = '#d9d6e6'; g.lineCap = 'round'; g.lineWidth = 4; g.beginPath(); g.moveTo(...ck); g.lineTo(ck[0] + Math.cos(ha) * 15, ck[1] + Math.sin(ha) * 15); g.stroke();
-  g.lineWidth = 2.6; g.beginPath(); g.moveTo(...ck); g.lineTo(ck[0] + Math.cos(ma) * 24, ck[1] + Math.sin(ma) * 24); g.stroke();
-  // bed with a headboard
-  g.fillStyle = '#1a1d30'; g.beginPath(); g.roundRect(W * .02, fy - 190, 22, 190, 8); g.fill(); g.strokeStyle = '#5e6385'; g.lineWidth = 3; g.stroke();
-  g.fillStyle = '#25294a'; g.beginPath(); g.roundRect(W * .02, fy - 96, W * .4, 58, 14); g.fill(); g.stroke();
-  g.fillStyle = '#343a63'; g.beginPath(); g.roundRect(W * .06, fy - 118, W * .35, 34, 16); g.fill(); g.stroke();
-  g.fillStyle = '#d9d6e6'; g.beginPath(); g.roundRect(W * .04, fy - 126, 90, 30, 14); g.fill();
-  g.fillStyle = '#1a1d30'; g.fillRect(W * .03, fy - 40, 14, 40); g.fillRect(W * .4, fy - 40, 14, 40);
+  // light beam from the window, with dust drifting through it
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const beamCol = dawn > .5 ? '255,190,120' : '170,185,255', bk = .045 + .07 * dawn;
+  const bgr = g.createLinearGradient(wx, wy, wx - R * 1.6, fy); bgr.addColorStop(0, `rgba(${beamCol},${bk * 1.7})`); bgr.addColorStop(1, `rgba(${beamCol},${bk * .35})`);
+  g.fillStyle = bgr; g.beginPath(); g.moveTo(wx - R * .75, wy + R * .6); g.lineTo(wx + R * .75, wy + R * .6); g.lineTo(wx + R * .1, fy); g.lineTo(wx - R * 2.4, fy); g.closePath(); g.fill();
+  g.fillStyle = `rgba(${beamCol},${bk})`; g.beginPath(); g.ellipse(wx - R * 1.15, fy + 18, R * 1.35, 20, 0, 0, 7); g.fill();
+  for (let i = 0; i < 28; i++) {
+    const u = (i * .61803) % 1, v = (i * .4142 + t * .018 * (1 + i % 3)) % 1, y = lerp(wy + R * .6, fy, v), half = lerp(R * .75, R * 1.25, v), cx = lerp(wx, wx - R * 1.15, v);
+    g.fillStyle = `rgba(${beamCol},${.4 * Math.sin(v * Math.PI)})`; g.beginPath(); g.arc(cx + (u - .5) * 2 * half + Math.sin(t * .7 + i) * 6, y, 1.1 + (i % 3) * .6, 0, 7); g.fill();
+  }
+  g.restore();
+  // wall clock: ticks, a short thick hour hand and a long minute hand at clear angles
+  const ck = [W * .43, H * .22], CR = 36;
+  g.fillStyle = '#1c1f33'; g.beginPath(); g.arc(...ck, CR, 0, 7); g.fill(); g.strokeStyle = '#8a8fb0'; g.lineWidth = 4; g.stroke();
+  g.lineCap = 'round';
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, r0 = i % 3 ? CR - 9 : CR - 12; g.lineWidth = i % 3 ? 1.6 : 2.8; g.beginPath(); g.moveTo(ck[0] + Math.cos(a) * r0, ck[1] + Math.sin(a) * r0); g.lineTo(ck[0] + Math.cos(a) * (CR - 5), ck[1] + Math.sin(a) * (CR - 5)); g.stroke(); }
+  const hh = dawn > .5 ? 6 : 1, mm = dawn > .5 ? 0 : 50;
+  const ma = mm / 60 * Math.PI * 2 - Math.PI / 2, ha = ((hh % 12) + mm / 60) / 12 * Math.PI * 2 - Math.PI / 2;
+  g.strokeStyle = '#e4e1ee'; g.lineWidth = 4.6; g.beginPath(); g.moveTo(...ck); g.lineTo(ck[0] + Math.cos(ha) * 17, ck[1] + Math.sin(ha) * 17); g.stroke();
+  g.lineWidth = 2.8; g.beginPath(); g.moveTo(...ck); g.lineTo(ck[0] + Math.cos(ma) * 27, ck[1] + Math.sin(ma) * 27); g.stroke();
+  g.fillStyle = '#ffb547'; g.beginPath(); g.arc(...ck, 3.6, 0, 7); g.fill();
+  // bed: headboard, frame, mattress, pillow (the blanket is drawn after Kit, in drawBlanket)
+  g.fillStyle = '#1a1d30'; g.strokeStyle = '#5e6385'; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(W * .02, fy - 205, 24, 205, 8); g.fill(); g.stroke();
+  g.fillStyle = '#25294a'; g.beginPath(); g.roundRect(W * .02, fy - 100, W * .415, 60, 14); g.fill(); g.stroke();
+  g.fillStyle = '#353b62'; g.beginPath(); g.roundRect(W * .035, fy - 120, W * .395, 28, 12); g.fill(); g.stroke();
+  g.fillStyle = '#b9b6cc'; g.strokeStyle = '#8c8aa6'; g.beginPath(); g.roundRect(W * .05, fy - 146, 128, 38, 18); g.fill(); g.stroke();
+  g.fillStyle = '#1a1d30'; g.fillRect(W * .03, fy - 40, 14, 40); g.fillRect(W * .415, fy - 40, 14, 40);
   // a small plant
   g.fillStyle = '#2a2f4c'; g.beginPath(); g.moveTo(W * .9, fy); g.lineTo(W * .94, fy); g.lineTo(W * .945, fy - 40); g.lineTo(W * .895, fy - 40); g.fill();
   g.fillStyle = '#3c5a4c'; for (const [dx, dy, a] of [[-14, -62, -.5], [10, -70, .4], [-2, -84, 0], [18, -54, .9], [-22, -50, -1]]) { g.beginPath(); g.ellipse(W * .92 + dx, fy + dy, 9, 22, a, 0, 7); g.fill(); }
   g.strokeStyle = '#3a3f5e'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, fy); g.lineTo(W, fy); g.stroke();
   return fy;
 }
-function vignette(g, W, H) { const v = g.createRadialGradient(W / 2, H * .45, H * .3, W / 2, H * .5, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,8,.68)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+function drawBlanket(g, W, fy, lying) {
+  // lying: rises over Kit's body from the chin to the feet; empty bed: folded flat
+  const top = lying
+    ? [[W * .13, fy - 110], [W * .14, fy - 186], [W * .19, fy - 204], [W * .245, fy - 198], [W * .3, fy - 176], [W * .36, fy - 160], [W * .432, fy - 140]]
+    : [[W * .14, fy - 112], [W * .15, fy - 130], [W * .25, fy - 136], [W * .35, fy - 134], [W * .432, fy - 126]];
+  const path = () => {
+    g.beginPath(); g.moveTo(top[0][0], fy - 64); g.lineTo(...top[0]);
+    for (let i = 1; i < top.length - 1; i++) { const m = [(top[i][0] + top[i + 1][0]) / 2, (top[i][1] + top[i + 1][1]) / 2]; g.quadraticCurveTo(...top[i], ...m); }
+    g.lineTo(...top[top.length - 1]); g.lineTo(W * .436, fy - 64); g.closePath();
+  };
+  const gr = g.createLinearGradient(0, fy - 210, 0, fy - 64); gr.addColorStop(0, '#4b5394'); gr.addColorStop(1, '#2b315c');
+  g.fillStyle = gr; path(); g.fill(); g.strokeStyle = '#7076a8'; g.lineWidth = 3; g.lineJoin = 'round'; path(); g.stroke();
+  // folded sheet edge near the chin, and two soft fold lines
+  g.strokeStyle = '#c9c6da'; g.lineWidth = 9; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(...top[0]); g.quadraticCurveTo(top[1][0], top[1][1], (top[1][0] + top[2][0]) / 2, (top[1][1] + top[2][1]) / 2); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2.5;
+  for (const [x0, x1, dy] of [[.22, .3, 40], [.3, .4, 30]]) { g.beginPath(); g.moveTo(W * x0, fy - 64 - dy); g.quadraticCurveTo(W * (x0 + x1) / 2, fy - 76 - dy, W * x1, fy - 64 - dy + 6); g.stroke(); }
+}
+function vignette(g, W, H) { const v = g.createRadialGradient(W / 2, H * .45, H * .3, W / 2, H * .5, H * .95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,8,.82)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
 function glowAt(g, at, k, col, R = 190) {
   if (!at || k <= 0) return;
   g.save(); g.globalCompositeOperation = 'lighter';
@@ -373,8 +420,13 @@ function glowAt(g, at, k, col, R = 190) {
 // ===================== stage =====================
 const cv = document.getElementById('stage'), G = cv.getContext('2d'), DPR = Math.min(2, devicePixelRatio || 1);
 cv.width = 1280 * DPR; cv.height = 720 * DPR;
-let blinkAt = 2, last = performance.now(), T = 0, whisperIdx = 0, whisperT = 0;
+const OFF = document.createElement('canvas'); OFF.width = cv.width; OFF.height = cv.height; const O = OFF.getContext('2d');
+const GRAIN = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = 320; c.height = 180; const x = c.getContext('2d'), im = x.createImageData(320, 180);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); return c; });
+const BAR = 64;                      // cinematic letterbox; captions live in the bottom bar
+let blinkAt = 2, last = performance.now(), T = 0, whisperIdx = 0, whisperT = 0, camK = 1;
 const toWorld = (g, p) => { const m = g.getTransform(); return [(m.a * p[0] + m.c * p[1] + m.e) / DPR, (m.b * p[0] + m.d * p[1] + m.f) / DPR]; };
+const unCam = (p, W, H) => [(p[0] - W / 2) / camK + W / 2, (p[1] - H * .55) / camK + H * .55];
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now; if (!reduce) T += dt;
   if (S.story >= 0) {
@@ -392,55 +444,72 @@ function frame(now) {
   if (!reduce && S.e !== 'shocked') { blinkAt -= dt; if (blinkAt < 0) { if (-blinkAt < .13) E.lid = 1; else blinkAt = 2.6 + Math.random() * 2.2; } }
   S.lineT += dt; whisperT += dt;
   const W = 1280, H = 720;
-  G.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const fy = drawRoom(G, W, H, dawnMix, T);
-  // Kit
-  let phone = null, shoulder = null;
-  G.save();
-  if (lying) { G.translate(W * .25, fy - 104); G.rotate(-Math.PI / 2); G.scale(.84, .84); }
-  else G.translate(W * .54, fy + 2);
-  const local = drawKit(G, S.v, E, S.pose, T, dawnMix, lying ? 0 : vc.drape);
-  if (local) phone = toWorld(G, local);
-  shoulder = toWorld(G, lying ? [0, -150] : [30, -150 + 10 * vc.drape]);
-  G.restore();
-  // Later
+
+  // ---- scene, drawn off-screen with a slow camera breathe ----
+  camK = reduce ? 1.02 : 1.025 + .012 * Math.sin(T * .22);
+  O.setTransform(DPR, 0, 0, DPR, 0, 0); O.translate(W / 2, H * .55); O.scale(camK, camK); O.translate(-W / 2, -H * .55);
+  const fy = drawRoom(O, W, H, dawnMix, T), kitX = W * .54;
+  if (!lying) { O.fillStyle = 'rgba(0,0,0,.4)'; O.beginPath(); O.ellipse(kitX + 4, fy + 3, 64, 10, 0, 0, 7); O.fill(); }
+  const kitTf = () => { if (lying) { O.translate(W * .25, fy - 150); O.rotate(-Math.PI / 2); O.scale(.84, .84); } else O.translate(kitX, fy + 2); };
+  let phone = null;
+  O.save(); kitTf();
+  if (lying) drawKit(O, S.v, E, 'lying', T, dawnMix, 0, { part: 'body' });
+  else { const l = drawKit(O, S.v, E, S.pose, T, dawnMix, vc.drape); if (l) phone = toWorld(O, l); }
+  const shoulder = toWorld(O, lying ? [0, -150] : [30, -150 + 10 * vc.drape]);
+  O.restore();
+  drawBlanket(O, W, fy, lying);
+  if (lying) { O.save(); kitTf(); const l = drawKit(O, S.v, E, 'lying', T, dawnMix, 0, { part: 'arm' }); if (l) phone = toWorld(O, l); O.restore(); }
+  let eyes = null;
   if (vc.vis > .02) {
-    G.save(); G.globalAlpha = Math.min(1, vc.vis);
-    const Vx = W * vc.x, s = vc.s;
-    G.translate(Vx, fy + 2); G.scale(s, s);
-    const faceDir = Vx > shoulder[0] ? -1 : 1;
-    const armTo = vc.drape > .05 ? [lerp(faceDir * 46, (shoulder[0] - Vx) / s, vc.drape), lerp(-86, (shoulder[1] - fy) / s, vc.drape)] : null;
-    drawLater(G, vc, T, armTo, faceDir);
-    const eyes = toWorld(G, [faceDir * 12, -222]);
-    G.restore();
-    glowAt(G, eyes, .28 * vc.vis * (S.vill === 'losing' ? .6 : 1), '235,55,45', 70 * s);
-    // whispers float up from Later in amber
-    const lines = VILL[S.vill].lines;
-    if (lines.length) {
-      if (whisperT > 2.6) { whisperT = 0; whisperIdx++; }
-      const txt = lines[whisperIdx % lines.length], a = Math.min(1, whisperT / .5) * Math.min(1, (2.6 - whisperT) / .5);
-      G.font = '700 26px Gaegu, "Patrick Hand", cursive'; G.textAlign = 'center';
-      G.fillStyle = `rgba(232,64,54,${.95 * a * vc.vis})`; G.shadowColor = 'rgba(220,40,30,.55)'; G.shadowBlur = 12;
-      G.fillText(txt, Math.min(W - 160, Math.max(160, eyes[0] + faceDir * 30)), eyes[1] - 60 * s - whisperT * 10);
-      G.shadowBlur = 0;
-    }
+    O.save(); O.globalAlpha = Math.min(1, vc.vis);
+    const Vx = W * vc.x, s = vc.s, sc = unCam(shoulder, W, H);
+    O.fillStyle = 'rgba(0,0,0,.4)'; O.beginPath(); O.ellipse(Vx, fy + 3, 64 * s, 10, 0, 0, 7); O.fill();
+    O.translate(Vx, fy + 2); O.scale(s, s);
+    const faceDir = Vx > sc[0] ? -1 : 1;
+    const armTo = vc.drape > .05 ? [lerp(faceDir * 46, (sc[0] - Vx) / s, vc.drape), lerp(-86, (sc[1] - fy) / s, vc.drape)] : null;
+    drawLater(O, vc, T, armTo, faceDir);
+    eyes = toWorld(O, [faceDir * 12, -222]);
+    O.restore();
   }
-  glowAt(G, phone, (1 - dawnMix * .6) * (.9 + .1 * Math.sin(T * 7)), '150,205,255');
-  vignette(G, W, H);
-  // caption: Kit's thought, written out
+  O.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (eyes) glowAt(O, eyes, .32 * vc.vis * (S.vill === 'losing' ? .6 : 1), '235,55,45', 70 * vc.s);
+  glowAt(O, phone, (1 - dawnMix * .6) * (.95 + .08 * Math.sin(T * 7)), '150,205,255', 220);
+  const fog = O.createLinearGradient(0, fy - 70, 0, H); fog.addColorStop(0, 'rgba(120,130,210,0)'); fog.addColorStop(.45, `rgba(120,130,210,${.05 + .03 * dawnMix})`); fog.addColorStop(1, 'rgba(0,0,0,0)');
+  O.fillStyle = fog; O.fillRect(0, fy - 70, W, H - fy + 70);
+  vignette(O, W, H);
+
+  // ---- liquid waviness: copy the scene in thin strips, each nudged sideways by two slow waves ----
+  G.setTransform(1, 0, 0, 1, 0, 0); G.fillStyle = '#000'; G.fillRect(0, 0, cv.width, cv.height);
+  const step = 3 * DPR, amp = reduce ? 0 : 1.4 * DPR;
+  for (let y = 0; y < cv.height; y += step) {
+    const yy = y / DPR, dx = amp * (Math.sin(yy * .013 + T * 1.5) + .5 * Math.sin(yy * .037 - T * 2.2));
+    G.drawImage(OFF, 0, y, cv.width, step, dx, y, cv.width, step);
+  }
+  G.setTransform(DPR, 0, 0, DPR, 0, 0);
+  G.save(); G.globalAlpha = .07; G.globalCompositeOperation = 'overlay'; G.drawImage(GRAIN[Math.floor(T * 12) % 4], 0, 0, W, H); G.restore();
+  G.fillStyle = '#000'; G.fillRect(0, 0, W, BAR); G.fillRect(0, H - BAR, W, BAR);
+
+  // ---- text stays crisp: drawn after the wave, never over a head ----
+  const lines = VILL[S.vill].lines;
+  if (eyes && lines.length && vc.vis > .3) {
+    if (whisperT > 2.8) { whisperT = 0; whisperIdx++; }
+    const txt = lines[whisperIdx % lines.length], a = Math.min(1, whisperT / .45) * Math.min(1, (2.8 - whisperT) / .45) * vc.vis;
+    G.font = '700 40px Gaegu, "Patrick Hand", cursive'; G.textAlign = 'center';
+    // Later speaks in the top bar (red on black), lined up over Later; Kit's caption sits in the bottom bar
+    const tw = G.measureText(txt).width, x = Math.min(W - tw / 2 - 36, Math.max(tw / 2 + 36, eyes[0])), y = BAR / 2 + 13;
+    G.fillStyle = `rgba(255,86,72,${a})`; G.shadowColor = 'rgba(230,40,30,.5)'; G.shadowBlur = 12; G.fillText(txt, x, y); G.shadowBlur = 0;
+  }
   const text = EXPR[S.e].line, shown = text.slice(0, Math.floor(S.lineT * 30));
-  G.font = '700 34px Gaegu, "Patrick Hand", cursive'; G.textAlign = 'center';
-  G.fillStyle = 'rgba(0,0,0,.6)'; G.fillText(shown, W / 2 + 2, H - 36); G.fillStyle = '#e4e0ee'; G.fillText(shown, W / 2, H - 38);
-  // title card at the end of the story
+  G.font = '700 40px Gaegu, "Patrick Hand", cursive'; G.textAlign = 'center'; G.fillStyle = '#ebe7f2'; G.fillText(shown, W / 2, H - BAR / 2 + 13);
   if (S.title > 0) {
     S.title += dt; const a = Math.min(1, S.title / .8);
     G.fillStyle = `rgba(9,10,20,${a})`; G.fillRect(0, 0, W, H);
     G.globalAlpha = Math.min(1, Math.max(0, (S.title - .5) / .8));
-    G.font = '400 104px "Patrick Hand", cursive'; G.fillStyle = '#ebe7f2'; G.fillText('procrastination', W / 2, H / 2);
-    const ux = W / 2 - 220, uy = H / 2 + 34, ul = 440 * Math.min(1, Math.max(0, (S.title - 1) / .9));
+    G.font = '400 110px "Patrick Hand", cursive'; G.fillStyle = '#ebe7f2'; G.fillText('procrastination', W / 2, H / 2);
+    const ux = W / 2 - 230, uy = H / 2 + 36, ul = 460 * Math.min(1, Math.max(0, (S.title - 1) / .9));
     G.strokeStyle = '#ffb547'; G.lineWidth = 6; G.lineCap = 'round'; G.beginPath(); G.moveTo(ux, uy); G.lineTo(ux + ul, uy); G.stroke();
     G.fillStyle = '#ffb547'; G.beginPath(); G.arc(ux, uy, 10, 0, 7); G.fill();
-    G.font = '700 32px Gaegu, cursive'; G.fillStyle = `rgba(200,196,215,${Math.min(1, Math.max(0, (S.title - 1.8) / .8))})`; G.fillText('Later never comes. Start now.', W / 2, H / 2 + 96);
+    G.font = '700 38px Gaegu, cursive'; G.fillStyle = `rgba(210,206,224,${Math.min(1, Math.max(0, (S.title - 1.8) / .8))})`; G.fillText('Later never comes. Start now.', W / 2, H / 2 + 104);
     G.globalAlpha = 1;
   }
   requestAnimationFrame(frame);
@@ -508,12 +577,13 @@ function drawSheets() {
   for (const [id, v] of Object.entries(VILL)) {
     if (id === 'hidden') continue;
     const [c, g] = sheetCanvas(240, 300);
+    const bk = g.createRadialGradient(120, 170, 10, 120, 170, 170); bk.addColorStop(0, '#272c52'); bk.addColorStop(1, '#10121f'); g.fillStyle = bk; g.fillRect(0, 0, 240, 300);
     g.strokeStyle = '#2a2e48'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 272); g.lineTo(240, 272); g.stroke();
     const sc = .5 + v.s * .3;
     g.save(); g.translate(130, 272); g.scale(sc * .95, sc * .95); drawLater(g, v, 1.3, id === 'draped' ? [-96, -150] : null, -1); g.restore();
     const gr = g.createRadialGradient(118, 272 - 222 * sc * .95, 0, 118, 272 - 222 * sc * .95, 50); gr.addColorStop(0, 'rgba(235,55,45,.2)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(0, 0, 240, 300); g.restore();
-    if (v.lines[0]) { g.font = '700 17px Gaegu, cursive'; g.fillStyle = '#e84036'; g.textAlign = 'center'; g.fillText(v.lines[0], 120, 30); }
+    if (v.lines[0]) { g.font = '700 21px Gaegu, cursive'; g.fillStyle = '#e84036'; g.textAlign = 'center'; g.fillText(v.lines[0], 120, 30); }
     gl.appendChild(cardEl(c, v.name, v.note, id, () => setVill(id)));
   }
   syncUI();
