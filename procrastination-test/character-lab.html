@@ -70,7 +70,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <div class="wrap">
   <header>
     <h1>Procrastination Character Lab</h1>
-    <p class="lede">Meet <b>Kit</b>, the lead of <i>Procrastination</i>, and <b>Later</b>, his shadow twin: the part of him that keeps him in bed. It's the same dark, quiet, emotional world as Day One Films, with our own character, villain, room and type. Pick a look, a face, a pose and what Later is doing, or press <b>Play story</b> for the whole arc.</p>
+    <p class="lede">Meet <b>Kit</b>, the lead of <i>Procrastination</i>, and <b>Later</b>, his shadow: the part of him that keeps him in bed. It's the same dark, quiet, emotional world as Day One Films, with our own character, villain, room and type. Pick a look, a face, a pose and what Later is doing, or press <b>Play story</b> for the whole arc.</p>
   </header>
 
   <div>
@@ -90,7 +90,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 
   <section>
     <h2>Later, the villain</h2>
-    <p>Kit's own shadow. Same hoodie, same shape, in black with the hood up, so the face is only glowing slit eyes and a jagged grin, and the legs trail off into smoke. It grows and looms the longer Kit waits, hooks a claw over his shoulder, and whispers in amber. When Kit gets up, it shrinks and its grin falls apart.</p>
+    <p>Kit's own shadow. It's his exact shape, hoodie and all, in near-black, with only faint amber eyes and a thin mouth line showing. It follows him around, leans in, puts an arm around his shoulders and whispers in amber. When Kit gets up, it shrinks.</p>
     <div class="grid vill" id="g-vill"></div>
   </section>
 
@@ -115,7 +115,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
         <tbody>
           <tr><td>Lead</td><td>Bald beige bean, head and body one shape, no clothes</td><td>Round head on a separate body, hoodie and sneakers</td></tr>
           <tr><td>Eyes</td><td>White eyes, dot pupils, heavy lid line</td><td>Solid dark ovals with two highlights, lids cut the shape</td></tr>
-          <tr><td>Villain</td><td>Black shadow with a glowing red outline and red eyes</td><td>Kit's hooded twin in black, no outline glow, amber slit eyes, jagged grin, smoke for legs</td></tr>
+          <tr><td>Villain</td><td>Black shadow with a glowing red outline and red eyes</td><td>Kit's own silhouette in near-black, no outline glow, faint amber eyes</td></tr>
           <tr><td>Villain's words</td><td>Red, scrawled, aggressive</td><td>Amber, small, sweet-sounding whispers</td></tr>
           <tr><td>Room</td><td>Neutral black, four-pane window, mattress on the floor</td><td>Indigo night, round window, wall clock, bed with headboard</td></tr>
           <tr><td>Captions</td><td>Comic-style typeface</td><td>Rounded handwritten face (Gaegu)</td></tr>
@@ -151,9 +151,9 @@ const EXPR = {
 // Later's states: where it stands, how big it is, its face and what it whispers
 const VILL = {
   hidden:     { name: 'Hidden',     note: 'Not here yet',                  x: 1.2,  s: .5,  lid: .6, smile: .5,  vis: 0, lines: [] },
-  lurking:    { name: 'Lurking',    note: 'Watching from the dark',        x: .86,  s: .78, lid: .55, smile: .6, vis: 1, lines: ['zzz...', 'five more minutes...'] },
+  lurking:    { name: 'Lurking',    note: 'Watching from the dark',        x: .86,  s: .9, lid: .55, smile: .6, vis: 1, lines: ['zzz...', 'five more minutes...'] },
   whispering: { name: 'Whispering', note: 'Leaning in, sweet and slow',    x: .72,  s: 1, lid: .42, smile: .85, vis: 1, lines: ['you can start tomorrow.', 'rest first. you earned it.'] },
-  draped:     { name: 'Draped',     note: 'Looming, claw on his shoulder', x: .66,  s: 1.18, lid: .72, smile: 1,  vis: 1, lines: ['stay.', 'tomorrow. always tomorrow.'] },
+  draped:     { name: 'Draped',     note: 'Arm around his shoulders',      x: .65,  s: 1.06, lid: .72, smile: 1,  vis: 1, lines: ['stay.', 'tomorrow. always tomorrow.'] },
   losing:     { name: 'Losing',     note: 'Shrinking as he gets up',       x: .87,  s: .55, lid: 0,  smile: -.6, vis: 1, lines: ['wait...', 'later! do it later!'] },
 };
 const POSES = [{ id: 'scroll', name: 'Scrolling' }, { id: 'idle', name: 'Standing' }, { id: 'walk', name: 'Walking' }, { id: 'lying', name: 'In bed' }];
@@ -217,8 +217,9 @@ function rig(pose, t, slump) {
   }
   return P;
 }
-function drawKit(g, V, E, pose, t, light = 0, slump = 0) {
-  const P = rig(pose, t, slump), skin = V.skin, skinLine = rgba(skin, .5, .9), hood = V.hood, hoodLine = rgba(hood, .5), hoodD = rgba(hood, .8);
+function drawKit(g, V, E, pose, t, light = 0, slump = 0, opts = {}) {
+  const P = rig(pose, t, slump), skin = V.skin, skinLine = V.shadow ? '#05040a' : rgba(skin, .5, .9), hood = V.hood, hoodLine = V.shadow ? '#05040a' : rgba(hood, .5), hoodD = V.shadow ? '#0a0910' : rgba(hood, .8);
+  if (opts.armTo) { const A = opts.armTo; P.near = [[-34, -160], [(-34 + A[0]) / 2, Math.min(-160, A[1]) - 26], A]; P.phone = null; }
   g.save(); g.translate(0, P.bob); g.rotate(P.lean); g.scale(1, V.h);
   // far arm
   tube(g, P.far.slice(0, 3), 17, hoodD, hoodLine);
@@ -226,8 +227,8 @@ function drawKit(g, V, E, pose, t, light = 0, slump = 0) {
   // legs + sneakers
   P.legs.forEach((L, i) => {
     tube(g, L, 20, i ? rgba(V.pants, .8) : V.pants, rgba(V.pants, .55));
-    const f = L[1]; g.fillStyle = i ? '#d9d6e0' : '#f2f0f5'; g.beginPath(); g.roundRect(f[0] - 13 + (i ? 3 : -3), f[1] - 4, 26, 12, [6, 7, 3, 3]); g.fill();
-    g.strokeStyle = '#8e8aa0'; g.lineWidth = 2; g.stroke();
+    const f = L[1]; g.fillStyle = V.shadow ? '#0a0910' : i ? '#d9d6e0' : '#f2f0f5'; g.beginPath(); g.roundRect(f[0] - 13 + (i ? 3 : -3), f[1] - 4, 26, 12, [6, 7, 3, 3]); g.fill();
+    g.strokeStyle = V.shadow ? '#05040a' : '#8e8aa0'; g.lineWidth = 2; g.stroke();
   });
   // hood (behind head) and hoodie body
   const sh = 10 * P.slump;
@@ -238,7 +239,7 @@ function drawKit(g, V, E, pose, t, light = 0, slump = 0) {
   g.fillStyle = bg; smooth(g, body); g.fill();
   g.strokeStyle = hoodLine; g.lineWidth = 2.6; smooth(g, body); g.stroke();
   g.fillStyle = rgba(hood, .84); g.beginPath(); g.roundRect(-22, -110, 44, 26, 9); g.fill();
-  g.strokeStyle = '#efeaf4'; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(-8, -168 + sh); g.lineTo(-9, -146 + sh); g.moveTo(8, -168 + sh); g.lineTo(9, -146 + sh); g.stroke();
+  g.strokeStyle = V.shadow ? 'rgba(0,0,0,0)' : '#efeaf4'; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(-8, -168 + sh); g.lineTo(-9, -146 + sh); g.moveTo(8, -168 + sh); g.lineTo(9, -146 + sh); g.stroke();
   // head: a round, separate shape
   const hy = -222 + sh * 1.2;
   g.save(); g.translate(0, hy); g.rotate(-P.lean * .5);
@@ -279,8 +280,8 @@ function drawFace(g, V, E) {
   for (const [i, x] of ex.entries()) {
     const rx = 7.5, ry = 10.5 * E.eh, inner = i === 0 ? 1 : -1, cx = x + gx, cy = ey + gy;
     g.save(); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.clip();
-    g.fillStyle = '#16141f'; g.fillRect(cx - rx, cy - ry, 2 * rx, 2 * ry);
-    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx - 2.5, cy - ry * .45, 2.6, 0, 7); g.fill(); g.beginPath(); g.arc(cx + 2.4, cy + ry * .1, 1.2, 0, 7); g.fill();
+    g.fillStyle = V.shadow ? '#e8a548' : '#16141f'; g.fillRect(cx - rx, cy - ry, 2 * rx, 2 * ry);
+    g.fillStyle = V.shadow ? 'rgba(255,236,200,.7)' : '#ffffff'; g.beginPath(); g.arc(cx - 2.5, cy - ry * .45, 2.6, 0, 7); g.fill(); g.beginPath(); g.arc(cx + 2.4, cy + ry * .1, 1.2, 0, 7); g.fill();
     const base = cy - ry + E.lid * 2 * ry, tl = E.tilt * 6, yIn = base + tl, yOut = base - tl;
     g.fillStyle = V.skin; g.beginPath(); g.moveTo(cx - inner * (rx + 2), cy - ry - 2); g.lineTo(cx + inner * (rx + 2), cy - ry - 2); g.lineTo(cx + inner * (rx + 2), yIn); g.lineTo(cx - inner * (rx + 2), yOut); g.closePath(); g.fill();
     g.restore();
@@ -289,7 +290,7 @@ function drawFace(g, V, E) {
       g.strokeStyle = rgba(V.skin, .45); g.lineWidth = 2.4; g.beginPath(); g.moveTo(cx - inner * rx, c(yOut)); g.lineTo(cx + inner * rx, c(yIn)); g.stroke();
     }
     if (V.lashes) { g.strokeStyle = '#16141f'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(cx - inner * rx, cy - ry * .5 + E.lid * ry); g.lineTo(cx - inner * (rx + 5), cy - ry * .5 + E.lid * ry - 4); g.stroke(); }
-    g.strokeStyle = V.hair === 'none' || V.hair === 'beanie' ? '#3a3648' : V.hairCol; g.lineWidth = 4;
+    g.strokeStyle = V.shadow ? '#2e2a3c' : V.hair === 'none' || V.hair === 'beanie' ? '#3a3648' : V.hairCol; g.lineWidth = 4;
     g.beginPath(); g.moveTo(x + inner * 2, ey - 20 + E.bi); g.lineTo(x - inner * 9, ey - 19 + E.bo); g.stroke();
   }
   if (V.glasses) { g.strokeStyle = '#1e1b28'; g.lineWidth = 2.6; for (const x of ex) { g.beginPath(); g.roundRect(x - 13, ey - 13, 26, 24, 9); g.stroke(); } g.beginPath(); g.moveTo(-5, ey - 3); g.lineTo(5, ey - 3); g.stroke(); }
@@ -297,73 +298,22 @@ function drawFace(g, V, E) {
   if (E.blush > .02) { g.fillStyle = `rgba(240,120,130,${.38 * E.blush})`; for (const x of [-30, 30]) { g.beginPath(); g.ellipse(x, ey + 18, 8, 4.5, 0, 0, 7); g.fill(); } }
   const my = 24, mw = 9 * (E.mo > .5 ? .7 : 1), cyy = my - E.mc * 5, mid = my + E.mc * 4;
   if (E.mo > .05) { g.fillStyle = '#3b1f2a'; g.beginPath(); g.moveTo(-mw, cyy); g.quadraticCurveTo(0, mid - 3, mw, cyy); g.quadraticCurveTo(0, mid + E.mo * 15, -mw, cyy); g.fill(); }
-  else { g.strokeStyle = '#2a2433'; g.lineWidth = 2.8; g.beginPath(); g.moveTo(-mw, cyy); g.quadraticCurveTo(0, mid, mw, cyy); g.stroke(); }
+  else { g.strokeStyle = V.shadow ? '#4a4462' : '#2a2433'; g.lineWidth = 2.8; g.beginPath(); g.moveTo(-mw, cyy); g.quadraticCurveTo(0, mid, mw, cyy); g.stroke(); }
   if (E.tear > .02) { g.fillStyle = `rgba(160,205,255,${.9 * E.tear})`; g.beginPath(); g.moveTo(-24, ey + 12); g.quadraticCurveTo(-18, ey + 24, -24, ey + 28); g.quadraticCurveTo(-30, ey + 24, -24, ey + 12); g.fill(); }
   if (E.sweat > .02) { g.fillStyle = `rgba(170,215,255,${.85 * E.sweat})`; g.beginPath(); g.moveTo(40, -34); g.quadraticCurveTo(47, -20, 40, -16); g.quadraticCurveTo(33, -20, 40, -34); g.fill(); }
 }
 
-// ===================== Later: Kit's shadow twin =====================
-// Same hoodie silhouette as Kit, in black, hood up, face lost in shadow except glowing slit eyes and a jagged grin.
-// local coords: feet at (0,0) like Kit. armTo: hand target in local coords (or null). faceDir -1 faces left, 1 faces right.
+// ===================== Later: Kit's shadow =====================
+// Exactly Kit's shape, as a dark silhouette. Only faint amber eyes and a thin mouth line show on it.
+const SHADOW = { id: 'shadow', skin: '#0d0c14', hood: '#0d0c14', pants: '#0d0c14', hair: 'none', hairCol: '#0d0c14', h: 1, shadow: true };
 function drawLater(g, st, t, armTo, faceDir = -1) {
-  const br = Math.sin(t * 1.7) * .014, hover = Math.sin(t * 1.4) * 3;
-  const ink = '#14121c', inkHi = '#2a2638', inkLine = '#07060b';
   g.save();
   if (faceDir === 1) { g.scale(-1, 1); if (armTo) armTo = [-armTo[0], armTo[1]]; }
-  // smoke where the feet should be
-  for (let i = 0; i < 9; i++) {
-    const ph = t * .8 + i * .7, x = Math.sin(ph * 1.3 + i) * 34, y = -8 - ((ph * 18) % 46), r = 16 + (i % 3) * 6;
-    g.fillStyle = `rgba(20,18,30,${.55 * (1 - ((ph * 18) % 46) / 46)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-  }
-  g.translate(0, -12 + hover); g.scale(1, 1 + br);
-  // legs that thin out into the smoke
-  for (const sx of [-1, 1]) { const lg = g.createLinearGradient(0, -62, 0, -6); lg.addColorStop(0, ink); lg.addColorStop(1, 'rgba(20,18,30,0)');
-    g.strokeStyle = lg; g.lineWidth = 20; g.lineCap = 'round'; g.beginPath(); g.moveTo(sx * 15, -62); g.lineTo(sx * 17, -10); g.stroke(); }
-  // far arm, hanging, with claws
-  const claw = (p, a) => { g.fillStyle = ink; g.beginPath(); g.arc(...p, 10.5, 0, 7); g.fill();
-    for (const k of [-.55, 0, .55]) { const aa = a + k; g.beginPath(); g.moveTo(p[0] + Math.cos(aa - .25) * 8, p[1] + Math.sin(aa - .25) * 8); g.lineTo(p[0] + Math.cos(aa) * 19, p[1] + Math.sin(aa) * 19); g.lineTo(p[0] + Math.cos(aa + .25) * 8, p[1] + Math.sin(aa + .25) * 8); g.fill(); } };
-  tube(g, [[34, -160], [48, -120], [50, -84]], 17, '#100e17', inkLine); claw([50, -82], Math.PI / 2);
-  // hoodie body
-  const body = [[-36, -174], [36, -174], [47, -150], [53, -96], [50, -62], [0, -55], [-50, -62], [-53, -96], [-47, -150]];
-  const bg = g.createLinearGradient(0, -175, 0, -55); bg.addColorStop(0, inkHi); bg.addColorStop(1, ink);
-  g.fillStyle = bg; smooth(g, body); g.fill(); g.strokeStyle = inkLine; g.lineWidth = 2.6; smooth(g, body); g.stroke();
-  g.fillStyle = '#100e17'; g.beginPath(); g.roundRect(-22, -110, 44, 26, 9); g.fill();
-  // amber under-light from the eyes
-  g.save(); smooth(g, body); g.clip(); const ul = g.createRadialGradient(-10, -190, 0, -10, -190, 110); ul.addColorStop(0, 'rgba(255,160,60,.16)'); ul.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = ul; g.fillRect(-60, -180, 120, 130); g.restore();
-  // hood up, with a swept-back peak, and the dark opening where the face should be
-  g.fillStyle = '#1c1928'; g.beginPath();
-  g.moveTo(-50, -190); g.bezierCurveTo(-62, -250, -20, -292, 18, -284); g.quadraticCurveTo(46, -300, 70, -292); g.quadraticCurveTo(54, -280, 58, -262);
-  g.bezierCurveTo(66, -230, 60, -196, 46, -176); g.quadraticCurveTo(0, -164, -50, -190); g.fill();
-  g.strokeStyle = inkLine; g.lineWidth = 2.6; g.stroke();
-  const fx = -8;
-  g.fillStyle = '#060509'; g.beginPath(); g.ellipse(fx, -224, 40, 37, 0, 0, 7); g.fill();
-  // eyes: narrow, angled, glowing
-  const lid = st.lid, smile = st.smile, scared = smile < 0;
-  for (const [i, ox] of [-15, 15].entries()) {
-    const x = fx + ox, y = -230, inner = i === 0 ? 1 : -1, w = 11, h = scared ? 9 : 7 * (1 - lid * .45);
-    g.save(); g.shadowColor = 'rgba(255,160,50,.95)'; g.shadowBlur = 16; g.fillStyle = '#ffb547';
-    g.beginPath();
-    if (scared) g.ellipse(x, y, 7, 8, 0, 0, 7);
-    else { g.moveTo(x - inner * w, y - h - 3); g.quadraticCurveTo(x, y - h + 4, x + inner * w, y + 1); g.quadraticCurveTo(x, y + h + 2, x - inner * w, y - h - 3); }
-    g.fill(); g.restore();
-    g.fillStyle = '#5a2208'; g.beginPath(); g.ellipse(x + (scared ? 0 : -2), y + (scared ? 0 : -1), 1.6, scared ? 3 : 4.5, 0, 0, 7); g.fill();
-  }
-  // grin: a wide jagged crescent, or a wobble when it is losing
-  const my = -206;
-  if (!scared) {
-    const mw = 20 + smile * 8, dip = 6 + smile * 7;
-    g.save(); g.shadowColor = 'rgba(255,160,50,.6)'; g.shadowBlur = 10;
-    g.fillStyle = '#2a1206'; g.beginPath(); g.moveTo(fx - mw, my - 4); g.quadraticCurveTo(fx, my + dip * 1.8, fx + mw, my - 4); g.quadraticCurveTo(fx, my + dip * .6, fx - mw, my - 4); g.fill();
-    g.fillStyle = '#f3dcb0'; g.beginPath(); const n = 7;
-    for (let k = 0; k <= n; k++) { const u = k / n, x = fx - mw + u * 2 * mw, yTop = my - 4 + (dip * .6 + 4) * (1 - Math.pow(2 * u - 1, 2)); g.lineTo(x, yTop); if (k < n) g.lineTo(x + mw / n, yTop + 4 + (1 - Math.pow(2 * u - 1, 2)) * 3); }
-    g.lineTo(fx + mw, my - 4); g.closePath(); g.fill(); g.restore();
-  } else { g.strokeStyle = '#ffb547'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(fx - 12, my + 2); for (let k = 1; k <= 6; k++) g.lineTo(fx - 12 + k * 4, my + 2 + (k % 2 ? -3 : 3)); g.stroke(); }
-  // near arm: hangs, or reaches over Kit's shoulder
-  if (armTo) {
-    const a0 = [-34, -160], ctl = [(a0[0] + armTo[0]) / 2, Math.min(a0[1], armTo[1]) - 60];
-    g.lineCap = 'round'; g.strokeStyle = inkLine; g.lineWidth = 22; g.beginPath(); g.moveTo(...a0); g.quadraticCurveTo(...ctl, ...armTo); g.stroke();
-    g.strokeStyle = ink; g.lineWidth = 17; g.stroke(); claw(armTo, Math.PI / 2 + .3);
-  } else { tube(g, [[-34, -160], [-48, -120], [-50, -84]], 17, ink, inkLine); claw([-50, -82], Math.PI / 2); }
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(0, -2, 58, 9, 0, 0, 7); g.fill();
+  const scared = st.smile < 0;
+  const E = { lid: st.lid, tilt: scared ? -.45 : .28, bi: scared ? -9 : 4, bo: scared ? 3 : -2, gx: -.5, gy: .1, mc: st.smile * .5, mo: 0, eh: scared ? 1.2 : 1, bags: 0, tear: 0, sweat: 0, blush: 0 };
+  g.globalAlpha *= .93;
+  drawKit(g, SHADOW, E, 'idle', t + 1.7, 0, 0, { armTo });
   g.restore();
 }
 
@@ -459,11 +409,11 @@ function frame(now) {
     const Vx = W * vc.x, s = vc.s;
     G.translate(Vx, fy + 2); G.scale(s, s);
     const faceDir = Vx > shoulder[0] ? -1 : 1;
-    const armTo = vc.drape > .05 ? [lerp(faceDir * 60, (shoulder[0] - Vx) / s, vc.drape), lerp(-90, (shoulder[1] - fy) / s, vc.drape)] : null;
+    const armTo = vc.drape > .05 ? [lerp(faceDir * 46, (shoulder[0] - Vx) / s, vc.drape), lerp(-86, (shoulder[1] - fy) / s, vc.drape)] : null;
     drawLater(G, vc, T, armTo, faceDir);
-    const eyes = toWorld(G, [faceDir * 8, -242]);
+    const eyes = toWorld(G, [faceDir * 12, -222]);
     G.restore();
-    glowAt(G, eyes, .5 * vc.vis * (S.vill === 'losing' ? .6 : 1), '255,160,60', 110 * s);
+    glowAt(G, eyes, .28 * vc.vis * (S.vill === 'losing' ? .6 : 1), '255,170,80', 70 * s);
     // whispers float up from Later in amber
     const lines = VILL[S.vill].lines;
     if (lines.length) {
@@ -560,8 +510,8 @@ function drawSheets() {
     const [c, g] = sheetCanvas(240, 300);
     g.strokeStyle = '#2a2e48'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 272); g.lineTo(240, 272); g.stroke();
     const sc = .5 + v.s * .3;
-    g.save(); g.translate(130, 272); g.scale(sc * .95, sc * .95); drawLater(g, v, 1.3, id === 'draped' ? [-110, -150] : null, -1); g.restore();
-    const gr = g.createRadialGradient(122, 272 - 242 * sc * .95, 0, 122, 272 - 242 * sc * .95, 80); gr.addColorStop(0, 'rgba(255,170,70,.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.save(); g.translate(130, 272); g.scale(sc * .95, sc * .95); drawLater(g, v, 1.3, id === 'draped' ? [-96, -150] : null, -1); g.restore();
+    const gr = g.createRadialGradient(118, 272 - 222 * sc * .95, 0, 118, 272 - 222 * sc * .95, 50); gr.addColorStop(0, 'rgba(255,170,70,.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(0, 0, 240, 300); g.restore();
     if (v.lines[0]) { g.font = '700 17px Gaegu, cursive'; g.fillStyle = '#ffb547'; g.textAlign = 'center'; g.fillText(v.lines[0], 120, 30); }
     gl.appendChild(cardEl(c, v.name, v.note, id, () => setVill(id)));
