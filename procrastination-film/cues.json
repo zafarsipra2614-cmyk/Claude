@@ -1,0 +1,317 @@
+{
+ "total": 240,
+ "shots": [
+  {
+   "id": "cold",
+   "t0": 0,
+   "t1": 9,
+   "in": "fade",
+   "d": 1.2
+  },
+  {
+   "id": "city",
+   "t0": 9,
+   "t1": 21,
+   "in": "fade",
+   "d": 1.2
+  },
+  {
+   "id": "overhead",
+   "t0": 21,
+   "t1": 33,
+   "in": "zoom",
+   "d": 0.9
+  },
+  {
+   "id": "eyes",
+   "t0": 33,
+   "t1": 39,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "snooze",
+   "t0": 39,
+   "t1": 45,
+   "in": "whip",
+   "d": 0.45
+  },
+  {
+   "id": "calendar",
+   "t0": 45,
+   "t1": 52,
+   "in": "whip",
+   "d": 0.45
+  },
+  {
+   "id": "desk",
+   "t0": 52,
+   "t1": 60,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "mirror",
+   "t0": 60,
+   "t1": 72,
+   "in": "fade",
+   "d": 1.0
+  },
+  {
+   "id": "class",
+   "t0": 72,
+   "t1": 88,
+   "in": "flash",
+   "d": 0.5,
+   "off": -3
+  },
+  {
+   "id": "street",
+   "t0": 88,
+   "t1": 104,
+   "in": "whip",
+   "d": 0.45
+  },
+  {
+   "id": "floor",
+   "t0": 104,
+   "t1": 119.2,
+   "in": "fade",
+   "d": 1.6
+  },
+  {
+   "id": "notebook",
+   "t0": 119.2,
+   "t1": 136,
+   "in": "fade",
+   "d": 1.6,
+   "off": -1.8
+  },
+  {
+   "id": "phoneoff",
+   "t0": 136,
+   "t1": 146,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "shoes",
+   "t0": 146,
+   "t1": 152,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "window",
+   "t0": 152,
+   "t1": 160,
+   "in": "flash",
+   "d": 0.8
+  },
+  {
+   "id": "run",
+   "t0": 160,
+   "t1": 164.5,
+   "in": "whip",
+   "d": 0.4
+  },
+  {
+   "id": "study",
+   "t0": 164.5,
+   "t1": 169,
+   "in": "whip",
+   "d": 0.4
+  },
+  {
+   "id": "pushups",
+   "t0": 169,
+   "t1": 173.5,
+   "in": "whip",
+   "d": 0.4
+  },
+  {
+   "id": "checklist",
+   "t0": 173.5,
+   "t1": 178,
+   "in": "whip",
+   "d": 0.4
+  },
+  {
+   "id": "arena",
+   "t0": 178,
+   "t1": 206,
+   "in": "glitch",
+   "d": 0.7
+  },
+  {
+   "id": "aftermath",
+   "t0": 206,
+   "t1": 216,
+   "in": "flash",
+   "d": 1.2
+  },
+  {
+   "id": "finish",
+   "t0": 216,
+   "t1": 227,
+   "in": "whip",
+   "d": 0.45
+  },
+  {
+   "id": "hill",
+   "t0": 227,
+   "t1": 236,
+   "in": "fade",
+   "d": 1.0
+  },
+  {
+   "id": "title",
+   "t0": 236,
+   "t1": 240,
+   "in": "fade",
+   "d": 1.2
+  }
+ ],
+ "chapters": [],
+ "vo": [
+  {
+   "id": "v01",
+   "t": 2.6,
+   "text": "He thinks I'm his friend."
+  },
+  {
+   "id": "v02",
+   "t": 28.4,
+   "text": "Just one more. You deserve it."
+  },
+  {
+   "id": "v03",
+   "t": 41.2,
+   "text": "Five more minutes."
+  },
+  {
+   "id": "v04",
+   "t": 54.0,
+   "text": "Tomorrow. Always tomorrow."
+  },
+  {
+   "id": "v05",
+   "t": 65.2,
+   "text": "You and me... we're the same."
+  },
+  {
+   "id": "v06",
+   "t": 84.4,
+   "text": "Don't think about it. Rest."
+  },
+  {
+   "id": "v07",
+   "t": 94.5,
+   "text": "Every time you wait... I grow."
+  },
+  {
+   "id": "v08",
+   "t": 112.4,
+   "text": "Because it's easy.",
+   "style": "soft"
+  },
+  {
+   "id": "v09",
+   "t": 138.6,
+   "text": "What are you doing?"
+  },
+  {
+   "id": "v10",
+   "t": 161.0,
+   "text": "Stop. Come back to bed."
+  },
+  {
+   "id": "v11",
+   "t": 170.2,
+   "text": "You'll fail anyway."
+  },
+  {
+   "id": "v12",
+   "t": 183.0,
+   "text": "YOU NEED ME!",
+   "style": "roar"
+  },
+  {
+   "id": "v13",
+   "t": 207.6,
+   "text": "later...",
+   "style": "dying"
+  }
+ ],
+ "kit": [
+  {
+   "t": 23.4,
+   "d": 3.8,
+   "text": "1:50 am. Just one more video."
+  },
+  {
+   "t": 47.6,
+   "d": 3.4,
+   "text": "Next week. For sure."
+  },
+  {
+   "t": 78.4,
+   "d": 3.6,
+   "text": "I could have done better."
+  },
+  {
+   "t": 106.2,
+   "d": 4.2,
+   "text": "Why do I keep doing this?"
+  },
+  {
+   "t": 128.2,
+   "d": 4.4,
+   "text": "I used to want so much."
+  },
+  {
+   "t": 141.4,
+   "d": 2.2,
+   "text": "Not later."
+  },
+  {
+   "t": 143.9,
+   "d": 2.0,
+   "text": "Now."
+  },
+  {
+   "t": 210.4,
+   "d": 3.2,
+   "text": "I'm done waiting."
+  },
+  {
+   "t": 221.6,
+   "d": 3.6,
+   "text": "Later never comes."
+  },
+  {
+   "t": 229.6,
+   "d": 4.4,
+   "text": "So I started now."
+  }
+ ],
+ "beats": {
+  "thunder": [
+   8.4,
+   71.6
+  ],
+  "snooze": [
+   40.9,
+   43.7
+  ],
+  "impact": [
+   193.4,
+   195.1,
+   196.9,
+   198.6
+  ],
+  "shatter": 203.0,
+  "drop": 156.0,
+  "tape": 223.0
+ }
+}

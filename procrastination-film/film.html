@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cormorant;src:url(fonts/CormorantGaramond-normal.woff2)}
+@font-face{font-family:Cormorant;font-style:italic;src:url(fonts/CormorantGaramond-italic.woff2)}
+@font-face{font-family:Gaegu;font-weight:700;src:url(fonts/Gaegu.woff2)}
+@font-face{font-family:"Patrick Hand";src:url(fonts/PatrickHand.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>const CUES = {"total": 240, "shots": [{"id": "cold", "t0": 0, "t1": 9, "in": "fade", "d": 1.2}, {"id": "city", "t0": 9, "t1": 21, "in": "fade", "d": 1.2}, {"id": "overhead", "t0": 21, "t1": 33, "in": "zoom", "d": 0.9}, {"id": "eyes", "t0": 33, "t1": 39, "in": "cut", "d": 0}, {"id": "snooze", "t0": 39, "t1": 45, "in": "whip", "d": 0.45}, {"id": "calendar", "t0": 45, "t1": 52, "in": "whip", "d": 0.45}, {"id": "desk", "t0": 52, "t1": 60, "in": "cut", "d": 0}, {"id": "mirror", "t0": 60, "t1": 72, "in": "fade", "d": 1.0}, {"id": "class", "t0": 72, "t1": 88, "in": "flash", "d": 0.5, "off": -3}, {"id": "street", "t0": 88, "t1": 104, "in": "whip", "d": 0.45}, {"id": "floor", "t0": 104, "t1": 119.2, "in": "fade", "d": 1.6}, {"id": "notebook", "t0": 119.2, "t1": 136, "in": "fade", "d": 1.6, "off": -1.8}, {"id": "phoneoff", "t0": 136, "t1": 146, "in": "cut", "d": 0}, {"id": "shoes", "t0": 146, "t1": 152, "in": "cut", "d": 0}, {"id": "window", "t0": 152, "t1": 160, "in": "flash", "d": 0.8}, {"id": "run", "t0": 160, "t1": 164.5, "in": "whip", "d": 0.4}, {"id": "study", "t0": 164.5, "t1": 169, "in": "whip", "d": 0.4}, {"id": "pushups", "t0": 169, "t1": 173.5, "in": "whip", "d": 0.4}, {"id": "checklist", "t0": 173.5, "t1": 178, "in": "whip", "d": 0.4}, {"id": "arena", "t0": 178, "t1": 206, "in": "glitch", "d": 0.7}, {"id": "aftermath", "t0": 206, "t1": 216, "in": "flash", "d": 1.2}, {"id": "finish", "t0": 216, "t1": 227, "in": "whip", "d": 0.45}, {"id": "hill", "t0": 227, "t1": 236, "in": "fade", "d": 1.0}, {"id": "title", "t0": 236, "t1": 240, "in": "fade", "d": 1.2}], "chapters": [], "vo": [{"id": "v01", "t": 2.6, "text": "He thinks I'm his friend."}, {"id": "v02", "t": 28.4, "text": "Just one more. You deserve it."}, {"id": "v03", "t": 41.2, "text": "Five more minutes."}, {"id": "v04", "t": 54.0, "text": "Tomorrow. Always tomorrow."}, {"id": "v05", "t": 65.2, "text": "You and me... we're the same."}, {"id": "v06", "t": 84.4, "text": "Don't think about it. Rest."}, {"id": "v07", "t": 94.5, "text": "Every time you wait... I grow."}, {"id": "v08", "t": 112.4, "text": "Because it's easy.", "style": "soft"}, {"id": "v09", "t": 138.6, "text": "What are you doing?"}, {"id": "v10", "t": 161.0, "text": "Stop. Come back to bed."}, {"id": "v11", "t": 170.2, "text": "You'll fail anyway."}, {"id": "v12", "t": 183.0, "text": "YOU NEED ME!", "style": "roar"}, {"id": "v13", "t": 207.6, "text": "later...", "style": "dying"}], "kit": [{"t": 23.4, "d": 3.8, "text": "1:50 am. Just one more video."}, {"t": 47.6, "d": 3.4, "text": "Next week. For sure."}, {"t": 78.4, "d": 3.6, "text": "I could have done better."}, {"t": 106.2, "d": 4.2, "text": "Why do I keep doing this?"}, {"t": 128.2, "d": 4.4, "text": "I used to want so much."}, {"t": 141.4, "d": 2.2, "text": "Not later."}, {"t": 143.9, "d": 2.0, "text": "Now."}, {"t": 210.4, "d": 3.2, "text": "I'm done waiting."}, {"t": 221.6, "d": 3.6, "text": "Later never comes."}, {"t": 229.6, "d": 4.4, "text": "So I started now."}], "beats": {"thunder": [8.4, 71.6], "snooze": [40.9, 43.7], "impact": [193.4, 195.1, 196.9, 198.6], "shatter": 203.0, "drop": 156.0, "tape": 223.0}, "voDur": {"v01": 1.587, "v02": 3.482, "v03": 1.51, "v04": 3.279, "v05": 2.14, "v06": 3.076, "v07": 3.458, "v08": 1.285, "v09": 0.979, "v10": 3.208, "v11": 1.389, "v12": 0.935, "v13": 0.498}};</script>
+<script src="lib.js"></script>
+<script src="env.js"></script>
+<script src="shots.js"></script>
+<script>
+// Engine: shot sequencing, transitions, liquid wave, grain, letterbox, crisp overlays.
+const OW = 1920, OH = 1080, SC = 1.5, BAR = Math.round((OH - OW / 2.35) / 2);
+const out = document.getElementById('c'), O = out.getContext('2d');
+const mk = () => { const c = document.createElement('canvas'); c.width = OW; c.height = OH; return [c, c.getContext('2d')]; };
+const [scene, S] = mk(), [bufA, A] = mk(), [bufB, B] = mk();
+const GR = [0, 1, 2, 3, 4, 5].map(i => { const c = document.createElement('canvas'); c.width = 480; c.height = 270; const x = c.getContext('2d'), im = x.createImageData(480, 270);
+  let s = 1 + i * 99; for (let k = 0; k < im.data.length; k += 4) { s = (s * 16807) % 2147483647; const v = s / 2147483647 * 255; im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; } x.putImageData(im, 0, 0); return c; });
+const shotAt = t => CUES.shots.findIndex(s => t >= s.t0 && t < s.t1);
+function draw(ctx, i, t) {
+  const sh = CUES.shots[i]; ctx.save(); ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); SHOTS[sh.id](ctx, t - sh.t0 + (sh.off || 0), t); ctx.restore();   // off: a shot extended earlier keeps its internal timing
+}
+function composite(t) {
+  let i = shotAt(t); if (i < 0) i = CUES.shots.length - 1;
+  const sh = CUES.shots[i], nx = CUES.shots[i + 1];
+  // which boundary (if any) are we inside? incoming transition of this shot, or of the next one
+  let tr = null;
+  if (sh.d && t < sh.t0 + sh.d / 2) tr = { a: i - 1, b: i, k: (t - (sh.t0 - sh.d / 2)) / sh.d, type: sh.in };
+  else if (nx && nx.d && t > nx.t0 - nx.d / 2) tr = { a: i, b: i + 1, k: (t - (nx.t0 - nx.d / 2)) / nx.d, type: nx.in };
+  S.setTransform(1, 0, 0, 1, 0, 0);
+  if (!tr) { draw(S, i, t); return; }
+  const k = clamp(tr.k), { type } = tr;
+  if (tr.a < 0) { draw(S, tr.b, t); S.fillStyle = `rgba(0,0,0,${1 - k})`; S.fillRect(0, 0, OW, OH); return; }
+  if (type === 'fade' || type === 'flash') {
+    draw(S, k < .5 ? tr.a : tr.b, t);
+    S.fillStyle = type === 'fade' ? `rgba(0,0,0,${1 - Math.abs(k - .5) * 2})` : `rgba(255,250,240,${Math.pow(1 - Math.abs(k - .5) * 2, .6)})`; S.fillRect(0, 0, OW, OH); return;
+  }
+  draw(A, tr.a, t); draw(B, tr.b, t);
+  if (type === 'whip') {
+    const e = eio(k), off = e * OW, blur = Math.sin(k * Math.PI);
+    S.fillStyle = '#000'; S.fillRect(0, 0, OW, OH);
+    for (let j = 0; j < 6; j++) { const d = (j - 2.5) * 40 * blur; S.globalAlpha = 1 / 3; S.drawImage(bufA, -off + d, 0); S.drawImage(bufB, OW - off + d, 0); }
+    S.globalAlpha = 1;
+  } else if (type === 'zoom') {
+    S.globalAlpha = 1; S.save(); const zb = lerp(1.35, 1, eout(k)); S.translate(OW / 2, OH / 2); S.scale(zb, zb); S.translate(-OW / 2, -OH / 2); S.drawImage(bufB, 0, 0); S.restore();
+    S.save(); S.globalAlpha = 1 - ss(.35, 1, k); const za = lerp(1, 3.2, Math.pow(k, 1.6)); S.translate(OW / 2, OH / 2); S.scale(za, za); S.translate(-OW / 2, -OH / 2); S.drawImage(bufA, 0, 0); S.restore(); S.globalAlpha = 1;
+  } else if (type === 'glitch') {
+    const src = k < .5 ? bufA : bufB; S.drawImage(src, 0, 0);
+    const amt = 1 - Math.abs(k - .5) * 2;
+    for (let j = 0; j < 14; j++) { const y = hash(j + Math.floor(t * 24)) * OH, h = 10 + hash(j * 3 + Math.floor(t * 24)) * 80, dx = (hash(j * 7 + Math.floor(t * 30)) - .5) * 260 * amt; S.drawImage(src, 0, y, OW, h, dx, y, OW, h); }
+    S.save(); S.globalCompositeOperation = 'screen'; S.globalAlpha = .5 * amt; S.drawImage(src, 18 * amt, 0); S.fillStyle = 'rgba(255,0,0,.25)'; S.fillRect(0, 0, OW, OH); S.restore();
+  } else { draw(S, tr.b, t); }
+}
+function captions(t) {
+  O.textAlign = 'center'; O.textBaseline = 'alphabetic';
+  const lines = [];
+  for (const c of CUES.kit) if (t >= c.t - .2 && t < c.t + c.d + .4) lines.push({ text: c.text, col: '239,234,246', a: Math.min(1, (t - c.t + .2) / .3) * Math.min(1, (c.t + c.d + .4 - t) / .4) });
+  for (const v of CUES.vo) { const d = CUES.voDur[v.id]; if (t >= v.t - .1 && t < v.t + d + .6) lines.push({ text: v.text, col: '255,78,64', a: Math.min(1, (t - v.t + .1) / .25) * Math.min(1, (v.t + d + .6 - t) / .4), red: 1 }); }
+  for (const l of lines) {
+    O.font = '700 58px Gaegu, "Patrick Hand", cursive'; O.fillStyle = `rgba(${l.col},${clamp(l.a)})`;
+    if (l.red) { O.shadowColor = 'rgba(230,40,30,.55)'; O.shadowBlur = 18; }
+    O.fillText(l.text, OW / 2, OH - BAR / 2 + 20); O.shadowBlur = 0;
+  }
+}
+function chapter(t) {
+  for (const c of CUES.chapters) {
+    if (t < c.t0 || t > c.t1) continue;
+    const u = t - c.t0, d = c.t1 - c.t0, a = Math.min(1, u / .6) * Math.min(1, (d - u) / .6), y = c.card ? OH / 2 : 300;
+    O.globalAlpha = clamp(a); O.textAlign = 'center';
+    O.fillStyle = '#d9d4c6'; O.font = 'italic 500 54px Cormorant'; O.letterSpacing = '10px'; O.fillText(c.num, OW / 2 + 5, y - 60);
+    O.font = '500 120px Cormorant'; O.letterSpacing = lerp(40, 24, eout(u / d)) + 'px'; O.fillStyle = '#f2eee6'; O.fillText(c.name, OW / 2 + 12, y + 50);
+    O.letterSpacing = '0px'; const lw = 280 * eout(u / .9); O.fillStyle = c.num === 'IV' ? '#e2342b' : '#ffb547'; O.fillRect(OW / 2 - lw / 2, y + 86, lw, 3);
+    O.globalAlpha = 1;
+  }
+}
+const DAYS = { run: 'DAY 1', study: 'DAY 7', pushups: 'DAY 18', checklist: 'DAY 30' };
+function overlays(t) {
+  const i = shotAt(t), sh = CUES.shots[i];
+  if (sh && DAYS[sh.id]) { const u = t - sh.t0, a = Math.min(1, u / .25) * Math.min(1, (sh.t1 - t) / .2), s = lerp(1.25, 1, eout(u / .3));
+    O.save(); O.globalAlpha = clamp(a); O.translate(130, BAR + 110); O.scale(s, s); O.textAlign = 'left'; O.font = '400 92px "Patrick Hand"'; O.fillStyle = '#fff3dc'; O.shadowColor = 'rgba(0,0,0,.6)'; O.shadowBlur = 14; O.fillText(DAYS[sh.id], 0, 0); O.shadowBlur = 0; O.fillStyle = '#ffb547'; O.fillRect(0, 16, 210, 5); O.restore(); }
+  if (sh && sh.id === 'title') {
+    const u = t - sh.t0; O.textAlign = 'center';
+    O.globalAlpha = ss(.4, 1.4, u); O.font = '400 170px "Patrick Hand"'; O.fillStyle = '#efeaf4'; O.fillText('procrastination', OW / 2, OH / 2 + 10);
+    const ul = 700 * ss(1.0, 2.0, u), ux = OW / 2 - 350; O.strokeStyle = '#ffb547'; O.lineWidth = 9; O.lineCap = 'round'; O.beginPath(); O.moveTo(ux, OH / 2 + 62); O.lineTo(ux + ul, OH / 2 + 62); O.stroke(); O.fillStyle = '#ffb547'; O.beginPath(); O.arc(ux, OH / 2 + 62, 15, 0, 7); O.fill();
+    O.globalAlpha = ss(1.8, 2.6, u); O.font = '700 58px Gaegu'; O.fillStyle = '#d2cee0'; O.fillText('Later never comes. Start now.', OW / 2, OH / 2 + 160); O.globalAlpha = 1;
+  }
+}
+function seek(t) {
+  composite(t);
+  // liquid waviness: thin strips nudged sideways by two slow waves
+  O.setTransform(1, 0, 0, 1, 0, 0); O.fillStyle = '#000'; O.fillRect(0, 0, OW, OH);
+  const step = 4, amp = 1.9;
+  for (let y = 0; y < OH; y += step) { const dx = amp * (Math.sin(y * .0088 + t * 1.5) + .5 * Math.sin(y * .025 - t * 2.2)); O.drawImage(scene, 0, y, OW, step, dx, y, OW, step); }
+  O.save(); O.globalCompositeOperation = 'overlay'; O.globalAlpha = .075; O.drawImage(GR[Math.floor(t * 24) % GR.length], 0, 0, OW, OH); O.restore();
+  O.fillStyle = '#000'; O.fillRect(0, 0, OW, BAR); O.fillRect(0, OH - BAR, OW, BAR);
+  chapter(t); overlays(t); captions(t);
+}
+window.seek = seek;
+window.ready = Promise.all(['500 40px Cormorant', 'italic 500 40px Cormorant', '700 40px Gaegu', '400 40px "Patrick Hand"'].map(f => document.fonts.load(f))).then(() => { seek(0); return true; });
+</script></body></html>
