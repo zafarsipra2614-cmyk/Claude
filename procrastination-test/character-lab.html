@@ -70,7 +70,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <div class="wrap">
   <header>
     <h1>Procrastination Character Lab</h1>
-    <p class="lede">Meet <b>Kit</b>, the lead of <i>Procrastination</i>, and <b>Later</b>, the soft, heavy thing that keeps him in bed. It's the same dark, quiet, emotional world as Day One Films, with our own character, villain, room and type. Pick a look, a face, a pose and what Later is doing, or press <b>Play story</b> for the whole arc.</p>
+    <p class="lede">Meet <b>Kit</b>, the lead of <i>Procrastination</i>, and <b>Later</b>, his shadow twin: the part of him that keeps him in bed. It's the same dark, quiet, emotional world as Day One Films, with our own character, villain, room and type. Pick a look, a face, a pose and what Later is doing, or press <b>Play story</b> for the whole arc.</p>
   </header>
 
   <div>
@@ -90,7 +90,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 
   <section>
     <h2>Later, the villain</h2>
-    <p>Procrastination with a body. Later never shouts. It gets comfier and bigger the longer Kit waits, drapes over him like a weighted blanket, and whispers in amber. The drooping clock on its belly is time it has taken. When Kit gets up, it shrinks.</p>
+    <p>Kit's own shadow. Same hoodie, same shape, in black with the hood up, so the face is only glowing slit eyes and a jagged grin, and the legs trail off into smoke. It grows and looms the longer Kit waits, hooks a claw over his shoulder, and whispers in amber. When Kit gets up, it shrinks and its grin falls apart.</p>
     <div class="grid vill" id="g-vill"></div>
   </section>
 
@@ -113,10 +113,10 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
       <table>
         <thead><tr><th>Element</th><th>Day One Films</th><th>Procrastination</th></tr></thead>
         <tbody>
-          <tr><td>Lead</td><td>Bald beige bean, head and body one shape, no clothes</td><td>Round head on a separate body, hoodie and sneakers, one hair curl</td></tr>
+          <tr><td>Lead</td><td>Bald beige bean, head and body one shape, no clothes</td><td>Round head on a separate body, hoodie and sneakers</td></tr>
           <tr><td>Eyes</td><td>White eyes, dot pupils, heavy lid line</td><td>Solid dark ovals with two highlights, lids cut the shape</td></tr>
-          <tr><td>Villain</td><td>Black shadow with a glowing red outline and red eyes</td><td>Soft violet blob with sleepy amber eyes and a drooping clock</td></tr>
-          <tr><td>Villain's words</td><td>Red, scrawled, aggressive</td><td>Amber, small, cosy whispers</td></tr>
+          <tr><td>Villain</td><td>Black shadow with a glowing red outline and red eyes</td><td>Kit's hooded twin in black, no outline glow, amber slit eyes, jagged grin, smoke for legs</td></tr>
+          <tr><td>Villain's words</td><td>Red, scrawled, aggressive</td><td>Amber, small, sweet-sounding whispers</td></tr>
           <tr><td>Room</td><td>Neutral black, four-pane window, mattress on the floor</td><td>Indigo night, round window, wall clock, bed with headboard</td></tr>
           <tr><td>Captions</td><td>Comic-style typeface</td><td>Rounded handwritten face (Gaegu)</td></tr>
           <tr><td>Title card</td><td>White capitals with a red underline</td><td>Lowercase handwriting with an amber clock-hand underline</td></tr>
@@ -131,7 +131,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <script>
 // ===================== data =====================
 const VARS = [
-  { id: 'kit',  name: 'Kit',  note: 'Mustard hoodie, the curl', skin: '#ebe7f2', hood: '#d9a441', pants: '#2b3147', hair: 'curl',   hairCol: '#2b2b38', h: 1 },
+  { id: 'kit',  name: 'Kit',  note: 'Mustard hoodie, clean head', skin: '#ebe7f2', hood: '#d9a441', pants: '#2b3147', hair: 'none',   hairCol: '#2b2b38', h: 1 },
   { id: 'ren',  name: 'Ren',  note: 'Sage hoodie, short bob',   skin: '#f1d9c8', hood: '#7fa38a', pants: '#2a2f3d', hair: 'bob',    hairCol: '#3b2a25', h: .95, lashes: true },
   { id: 'sol',  name: 'Sol',  note: 'Rust hoodie, curly top',   skin: '#9a6a4f', hood: '#c8643c', pants: '#262a36', hair: 'curly',  hairCol: '#1d1714', h: 1.04 },
   { id: 'juno', name: 'Juno', note: 'Lilac hoodie, beanie, specs', skin: '#e7cdb6', hood: '#8c7bb8', pants: '#2c3044', hair: 'beanie', hairCol: '#3c4a6b', h: 1, glasses: true },
@@ -150,11 +150,11 @@ const EXPR = {
 };
 // Later's states: where it stands, how big it is, its face and what it whispers
 const VILL = {
-  hidden:     { name: 'Hidden',     note: 'Not here yet',                  x: 1.2,  s: .3,  lid: .6, smile: .5,  vis: 0, lines: [] },
-  lurking:    { name: 'Lurking',    note: 'Peeking from the dark',         x: .85,  s: .62, lid: .55, smile: .6, vis: 1, lines: ['zzz...', 'five more minutes...'] },
-  whispering: { name: 'Whispering', note: 'Leaning in, sweet and slow',    x: .74,  s: .86, lid: .42, smile: .85, vis: 1, lines: ['you can start tomorrow.', 'rest first. you earned it.'] },
-  draped:     { name: 'Draped',     note: 'Heavy on his shoulders',        x: .7,   s: 1.06, lid: .72, smile: 1,  vis: 1, lines: ['stay.', 'tomorrow. always tomorrow.'] },
-  losing:     { name: 'Losing',     note: 'Shrinking as he gets up',       x: .87,  s: .46, lid: 0,  smile: -.6, vis: 1, lines: ['wait...', 'later! do it later!'] },
+  hidden:     { name: 'Hidden',     note: 'Not here yet',                  x: 1.2,  s: .5,  lid: .6, smile: .5,  vis: 0, lines: [] },
+  lurking:    { name: 'Lurking',    note: 'Watching from the dark',        x: .86,  s: .78, lid: .55, smile: .6, vis: 1, lines: ['zzz...', 'five more minutes...'] },
+  whispering: { name: 'Whispering', note: 'Leaning in, sweet and slow',    x: .72,  s: 1, lid: .42, smile: .85, vis: 1, lines: ['you can start tomorrow.', 'rest first. you earned it.'] },
+  draped:     { name: 'Draped',     note: 'Looming, claw on his shoulder', x: .66,  s: 1.18, lid: .72, smile: 1,  vis: 1, lines: ['stay.', 'tomorrow. always tomorrow.'] },
+  losing:     { name: 'Losing',     note: 'Shrinking as he gets up',       x: .87,  s: .55, lid: 0,  smile: -.6, vis: 1, lines: ['wait...', 'later! do it later!'] },
 };
 const POSES = [{ id: 'scroll', name: 'Scrolling' }, { id: 'idle', name: 'Standing' }, { id: 'walk', name: 'Walking' }, { id: 'lying', name: 'In bed' }];
 const SCENES = [{ id: 'night', name: '2 am' }, { id: 'dawn', name: 'Dawn' }];
@@ -302,57 +302,69 @@ function drawFace(g, V, E) {
   if (E.sweat > .02) { g.fillStyle = `rgba(170,215,255,${.85 * E.sweat})`; g.beginPath(); g.moveTo(40, -34); g.quadraticCurveTo(47, -20, 40, -16); g.quadraticCurveTo(33, -20, 40, -34); g.fill(); }
 }
 
-// ===================== Later: the villain =====================
-// local coords: base centre at (0,0), about 230 tall before scaling. armTo: hand target in local coords, or null.
+// ===================== Later: Kit's shadow twin =====================
+// Same hoodie silhouette as Kit, in black, hood up, face lost in shadow except glowing slit eyes and a jagged grin.
+// local coords: feet at (0,0) like Kit. armTo: hand target in local coords (or null). faceDir -1 faces left, 1 faces right.
 function drawLater(g, st, t, armTo, faceDir = -1) {
-  const sw = Math.sin(t * 1.1) * 6, br = Math.sin(t * 1.7) * 3;
-  const top = -226 - br;
-  const pts = [[-96, 0], [-101, -40], [-93, -100], [-78, -150], [-54 + sw * .6, -194], [-18 + sw, top + 4], [22 + sw, top], [56 + sw * .7, -206], [78, -166], [90, -110], [98, -50], [95, 0], [0, 7]];
-  // shadow on the floor
-  g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(0, 4, 104, 12, 0, 0, 7); g.fill();
-  // resting arm (behind)
-  const armCol = '#4a4170', armLine = '#2a2442';
-  const restSide = -faceDir;
-  tube(g, [[restSide * 80, -120], [restSide * 112, -80], [restSide * 116, -30]], 22, armCol, armLine);
-  g.fillStyle = armCol; g.beginPath(); g.arc(restSide * 116, -28, 14, 0, 7); g.fill(); g.strokeStyle = armLine; g.lineWidth = 3; g.stroke();
-  // body
-  const bodyGrad = g.createLinearGradient(0, top, 0, 0); bodyGrad.addColorStop(0, '#6e6398'); bodyGrad.addColorStop(1, '#3a3356');
-  g.fillStyle = bodyGrad; smooth(g, pts); g.fill();
-  g.save(); smooth(g, pts); g.clip(); g.fillStyle = 'rgba(255,190,110,.10)'; g.beginPath(); g.ellipse(faceDir * 70, -140, 70, 140, 0, 0, 7); g.fill(); g.restore();
-  g.strokeStyle = '#2a2442'; g.lineWidth = 3; smooth(g, pts); g.stroke();
-  // drooping belly clock: the time it has taken
-  const cx = sw * .4, cy = -92;
-  g.fillStyle = '#efe6cf'; g.beginPath(); g.ellipse(cx, cy, 33, 30 + Math.sin(t * .9) * 1.5, 0, 0, 7); g.fill();
-  g.strokeStyle = '#2a2442'; g.lineWidth = 3; g.stroke();
-  g.fillStyle = '#2a2442'; for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; g.beginPath(); g.arc(cx + Math.cos(a) * 24, cy + Math.sin(a) * 22, 2.2, 0, 7); g.fill(); }
-  const spin = st.smile < 0 ? t * 6 : t * .25;
-  g.lineCap = 'round'; g.strokeStyle = '#2a2442';
-  g.lineWidth = 3.4; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(1.9 + spin * .08) * 14, cy + Math.sin(1.9 + spin * .08) * 14); g.stroke();
-  g.lineWidth = 2.4; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(1.2 + spin) * 21, cy + Math.sin(1.2 + spin) * 20); g.stroke();
-  g.fillStyle = '#d65d3a'; g.beginPath(); g.arc(cx, cy, 3, 0, 7); g.fill();
-  // face: sleepy amber eyes and a lazy grin
-  const fx = sw * .8 + faceDir * 8, fy = -166 - br * .6;
-  for (const ox of [-22, 22]) {
-    const x = fx + ox, ry = 9, rx = 12;
-    g.save(); g.shadowColor = 'rgba(255,170,60,.9)'; g.shadowBlur = 14;
-    g.beginPath(); g.ellipse(x, fy, rx, ry, 0, 0, 7); g.clip();
-    g.fillStyle = '#ffb547'; g.fillRect(x - rx, fy - ry, 2 * rx, 2 * ry);
-    g.fillStyle = '#7a3e10'; g.beginPath(); g.ellipse(x + faceDir * 3, fy + 2, 3.5, 5, 0, 0, 7); g.fill();
-    g.fillStyle = '#5c5188'; g.fillRect(x - rx - 1, fy - ry - 1, 2 * rx + 2, 2 * ry * st.lid + 1);
-    g.restore();
-    g.strokeStyle = '#2a2442'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - rx, fy - ry + 2 * ry * st.lid); g.lineTo(x + rx, fy - ry + 2 * ry * st.lid); g.stroke();
+  const br = Math.sin(t * 1.7) * .014, hover = Math.sin(t * 1.4) * 3;
+  const ink = '#14121c', inkHi = '#2a2638', inkLine = '#07060b';
+  g.save();
+  if (faceDir === 1) { g.scale(-1, 1); if (armTo) armTo = [-armTo[0], armTo[1]]; }
+  // smoke where the feet should be
+  for (let i = 0; i < 9; i++) {
+    const ph = t * .8 + i * .7, x = Math.sin(ph * 1.3 + i) * 34, y = -8 - ((ph * 18) % 46), r = 16 + (i % 3) * 6;
+    g.fillStyle = `rgba(20,18,30,${.55 * (1 - ((ph * 18) % 46) / 46)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   }
-  g.strokeStyle = '#2a2442'; g.lineWidth = 3.2; g.lineCap = 'round';
-  const my = fy + 26, mw = 26 * (st.smile < 0 ? .5 : 1);
-  g.beginPath(); g.moveTo(fx - mw, my - st.smile * 6); g.quadraticCurveTo(fx, my + st.smile * 10, fx + mw, my - st.smile * 6); g.stroke();
-  if (st.smile > .7) { g.fillStyle = '#f2ead6'; g.beginPath(); g.moveTo(fx - 8, my + st.smile * 3); g.lineTo(fx - 3, my + st.smile * 3); g.lineTo(fx - 5.5, my + st.smile * 3 + 5); g.fill(); }
-  // reaching arm (in front)
+  g.translate(0, -12 + hover); g.scale(1, 1 + br);
+  // legs that thin out into the smoke
+  for (const sx of [-1, 1]) { const lg = g.createLinearGradient(0, -62, 0, -6); lg.addColorStop(0, ink); lg.addColorStop(1, 'rgba(20,18,30,0)');
+    g.strokeStyle = lg; g.lineWidth = 20; g.lineCap = 'round'; g.beginPath(); g.moveTo(sx * 15, -62); g.lineTo(sx * 17, -10); g.stroke(); }
+  // far arm, hanging, with claws
+  const claw = (p, a) => { g.fillStyle = ink; g.beginPath(); g.arc(...p, 10.5, 0, 7); g.fill();
+    for (const k of [-.55, 0, .55]) { const aa = a + k; g.beginPath(); g.moveTo(p[0] + Math.cos(aa - .25) * 8, p[1] + Math.sin(aa - .25) * 8); g.lineTo(p[0] + Math.cos(aa) * 19, p[1] + Math.sin(aa) * 19); g.lineTo(p[0] + Math.cos(aa + .25) * 8, p[1] + Math.sin(aa + .25) * 8); g.fill(); } };
+  tube(g, [[34, -160], [48, -120], [50, -84]], 17, '#100e17', inkLine); claw([50, -82], Math.PI / 2);
+  // hoodie body
+  const body = [[-36, -174], [36, -174], [47, -150], [53, -96], [50, -62], [0, -55], [-50, -62], [-53, -96], [-47, -150]];
+  const bg = g.createLinearGradient(0, -175, 0, -55); bg.addColorStop(0, inkHi); bg.addColorStop(1, ink);
+  g.fillStyle = bg; smooth(g, body); g.fill(); g.strokeStyle = inkLine; g.lineWidth = 2.6; smooth(g, body); g.stroke();
+  g.fillStyle = '#100e17'; g.beginPath(); g.roundRect(-22, -110, 44, 26, 9); g.fill();
+  // amber under-light from the eyes
+  g.save(); smooth(g, body); g.clip(); const ul = g.createRadialGradient(-10, -190, 0, -10, -190, 110); ul.addColorStop(0, 'rgba(255,160,60,.16)'); ul.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = ul; g.fillRect(-60, -180, 120, 130); g.restore();
+  // hood up, with a swept-back peak, and the dark opening where the face should be
+  g.fillStyle = '#1c1928'; g.beginPath();
+  g.moveTo(-50, -190); g.bezierCurveTo(-62, -250, -20, -292, 18, -284); g.quadraticCurveTo(46, -300, 70, -292); g.quadraticCurveTo(54, -280, 58, -262);
+  g.bezierCurveTo(66, -230, 60, -196, 46, -176); g.quadraticCurveTo(0, -164, -50, -190); g.fill();
+  g.strokeStyle = inkLine; g.lineWidth = 2.6; g.stroke();
+  const fx = -8;
+  g.fillStyle = '#060509'; g.beginPath(); g.ellipse(fx, -224, 40, 37, 0, 0, 7); g.fill();
+  // eyes: narrow, angled, glowing
+  const lid = st.lid, smile = st.smile, scared = smile < 0;
+  for (const [i, ox] of [-15, 15].entries()) {
+    const x = fx + ox, y = -230, inner = i === 0 ? 1 : -1, w = 11, h = scared ? 9 : 7 * (1 - lid * .45);
+    g.save(); g.shadowColor = 'rgba(255,160,50,.95)'; g.shadowBlur = 16; g.fillStyle = '#ffb547';
+    g.beginPath();
+    if (scared) g.ellipse(x, y, 7, 8, 0, 0, 7);
+    else { g.moveTo(x - inner * w, y - h - 3); g.quadraticCurveTo(x, y - h + 4, x + inner * w, y + 1); g.quadraticCurveTo(x, y + h + 2, x - inner * w, y - h - 3); }
+    g.fill(); g.restore();
+    g.fillStyle = '#5a2208'; g.beginPath(); g.ellipse(x + (scared ? 0 : -2), y + (scared ? 0 : -1), 1.6, scared ? 3 : 4.5, 0, 0, 7); g.fill();
+  }
+  // grin: a wide jagged crescent, or a wobble when it is losing
+  const my = -206;
+  if (!scared) {
+    const mw = 20 + smile * 8, dip = 6 + smile * 7;
+    g.save(); g.shadowColor = 'rgba(255,160,50,.6)'; g.shadowBlur = 10;
+    g.fillStyle = '#2a1206'; g.beginPath(); g.moveTo(fx - mw, my - 4); g.quadraticCurveTo(fx, my + dip * 1.8, fx + mw, my - 4); g.quadraticCurveTo(fx, my + dip * .6, fx - mw, my - 4); g.fill();
+    g.fillStyle = '#f3dcb0'; g.beginPath(); const n = 7;
+    for (let k = 0; k <= n; k++) { const u = k / n, x = fx - mw + u * 2 * mw, yTop = my - 4 + (dip * .6 + 4) * (1 - Math.pow(2 * u - 1, 2)); g.lineTo(x, yTop); if (k < n) g.lineTo(x + mw / n, yTop + 4 + (1 - Math.pow(2 * u - 1, 2)) * 3); }
+    g.lineTo(fx + mw, my - 4); g.closePath(); g.fill(); g.restore();
+  } else { g.strokeStyle = '#ffb547'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(fx - 12, my + 2); for (let k = 1; k <= 6; k++) g.lineTo(fx - 12 + k * 4, my + 2 + (k % 2 ? -3 : 3)); g.stroke(); }
+  // near arm: hangs, or reaches over Kit's shoulder
   if (armTo) {
-    const a0 = [faceDir * 72, -150], ctl = [(a0[0] + armTo[0]) / 2, Math.min(a0[1], armTo[1]) - 70];
-    g.lineCap = 'round'; g.strokeStyle = armLine; g.lineWidth = 27; g.beginPath(); g.moveTo(...a0); g.quadraticCurveTo(...ctl, ...armTo); g.stroke();
-    g.strokeStyle = armCol; g.lineWidth = 22; g.stroke();
-    g.fillStyle = armCol; g.beginPath(); g.ellipse(armTo[0], armTo[1] + 4, 20, 13, 0, 0, 7); g.fill(); g.strokeStyle = armLine; g.lineWidth = 3; g.stroke();
-  }
+    const a0 = [-34, -160], ctl = [(a0[0] + armTo[0]) / 2, Math.min(a0[1], armTo[1]) - 60];
+    g.lineCap = 'round'; g.strokeStyle = inkLine; g.lineWidth = 22; g.beginPath(); g.moveTo(...a0); g.quadraticCurveTo(...ctl, ...armTo); g.stroke();
+    g.strokeStyle = ink; g.lineWidth = 17; g.stroke(); claw(armTo, Math.PI / 2 + .3);
+  } else { tube(g, [[-34, -160], [-48, -120], [-50, -84]], 17, ink, inkLine); claw([-50, -82], Math.PI / 2); }
+  g.restore();
 }
 
 // ===================== the room =====================
@@ -447,11 +459,11 @@ function frame(now) {
     const Vx = W * vc.x, s = vc.s;
     G.translate(Vx, fy + 2); G.scale(s, s);
     const faceDir = Vx > shoulder[0] ? -1 : 1;
-    const armTo = vc.drape > .05 ? [lerp(faceDir * 110, (shoulder[0] - Vx) / s, vc.drape), lerp(-120, (shoulder[1] - fy) / s, vc.drape)] : null;
+    const armTo = vc.drape > .05 ? [lerp(faceDir * 60, (shoulder[0] - Vx) / s, vc.drape), lerp(-90, (shoulder[1] - fy) / s, vc.drape)] : null;
     drawLater(G, vc, T, armTo, faceDir);
-    const eyes = toWorld(G, [faceDir * 8, -166]);
+    const eyes = toWorld(G, [faceDir * 8, -242]);
     G.restore();
-    glowAt(G, eyes, .55 * vc.vis * (S.vill === 'losing' ? .6 : 1), '255,170,70', 120 * s);
+    glowAt(G, eyes, .5 * vc.vis * (S.vill === 'losing' ? .6 : 1), '255,160,60', 110 * s);
     // whispers float up from Later in amber
     const lines = VILL[S.vill].lines;
     if (lines.length) {
@@ -547,9 +559,9 @@ function drawSheets() {
     if (id === 'hidden') continue;
     const [c, g] = sheetCanvas(240, 300);
     g.strokeStyle = '#2a2e48'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 272); g.lineTo(240, 272); g.stroke();
-    const sc = .55 + v.s * .35;
-    g.save(); g.translate(130, 272); g.scale(sc * .95, sc * .95); drawLater(g, v, 1.3, id === 'draped' ? [-128, -150] : null, -1); g.restore();
-    const gr = g.createRadialGradient(118, 272 - 166 * sc * .95, 0, 118, 272 - 166 * sc * .95, 90); gr.addColorStop(0, 'rgba(255,170,70,.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    const sc = .5 + v.s * .3;
+    g.save(); g.translate(130, 272); g.scale(sc * .95, sc * .95); drawLater(g, v, 1.3, id === 'draped' ? [-110, -150] : null, -1); g.restore();
+    const gr = g.createRadialGradient(122, 272 - 242 * sc * .95, 0, 122, 272 - 242 * sc * .95, 80); gr.addColorStop(0, 'rgba(255,170,70,.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(0, 0, 240, 300); g.restore();
     if (v.lines[0]) { g.font = '700 17px Gaegu, cursive'; g.fillStyle = '#ffb547'; g.textAlign = 'center'; g.fillText(v.lines[0], 120, 30); }
     gl.appendChild(cardEl(c, v.name, v.note, id, () => setVill(id)));
