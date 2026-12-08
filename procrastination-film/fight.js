@@ -149,7 +149,8 @@ SHOTS.luremirror = (g, lt, T) => {
 SHOTS.rage = (g, lt, T) => {
   const S = lerp(1, 3.2, eout(lt / .8)), LX = 900;
   if (lt >= 4 && lt < 7) {                       // top-down through the tendrils
-    const u = lt - 4; g.save(); applyCam(g, [640, 360, 1.05, .1 * Math.sin(u * .6)]);
+    const u = lt - 4, path0 = [[180, 600], [380, 380], [600, 520], [820, 300], [1080, 420]], sg0 = clamp(u / 3) * 4, si0 = Math.min(3, Math.floor(sg0)), kp0 = [lerp(path0[si0][0], path0[si0 + 1][0], eio(sg0 - si0)), lerp(path0[si0][1], path0[si0 + 1][1], eio(sg0 - si0))];
+    g.save(); applyCam(g, [lerp(640, kp0[0], .7), lerp(360, kp0[1], .7), 1.6, .03]);   // tight top-down that follows him through the tendrils
     g.fillStyle = '#1a0606'; g.fillRect(-300, -300, 1900, 1400);
     g.strokeStyle = 'rgba(255,90,40,.45)'; g.lineWidth = 3; for (let i = 0; i < 18; i++) { let x = hash(i) * 1300, y = hash(i * 2) * 720; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (hash(i * 9 + k) - .5) * 160; y += (hash(i * 5 + k) - .5) * 160; g.lineTo(x, y); } g.stroke(); }
     const path = [[180, 600], [380, 380], [600, 520], [820, 300], [1080, 420]], seg = clamp(u / 3) * (path.length - 1), si = Math.min(path.length - 2, Math.floor(seg)), sk = eio(seg - si);
@@ -179,7 +180,7 @@ SHOTS.rage = (g, lt, T) => {
   if (lt >= 7 && lt < 9.5) { const sl = ss(7.2, 7.6, lt) * (1 - ss(8.4, 9.2, lt)); J = { ...J, lean: .45 * sl + .1, hands: [[lerp(60, 150, sl), lerp(-150, -10, sl)], [-30, -90]], elbow: [1, 1] }; kx = lerp(600, 420, ss(7.6, 8.1, lt)); kJ = lt > 7.6 && lt < 8.4 ? { ...POSE.ready(lt), hipY: -40, lean: .5 } : POSE.ready(lt); }
   if (lt >= 9.5) {
     const rocks = [[420, 520], [640, 450], [860, 400], [1080, 460]], u = clamp((lt - 9.5) / 2.3) * 3, i = Math.min(2, Math.floor(u)), k = u - i;
-    rocks.forEach(([x, y]) => { g.fillStyle = '#2a1010'; g.beginPath(); g.moveTo(x - 70, y); g.lineTo(x + 70, y); g.lineTo(x + 40, y + 50); g.lineTo(x - 30, y + 60); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,90,40,.5)'; g.lineWidth = 2; g.stroke(); });
+    rocks.forEach(([x, y]) => { g.fillStyle = '#2a1010'; g.beginPath(); g.moveTo(x - 110, y); g.lineTo(x + 110, y); g.lineTo(x + 70, y + 80); g.lineTo(x - 50, y + 95); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,90,40,.5)'; g.lineWidth = 2; g.stroke(); });
     kx = lerp(rocks[i][0], rocks[i + 1][0], k); ky = lerp(rocks[i][1], rocks[i + 1][1], k) - Math.sin(k * Math.PI) * 120; kJ = k > .15 && k < .85 ? POSE.run(lt) : POSE.ready(lt);
   }
   giant(g, LX, S, J, { smile: .9, lid: .3, mo: lt > .4 && lt < 1.8 ? .7 : 0, gx: .6 });
@@ -227,7 +228,7 @@ SHOTS.gather = (g, lt, T) => {
   const u = lt - 7;                              // extreme close-up: his eyes
   g.fillStyle = '#100406'; g.fillRect(0, 0, W, H);
   glow(g, 640, 600, 600, '255,190,110', .35 * pulse);
-  at(g, 640 + Math.sin(u) * 4, 330, lerp(8.8, 9.8, u / 3), 1, () => head(g, KIT, { ...EXPR.fierce, mo: 0, gx: .1, gy: 0 }, { fx: 0 }));
+  at(g, 640 + Math.sin(u) * 4, 330, lerp(8.8, 9.8, u / 3), 1, () => head(g, KIT, { ...EXPR.fierce, mo: 0, sweat: 0, gx: .1, gy: 0 }, { fx: 0 }));
   tint(g, '#ff9a40', .14, 'soft-light'); vign(g, .9);
 };
 

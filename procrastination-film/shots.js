@@ -16,7 +16,7 @@ SHOTS.cold = (g, lt) => {
   const open = ss(1.4, 3.0, lt) * (1 - ss(7.0, 7.6, lt)), z = lerp(2.3, 2.8, lt / 9);
   const E = { ...EXPR.neutral, lid: 1 - open * .62, tilt: .3, bi: 5, bo: -2, gx: 0, gy: 0, mc: ss(2.6, 3.4, lt) * .5, mo: 0, eh: 1 };
   glow(g, W / 2, H / 2 - 10, 260 * open, '220,40,30', .22 * open);
-  at(g, W / 2, H / 2 + 6, z, 1, () => head(g, SHADOW, E, { fx: 0 }));
+  at(g, W / 2, H / 2 + 6, z, 1, () => head(g, SHADOW, E, { fx: 0, noRim: true }));   // the eyes come out of pure black
   const fl = Math.max(0, 1 - Math.abs(lt - 8.45) * 9) + Math.max(0, 1 - Math.abs(lt - 8.7) * 12) * .6;
   if (fl > 0) { g.fillStyle = `rgba(200,210,255,${.75 * fl})`; g.fillRect(0, 0, W, H); at(g, W / 2, 600, 1.3, -1, () => later(g, POSE.stand(lt), { smile: .9, lid: .4 })); }
   vign(g, .9);
@@ -40,7 +40,7 @@ SHOTS.city = (g, lt, T) => {
   g.restore(); vign(g, .8);
 };
 SHOTS.overhead = (g, lt, T) => {
-  g.save(); applyCam(g, camAt(lt, [[0, 640, 300, 1.12, -.22], [12, 652, 268, 1.62, .04]]));
+  g.save(); applyCam(g, camAt(lt, [[0, 640, 300, 1.12, -.1], [12, 652, 268, 1.55, .02]]));   // a slow, disoriented turn
   g.fillStyle = '#0b0c16'; g.fillRect(-300, -300, 1900, 1400);
   for (let x = -300; x < 1600; x += 60) { g.fillStyle = hash(x) > .5 ? '#0e0f1b' : '#0c0d18'; g.fillRect(x, -300, 58, 1400); }
   g.fillStyle = '#151a32'; g.beginPath(); g.ellipse(640, 420, 520, 300, 0, 0, 7); g.fill();
@@ -55,10 +55,11 @@ SHOTS.overhead = (g, lt, T) => {
   g.strokeStyle = '#c9c6da'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(410, 300); g.quadraticCurveTo(520, 272, 640, 286); g.quadraticCurveTo(780, 272, 870, 300); g.stroke();
   g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 3; for (const y of [400, 470, 560]) { g.beginPath(); g.moveTo(430, y); g.quadraticCurveTo(640, y - 20 + Math.sin(T * .6) * 3, 850, y + 10); g.stroke(); }
   const th = Math.max(0, Math.sin(lt * 3.1)) ** 8 * 4;
-  tube(g, [[720, 300], [760, 250], [742, 210 - th]], 19, rgba(KIT.hood, 1.1), rgba(KIT.hood, .3));
-  g.fillStyle = KIT.skin; g.beginPath(); g.arc(742, 208 - th, 13, 0, 7); g.fill();
-  g.save(); g.translate(728, 196 - th); g.rotate(-.35); g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-20, -34, 40, 68, 7); g.fill(); g.strokeStyle = 'rgba(160,210,255,.6)'; g.lineWidth = 2; g.stroke(); g.restore();
-  glow(g, 690, 210, 230, '140,195,255', .5 + .08 * Math.sin(T * 7));
+  // the arm comes out from under the blanket; the hand grips the phone's lower edge above his chest
+  tube(g, [[712, 300], [772, 276], [752, 246 - th]], 19, rgba(KIT.hood, 1.1), rgba(KIT.hood, .3));
+  g.save(); g.translate(742, 222 - th); g.rotate(-.18); g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-20, -34, 40, 68, 7); g.fill(); g.strokeStyle = 'rgba(160,210,255,.6)'; g.lineWidth = 2; g.stroke(); g.restore();
+  g.fillStyle = KIT.skin; g.strokeStyle = rgba(KIT.skin, .42); g.lineWidth = 2.6; g.beginPath(); g.arc(752, 248 - th, 14, 0, 7); g.fill(); g.stroke();
+  glow(g, 700, 214, 230, '140,195,255', .5 + .08 * Math.sin(T * 7));
   g.restore(); vign(g, .85);
 };
 SHOTS.eyes = (g, lt, T) => {
@@ -150,13 +151,13 @@ SHOTS.class = (g, lt, T) => {
     hand2(g, 300 + Math.sin(T * 30) * 1.5, 620, .9, KIT.skin, KIT.hood, -.6);
     g.restore(); vign(g, .85); return;
   }
-  g.save(); applyCam(g, camAt(lt, [[0, 640, 330, 1.05, .03], [5, 600, 340, 1.18, .035], [9.2, 600, 330, 1.12, .02], [13, 620, 320, 1.22, .02]]));
+  g.save(); applyCam(g, camAt(lt, [[0, 640, 330, 1.05, 0], [5, 600, 340, 1.18, 0], [9.2, 600, 330, 1.12, 0], [13, 620, 320, 1.22, 0]]));   // low and level
   g.fillStyle = '#20282a'; g.fillRect(-200, -200, 1700, 1100); g.fillStyle = '#161c1e'; g.fillRect(-200, 600, 1700, 400);
   g.fillStyle = '#1d3a2e'; g.fillRect(240, 130, 800, 240); g.strokeStyle = '#5a4630'; g.lineWidth = 10; g.strokeRect(240, 130, 800, 240);
   g.fillStyle = 'rgba(230,235,230,.55)'; g.font = '700 32px Gaegu'; g.textAlign = 'left'; g.fillText('TEST TODAY', 280, 180); g.font = '700 26px Gaegu'; g.fillText('3x + 6 = 21     x = ?', 300, 240); g.fillText('area = π r²', 640, 300);
   for (const wx of [1110, 1260]) { g.fillStyle = '#5a6a70'; g.fillRect(wx - 50, 140, 100, 200); beam(g, [[wx - 50, 340], [wx + 50, 340], [wx - 60, 600], [wx - 260, 600]], '200,215,230', .12, .02, [wx, 340], [wx - 120, 600]); }
-  const leave = clamp(lt / 6);
-  FOLK.forEach((V, i) => { const sx = 760 + i * 90 + leave * (500 + i * 40); if (sx < 1500) at(g, sx, 600, .82, 1, () => kit(g, V, EXPR.neutral, POSE.walk(lt + i, .8))); });
+  const leave = eio(clamp((lt + 2.6) / 4.5));   // classmates file out the door during the establishing shot
+  FOLK.forEach((V, i) => { const sx = 900 + i * 80 + leave * (700 + i * 60); if (sx < 1500) at(g, sx, 600, .82, 1, () => kit(g, V, EXPR.neutral, POSE.walk(lt + i, .8))); });
   g.fillStyle = '#4a3a2e'; g.fillRect(540, 470, 240, 14); g.fillRect(560, 484, 12, 116); g.fillRect(748, 484, 12, 116);
   g.fillStyle = '#f2eee4'; g.save(); g.translate(640, 466); g.rotate(-.05); g.fillRect(-40, -4, 80, 6); g.restore();
   const sh = ss(9.4, 10.6, lt);
@@ -166,23 +167,22 @@ SHOTS.class = (g, lt, T) => {
   g.restore(); tint(g, '#6a8a8a', .12, 'soft-light'); vign(g, .85);
 };
 SHOTS.street = (g, lt, T) => {
-  const kx = 300 + lt * 70, F = 590;
-  g.save(); applyCam(g, camAt(lt, [[0, kx + 60, 380, 1.12, 0], [16, kx + 60, 380, 1.2, 0]].map(k => [k[0], kx + 60, k[2], k[3], k[4]])));
-  g.save(); g.translate(kx * .7, 0); g.fillStyle = '#060818'; g.fillRect(-1200, -300, 3600, 900); skyline(g, T, 260, 0, 60, 200, '#0b0d22', .25, 91, -1200, 2400); g.restore();
-  g.fillStyle = '#16131e'; g.fillRect(kx - 1200, 200, 2600, 380);
-  g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; for (let y = 210; y < 580; y += 22) { g.beginPath(); g.moveTo(kx - 1200, y); g.lineTo(kx + 1400, y); g.stroke(); }
-  const lamp0 = Math.floor((kx - 900) / 460) * 460;
-  for (let x = lamp0; x < kx + 1400; x += 460) glow(g, x + 60, F - 170, 300, '255,200,140', .22);   // lamps light the wall so the shadow reads
-  // the shadow on the wall: thrown by the lamp behind him, and bigger at every lamp
-  const lampX = Math.floor((kx - 44) / 460) * 460 + 44, dist = kx - lampX, grow = lerp(1.3, 3.3, lt / 16) + dist / 400;
-  const sa = clamp(1 - dist / 470) * .9;
-  g.globalAlpha = sa; at(g, kx + 40 + dist * .5, F, grow, 1, () => later(g, POSE.trudge(lt), { smile: lt > 6 ? .8 : 0, lid: .45, gx: .6 })); g.globalAlpha = 1;
-  if (lt > 6) glow(g, kx + 40 + dist * .5 + 8 * grow, F - 222 * grow, 40 * grow, '230,40,30', .3 * sa);
+  // Act II walks LEFT, away from where he will later run. The lamps behind him throw his shadow onto the wall ahead, bigger at every lamp.
+  const kx = 1500 - lt * 70, F = 590;
+  g.save(); applyCam(g, camAt(lt, [[0, 0, 380, 1.12, 0], [16, 0, 380, 1.2, 0]]).map((v, i) => i === 0 ? kx - 60 : v));
+  g.save(); g.translate(kx * .7, 0); g.fillStyle = '#060818'; g.fillRect(-1600, -300, 4000, 900); skyline(g, T, 260, 0, 60, 200, '#0b0d22', .25, 91, -1600, 2400); g.restore();
+  g.fillStyle = '#16131e'; g.fillRect(kx - 1400, 200, 2800, 380);
+  g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; for (let y = 210; y < 580; y += 22) { g.beginPath(); g.moveTo(kx - 1400, y); g.lineTo(kx + 1400, y); g.stroke(); }
+  const lamp0 = Math.floor((kx - 1300) / 460) * 460;
+  for (let x = lamp0; x < kx + 1400; x += 460) glow(g, x + 44, F - 170, 330, '255,200,140', .42);   // enough light on the wall for the shadow to read
+  const lampX = Math.ceil((kx - 44) / 460) * 460 + 44, dist = lampX - kx, grow = lerp(1.3, 3.3, lt / 16) + dist / 400, sa = clamp(1 - dist / 470);
+  g.globalAlpha = sa; at(g, kx - 40 - dist * .5, F, grow, -1, () => later(g, POSE.trudge(lt), { smile: lt > 6 ? .8 : 0, lid: .45, gx: .6 })); g.globalAlpha = 1;
+  if (lt > 6) glow(g, kx - 40 - dist * .5 - 8 * grow, F - 222 * grow, 40 * grow, '230,40,30', .3 * sa);
   for (let x = lamp0; x < kx + 1400; x += 460) streetlamp(g, x, F);
-  g.fillStyle = '#1e1c28'; g.fillRect(kx - 1200, F - 6, 2600, 16); g.fillStyle = '#0b0b14'; g.fillRect(kx - 1200, F + 10, 2600, 300);
+  g.fillStyle = '#1e1c28'; g.fillRect(kx - 1400, F - 6, 2800, 16); g.fillStyle = '#0b0b14'; g.fillRect(kx - 1400, F + 10, 2800, 300);
   for (let x = lamp0; x < kx + 1400; x += 460) { const gr = g.createLinearGradient(0, F + 10, 0, F + 140); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(x + 20, F + 10, 50, 130); }
-  at(g, kx, F, .95, 1, () => kit(g, KIT, ex('hollow', 'sad', ss(4, 12, lt)), POSE.trudge(lt)));
-  rain(g, T, kx - 900, -100, 1900, 800, 380, .32, .2, 1100);
+  at(g, kx, F, .95, -1, () => kit(g, KIT, ex('hollow', 'sad', ss(4, 12, lt)), POSE.trudge(lt)));
+  rain(g, T, kx - 1000, -100, 2000, 800, 380, .32, .2, 1100);
   g.restore(); tint(g, '#2a3a80', .15, 'soft-light'); vign(g, .85);
 };
 SHOTS.floor = (g, lt, T) => {
@@ -236,7 +236,7 @@ SHOTS.notebook = (g, lt, T) => {
   g.restore(); vign(g, .8);
 };
 SHOTS.phoneoff = (g, lt, T) => {
-  g.save(); applyCam(g, camAt(lt, [[0, 640, 380, 1.0, .05], [4, 640, 370, 1.06, .04], [10, 640, 350, 1.3, .02]]));
+  g.save(); applyCam(g, camAt(lt, [[0, 640, 380, 1.0, 0], [4, 640, 370, 1.06, 0], [10, 640, 350, 1.3, 0]]));
   g.fillStyle = '#0c0b14'; g.fillRect(-200, -200, 1700, 1100); glow(g, 300, 200, 500, '255,190,130', .08);
   const off = ss(4.0, 4.35, lt), sx = lerp(1, .02, ss(4.0, 4.18, lt)), sy = lerp(1, .006, ss(4.0, 4.12, lt));
   g.save(); g.translate(640, 380); g.rotate(.08);
@@ -255,30 +255,21 @@ SHOTS.phoneoff = (g, lt, T) => {
   g.fillStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(-146, -274); g.lineTo(-40, -274); g.lineTo(-146, 60); g.fill();
   g.restore(); g.restore();
   if (off < 1) glow(g, 640, 380, 520, '190,220,255', .3 * (1 - off));
-  const tp = ss(3.4, 3.9, lt); hand2(g, lerp(930, 830, tp), lerp(560, 320, tp), .9, KIT.skin, KIT.hood, -2.6 + tp * .3);
-  hand2(g, 330, 620, 1.0, KIT.skin, KIT.hood, -.7);
+  // one hand holds the phone: palm behind the lower right corner, fingers wrapping the left edge, the thumb travels to the power button
+  hand2(g, 812, 548, 1.0, KIT.skin, KIT.hood, -2.25);
+  g.fillStyle = KIT.skin; g.strokeStyle = rgba(KIT.skin, .42); g.lineWidth = 3;
+  for (const y of [452, 500, 548]) { g.beginPath(); g.ellipse(482 + (y - 452) * .08, y, 22, 25, 0, 0, 7); g.fill(); g.stroke(); }
+  const tp = ss(3.3, 3.95, lt), press = lt > 3.95 && lt < 4.2 ? 4 : 0;
+  g.beginPath(); g.ellipse(822 - press, lerp(470, 300, eout(tp)), 18, 26, -.15, 0, 7); g.fill(); g.stroke();
   g.restore(); vign(g, .85);
 };
 SHOTS.shoes = (g, lt, T) => {
-  g.save(); applyCam(g, camAt(lt, [[0, 640, 420, 1.0, -.03], [4.5, 640, 420, 1.1, -.02], [6, 640, 330, 1.05, 0]]));
-  g.fillStyle = '#2a1e1e'; g.fillRect(-200, -200, 1700, 1100); g.fillStyle = '#3a2a26'; g.fillRect(-200, 520, 1700, 600);
-  for (let x = -200; x < 1500; x += 140) { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x, 520, 4, 600); }
-  beam(g, [[-200, 100], [-100, 60], [900, 520], [500, 560]], '255,200,140', .16, .04, [-150, 80], [700, 540]);
-  const lift = ss(4.8, 6, lt) * 40;
-  g.save(); g.translate(640, 470 - lift); g.scale(3, 3);
-  g.fillStyle = '#f2f0f5'; g.strokeStyle = '#8e8aa0'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-70, 10); g.quadraticCurveTo(-70, -30, -30, -36); g.lineTo(10, -40); g.quadraticCurveTo(50, -30, 70, 0); g.quadraticCurveTo(76, 14, 60, 18); g.lineTo(-64, 18); g.closePath(); g.fill(); g.stroke();
-  g.fillStyle = '#c94f3a'; g.fillRect(-66, 14, 128, 6); g.fillStyle = '#d8d4e0'; g.beginPath(); g.moveTo(40, -24); g.quadraticCurveTo(66, -14, 70, 2); g.quadraticCurveTo(60, -4, 40, -8); g.fill();
-  g.fillStyle = '#e6e2ec'; g.beginPath(); g.ellipse(-50, -6, 14, 18, 0, 0, 7); g.fill(); g.strokeStyle = '#8e8aa0'; g.stroke();
-  g.fillStyle = KIT.pants; g.beginPath(); g.roundRect(-44, -110, 46, 80, 10); g.fill(); g.fillStyle = '#c9c4d6'; g.beginPath(); g.ellipse(-21, -34, 26, 8, 0, 0, 7); g.fill();
-  g.fillStyle = '#e8e4ee'; g.beginPath(); g.moveTo(-6, -36); g.lineTo(18, -52); g.lineTo(26, -40); g.lineTo(4, -30); g.fill(); g.stroke();
-  const tight = ss(1.7, 2.1, lt) + ss(3.8, 4.2, lt);
-  g.strokeStyle = '#3a3a52'; g.lineWidth = 2.4; for (let i = 0; i < 4; i++) { const x = -20 + i * 14; g.beginPath(); g.moveTo(x, -34 + i * 2); g.lineTo(x + 14, -30 + i * 2); g.moveTo(x + 14, -34 + i * 2); g.lineTo(x, -30 + i * 2); g.stroke(); }
-  const loop = 10 - tight * 3.5; g.beginPath(); g.ellipse(26, -44, loop, loop * .6, -.4, 0, 7); g.ellipse(46, -40, loop, loop * .6, .4, 0, 7); g.stroke();
-  g.restore();
-  const pullA = Math.max(ss(1.6, 2.0, lt) * (1 - ss(2.3, 2.6, lt)), ss(3.7, 4.1, lt) * (1 - ss(4.4, 4.8, lt)));
-  const leave = ss(4.6, 5.4, lt);
-  hand2(g, 600 - pullA * 120 - leave * 300, 300 - leave * 200, .7, KIT.skin, KIT.hood, -2.4);
-  hand2(g, 800 + pullA * 120 + leave * 300, 300 - leave * 200, .7, KIT.skin, KIT.hood, -.7);
+  g.save(); applyCam(g, camAt(lt, [[0, 800, 470, 1.45, 0], [4.5, 800, 468, 1.55, 0], [6, 790, 440, 1.4, 0]]));   // low medium shot, his whole figure in frame
+  bedroom(g, T, { dawn: .45, curtains: .15, clock: '5:58', alarm: '5:58' });
+  const p = Math.max(...[1.8, 3.9].map(t0 => Math.sin(clamp((lt - t0) / .35) * Math.PI)));
+  const tie = { ...POSE.crouchTie(lt), hands: [[44 + p * 18, -16 - p * 10], [30 - p * 18, -14 - p * 8]] };
+  const up = ss(4.8, 5.8, lt), J = up > 0 ? lerpJ(tie, POSE.stand(lt), up) : tie;
+  at(g, 760, BR.floor, 1.15, 1, () => kit(g, KIT, EXPR.determined, J));
   g.restore(); tint(g, '#ffb070', .08, 'soft-light'); vign(g, .8);
 };
 SHOTS.window = (g, lt, T) => {
@@ -296,7 +287,7 @@ SHOTS.window = (g, lt, T) => {
 function dawnSky(g, y0, y1) { const s = g.createLinearGradient(0, y0, 0, y1); s.addColorStop(0, '#3a3a7a'); s.addColorStop(.5, '#d07a7a'); s.addColorStop(1, '#ffc27a'); g.fillStyle = s; g.fillRect(-2000, y0, 8000, y1 - y0); }
 SHOTS.run = (g, lt, T) => {
   const kx = 200 + lt * 380, F = 580;
-  g.save(); applyCam(g, [kx + 120, 360, 1.05, -.02]);
+  g.save(); applyCam(g, [kx + 120, 360, 1.05, 0]);
   dawnSky(g, -300, 620); glow(g, kx + 500, 470, 300, '255,200,120', .5); g.fillStyle = '#ffe2a0'; g.beginPath(); g.arc(kx + 500, 470, 46, 0, 7); g.fill();
   g.save(); g.translate(kx * .8, 0); skyline(g, T, 560, 0, 80, 240, '#5a4060', 0, 3, -1500, 2500); g.restore();
   g.save(); g.translate(kx * .5, 0); skyline(g, T, 590, 0, 60, 160, '#3a2a44', 0, 17, -1500, 3000); g.restore();
@@ -311,34 +302,38 @@ SHOTS.study = (g, lt, T) => {
   g.save(); applyCam(g, camAt(lt, [[0, 660, 380, 1.15, 0], [4.5, 680, 380, 1.28, 0]]));
   g.fillStyle = '#141226'; g.fillRect(-200, -200, 1700, 1100); g.fillStyle = '#0c0b18'; g.fillRect(-200, 600, 1700, 400);
   g.fillStyle = '#1a2050'; g.beginPath(); g.arc(1000, 220, 80, 0, 7); g.fill(); g.strokeStyle = '#4e5375'; g.lineWidth = 5; g.stroke();
-  const ck = [300, 170]; g.fillStyle = '#1c1f33'; g.beginPath(); g.arc(...ck, 30, 0, 7); g.fill(); g.strokeStyle = '#8a8fb0'; g.lineWidth = 3; g.stroke();
+  const ck = [1150, 160]; g.fillStyle = '#1c1f33'; g.beginPath(); g.arc(...ck, 30, 0, 7); g.fill(); g.strokeStyle = '#8a8fb0'; g.lineWidth = 3; g.stroke();
   g.strokeStyle = '#e4e1ee'; g.lineWidth = 3; g.beginPath(); g.moveTo(...ck); g.lineTo(ck[0] + Math.cos(lt * 6) * 22, ck[1] + Math.sin(lt * 6) * 22); g.stroke(); g.lineWidth = 4; g.beginPath(); g.moveTo(...ck); g.lineTo(ck[0] + Math.cos(lt * .5) * 14, ck[1] + Math.sin(lt * .5) * 14); g.stroke();
   g.fillStyle = '#3a2e40'; g.fillRect(600, 452, 420, 14); g.fillRect(620, 466, 12, 134); g.fillRect(990, 466, 12, 134);
   g.fillStyle = '#efe6d2'; g.save(); g.translate(720, 446); g.rotate(-.04); g.fillRect(-60, -6, 120, 8); g.restore();
   const n = Math.min(8, 2 + Math.floor(lt * 1.5)); for (let i = 0; i < n; i++) { g.fillStyle = ['#7a3a44', '#3a5a7a', '#8a7a3a', '#3a6a5a'][i % 4]; g.fillRect(880 - (i % 2) * 4, 438 - i * 13, 90, 12); }
   g.strokeStyle = '#6a6488'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(960, 452); g.lineTo(940, 380); g.lineTo(880, 350); g.stroke(); g.fillStyle = '#e8c37a'; g.beginPath(); g.moveTo(870, 336); g.lineTo(830, 366); g.lineTo(856, 378); g.fill();
   beam(g, [[850, 360], [866, 372], [960, 452], [640, 452]], '255,210,140', .3, .06, [856, 366], [760, 452]);
-  const reach = ss(.6, 2.2, lt) * (1 - ss(2.6, 3.4, lt));
-  at(g, 330, 600, 1.2, 1, () => later(g, { ...POSE.stand(lt), lean: .25 * reach, hands: [[60 + reach * 230, -170 + reach * 30], [-30, -90]], elbow: [1, -1] }, { smile: .6, lid: .45, gx: .7 }));
+  // Later grips his shoulder and tugs him back from the desk; Kit keeps writing
+  const tug = Math.max(0, Math.sin(lt * 2.2));
+  at(g, 515, 600, 1.2, 1, () => later(g, { ...POSE.stand(lt), lean: -.1 * tug, hands: [[63 - tug * 6, -161], [-30, -90]], elbow: [1, -1] }, { smile: .6, lid: .45, gx: .7 }));
   at(g, 560, 600, 1.0, 1, () => kit(g, KIT, EXPR.determined, POSE.sitDesk(lt, true)));
   g.fillStyle = '#2a2236'; g.beginPath(); g.roundRect(530, 500, 90, 12, 4); g.fill(); g.fillRect(540, 512, 10, 88);
   glow(g, 850, 380, 360, '255,190,110', .35);
   g.restore(); vign(g, .8);
 };
 SHOTS.pushups = (g, lt, T) => {
-  g.save(); applyCam(g, camAt(lt, [[0, 600, 450, 1.35, .03], [4.5, 620, 460, 1.5, .02]]));
+  // DAY 18: dumbbell curls. Later leans in and presses the weight down; Kit lifts it anyway.
+  g.save(); applyCam(g, camAt(lt, [[0, 640, 430, 1.4, 0], [4.5, 650, 430, 1.52, 0]]));
   g.fillStyle = '#2a2430'; g.fillRect(-200, -200, 1700, 1100); g.fillStyle = '#1c1822'; g.fillRect(-200, 590, 1700, 400);
-  g.fillStyle = '#3a6a8a'; g.beginPath(); g.roundRect(380, 586, 460, 14, 6); g.fill();
+  g.fillStyle = '#3a6a8a'; g.beginPath(); g.roundRect(420, 586, 420, 14, 6); g.fill();
   beam(g, [[100, 0], [260, 0], [900, 590], [500, 590]], '255,210,150', .14, .04, [180, 0], [700, 590]);
-  const J = pushupPose(lt), k = (Math.sin(lt * 3.2) + 1) / 2;
-  const press = ss(.8, 1.6, lt) * (1 - ss(3.4, 4.2, lt));
-  at(g, 760, 592, 1.25, -1, () => later(g, { ...POSE.stand(lt), lean: .3 * press, hands: [[40 + press * 60, -120 + press * 40], [-30, -90]], elbow: [1, -1] }, { smile: -.1 + .3 * (1 - press), lid: .35, gx: .5 }));
-  at(g, 520, 592, 1.15, 1, () => kit(g, KIT, EXPR.strain, J));
-  for (let i = 0; i < 4; i++) { const p = (lt * 1.3 + i * .25) % 1; g.fillStyle = `rgba(170,215,255,${.8 * (1 - p)})`; g.beginPath(); g.ellipse(600 + i * 10 + p * 40, 470 + p * 90, 3, 5, 0, 0, 7); g.fill(); }
+  const k = (Math.sin(lt * 2.6 - 1.2) + 1) / 2, press = ss(.6, 1.4, lt) * (1 - ss(3.6, 4.3, lt)), lift = k * (1 - press * .35);
+  const KX = 560, S = 1.15, hand = [lerp(36, 52, lift), lerp(-92, -170, lift)];
+  const wx = KX + hand[0] * S + 14, wy = 592 + hand[1] * S - 4;
+  at(g, 780, 592, 1.2, -1, () => later(g, { ...POSE.stand(lt), lean: .3 * press, hands: [[(780 - wx) / 1.2, (wy - 30 - 592) / 1.2], [-30, -90]], elbow: [1, -1] }, { smile: .6 - .5 * (1 - press), lid: .35, gx: .6 }));
+  at(g, KX, 592, S, 1, () => kit(g, KIT, EXPR.strain, { feet: [[14, -6], [-14, -6]], hands: [hand, [-28, -88]], elbow: [1, -1] }));
+  g.fillStyle = '#2a2a36'; g.fillRect(wx - 4, wy - 34, 8, 68); g.fillStyle = '#4a4a5e'; for (const dy of [-34, 34]) { g.beginPath(); g.roundRect(wx - 14, wy + dy - 10, 28, 20, 5); g.fill(); }
+  for (let i = 0; i < 3; i++) { const p = (lt * 1.1 + i * .33) % 1; g.fillStyle = `rgba(170,215,255,${.8 * (1 - p)})`; g.beginPath(); g.ellipse(KX - 30 - p * 30, 592 - 250 * S + p * 60, 3, 5, 0, 0, 7); g.fill(); }
   g.restore(); tint(g, '#ffb070', .06, 'soft-light'); vign(g, .75);
 };
 SHOTS.checklist = (g, lt, T) => {
-  g.save(); applyCam(g, camAt(lt, [[0, 640, 300, 1.05, -.03], [4.5, 650, 296, 1.12, -.02]]));
+  g.save(); applyCam(g, camAt(lt, [[0, 640, 300, 1.05, 0], [4.5, 650, 296, 1.12, 0]]));
   g.fillStyle = '#2a1e24'; g.fillRect(-200, -200, 1700, 1100);
   g.fillStyle = '#f4ecda'; g.fillRect(170, 110, 560, 520); g.fillStyle = '#2a2a36'; g.font = '700 46px Gaegu'; g.textAlign = 'left'; g.fillText('EVERY DAY', 210, 180);
   ['wake up at 6', 'study 2 hours', 'run 3 km', 'no phone till noon', 'read 20 pages'].forEach((s, i) => {
@@ -425,7 +420,7 @@ SHOTS.aftermath = (g, lt, T) => {
   g.fillStyle = '#5a4c44'; g.fillRect(-600, F, 2600, 600); g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(860, F + 8, 180, 18, 0, 0, 7); g.fill();
   embers(g, T, 640, F, 1600, 60, .55, 20); motes(g, T, -200, 0, 1700, F, 60, '255,230,190', .4, 5);
   const sp = ss(.8, 1.4, lt) * (1 - ss(2.2, 3.2, lt)); if (sp > 0) { for (const ox of [-6, 6]) { g.fillStyle = `rgba(230,40,30,${sp})`; g.beginPath(); g.ellipse(860 + ox, F - 4, 2.5, 3.5 * (1 - ss(1.8, 3, lt) * .8), 0, 0, 7); g.fill(); } glow(g, 860, F - 4, 30, '230,40,30', .4 * sp); }
-  at(g, 600, F, 1.15, 1, () => kit(g, KIT, ex('calm', 'determined', ss(3, 6, lt)), { ...POSE.stand(lt), glow: Math.max(0, .5 - lt * .1) }));
+  at(g, 600, F, 1.15, 1, () => kit(g, KIT, ex('calm', 'joy', ss(5, 9, lt) * .35), { ...POSE.stand(lt), glow: Math.max(0, .5 - lt * .1) }));
   g.restore(); tint(g, '#ffc070', .1, 'soft-light'); vign(g, .7);
 };
 
@@ -454,7 +449,7 @@ SHOTS.finish = (g, lt, T) => {
   g.restore(); tint(g, '#ffd090', .1, 'soft-light'); vign(g, .55);
 };
 SHOTS.hill = (g, lt, T) => {
-  g.save(); applyCam(g, camAt(lt, [[0, 560, 360, 1.7, .025], [9, 640, 340, .95, 0]]));
+  g.save(); applyCam(g, camAt(lt, [[0, 560, 360, 1.7, 0], [9, 640, 340, .95, 0]]));   // a level horizon for the payoff
   const sky = g.createLinearGradient(0, -400, 0, 560); sky.addColorStop(0, '#2a2a6a'); sky.addColorStop(.45, '#b05a7a'); sky.addColorStop(.8, '#ff9a5a'); sky.addColorStop(1, '#ffd27a'); g.fillStyle = sky; g.fillRect(-800, -700, 2900, 1400);
   const sy = lerp(560, 430, lt / 9), sx = 860;
   glow(g, sx, sy, 520, '255,210,140', .7); g.fillStyle = '#fff1c8'; g.beginPath(); g.arc(sx, sy, 60, 0, 7); g.fill();

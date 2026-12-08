@@ -97,7 +97,7 @@ function head(g, V, E, o = {}) {
   const SH = !!V.shadow;
   g.fillStyle = V.skin; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.fill();
   if (!SH) { const hg = g.createLinearGradient(-52, 0, 52, 0); hg.addColorStop(0, 'rgba(30,20,50,.22)'); hg.addColorStop(.42, 'rgba(0,0,0,0)'); g.fillStyle = hg; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.fill(); }
-  g.strokeStyle = SH ? 'rgba(150,160,230,.16)' : rgba(V.skin, .42); g.lineWidth = 2.6; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.stroke();
+  if (!o.noRim) { g.strokeStyle = SH ? 'rgba(150,160,230,.16)' : rgba(V.skin, .42); g.lineWidth = 2.6; g.beginPath(); g.ellipse(0, 0, 52, 50, 0, 0, 7); g.stroke(); }
   if (!o.back) { g.save(); g.translate(o.fx ?? 6, 0); face(g, V, E, o); g.restore(); }
 }
 
@@ -179,7 +179,8 @@ const POSE = {
 };
 function pushupPose(t) {   // body nearly horizontal; feet stay on the floor at the back, hands on the floor under the shoulders
   const k = (Math.sin(t * 3.2) + 1) / 2;
-  return { hipY: -40 - k * 22, lean: 1.35, tilt: -.1, feet: [[-60, -6], [-70, -6]], hands: [[86, -4], [72, -4]], knee: [1, 1], elbow: [-1, -1] };
+  // a straight plank: legs reach the feet, hands sit under the shoulders, the body lowers as one line
+  return { hipY: lerp(-40, -30, k), lean: lerp(1.3, 1.42, k), tilt: -.1, feet: [[-44, -6], [-52, -6]], hands: [[97, -6], [86, -6]], knee: [1, 1], elbow: [-1, -1] };
 }
 // Later: the same rig in plain black. st: { smile, lid, scared }
 function later(g, J, st, o = {}) {

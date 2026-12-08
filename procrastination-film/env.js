@@ -51,7 +51,7 @@ function seg7(g, txt, x, y, s, col) {
 }
 function hand2(g, x, y, s, skin = KIT.skin, sleeve = KIT.hood, ang = 0) {   // a big close-up hand with sleeve, pointing along ang
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
-  g.fillStyle = rgba(sleeve, 1.1); g.strokeStyle = rgba(sleeve, .35); g.lineWidth = 3; g.beginPath(); g.roundRect(-140, -26, 110, 52, 18); g.fill(); g.stroke();
+  g.fillStyle = rgba(sleeve, 1.1); g.strokeStyle = rgba(sleeve, .35); g.lineWidth = 3; g.beginPath(); g.roundRect(-620, -26, 590, 52, 18); g.fill(); g.stroke();   // the sleeve always runs out of frame
   g.strokeStyle = rgba(sleeve, .6); g.beginPath(); g.moveTo(-40, -24); g.lineTo(-40, 24); g.stroke();
   g.fillStyle = skin; g.strokeStyle = rgba(skin, .42); g.lineWidth = 3; g.beginPath(); g.ellipse(0, 0, 36, 28, 0, 0, 7); g.fill(); g.stroke();
   g.beginPath(); g.ellipse(18, -24, 12, 9, -.5, 0, 7); g.fill(); g.stroke();
@@ -135,7 +135,7 @@ function bedroom(g, t, o = {}) {
   if (dust > 0) { g.fillStyle = `rgba(160,155,170,${.45 * dust})`; g.fillRect(d0 + 236, F - 206, 138, 2); }
   const wilt = o.wilt || 0; g.fillStyle = '#5a3e3a'; g.beginPath(); g.moveTo(d0 + 420, F - 190); g.lineTo(d0 + 456, F - 190); g.lineTo(d0 + 462, F - 226); g.lineTo(d0 + 414, F - 226); g.fill();
   g.strokeStyle = mix('#4a8a5a', '#6a6a3a', wilt); g.lineWidth = 4; for (let k = 0; k < 5; k++) { const a = -1.57 + (k - 2) * .45 + wilt * (k - 2) * .35; g.beginPath(); g.moveTo(d0 + 438, F - 226); g.quadraticCurveTo(d0 + 438 + Math.cos(a) * 20, F - 226 + Math.sin(a) * 30 + wilt * 22, d0 + 438 + Math.cos(a) * 36, F - 226 + Math.sin(a) * 34 + wilt * 44); g.stroke(); }
-  g.fillStyle = '#1e1a2a'; g.strokeStyle = '#3e3656'; g.beginPath(); g.roundRect(d0 + 190, F - 290, 18, 200, 6); g.fill(); g.stroke(); g.beginPath(); g.roundRect(d0 + 120, F - 110, 100, 16, 5); g.fill(); g.stroke(); g.fillRect(d0 + 160, F - 94, 12, 94);
+  g.fillStyle = '#1e1a2a'; g.strokeStyle = '#3e3656'; g.beginPath(); g.roundRect(d0 - 140, F - 250, 16, 150, 6); g.fill(); g.stroke(); g.beginPath(); g.roundRect(d0 - 140, F - 110, 100, 16, 5); g.fill(); g.stroke(); g.fillRect(d0 - 96, F - 94, 12, 94);   // chair pulled out, clear of the desk
   // shelf with the DREAMS notebook
   const sy = BR.shelfY; g.fillStyle = '#2a2236'; g.fillRect(d0 + 40, sy, 360, 12);
   const spines = [['#5a3a5a', 18, 70], ['#3a4a6a', 22, 80], ['#6a5a3a', 16, 64], ['dreams', 30, 86], ['#3a5a4a', 20, 72], ['#5a3a3a', 18, 76], ['#4a4a6a', 24, 68]];
