@@ -1,5 +1,5 @@
 {
- "total": 240,
+ "total": 284,
  "shots": [
   {
    "id": "cold",
@@ -137,37 +137,93 @@
    "d": 0.4
   },
   {
-   "id": "arena",
+   "id": "voidopen",
    "t0": 178,
-   "t1": 206,
+   "t1": 184,
    "in": "glitch",
    "d": 0.7
   },
   {
+   "id": "lurebed",
+   "t0": 184,
+   "t1": 194,
+   "in": "fade",
+   "d": 0.8
+  },
+  {
+   "id": "lurefeed",
+   "t0": 194,
+   "t1": 204,
+   "in": "glitch",
+   "d": 0.5
+  },
+  {
+   "id": "luredoubt",
+   "t0": 204,
+   "t1": 214,
+   "in": "whip",
+   "d": 0.45
+  },
+  {
+   "id": "luremirror",
+   "t0": 214,
+   "t1": 222,
+   "in": "fade",
+   "d": 0.9
+  },
+  {
+   "id": "rage",
+   "t0": 222,
+   "t1": 234,
+   "in": "flash",
+   "d": 0.4
+  },
+  {
+   "id": "gather",
+   "t0": 234,
+   "t1": 244,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "blow",
+   "t0": 244,
+   "t1": 246,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "shatter",
+   "t0": 246,
+   "t1": 250,
+   "in": "cut",
+   "d": 0
+  },
+  {
    "id": "aftermath",
-   "t0": 206,
-   "t1": 216,
+   "t0": 250,
+   "t1": 260,
    "in": "flash",
    "d": 1.2
   },
   {
    "id": "finish",
-   "t0": 216,
-   "t1": 227,
+   "t0": 260,
+   "t1": 271,
    "in": "whip",
    "d": 0.45
   },
   {
    "id": "hill",
-   "t0": 227,
-   "t1": 236,
+   "t0": 271,
+   "t1": 280,
    "in": "fade",
    "d": 1.0
   },
   {
    "id": "title",
-   "t0": 236,
-   "t1": 240,
+   "t0": 280,
+   "t1": 284,
    "in": "fade",
    "d": 1.2
   }
@@ -232,13 +288,40 @@
   },
   {
    "id": "v12",
-   "t": 183.0,
+   "t": 181.4,
+   "text": "Going somewhere?"
+  },
+  {
+   "id": "v13",
+   "t": 185.6,
+   "text": "You're so tired... lie down. Just one minute.",
+   "style": "soft"
+  },
+  {
+   "id": "v14",
+   "t": 195.2,
+   "text": "Look. Everyone's having fun without you. Just one scroll."
+  },
+  {
+   "id": "v15",
+   "t": 205.6,
+   "text": "You failed before. You'll fail again."
+  },
+  {
+   "id": "v16",
+   "t": 216.0,
+   "text": "I'm you. Without me, you're alone.",
+   "style": "soft"
+  },
+  {
+   "id": "v17",
+   "t": 222.5,
    "text": "YOU NEED ME!",
    "style": "roar"
   },
   {
-   "id": "v13",
-   "t": 207.6,
+   "id": "v18",
+   "t": 251.6,
    "text": "later...",
    "style": "dying"
   }
@@ -280,17 +363,22 @@
    "text": "Now."
   },
   {
-   "t": 210.4,
+   "t": 219.3,
+   "d": 2.6,
+   "text": "No. You're who I was."
+  },
+  {
+   "t": 254.4,
    "d": 3.2,
    "text": "I'm done waiting."
   },
   {
-   "t": 221.6,
+   "t": 265.6,
    "d": 3.6,
    "text": "Later never comes."
   },
   {
-   "t": 229.6,
+   "t": 273.6,
    "d": 4.4,
    "text": "So I started now."
   }
@@ -304,14 +392,16 @@
    40.9,
    43.7
   ],
-  "impact": [
-   193.4,
-   195.1,
-   196.9,
-   198.6
-  ],
-  "shatter": 203.0,
-  "drop": 156.0,
-  "tape": 223.0
+  "tear": 191.3,
+  "fist": 200.6,
+  "crack": 201.4,
+  "rise": 210.0,
+  "burn": 211.0,
+  "roar": 222.5,
+  "slam": 229.6,
+  "blow": 244.55,
+  "impact": 245.05,
+  "shatter": 247.2,
+  "tape": 267.0
  }
 }
