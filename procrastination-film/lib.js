@@ -116,7 +116,9 @@ function kit(g, V, E, J, o = {}) {
   const rot = (p) => { const c = Math.cos(lean), s = Math.sin(lean), x = p[0], y = p[1] - hipY; return [x * c - y * s, hipY + x * s + y * c]; };
   const shN = rot([10, hipY - 98]), shF = rot([-6, hipY - 100]), headC = rot([J.hx ?? 0, hipY - 160]);
   const hipN = [6, hipY], hipF = [-8, hipY];
-  const feet = J.feet || [[8, -6], [-10, -6]], hands = J.hands || [[16, hipY - 22], [-14, hipY - 22]];
+  let feet = J.feet || [[8, -6], [-10, -6]], hands = J.hands || [[16, hipY - 22], [-14, hipY - 22]];
+  const reach = (A, P, L) => { const dx = P[0] - A[0], dy = P[1] - A[1], d = Math.hypot(dx, dy); return d > L - .5 ? [A[0] + dx / d * (L - .5), A[1] + dy / d * (L - .5)] : P; };   // limbs never stretch past their length
+  hands = [reach(shN, hands[0], 62), reach(shF, hands[1], 62)]; feet = [reach(hipN, feet[0], 62), reach(hipF, feet[1], 62)];
   const kneeN = ik(hipN, feet[0], 30, 32, (J.knee || [-1, -1])[0]), kneeF = ik(hipF, feet[1], 30, 32, (J.knee || [-1, -1])[1]);
   const elN = ik(shN, hands[0], 32, 30, (J.elbow || [1, 1])[0]), elF = ik(shF, hands[1], 32, 30, (J.elbow || [1, 1])[1]);
   const hand = (p, k) => { g.fillStyle = SH ? V.skin : rgba(V.skin, k); g.beginPath(); g.arc(...p, 11.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2.6; g.stroke(); };

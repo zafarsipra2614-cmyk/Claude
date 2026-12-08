@@ -34,7 +34,7 @@ SHOTS.city = (g, lt, T) => {
     const x = 470 + c * 66, y = 150 + r * 80, isT = c === 3 && r === 4, lit = isT || hash(r * 7 + c * 13) > .8;
     g.fillStyle = isT ? `rgba(140,190,255,${.75 + .2 * Math.sin(T * 9)})` : lit ? 'rgba(255,200,120,.7)' : '#070815'; g.fillRect(x - 20, y - 27, 40, 54);
     g.strokeStyle = '#1e2144'; g.lineWidth = 3; g.strokeRect(x - 20, y - 27, 40, 54);
-    if (isT) { glow(g, x, y, 70, '140,190,255', .4); g.fillStyle = 'rgba(10,12,30,.9)'; g.beginPath(); g.ellipse(x - 4, y + 18, 16, 9, 0, 0, 7); g.fill(); }
+    if (isT) glow(g, x, y, 70, '140,190,255', .4);
   }
   rain(g, T, -300, -200, 1900, 1100, 420, .3);
   g.restore(); vign(g, .8);
@@ -107,8 +107,6 @@ SHOTS.desk = (g, lt, T) => {
   g.strokeStyle = `rgba(200,200,220,${.3 * web})`; g.lineWidth = 1; for (let k = 0; k < 6; k++) { const a = Math.PI + k * .3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 60 * web, cy + Math.sin(a) * 60 * web); g.stroke(); }
   for (let r = 1; r < 4; r++) { g.beginPath(); g.arc(cx, cy, r * 16 * web, Math.PI, Math.PI * 1.5); g.stroke(); }
   motes(g, T, 1380, 200, 500, 380, 40, '200,200,230', .35, -6);
-  const eyesA = ss(1.6, 2.6, lt) * (1 - ss(6.4, 7.4, lt));
-  if (eyesA > 0) { g.globalAlpha = eyesA; at(g, 1870, 300, .55, -1, () => head(g, SHADOW, { ...EXPR.neutral, lid: .4, tilt: .3, bi: 5, mc: .5, gx: .5 }, { fx: 6 })); g.globalAlpha = 1; glow(g, 1860, 300, 60, '220,40,30', .3 * eyesA); }
   g.restore(); vign(g, .85);
 };
 SHOTS.mirror = (g, lt, T) => {
@@ -156,8 +154,8 @@ SHOTS.class = (g, lt, T) => {
   g.fillStyle = '#1d3a2e'; g.fillRect(240, 130, 800, 240); g.strokeStyle = '#5a4630'; g.lineWidth = 10; g.strokeRect(240, 130, 800, 240);
   g.fillStyle = 'rgba(230,235,230,.55)'; g.font = '700 32px Gaegu'; g.textAlign = 'left'; g.fillText('TEST TODAY', 280, 180); g.font = '700 26px Gaegu'; g.fillText('3x + 6 = 21     x = ?', 300, 240); g.fillText('area = π r²', 640, 300);
   for (const wx of [1110, 1260]) { g.fillStyle = '#5a6a70'; g.fillRect(wx - 50, 140, 100, 200); beam(g, [[wx - 50, 340], [wx + 50, 340], [wx - 60, 600], [wx - 260, 600]], '200,215,230', .12, .02, [wx, 340], [wx - 120, 600]); }
-  const leave = eio(clamp((lt + 2.6) / 4.5));   // classmates file out the door during the establishing shot
-  FOLK.forEach((V, i) => { const sx = 900 + i * 80 + leave * (700 + i * 60); if (sx < 1500) at(g, sx, 600, .82, 1, () => kit(g, V, EXPR.neutral, POSE.walk(lt + i, .8))); });
+  // classmates walk out in one continuous motion; their speed matches the walk cycle so no one walks in place
+  FOLK.forEach((V, i) => { const sx = 800 + i * 90 + (lt + 3) * 120; if (sx < 1500) at(g, sx, 600, .82, 1, () => kit(g, V, EXPR.neutral, POSE.walk(lt + i * .3, 1.1))); });
   g.fillStyle = '#4a3a2e'; g.fillRect(540, 470, 240, 14); g.fillRect(560, 484, 12, 116); g.fillRect(748, 484, 12, 116);
   g.fillStyle = '#f2eee4'; g.save(); g.translate(640, 466); g.rotate(-.05); g.fillRect(-40, -4, 80, 6); g.restore();
   const sh = ss(9.4, 10.6, lt);
@@ -175,9 +173,10 @@ SHOTS.street = (g, lt, T) => {
   g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; for (let y = 210; y < 580; y += 22) { g.beginPath(); g.moveTo(kx - 1400, y); g.lineTo(kx + 1400, y); g.stroke(); }
   const lamp0 = Math.floor((kx - 1300) / 460) * 460;
   for (let x = lamp0; x < kx + 1400; x += 460) glow(g, x + 44, F - 170, 330, '255,200,140', .42);   // enough light on the wall for the shadow to read
-  const lampX = Math.ceil((kx - 44) / 460) * 460 + 44, dist = lampX - kx, grow = lerp(1.3, 3.3, lt / 16) + dist / 400, sa = clamp(1 - dist / 470);
-  g.globalAlpha = sa; at(g, kx - 40 - dist * .5, F, grow, -1, () => later(g, POSE.trudge(lt), { smile: lt > 6 ? .8 : 0, lid: .45, gx: .6 })); g.globalAlpha = 1;
-  if (lt > 6) glow(g, kx - 40 - dist * .5 - 8 * grow, F - 222 * grow, 40 * grow, '230,40,30', .3 * sa);
+  // one shadow, thrown ahead of him on the wall, growing slowly and continuously for the whole walk
+  const grow = lerp(1.2, 3.4, ss(0, 16, lt)), sa = .85 * ss(0, 1.2, lt), sx = kx - 50 - grow * 26;
+  g.globalAlpha = sa; at(g, sx, F, grow, -1, () => later(g, POSE.trudge(lt), { smile: ss(5, 8, lt) * .8, lid: .45, gx: .6 })); g.globalAlpha = 1;
+  glow(g, sx - 8 * grow, F - 222 * grow, 40 * grow, '230,40,30', .3 * sa * ss(5, 8, lt));
   for (let x = lamp0; x < kx + 1400; x += 460) streetlamp(g, x, F);
   g.fillStyle = '#1e1c28'; g.fillRect(kx - 1400, F - 6, 2800, 16); g.fillStyle = '#0b0b14'; g.fillRect(kx - 1400, F + 10, 2800, 300);
   for (let x = lamp0; x < kx + 1400; x += 460) { const gr = g.createLinearGradient(0, F + 10, 0, F + 140); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(x + 20, F + 10, 50, 130); }

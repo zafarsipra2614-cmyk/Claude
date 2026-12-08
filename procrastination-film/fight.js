@@ -27,16 +27,17 @@ function cracksOn(g, x, S, lvl) {   // glowing cracks on the giant, in its mirro
 
 // 17. the void opens: high wide on a tiny Kit, then over his shoulder as Later towers
 SHOTS.voidopen = (g, lt, T) => {
-  const ots = lt > 2.6, rise = ss(.4, 3.2, lt), S = lerp(.6, 3.1, rise);
+  const ph = lt < 2.6 ? 0 : lt < 4.4 ? 1 : 2, ots = ph === 2, rise = ss(.4, 3.2, lt), S = lerp(.6, 3.1, rise);
   g.save();
-  applyCam(g, ots ? camAt(lt - 2.6, [[0, 700, 250, .74, .02], [3.4, 720, 240, .8, .01]]) : camAt(lt, [[0, 640, 200, .55, 0], [2.6, 640, 230, .6, 0]]), lt > 2.4 && lt < 3.4 ? 6 : 0, T);
+  applyCam(g, ph === 2 ? camAt(lt - 4.4, [[0, 700, 250, .74, .02], [1.6, 720, 240, .8, .01]]) : ph === 1 ? camAt(lt - 2.6, [[0, 608, 384, 2.9, 0], [1.8, 608, 380, 3.1, 0]]) : camAt(lt, [[0, 640, 200, .55, 0], [2.6, 640, 230, .6, 0]]), lt > 2.4 && lt < 3.0 ? 6 : 0, T);
   voidBG(g, T, .9);
   g.save(); g.beginPath(); g.rect(-2000, -2000, 5000, 2000 + FF); g.clip();
   giant(g, 860, S, { ...POSE.stand(lt), tilt: .1 }, { smile: .4 + rise * .5, lid: ss(2.4, 3, lt) > 0 ? .35 : 1 }, { sink: (1 - rise) * 250 * S });
   g.restore();
   glow(g, 860 - 12 * S, FF - 222 * S, 70 * S, '230,40,30', .3 * ss(2.4, 3, lt));
   if (ots) kitAt(g, 470, 800, 2.6, EXPR.neutral, { ...POSE.ready(lt), back: true });
-  else kitAt(g, 600, FF, 1, ex('shocked', 'determined', ss(1.5, 2.5, lt)), POSE.ready(lt));
+  else if (ph === 1) { kitAt(g, 600, FF, 1, { ...ex('shocked', 'determined', ss(3.3, 4.2, lt)), gx: .75, gy: -.5 }, POSE.ready(lt)); glow(g, 700, 360, 190, '230,40,30', .32); }   // his face: shock turning to resolve, lit red by what towers over him
+  else kitAt(g, 600, FF, 1, ex('neutral', 'shocked', ss(1.2, 2.2, lt)), POSE.ready(lt));
   g.restore(); tint(g, '#ff2a1a', .12, 'soft-light'); vign(g, .82);
 };
 
@@ -48,18 +49,20 @@ function bedVision(g, lt, T, kitE, kx, withKit = true) {
   g.fillStyle = '#4a2e28'; g.strokeStyle = '#7a5040'; g.lineWidth = 3; g.beginPath(); g.roundRect(600, FF - 240, 26, 240, 9); g.fill(); g.stroke();
   g.fillStyle = '#5a3a40'; g.beginPath(); g.roundRect(600, FF - 120, 520, 70, 14); g.fill(); g.stroke();
   g.fillStyle = '#f0e0c8'; g.beginPath(); g.roundRect(640, FF - 170, 150, 44, 20); g.fill();
-  // Later as the blanket: lying along the bed, patting the pillow
-  const pat = Math.max(0, Math.sin(T * 3)) * 10;
-  g.save(); g.translate(1060, FF - 168); g.rotate(-Math.PI / 2); g.scale(1.05, 1.05);   // lying along the mattress, head on the pillow
-  later(g, { hipY: -62, lean: 0, feet: [[10, -6], [-10, -6]], hands: [[90 + pat, -230], [-20, -80]], elbow: [1, -1], tilt: .2 }, { smile: .7, lid: .55, gx: .2 });
-  g.restore();
+  // the blanket turned down, waiting
+  const bl = g.createLinearGradient(0, FF - 150, 0, FF - 60); bl.addColorStop(0, '#6a5a90'); bl.addColorStop(1, '#3e3460'); g.fillStyle = bl;
+  g.beginPath(); g.moveTo(820, FF - 64); g.lineTo(820, FF - 130); g.quadraticCurveTo(960, FF - 146, 1112, FF - 128); g.lineTo(1112, FF - 64); g.closePath(); g.fill();
+  g.fillStyle = '#e8d8c0'; g.beginPath(); g.moveTo(820, FF - 130); g.lineTo(880, FF - 136); g.lineTo(850, FF - 100); g.closePath(); g.fill();
+  // Later stands on the far side of the bed, facing Kit, pointing down at the turned-back blanket: lie down here
+  const beck = Math.max(0, Math.sin(T * 2.4)) * 8;
+  at(g, 1185, FF, 1.1, -1, () => later(g, { ...POSE.stand(lt), lean: .12, tilt: .1, hands: [[60, -118 + beck], [-26, -92]], elbow: [1, -1] }, { smile: .75, lid: .45, gx: .7 }));
   glow(g, 760, FF - 160, 300, '255,210,150', .25);
   if (withKit) kitAt(g, kx, FF, 1.1, kitE, POSE.stand(lt));
 }
 SHOTS.lurebed = (g, lt, T) => {
   const snap = 7.0, kx = lerp(380, 440, ss(3.8, 6.2, lt));
   const kitE = lt < snap ? { ...ex('neutral', 'tired', ss(1, 5, lt)), lid: lerp(.2, .82, ss(1, 6.2, lt)), gx: .7 } : EXPR.determined;
-  const scene = (withKit = true) => { g.save(); applyCam(g, lt < snap ? camAt(lt, [[0, 700, 380, 1.0, -.07], [7, 680, 390, 1.18, -.05]]) : [680, 390, 1.18, 0]); bedVision(g, lt, T, kitE, kx, withKit); g.restore(); };
+  const scene = (withKit = true) => { g.save(); applyCam(g, lt < snap ? camAt(lt, [[0, 790, 380, 1.0, -.07], [7, 770, 390, 1.12, -.05]]) : [770, 390, 1.12, 0]); bedVision(g, lt, T, kitE, kx, withKit); g.restore(); };
   const tk = ss(snap + .3, snap + 1.6, lt);
   if (tk <= 0) { scene(); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,200,140,.35)'; g.fillRect(0, 0, W, H); g.restore(); if (lt > snap - .1 && lt < snap + .25) { g.fillStyle = `rgba(255,255,255,${.5 * (1 - Math.abs(lt - snap) * 5)})`; g.fillRect(0, 0, W, H); } vign(g, .7); return; }
   // the tear: the vision splits along a jagged seam, revealing the red void behind it
@@ -176,8 +179,8 @@ SHOTS.rage = (g, lt, T) => {
   applyCam(g, cam, shakeOf(lt, hits, 16, 4) + (lt < 1.6 && lt > .5 ? 6 : 0), T);
   voidBG(g, T, 1.35);
   let J = { ...POSE.stand(lt), lean: .1 }, kx = 380, ky = FF, kE = EXPR.fierce, kJ = POSE.ready(lt), roll = 0;
-  if (lt >= 1.6 && lt < 4) { const sw = ss(1.8, 3.0, lt); J = { ...J, lean: .25, hands: [[lerp(40, 190, sw), lerp(-210, -30, sw)], [-30, -90]], elbow: [1, -1] }; const r = ss(2.2, 3.0, lt); kx = lerp(400, 560, r); roll = r; }
-  if (lt >= 7 && lt < 9.5) { const sl = ss(7.2, 7.6, lt) * (1 - ss(8.4, 9.2, lt)); J = { ...J, lean: .45 * sl + .1, hands: [[lerp(60, 150, sl), lerp(-150, -10, sl)], [-30, -90]], elbow: [1, 1] }; kx = lerp(600, 420, ss(7.6, 8.1, lt)); kJ = lt > 7.6 && lt < 8.4 ? { ...POSE.ready(lt), hipY: -40, lean: .5 } : POSE.ready(lt); }
+  if (lt >= 1.6 && lt < 4) { const sw = ss(1.8, 3.0, lt); J = { ...J, lean: lerp(.05, .75, sw), hands: [[lerp(20, 60, sw), lerp(-210, -110, sw)], [-30, -90]], elbow: [1, -1] }; const r = ss(2.2, 3.0, lt); kx = lerp(400, 560, r); roll = r; }
+  if (lt >= 7 && lt < 9.5) { const sl = ss(7.2, 7.6, lt) * (1 - ss(8.4, 9.2, lt)); J = { ...J, lean: 1.05 * sl + .1, hands: [[lerp(50, 110, sl), lerp(-150, -40, sl)], [-30, -90]], elbow: [1, 1] }; kx = lerp(600, 420, ss(7.6, 8.1, lt)); kJ = lt > 7.6 && lt < 8.4 ? { ...POSE.ready(lt), hipY: -40, lean: .5 } : POSE.ready(lt); }
   if (lt >= 9.5) {
     const rocks = [[420, 520], [640, 450], [860, 400], [1080, 460]], u = clamp((lt - 9.5) / 2.3) * 3, i = Math.min(2, Math.floor(u)), k = u - i;
     rocks.forEach(([x, y]) => { g.fillStyle = '#2a1010'; g.beginPath(); g.moveTo(x - 110, y); g.lineTo(x + 110, y); g.lineTo(x + 70, y + 80); g.lineTo(x - 50, y + 95); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,90,40,.5)'; g.lineWidth = 2; g.stroke(); });
