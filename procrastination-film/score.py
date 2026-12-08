@@ -186,37 +186,86 @@ def groove(t0, bars, prog, dense=1.0, bassv=.42):
 put(music, boom(1.0), 156); put(music, crash(.7), 156); put(music, braam([33, 45], 2.4, .5), 156)
 groove(156, 11, grp)
 put(music, choir([57, 64, 69], 22, 2, 1, g=.07), 156)
-# G: the fight
+# G: the lure. Each temptation has its own sound; each refusal lands on a hit.
+def musicbox(m, d=1.2, v=.2):
+    t = tt(d); fr = f(m) * (1 + .006 * np.sin(2 * np.pi * 5 * t))   # detuned, warbling
+    return (np.sin(2 * np.pi * np.cumsum(fr) / SR) + .3 * np.sin(4 * np.pi * np.cumsum(fr) / SR)) * np.exp(-t * 3.2) * np.minimum(1, t / .003) * v
+def ping(v=.3, fr=1800): t = tt(.25); return (np.sin(2 * np.pi * fr * t) + .5 * np.sin(2 * np.pi * fr * 1.5 * t)) * np.exp(-t * 14) * v
+def laugh(d=.5, v=.3):
+    t = tt(d); x = np.zeros(len(t)); n = noise(d)
+    for k in range(3):
+        s0 = int(k * .15 * SR); L = int(.11 * SR); seg = bq(n[s0:s0 + L], "band", [500 + k * 60, 1300]) * np.sin(np.pi * np.arange(L) / L)
+        x[s0:s0 + L] += seg
+    return np.tanh(x * 2) * v
+def tear(v=.6): t = tt(.7); return bq(noise(.7), "band", [600, 6000]) * np.exp(-t * 4) * np.minimum(1, t / .02) * v
+# void opens
 put(sfx, glitch(.7, .6), 177.7); put(music, braam([33, 40], 3, .6), 178); put(sfx, thunder(.5, 6), 178.2)
-for tm in (180.5, 182.5): put(music, braam([31, 38], 2.4, .45), tm)
-put(music, pad([26, 33], 6, 4, 1, 4, g=.12), 177.5)
-put(music, braam([28, 35, 40], 3.5, .9), 183); put(music, boom(.9), 183); put(music, choir([52, 57, 60], 5, .1, 2, g=.18), 183)
+put(music, pad([26, 33], 7, 3, 1, 4, g=.12), 177.5); put(music, braam([31, 38], 2.6, .5), 180.6); put(music, strings([45, 52], 3.5, .5, 1.5, g=.07), 180.6)
+for k in range(4): put(sfx, heart(.35), 180.7 + k * .9)
+# lure 1: the bed
+put(music, pad([60, 64, 67], 7.6, 1.5, .4, 5, g=.06), 184)
+mb = [76, 79, 84, 79, 77, 76, 74, 72, 74, 76, 72, 67]
+for k, m in enumerate(mb):
+    if 184.3 + k * .58 < 191.2: put(music, musicbox(m, 1.4, .22), 184.3 + k * .58, 1, .2)
+for k in range(4): put(music, musicbox(48 + [0, 7, 4, 7][k], 2.2, .12), 184.3 + k * 1.74, 1, -.2)
+put(sfx, tear(.8), C["beats"]["tear"]); put(music, boom(.6), C["beats"]["tear"]); put(music, pad([33, 34], 2.8, .2, 1, 4, g=.08), C["beats"]["tear"])
+# lure 2: the feed
+for k in range(28):
+    tm = 194.2 + k * .23 + rng.random() * .12
+    if tm < 200.5: put(sfx, ping(.18 + rng.random() * .1, [1760, 2093, 2349, 2637][k % 4]), tm, 1, rng.random() * 1.6 - .8)
+for k in range(48):
+    if 194 + k * .125 < 200.5: put(music, bass8(69 + [0, 3, 7, 10, 12, 10, 7, 3][k % 8], .12, .12), 194 + k * .125, 1, .3)
+put(sfx, whoosh(.3, .6), 200.3); put(music, boom(.6), C["beats"]["fist"]); put(music, braam([33, 40], 1.6, .4), C["beats"]["fist"])
+put(sfx, shatter(.6, 1.6), C["beats"]["crack"]); put(music, pad([33, 40], 2.6, .1, 1.2, 4, g=.08), C["beats"]["crack"])
+# lure 3: the doubt
+put(music, choir([58, 59, 60, 61], 6, 1, 1, g=.12), 204); put(music, pad([34, 35], 6, .5, 1, 5, g=.08), 204)
+for k in range(10): put(sfx, laugh(.5, .22), 204.3 + k * .55 + rng.random() * .2, 1, rng.random() * 1.4 - .7)
+put(music, strings([57, 60, 64], 2.2, 1.6, .2, g=.08), 208.2); put(music, strings([60, 64, 67, 72], 3.5, .4, 2, g=.12), C["beats"]["rise"])
+put(sfx, whoosh(1.2, .5), C["beats"]["burn"] - .4); put(music, boom(.5), C["beats"]["burn"])
+for k in range(40): put(sfx, click(.06, 3000), C["beats"]["burn"] + rng.random() * 3)
+# lure 4: the mirror: almost nothing
+put(music, strings([45, 52], 8, 2, 2, g=.05), 214.2)
+for tm, m in [(214.6, 57), (217.4, 52), (219.8, 57)]: put(music, piano(m, 4, .2), tm, 1, -.1)
+# the rage
+roar = C["beats"]["roar"]
+put(music, braam([28, 35, 40], 3.5, 1.0), roar); put(music, boom(1.0), roar); put(music, choir([52, 57, 60], 5, .1, 2, g=.2), roar); put(music, crash(.7), roar)
 fpat = [0, .75, 1.5, 2, 2.5, 3, 3.5]
-for b in range(8):
-    bt = 184 + b * B
+for b in range(6):
+    bt = 222.6 + b * B
     for k in fpat: put(music, taiko(.65 if k in (0, 2) else .35, 95 if k in (0, 2) else 140), bt + k * .5, 1, -.3 + (k % 1.5) * .4)
-    c = ['Dm', 'Am', 'F', 'E'][b % 4]; put(music, strings([m + 12 for m in CH[c]], B + .2, .4, .4, g=.1 + b * .01), bt); put(music, choir([m for m in CH[c]], B + .2, .5, .5, g=.08 + b * .01), bt)
-    if b >= 2:
-        for k in range(8): put(music, bass8(root(c) - 12, .22, .38), bt + k * .25)
-for ti in C["beats"]["impact"]:
-    put(sfx, whoosh(.4, .5), ti - .4); put(music, boom(.75, 2.2), ti); put(music, braam([33, 40], 1.4, .5), ti); put(sfx, thud(.9), ti); put(sfx, bq(noise(.2), "band", [1000, 5000]) * np.exp(-tt(.2) * 25) * .6, ti)
-for ts in (194.1, 197.6): put(sfx, whoosh(.6, .7, False), ts)
-put(music, riser(3.4, .9), 199.4); put(music, choir([57, 64, 69, 72], 3.3, 2, .1, g=.18), 199.5)
-for k in range(28): put(music, snare(.12 + k * .02), 199.6 + k * .1)
-put(music, pad([45, 57, 64], 3.0, 2.5, .1, 8, g=.1), 199.6)
+    c = ['Dm', 'Am', 'F', 'E'][b % 4]; put(music, strings([m + 12 for m in CH[c]], B + .2, .3, .4, g=.11), bt); put(music, brass(CH[c], .5, .04, .3, g=.12), bt)
+    for k in range(8): put(music, bass8(root(c) - 12, .22, .38), bt + k * .25)
+put(sfx, whoosh(.8, .8, False), 223.8); put(sfx, whoosh(.6, .5), 224.2)
+for tm in (226.0, 226.4, 226.9, 227.4, 227.9, 228.3): put(sfx, thud(.7), tm); put(sfx, bq(noise(.3), "band", [300, 2000]) * np.exp(-tt(.3) * 10) * .4, tm)
+put(music, boom(1.0), C["beats"]["slam"]); put(sfx, thud(1.0), C["beats"]["slam"]); put(music, braam([28, 35], 2, .6), C["beats"]["slam"])
+put(music, strings([57, 64, 69, 72], 2.6, 1.6, .2, g=.12), 231.4)
+for tm in (231.6, 232.4, 233.2): put(sfx, whoosh(.4, .4), tm)
+# gathering: the music falls to a heartbeat and one rising tone
+put(sfx, thud(.8), 234.5)
+for k in range(11): put(sfx, heart(.5 + k * .03), 234.8 + k * (.95 - k * .03))
+tg = tt(10.2); put(music, np.sin(2 * np.pi * np.cumsum(180 * 2 ** (tg / 10.2 * 2.2)) / SR) * (tg / 10.2) ** 1.5 * .14, 234.2)
+put(music, choir([57, 64], 10, 6, .2, g=.08), 234.2); put(music, riser(3.4, .7), 241.0)
+# one blow: silence, then the biggest hit in the film
+blow, hit = C["beats"]["blow"], C["beats"]["impact"]
+put(sfx, whoosh(.5, .9), blow - .5)
+put(music, boom(1.5, 4), hit); put(music, crash(1.0, 4), hit); put(music, braam([24, 36, 43], 3, .8), hit); put(sfx, thud(1.2), hit)
+for k in range(14): put(sfx, np.sin(2 * np.pi * (1200 + k * 180) * tt(.25)) * np.exp(-tt(.25) * 9) * .05, hit + .3 + k * .13)
+# shatter
 blast = C["beats"]["shatter"]
 put(music, boom(1.3, 4), blast); put(music, crash(1.0, 4), blast); put(sfx, shatter(1.0), blast + .02); put(music, braam([24, 36, 43], 3.5, .7), blast)
 put(music, choir([48, 55, 60, 64, 67], 5.5, .05, 3, g=.2), blast + .05); put(music, strings([60, 64, 67, 72], 5.5, .05, 3, g=.12), blast + .05)
 # H: aftermath: peace, the motif turns major
-put(music, strings([48, 55, 64], 10, 2.5, 2.5, g=.07), 206.5); put(music, shimmer(8, .8), 206.5)
-for (o, m) in [(0, 64), (.9, 67), (1.8, 72), (2.7, 71), (4.2, 69), (5.1, 67), (6.0, 64)]: put(music, piano(m, 3.5, .24), 208.2 + o, 1, .1)
-put(music, piano(48, 6, .3), 208.2); put(music, piano(53, 5, .25), 212)
-put(sfx, whoosh(1.4, .35), 213.4)
+A = 250.0
+put(music, strings([48, 55, 64], 10, 2.5, 2.5, g=.07), A + .5); put(music, shimmer(8, .8), A + .5)
+for (o, m) in [(0, 64), (.9, 67), (1.8, 72), (2.7, 71), (4.2, 69), (5.1, 67), (6.0, 64)]: put(music, piano(m, 3.5, .24), A + 2.2 + o, 1, .1)
+put(music, piano(48, 6, .3), A + 2.2); put(music, piano(53, 5, .25), A + 6)
+put(sfx, whoosh(1.4, .35), A + 7.4)
 # I: triumph in C, lifting to D at the hilltop
+TR = 260.0
 tri = ['C', 'G', 'Am', 'F']; mel = [[(0, 76), (.5, 79), (1.0, 84), (1.5, 83)], [(0, 81), (.5, 79), (1.0, 76)], [(0, 79), (.5, 84), (1.0, 83), (1.5, 79)], [(0, 81), (1.0, 76)]]
-put(music, boom(.8), 216); put(music, crash(.6), 216)
+put(music, boom(.8), TR); put(music, crash(.6), TR)
 for b in range(10):
-    bt = 216 + b * B; lift = 2 if bt >= 230 else 0
+    bt = TR + b * B; lift = 2 if bt >= TR + 14 else 0
     c = tri[b % 4]; ms = [m + lift for m in CH[c]]
     for k in range(4): put(music, kick(.85 if k % 2 == 0 else .5), bt + k * .5)
     for k in (1, 3): put(music, snare(.6), bt + k * .5)
@@ -224,10 +273,11 @@ for b in range(10):
     for k in range(8): put(music, bass8(ms[0] - 24 + (12 if k % 4 == 3 else 0), .22, .45), bt + k * .25)
     put(music, strings([m + 12 for m in ms], B + .3, .1, .5, g=.11), bt); put(music, choir(ms, B + .3, .3, .5, g=.1), bt)
     for (o, m) in mel[b % 4]: put(music, brass([m + lift], .6 if o < 1.5 else .45, .05, .35, g=.16), bt + o, 1, .1)
-    if bt in (216, 224, 230): put(music, crash(.5), bt)
-put(sfx, riser(1.6, .5), 228.4); put(music, boom(.9), 230); put(music, crash(.7), 230)
+    if bt in (TR, TR + 8, TR + 14): put(music, crash(.5), bt)
+put(sfx, riser(1.6, .5), TR + 12.4); put(music, boom(.9), TR + 14); put(music, crash(.7), TR + 14)
 # J: title: the final chord rings out
-put(music, boom(1.0, 4), 236.1); put(music, brass([50, 57, 62, 66], 3.8, .05, 3, g=.16), 236.1); put(music, choir([50, 57, 62, 66, 69], 4, .05, 3.2, g=.18), 236.1); put(music, strings([62, 66, 69, 74], 4, .05, 3.2, g=.12), 236.1)
+TT = 280.1
+put(music, boom(1.0, 4), TT); put(music, brass([50, 57, 62, 66], 3.8, .05, 3, g=.16), TT); put(music, choir([50, 57, 62, 66, 69], 4, .05, 3.2, g=.18), TT); put(music, strings([62, 66, 69, 74], 4, .05, 3.2, g=.12), TT)
 
 # ---------------- sound design ----------------
 put(sfx, rainbed(34, .9), 0); put(sfx, rainbed(27, .35), 33)
@@ -260,10 +310,10 @@ for k in range(4): put(sfx, bq(noise(.4), "band", [200, 900]) * env(.4, .1, .2) 
 put(sfx, bq(noise(5), "low", 200) * np.linspace(0, 1, 5 * SR) * .6, 178)
 put(sfx, bq(noise(3), "band", [100, 600]) * np.linspace(0, 1, 3 * SR) * .3, 199.6)
 for k in range(30): put(sfx, np.sin(2 * np.pi * (3000 + rng.random() * 4000) * tt(.3)) * np.exp(-tt(.3) * 15) * .05, blast + .3 + rng.random() * 2.6, 1, rng.random() * 2 - 1)
-put(sfx, wind(9, .6), 206); put(sfx, crowd(11, .9) * np.concatenate([np.linspace(.4, .7, 7 * SR), np.linspace(1.4, 1.0, 4 * SR)]), 216)
-for k in range(int(7 / .2)): put(sfx, step(.35), 216 + k * .2, 1, .1)
+put(sfx, wind(9, .6), 250); put(sfx, crowd(11, .9) * np.concatenate([np.linspace(.4, .7, 7 * SR), np.linspace(1.4, 1.0, 4 * SR)]), 260)
+for k in range(int(7 / .2)): put(sfx, step(.35), 260 + k * .2, 1, .1)
 put(sfx, bq(noise(.15), "high", 2000) * np.exp(-tt(.15) * 30) * .7, C["beats"]["tape"]); put(sfx, bq(noise(.4), "high", 3000) * np.exp(-tt(.4) * 12) * .4, C["beats"]["tape"] + .05)
-put(sfx, wind(9.5, .7), 227); put(sfx, birds(8, .4), 228)
+put(sfx, wind(9.5, .7), 271); put(sfx, birds(8, .4), 272)
 
 # ---------------- villain voice ----------------
 def roomverb(x, secs, wet, lp=6000):
@@ -287,7 +337,7 @@ def busverb(x, secs, wet, lp):
     return out
 music = busverb(music, 3.0, .32, 6000); sfx = busverb(sfx, 1.2, .15, 8000)
 tv = np.arange(N) / SR
-pts = [(0, .8), (60, .85), (72, .8), (104, .7), (118, .8), (146, .95), (156, 1.0), (240, 1.0), (244, 0)]
+pts = [(0, .8), (60, .85), (72, .8), (104, .7), (118, .8), (146, .95), (156, 1.0), (284, 1.0), (288, 0)]
 gain = np.interp(tv, [p[0] for p in pts], [p[1] for p in pts]).astype(np.float32)
 act = np.abs(vo[0]) + np.abs(vo[1]); act = np.convolve((act > .02).astype(np.float32), np.ones(int(.3 * SR), np.float32) / int(.3 * SR), mode="same")
 duck = 1 - .45 * np.clip(act * 3, 0, 1)
