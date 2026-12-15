@@ -26,7 +26,7 @@
   --pending: #D64B3C;  --pending-soft: #FBE7E4;
   --scheduled: #305BA9; --scheduled-soft: #E4ECF8;
   --uploaded: #2F8F5B;  --uploaded-soft: #E2F2E8;
-  --p-ig: #E1306C; --p-fb: #1877F2; --p-li: #0A66C2; --p-x: #111111; --p-tt: #14A8B2; --p-yt: #E62117;
+  --p-ig: #E1306C; --p-fb: #1877F2; --p-li: #0A66C2; --p-tt: #14A8B2; --p-yt: #E62117;
   --f-head: "Rubik", "Segoe UI", Arial, sans-serif;
   --f-body: "Karla", "Segoe UI", Arial, sans-serif;
   --u: min(1vh, 0.5625vw);
@@ -96,7 +96,7 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 .pfs { display: flex; gap: calc(var(--u) * .3); flex: none; }
 .pf { --pf: var(--grey); display: inline-grid; place-items: center; min-width: calc(var(--u) * 2.5); height: calc(var(--u) * 1.9); padding: 0 calc(var(--u) * .4); border-radius: calc(var(--u) * .4); background: var(--pf); color: #fff; font-family: var(--f-head); font-weight: 700; font-size: calc(var(--u) * 1.05); letter-spacing: .02em; line-height: 1; }
 .pf-instagram { --pf: var(--p-ig); } .pf-facebook { --pf: var(--p-fb); } .pf-linkedin { --pf: var(--p-li); }
-.pf-x { --pf: var(--p-x); } .pf-tiktok { --pf: var(--p-tt); } .pf-youtube { --pf: var(--p-yt); }
+.pf-tiktok { --pf: var(--p-tt); } .pf-youtube { --pf: var(--p-yt); }
 
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 1.2) calc(var(--u) * 2.4); padding-top: calc(var(--u) * 1.4); font-size: calc(var(--u) * 1.45); color: var(--slate); font-weight: 600; }
 .legend .grp { display: flex; align-items: center; gap: calc(var(--u) * 1.6); }
@@ -220,7 +220,7 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 <script src="config.js"></script>
 <script>
 (() => {
-  const PLATFORMS = { instagram: ["IG", "Instagram"], facebook: ["FB", "Facebook"], linkedin: ["in", "LinkedIn"], x: ["X", "X"], tiktok: ["TT", "TikTok"], youtube: ["YT", "YouTube"] };
+  const PLATFORMS = { instagram: ["IG", "Instagram"], facebook: ["FB", "Facebook"], linkedin: ["in", "LinkedIn"], tiktok: ["TT", "TikTok"], youtube: ["YT", "YouTube"] };
   const STATUS = { pending: "Pending", scheduled: "Scheduled", uploaded: "Uploaded" };
   const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const $ = (id) => document.getElementById(id);
@@ -311,7 +311,7 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
     const a = el("div", "grp");
     Object.keys(STATUS).forEach((k) => { const it = el("span", "it"); it.append(el("i", "sd st-" + k), document.createTextNode(STATUS[k])); a.append(it); });
     const b = el("div", "grp");
-    Object.keys(PLATFORMS).filter((k) => k !== "x").forEach((k) => { const it = el("span", "it"); it.append(pf(k), document.createTextNode(PLATFORMS[k][1])); b.append(it); });
+    Object.keys(PLATFORMS).forEach((k) => { const it = el("span", "it"); it.append(pf(k), document.createTextNode(PLATFORMS[k][1])); b.append(it); });
     lg.append(a, el("span", "sep"), b, el("span", "sep"), fsTag());
   }
 
@@ -409,7 +409,7 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
     if (ap === "p" && h < 12) h += 12; if (ap === "a" && h === 12) h = 0;
     return h < 24 ? pad(h) + ":" + (m[2] || "00") : "";
   }
-  const PF_BY_NAME = { instagram: "instagram", facebook: "facebook", linkedin: "linkedin", x: "x", "x (twitter)": "x", twitter: "x", tiktok: "tiktok", youtube: "youtube" };
+  const PF_BY_NAME = { instagram: "instagram", facebook: "facebook", linkedin: "linkedin", tiktok: "tiktok", youtube: "youtube" };
   async function fetchSheet() {
     const r = await timedFetch(SHEET + (SHEET.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error("sheet " + r.status);
