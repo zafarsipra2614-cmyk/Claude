@@ -223,6 +223,14 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 const SUPABASE_URL = "https://gstdjtjvlncjmyshhelx.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzdGRqdGp2bG5jam15c2hoZWx4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1NzQ3NzUsImV4cCI6MjEwODE1MDc3NX0.UZTfVQ5OyvWFVVmLmkad0EVrC4CTsKEwxuscYjAkUn8";
 
+/* =====================================================================
+   GOOGLE SHEET: paste the sheet's "Publish to web" CSV link between the
+   quotes below. When it's set, the TV reads posts from the sheet instead
+   of Supabase. (You can also open the TV once with ?sheet=<link> on the
+   end of its address; it remembers it.)
+   ===================================================================== */
+const SHEET_CSV_URL = "";
+
 (() => {
   const PLATFORMS = { instagram: ["IG", "Instagram"], facebook: ["FB", "Facebook"], linkedin: ["in", "LinkedIn"], x: ["X", "X"], tiktok: ["TT", "TikTok"], youtube: ["YT", "YouTube"] };
   const STATUS = { pending: "Pending", scheduled: "Scheduled", uploaded: "Uploaded" };
@@ -381,15 +389,78 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     $("updated").innerHTML = "";
     if (lastLoad) { $("updated").append(document.createTextNode("Updated "), el("b", null, lastLoad.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }))); }
   }
+  /* ---------- Google Sheet source ---------- */
+  const qs = new URLSearchParams(location.search).get("sheet");
+  if (qs) store.set("fc-sheet", qs);
+  const SHEET = SHEET_CSV_URL || qs || store.get("fc-sheet") || "";
+
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  function sheetDate(v) {
+    v = (v || "").trim(); let m;
+    if ((m = v.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + "-" + pad(+m[2]) + "-" + pad(+m[3]);
+    if ((m = v.match(/(\d{1,2})(?:st|nd|rd|th)?[\s-]+([A-Za-z]{3,})\.?,?[\s-]+(\d{4})/))) { const mo = MONTHS.indexOf(m[2].slice(0, 3).toLowerCase()); if (mo >= 0) return m[3] + "-" + pad(mo + 1) + "-" + pad(+m[1]); }
+    if ((m = v.match(/([A-Za-z]{3,})\.?\s+(\d{1,2}),?\s+(\d{4})/))) { const mo = MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()); if (mo >= 0) return m[3] + "-" + pad(mo + 1) + "-" + pad(+m[2]); }
+    if ((m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) return m[3] + "-" + pad(+m[2]) + "-" + pad(+m[1]);   // day/month/year
+    return "";
+  }
+  function sheetTime(v) {
+    const m = (v || "").trim().match(/^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*([AaPp])?\.?[Mm]?\.?$/);
+    if (!m) return "";
+    let h = +m[1]; const ap = (m[3] || "").toLowerCase();
+    if (ap === "p" && h < 12) h += 12; if (ap === "a" && h === 12) h = 0;
+    return h < 24 ? pad(h) + ":" + (m[2] || "00") : "";
+  }
+  const PF_BY_NAME = { instagram: "instagram", facebook: "facebook", linkedin: "linkedin", x: "x", "x (twitter)": "x", twitter: "x", tiktok: "tiktok", youtube: "youtube" };
+  async function fetchSheet() {
+    const r = await timedFetch(SHEET + (SHEET.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("sheet " + r.status);
+    const rows = parseCSV(await r.text());
+    const hi = rows.findIndex((row) => row.some((c) => c.trim().toLowerCase() === "date"));
+    if (hi < 0) throw new Error("no header");
+    const head = rows[hi].map((c) => c.trim().toLowerCase());
+    const col = (n) => head.indexOf(n);
+    const cD = col("date"), cT = col("time"), cW = head.findIndex((h) => h.startsWith("what")), cB = col("brand"), cS = col("status");
+    const ticked = (v) => /^(✓|✔|☑|x|y|yes|true|1)$/i.test((v || "").trim());
+    const out = [];
+    rows.slice(hi + 1).forEach((row, i) => {
+      const date = sheetDate(row[cD]); const title = (row[cW] || "").trim();
+      if (!date || !title) return;
+      const platforms = [];
+      head.forEach((h, j) => { if (PF_BY_NAME[h] && ticked(row[j]) && !platforms.includes(PF_BY_NAME[h])) platforms.push(PF_BY_NAME[h]); });
+      if (/flostocks/i.test(row[cB] || "")) platforms.push(FS);
+      const st = (row[cS] || "").trim().toLowerCase();
+      out.push({ id: "row" + (hi + 2 + i), date, time: cT >= 0 ? sheetTime(row[cT]) : "", title, platforms, status: STATUS[st] ? st : "scheduled", created_at: String(i).padStart(6, "0") });
+    });
+    return out;
+  }
+
   async function load() {
-    if (!sb) { setLive(false); return; }
+    if (!SHEET && !sb) { setLive(false); return; }
     try {
-      const { data, error } = await sb.from("posts").select("id,date,time,title,platforms,status,created_at").order("date");
-      if (error) throw error;
+      let data;
+      if (SHEET) data = await fetchSheet();
+      else {
+        const res = await sb.from("posts").select("id,date,time,title,platforms,status,created_at").order("date");
+        if (res.error) throw res.error;
+        data = res.data;
+      }
       posts = (data || []).filter((p) => p && p.date).map(norm);
       store.set(CACHE, JSON.stringify(data || []));
       lastLoad = new Date();
-      renderAll(); setLive(true); connectLive();
+      renderAll(); setLive(true); if (!SHEET) connectLive();
     } catch (_) { setLive(false); }
   }
   // Live updates connect after a successful load. If the connection drops, stop

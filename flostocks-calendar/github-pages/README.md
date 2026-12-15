@@ -20,6 +20,17 @@ Two pages, one shared calendar:
 
 The layout scales to any 16:9 screen, from 1080p to 4K, with nothing to scroll.
 
+## Planning in a Google Sheet (no database)
+
+[content-plan-template.xlsx](content-plan-template.xlsx) is a styled content plan, with dropdowns for brand, platforms (✓) and status. Rows colour themselves as you fill them in.
+
+1. Download the template, then upload it to Google Drive. Open it and choose **File → Save as Google Sheets**.
+2. Share the sheet with your team (**Share → Editor**).
+3. Click **File → Share → Publish to web**. Choose the **Content Plan** tab and **Comma-separated values (.csv)**, then click **Publish** and copy the link.
+4. Paste that link into `SHEET_CSV_URL` near the top of `index.html`. The TV then reads the sheet instead of Supabase, and changes show up within a few minutes.
+
+Keep the column names in row 4 and the tab name as they are: the TV reads them.
+
 ## One-time database update
 
 Run this once in your Supabase project. It opens the posts table to the calendar and adds the Pending status. It's safe to run again.
