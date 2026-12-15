@@ -48,9 +48,8 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 .month { text-align: center; font-family: var(--f-head); font-weight: 700; text-transform: uppercase; font-size: calc(var(--u) * 4.6); letter-spacing: .03em; line-height: 1; }
 .month .yr { color: var(--amber); }
 .clock { justify-self: end; text-align: right; }
-.clock .t { font-family: var(--f-head); font-weight: 600; font-size: calc(var(--u) * 4); line-height: 1; }
-.clock .t small { font-size: .5em; font-weight: 500; margin-left: .25em; color: #C9C3BA; }
-.clock .d { font-size: calc(var(--u) * 1.7); color: #C9C3BA; margin-top: calc(var(--u) * .6); font-weight: 600; }
+.clock .t { font-family: var(--f-head); font-weight: 700; font-size: calc(var(--u) * 3.6); line-height: 1; text-transform: uppercase; letter-spacing: .04em; }
+.clock .d { font-family: var(--f-head); font-size: calc(var(--u) * 2.6); color: var(--amber); margin-top: calc(var(--u) * .7); font-weight: 600; line-height: 1; }
 
 /* ---------- Body ---------- */
 .body { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 46); gap: calc(var(--u) * 2.4); padding: calc(var(--u) * 2.4) calc(var(--u) * 3.2) calc(var(--u) * 2); min-height: 0; }
@@ -262,13 +261,12 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
   const byTime = (a, b) => (a.time || "99").localeCompare(b.time || "99") || (a.created_at || "").localeCompare(b.created_at || "");
   const on = (date) => posts.filter((p) => p.date === date).sort(byTime);
 
-  /* ---------- Header clock ---------- */
+  /* ---------- Header: today's day and date ---------- */
   function tick() {
     const n = new Date();
     const h = n.getHours();
-    $("clock-t").innerHTML = "";
-    $("clock-t").append(document.createTextNode(((h % 12) || 12) + ":" + pad(n.getMinutes())), el("small", null, h < 12 ? "AM" : "PM"));
-    $("clock-d").textContent = n.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    $("clock-t").textContent = n.toLocaleDateString("en-GB", { weekday: "long" });
+    $("clock-d").textContent = n.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
   }
 
   /* ---------- Month grid ---------- */
