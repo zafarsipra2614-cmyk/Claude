@@ -39,6 +39,28 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 
 .screen { height: 100vh; display: grid; grid-template-rows: auto 1fr; }
 
+/* ---------- Keep-awake motion: too slow to notice, but the whole picture keeps changing,
+   so the TV never treats it as a still image and dims or blanks it. ---------- */
+.body, .band > * { animation: drift 150s ease-in-out infinite; will-change: transform; }
+.band > * { animation-duration: 170s; animation-direction: reverse; }
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(calc(var(--u) * .5), calc(var(--u) * .25)); }
+  40% { transform: translate(calc(var(--u) * -.3), calc(var(--u) * .5)); }
+  60% { transform: translate(calc(var(--u) * -.55), calc(var(--u) * -.2)); }
+  80% { transform: translate(calc(var(--u) * .25), calc(var(--u) * -.45)); }
+}
+body::after { content: ""; position: fixed; z-index: 40; pointer-events: none; width: 90vmax; height: 90vmax; left: -45vmax; top: -45vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(227, 158, 61, .085), rgba(227, 158, 61, .035) 55%, transparent);
+  animation: glow 75s linear infinite; will-change: transform; }
+@keyframes glow {
+  0% { transform: translate(5vw, 10vh); }
+  25% { transform: translate(85vw, 30vh); }
+  50% { transform: translate(115vw, 95vh); }
+  75% { transform: translate(35vw, 120vh); }
+  100% { transform: translate(5vw, 10vh); }
+}
+
 /* ---------- Header band ---------- */
 .band { background: var(--charcoal); color: #fff; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: calc(var(--u) * 1.6) calc(var(--u) * 3.2); gap: calc(var(--u) * 3); }
 .brand { display: flex; align-items: center; gap: calc(var(--u) * 1.6); }
@@ -157,8 +179,6 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 #intro .tag { color: #C9C3BA; font-weight: 600; letter-spacing: .4em; text-transform: uppercase; font-size: calc(var(--u) * 1.8); opacity: 0; animation: fade .6s ease 1.6s forwards; padding-left: .4em; }
 #intro .bar { position: absolute; left: 0; bottom: 0; height: calc(var(--u) * .7); width: 100%; background: var(--amber); transform-origin: left; transform: scaleX(0); animation: load 2.4s cubic-bezier(.6, 0, .3, 1) .2s forwards; }
 #intro.leave { animation: leave .6s cubic-bezier(.7, 0, .3, 1) forwards; }
-#intro.enter { animation: enter .6s cubic-bezier(.3, 0, .2, 1) both; }
-@keyframes enter { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes grow { to { clip-path: inset(0 0 0 0); } }
 @keyframes rise { to { transform: translateY(0); } }
 @keyframes fade { to { opacity: 1; } }
@@ -249,7 +269,6 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 
   /* ---------- Intro, then loader until data arrives ---------- */
   const intro = $("intro");
-  const introHTML = intro.outerHTML;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let lastIntro = 0; try { lastIntro = Number(localStorage.getItem("fc-tv-intro")) || 0; localStorage.setItem("fc-tv-intro", String(Date.now())); } catch (_) {}
   if (Date.now() - lastIntro < 12 * 60 * 60 * 1000) { intro.remove(); introDone = true; }
@@ -506,18 +525,6 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
   tick(); renderAll();
   load().finally(() => { ready = true; if (introDone) markReady(); });
 
-  // Replay the Floret intro every few minutes. Changing the whole picture stops TVs
-  // from dimming or blacking out a screen they think is a still image.
-  const REPLAY_EVERY = 2 * 60 * 1000;
-  function replayIntro() {
-    if (!introDone || document.getElementById("intro")) return;
-    const box = document.createElement("div"); box.innerHTML = introHTML;
-    const again = box.firstElementChild; again.classList.add("enter");
-    document.body.append(again);
-    setTimeout(() => { again.classList.remove("enter"); again.classList.add("leave"); }, 4200);
-    setTimeout(() => again.remove(), 4800);
-  }
-  setInterval(replayIntro, REPLAY_EVERY);
 })();
 </script>
 </body>
