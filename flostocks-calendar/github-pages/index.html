@@ -378,7 +378,16 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
   /* ---------- Google Sheet source ---------- */
   const qs = new URLSearchParams(location.search).get("sheet");
   if (qs) store.set("fc-sheet", qs);
-  const SHEET = ((window.CALENDAR_CONFIG || {}).sheetCsvUrl || "").trim() || qs || store.get("fc-sheet") || "";
+  let SHEET = ((window.CALENDAR_CONFIG || {}).sheetCsvUrl || "").trim() || qs || store.get("fc-sheet") || "";
+  // Re-read config.js so a new sheet link takes effect without touching the TV.
+  async function refreshConfig() {
+    try {
+      const r = await timedFetch("config.js?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const m = (await r.text()).match(/sheetCsvUrl\s*:\s*"([^"]*)"/);
+      if (m && m[1].trim()) SHEET = m[1].trim();
+    } catch (_) {}
+  }
 
   function parseCSV(text) {
     const rows = []; let row = [], cell = "", q = false;
@@ -434,6 +443,7 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
   }
 
   async function load() {
+    await refreshConfig();
     if (!SHEET) { setLive(false, "Google Sheet not connected"); return; }
     try {
       const data = await fetchSheet();
@@ -449,7 +459,22 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
   /* ---------- Keep the TV current ---------- */
   let day = ymd(new Date());
   setInterval(() => { tick(); const d = ymd(new Date()); if (d !== day) { day = d; renderAll(); } }, 1000);
-  setInterval(load, 60 * 1000);                                   // safety net if live updates drop
+  setInterval(load, 60 * 1000);                                   // check the sheet every minute
+
+  // When the page itself is updated on GitHub, reload to pick it up (checked every 5 minutes).
+  let pageSig = null;
+  async function checkForUpdate() {
+    try {
+      const r = await timedFetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const t = await r.text();
+      let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+      if (pageSig === null) pageSig = h;
+      else if (h !== pageSig) location.reload();
+    } catch (_) {}
+  }
+  checkForUpdate();
+  setInterval(checkForUpdate, 5 * 60 * 1000);
   // Pick up page updates once a night at 4am, but only if the site is reachable,
   // so the TV never lands on a browser error page.
   (function nightly() {
