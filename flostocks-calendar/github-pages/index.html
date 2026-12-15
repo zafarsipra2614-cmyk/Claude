@@ -133,8 +133,9 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 .rail-foot { border-top: 1px solid var(--line); padding: calc(var(--u) * 1.2) calc(var(--u) * 2.4); font-size: calc(var(--u) * 1.35); color: var(--grey); font-weight: 600; display: flex; justify-content: space-between; gap: calc(var(--u) * 1); }
 .rail-foot b { color: var(--slate); }
 .live { display: inline-flex; align-items: center; gap: calc(var(--u) * .6); }
-.live::before { content: ""; width: calc(var(--u) * .9); height: calc(var(--u) * .9); border-radius: 50%; background: var(--uploaded); }
-.live.off::before { background: var(--pending); }
+/* The "Live" dot is a tiny looping video: TV browsers keep the screen saver away while a video plays. */
+.live video { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); border-radius: 50%; object-fit: cover; margin: calc(var(--u) * -.65) 0; pointer-events: none; }
+.live.off video { filter: hue-rotate(-140deg) saturate(1.6); }
 
 /* ---------- Intro & loader: logo with an amber ring ---------- */
 .overlay { position: fixed; inset: 0; z-index: 50; background: var(--paper); display: grid; place-items: center; }
@@ -212,7 +213,7 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
       <div class="rail-head"><h2>Coming <em>up</em></h2><p id="rail-sub"></p></div>
       <div class="stats" id="stats"></div>
       <div class="up" id="up"></div>
-      <div class="rail-foot"><span class="live" id="live">Live</span><span id="updated"></span></div>
+      <div class="rail-foot"><span class="live" id="live-wrap"><video id="keepawake" src="keepawake.mp4" muted loop playsinline autoplay disablepictureinpicture aria-hidden="true"></video><span id="live">Live</span></span><span id="updated"></span></div>
     </aside>
   </main>
 </div>
@@ -370,7 +371,7 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 
   /* ---------- Data ---------- */
   function setLive(ok, why) {
-    $("live").classList.toggle("off", !ok);
+    $("live-wrap").classList.toggle("off", !ok);
     $("live").textContent = ok ? "Live" : (why || "Reconnecting");
     $("updated").innerHTML = "";
     if (lastLoad) { $("updated").append(document.createTextNode("Updated "), el("b", null, lastLoad.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }))); }
@@ -484,9 +485,15 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
   window.addEventListener("resize", () => renderAll());
 
   // Keep the screen awake where the browser allows it.
-  async function wake() { try { if ("wakeLock" in navigator && !document.hidden) await navigator.wakeLock.request("screen"); } catch (_) {} }
+  // Keep the little video playing; some TVs pause media after a while.
+  const ka = $("keepawake");
+  const kick = () => { if (ka.paused) { const p = ka.play(); if (p && p.catch) p.catch(() => {}); } };
+  kick(); setInterval(kick, 30 * 1000);
+  document.addEventListener("click", kick); document.addEventListener("keydown", kick);
+  let lock = null;
+  async function wake() { try { if ("wakeLock" in navigator && !document.hidden && (!lock || lock.released)) lock = await navigator.wakeLock.request("screen"); } catch (_) {} }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { wake(); load(); } });
-  wake();
+  wake(); setInterval(wake, 5 * 60 * 1000);
 
   // Click or press F to go full screen.
   const fs = () => { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); };
