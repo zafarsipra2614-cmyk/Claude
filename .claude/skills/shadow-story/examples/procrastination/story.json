@@ -1,0 +1,75 @@
+{
+  "title": "procrastination",
+  "tagline": "Later never comes. Start now.",
+  "hero": {
+    "name": "Kit",
+    "skin": "#ebe7f2",
+    "hoodie": "#d9a441",
+    "pants": "#2b3147",
+    "shoes": "#f2f0f5",
+    "hair": "none",
+    "hair_color": "#2b2b38",
+    "glasses": false
+  },
+  "villain": {
+    "name": "Later",
+    "eyes": "#e2342b",
+    "glow": "230,40,30",
+    "subtitle": "#ff4e40"
+  },
+  "times": { "night": "1:50", "alarm1": "7:00", "alarm2": "7:09", "desk": "3:20", "predawn": "4:58", "laces": "5:58", "dawn": "6:00" },
+  "notes": ["START\nMONDAY", "START\nTOMORROW", "NEXT\nWEEK"],
+  "test": { "title": "MATH TEST", "board": "TEST TODAY", "grade": "F", "note": "see me" },
+  "dreams": {
+    "spine": "DREAMS",
+    "drawing": "CLIMB A MOUNTAIN",
+    "list": ["RUN A MARATHON  ★", "BUILD MY OWN GAME", "LEARN GUITAR", "BE SOMEONE", "I'M PROUD OF"]
+  },
+  "checklist": {
+    "title": "EVERY DAY",
+    "items": ["wake up at 6", "study 2 hours", "run 3 km", "no phone till noon", "read 20 pages"],
+    "calendar": "30 DAYS"
+  },
+  "days": ["DAY 1", "DAY 7", "DAY 18", "DAY 30"],
+  "finish": { "arch": "FINISH", "banner": "CITY RUN 10K" },
+  "lures": ["bed", "feed", "doubt", "mirror"],
+  "villain_lines": {
+    "cold": "He thinks I'm his friend.",
+    "overhead": "Just one more. You deserve it.",
+    "snooze": "Five more minutes.",
+    "desk": "Tomorrow. Always tomorrow.",
+    "mirror": "You and me... we're the same.",
+    "class": "Don't think about it. Rest.",
+    "street": "Every time you wait... I grow.",
+    "floor": "Because it's easy.",
+    "phoneoff": "What are you doing?",
+    "run": "Stop. Come back to bed.",
+    "curls": "You'll fail anyway.",
+    "void": "Going somewhere?",
+    "lure_bed": "You're so tired... lie down. Just one minute.",
+    "lure_feed": "Look. Everyone's having fun without you. Just one scroll.",
+    "lure_doubt": "You failed before. You'll fail again.",
+    "lure_mirror": "I'm you. Without me, you're alone.",
+    "roar": "YOU NEED ME!",
+    "dying": "later..."
+  },
+  "hero_thoughts": {
+    "overhead": "1:50 am. Just one more video.",
+    "calendar": "Next week. For sure.",
+    "class": "I could have done better.",
+    "floor": "Why do I keep doing this?",
+    "notebook": "I used to want so much.",
+    "not_later": "Not later.",
+    "now": "Now.",
+    "aftermath": "I'm done waiting.",
+    "finish": "Later never comes.",
+    "hill": "So I started now."
+  },
+  "voice": {
+    "source": "auto",
+    "dir": "voice",
+    "tts_voice": "en-US-ChristopherNeural",
+    "pitch": 0.8,
+    "layers": true
+  }
+}

@@ -1,0 +1,421 @@
+{
+ "name": "shadow-story arc v1",
+ "total": 284,
+ "lure_slot": {
+  "t0": 184.0,
+  "dur": 9.5
+ },
+ "shots": [
+  {
+   "id": "cold",
+   "t0": 0,
+   "t1": 9,
+   "in": "fade",
+   "d": 1.2
+  },
+  {
+   "id": "city",
+   "t0": 9,
+   "t1": 21,
+   "in": "fade",
+   "d": 1.2
+  },
+  {
+   "id": "overhead",
+   "t0": 21,
+   "t1": 33,
+   "in": "zoom",
+   "d": 0.9
+  },
+  {
+   "id": "eyes",
+   "t0": 33,
+   "t1": 39,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "snooze",
+   "t0": 39,
+   "t1": 45,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "calendar",
+   "t0": 45,
+   "t1": 52,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "desk",
+   "t0": 52,
+   "t1": 60,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "mirror",
+   "t0": 60,
+   "t1": 72,
+   "in": "fade",
+   "d": 1.0
+  },
+  {
+   "id": "class",
+   "t0": 72,
+   "t1": 88,
+   "in": "flash",
+   "d": 0.5,
+   "off": -3
+  },
+  {
+   "id": "street",
+   "t0": 88,
+   "t1": 104,
+   "in": "fade",
+   "d": 0.8
+  },
+  {
+   "id": "floor",
+   "t0": 104,
+   "t1": 119.2,
+   "in": "fade",
+   "d": 1.6
+  },
+  {
+   "id": "notebook",
+   "t0": 119.2,
+   "t1": 136,
+   "in": "fade",
+   "d": 1.6,
+   "off": -1.8
+  },
+  {
+   "id": "phoneoff",
+   "t0": 136,
+   "t1": 146,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "shoes",
+   "t0": 146,
+   "t1": 152,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "window",
+   "t0": 152,
+   "t1": 160,
+   "in": "flash",
+   "d": 0.8
+  },
+  {
+   "id": "run",
+   "t0": 160,
+   "t1": 164.5,
+   "in": "whip",
+   "d": 0.4
+  },
+  {
+   "id": "study",
+   "t0": 164.5,
+   "t1": 169,
+   "in": "whip",
+   "d": 0.4
+  },
+  {
+   "id": "pushups",
+   "t0": 169,
+   "t1": 173.5,
+   "in": "whip",
+   "d": 0.4
+  },
+  {
+   "id": "checklist",
+   "t0": 173.5,
+   "t1": 178,
+   "in": "whip",
+   "d": 0.4
+  },
+  {
+   "id": "voidopen",
+   "t0": 178,
+   "t1": 184,
+   "in": "glitch",
+   "d": 0.7
+  },
+  {
+   "id": "$lure0",
+   "t0": 184.0,
+   "t1": 193.5
+  },
+  {
+   "id": "$lure1",
+   "t0": 193.5,
+   "t1": 203.0
+  },
+  {
+   "id": "$lure2",
+   "t0": 203.0,
+   "t1": 212.5
+  },
+  {
+   "id": "$lure3",
+   "t0": 212.5,
+   "t1": 222.0
+  },
+  {
+   "id": "rage",
+   "t0": 222,
+   "t1": 234,
+   "in": "flash",
+   "d": 0.4
+  },
+  {
+   "id": "gather",
+   "t0": 234,
+   "t1": 244,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "blow",
+   "t0": 244,
+   "t1": 246,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "shatter",
+   "t0": 246,
+   "t1": 250,
+   "in": "cut",
+   "d": 0
+  },
+  {
+   "id": "aftermath",
+   "t0": 250,
+   "t1": 260,
+   "in": "flash",
+   "d": 1.2
+  },
+  {
+   "id": "finish",
+   "t0": 260,
+   "t1": 271,
+   "in": "fade",
+   "d": 0.8
+  },
+  {
+   "id": "hill",
+   "t0": 271,
+   "t1": 280,
+   "in": "fade",
+   "d": 1.0
+  },
+  {
+   "id": "title",
+   "t0": 280,
+   "t1": 284,
+   "in": "fade",
+   "d": 1.2
+  }
+ ],
+ "villain_slots": [
+  {
+   "slot": "cold",
+   "t": 2.6,
+   "max": 5.8,
+   "style": ""
+  },
+  {
+   "slot": "overhead",
+   "t": 28.4,
+   "max": 4.0,
+   "style": ""
+  },
+  {
+   "slot": "snooze",
+   "t": 41.2,
+   "max": 3.4,
+   "style": ""
+  },
+  {
+   "slot": "desk",
+   "t": 54.0,
+   "max": 5.4,
+   "style": ""
+  },
+  {
+   "slot": "mirror",
+   "t": 65.2,
+   "max": 6.0,
+   "style": ""
+  },
+  {
+   "slot": "class",
+   "t": 84.4,
+   "max": 3.3,
+   "style": ""
+  },
+  {
+   "slot": "street",
+   "t": 94.5,
+   "max": 8.5,
+   "style": ""
+  },
+  {
+   "slot": "floor",
+   "t": 112.4,
+   "max": 5.5,
+   "style": "soft"
+  },
+  {
+   "slot": "phoneoff",
+   "t": 138.6,
+   "max": 2.5,
+   "style": ""
+  },
+  {
+   "slot": "run",
+   "t": 161.0,
+   "max": 3.4,
+   "style": ""
+  },
+  {
+   "slot": "curls",
+   "t": 170.2,
+   "max": 3.0,
+   "style": ""
+  },
+  {
+   "slot": "void",
+   "t": 181.4,
+   "max": 2.4,
+   "style": ""
+  },
+  {
+   "slot": "roar",
+   "t": 222.5,
+   "max": 1.6,
+   "style": "roar"
+  },
+  {
+   "slot": "dying",
+   "t": 251.6,
+   "max": 2.2,
+   "style": "dying"
+  }
+ ],
+ "lures": {
+  "bed": {
+   "shot": "lurebed",
+   "vo": 1.6,
+   "max": 5.2,
+   "style": "soft",
+   "beats": {
+    "tear": 7.3
+   }
+  },
+  "feed": {
+   "shot": "lurefeed",
+   "vo": 1.2,
+   "max": 6.8,
+   "style": "",
+   "beats": {
+    "fist": 6.6,
+    "crack": 7.4
+   }
+  },
+  "doubt": {
+   "shot": "luredoubt",
+   "vo": 1.6,
+   "max": 5.2,
+   "style": "",
+   "beats": {
+    "rise": 6.0,
+    "burn": 7.0
+   }
+  },
+  "mirror": {
+   "shot": "luremirror",
+   "vo": 2.0,
+   "max": 5.5,
+   "style": "soft",
+   "beats": {}
+  }
+ },
+ "hero_slots": [
+  {
+   "slot": "overhead",
+   "t": 23.4,
+   "d": 3.8
+  },
+  {
+   "slot": "calendar",
+   "t": 47.6,
+   "d": 3.4
+  },
+  {
+   "slot": "class",
+   "t": 78.4,
+   "d": 3.6
+  },
+  {
+   "slot": "floor",
+   "t": 106.2,
+   "d": 4.2
+  },
+  {
+   "slot": "notebook",
+   "t": 128.2,
+   "d": 4.4
+  },
+  {
+   "slot": "not_later",
+   "t": 141.4,
+   "d": 2.2
+  },
+  {
+   "slot": "now",
+   "t": 143.9,
+   "d": 2.0
+  },
+  {
+   "slot": "aftermath",
+   "t": 254.4,
+   "d": 3.2
+  },
+  {
+   "slot": "finish",
+   "t": 265.6,
+   "d": 3.6
+  },
+  {
+   "slot": "hill",
+   "t": 273.6,
+   "d": 4.4
+  }
+ ],
+ "hero_max_chars": 46,
+ "beats": {
+  "thunder": [
+   8.4,
+   71.6
+  ],
+  "snooze": [
+   40.9,
+   43.7
+  ],
+  "roar": 222.5,
+  "slam": 229.6,
+  "blow": 244.55,
+  "impact": 245.05,
+  "shatter": 247.2,
+  "tape": 267.0
+ }
+}
