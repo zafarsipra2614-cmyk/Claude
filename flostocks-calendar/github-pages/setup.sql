@@ -1,4 +1,4 @@
--- Flostocks Content Calendar: open portal setup for Supabase.
+-- Floret Capitals Content Calendar: open portal setup for Supabase.
 -- Paste this whole file into Supabase → SQL Editor → New query, then click Run.
 -- Safe to run more than once, and safe on a project that was set up before.
 
