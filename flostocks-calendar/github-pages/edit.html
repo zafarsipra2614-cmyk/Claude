@@ -3,822 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Floret Capitals · Content Calendar</title>
+<title>Floret Capitals · Edit content plan</title>
 <link rel="icon" href="floret-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Karla:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Karla:wght@400;500;700&display=swap">
 <style>
-/* Layout: Floret Capitals editor. White cards, amber accents, charcoal brand bar.
-   Brand bar on top, month grid left, the selected day's posts right; stacks on phones. */
 :root {
-  --bg: #FAFAFA;
-  --faint: #F4F4F2;
-  --surface: #FFFFFF;
-  --ink: #000000;
-  --muted: #69727D;
-  --edge: #E3E3E0;
-  --green: #E39E3D;
-  --green-ink: #C9821F;
-  --green-soft: #E2F2E8;
-  --sched-soft: #E4ECF8;
-  --pend-soft: #FBE7E4;
-  --on-pill: #1C1C1C;
-  --tint: #FBEEDC;
-  --logo-g: #E39E3D;
-  --logo-k: #1C1C1C;
-  --scrim: rgba(250, 250, 250, .92);
-  --hard-c: transparent;
-  --p-ig: #E1306C; --p-fb: #1877F2; --p-li: #0A66C2; --p-x: #111111; --p-tt: #19C2CC; --p-yt: #FF2A1A;
-  --p-x-fg: #FFFFFF;
-  --danger: #D64B3C;
-  --bw: 1px;
-  --hard: 0 1px 2px rgba(0,0,0,.05);
-  --hard-lg: 0 6px 24px rgba(28,28,28,.07);
-  --f-display: "Rubik", Arial, sans-serif;
-  --f-body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --r: 8px;
+  --amber: #E39E3D; --amber-deep: #C9821F; --amber-soft: #FBEEDC;
+  --charcoal: #1C1C1C; --ink: #000; --slate: #33373D; --grey: #69727D; --line: #E3E3E0;
+  --bg: #FAFAFA; --card: #FFFFFF;
+  --f-head: "Rubik", Arial, sans-serif; --f-body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
-html { color-scheme: light; }
-body { margin: 0; }
-img { max-width: 100%; }
 [hidden] { display: none !important; }
-body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
-button, input, textarea, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* ---------- Neubrutal buttons ---------- */
-.icon-btn, .ghost, .primary, .danger-btn {
-  border: var(--bw) solid var(--edge); border-radius: var(--r); box-shadow: var(--hard);
-  font-weight: 800; transition: transform .08s, box-shadow .08s;
-}
-.icon-btn:hover, .ghost:hover, .primary:hover, .danger-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--hard-c); }
-.icon-btn:active, .ghost:active, .primary:active, .danger-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--hard-c); }
-.icon-btn { width: 38px; height: 38px; display: grid; place-items: center; background: var(--surface); }
-.ghost { background: var(--surface); padding: 7px 13px; font-size: 14px; }
-.primary { background: var(--green); color: #fff; padding: 9px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-transform: uppercase; letter-spacing: .04em; font-size: 14px; }
-.primary[disabled] { opacity: .5; cursor: not-allowed; }
-.danger-btn { background: var(--surface); color: var(--danger); padding: 7px 13px; margin-right: auto; font-size: 14px; }
-
-/* ---------- Brand bar ---------- */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 3px solid var(--edge); }
-.bar-in, .wrap { max-width: 1320px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.bar-in { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; padding-block: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
-.brand-logo { width: 54px; height: 54px; display: grid; place-items: center; background: var(--surface); border: var(--bw) solid var(--edge); border-radius: var(--r); box-shadow: var(--hard); transition: transform .08s, box-shadow .08s; }
-.brand-logo:hover { transform: translate(-1px, -1px) rotate(-3deg); box-shadow: 5px 5px 0 var(--hard-c); }
-.brand-logo svg { width: 40px; height: 40px; overflow: visible; }
-.brand-name { font-family: var(--f-display); font-weight: 900; font-style: italic; font-stretch: 122%; font-size: 22px; letter-spacing: .01em; line-height: 1; }
-.brand-sub { display: inline-block; font-family: var(--f-body); font-style: normal; font-weight: 800; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; margin-top: 5px; background: var(--green-soft); color: var(--on-pill); border: 2px solid var(--edge); padding: 1px 6px; border-radius: 4px; }
-.month-nav { display: flex; align-items: center; gap: 8px; }
-.month-label { font-family: var(--f-display); font-weight: 900; font-stretch: 112%; font-size: 19px; min-width: 9.5ch; text-align: center; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-
-/* ---------- Legend ---------- */
-.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding-block: 18px 6px; font-size: 13px; font-weight: 700; }
-.legend-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.legend-item { display: inline-flex; align-items: center; gap: 6px; }
-.notice { margin-top: 12px; padding: 10px 14px; border: var(--bw) solid var(--edge); background: var(--sched-soft); color: var(--on-pill); border-radius: var(--r); font-size: 14px; font-weight: 700; box-shadow: var(--hard); }
-
-/* ---------- Platform badges & status ---------- */
-.pf { --pf: var(--muted); --pf-fg: #fff; display: inline-grid; place-items: center; min-width: 24px; height: 20px; padding: 0 4px; border-radius: 4px; border: 2px solid var(--edge); background: var(--pf); color: var(--pf-fg); font-family: var(--f-display); font-weight: 900; font-size: 10px; letter-spacing: .02em; line-height: 1; }
-.pf-instagram { --pf: var(--p-ig); } .pf-facebook { --pf: var(--p-fb); } .pf-linkedin { --pf: var(--p-li); }
-.pf-x { --pf: var(--p-x); --pf-fg: var(--p-x-fg); } .pf-tiktok { --pf: var(--p-tt); --pf-fg: #0B0D0A; } .pf-youtube { --pf: var(--p-yt); }
-.status { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; border-radius: 4px; border: 2px solid var(--edge); padding: 2px 8px 2px 6px; white-space: nowrap; color: var(--on-pill); }
-.status svg { width: 13px; height: 13px; flex: none; }
-.st-pending { background: var(--pend-soft); }
-.st-scheduled { background: var(--sched-soft); }
-.st-uploaded { background: var(--green-soft); }
-
-/* ---------- Main layout ---------- */
-.main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; padding-block: 14px 48px; }
-@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 720px) { .bar { position: static; } .bar-in { gap: 10px; } .month-nav { flex: 1 1 auto; } .month-label { flex: 1; font-size: 17px; } #add-top { flex: 1 1 100%; } }
-
-/* ---------- Calendar ---------- */
-.cal { background: var(--surface); border: 3px solid var(--edge); border-radius: 10px; overflow: hidden; box-shadow: var(--hard-lg); }
-.dow, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.dow { background: var(--logo-k); }
-.dow div { padding: 10px 10px 9px; font-family: var(--f-display); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--bg); border-right: 2px solid var(--edge); }
-.dow div:nth-child(7n) { border-right: 0; }
-.dow div:nth-child(n+6) { color: var(--green-soft); }
-.dow .short { display: none; }
-.cell { min-height: 132px; border-right: 2px solid var(--edge); border-top: 2px solid var(--edge); padding: 6px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; position: relative; min-width: 0; background: var(--surface); }
-.cell:nth-child(7n) { border-right: 0; }
-.cell.out { background: var(--faint); }
-.cell.out .num { opacity: .5; }
-.cell:hover { background: var(--tint); }
-.cell.sel { background: var(--tint); box-shadow: inset 0 0 0 3px var(--green); }
-.num { align-self: flex-start; border: 2px solid transparent; background: none; font-family: var(--f-display); font-weight: 900; font-size: 15px; font-variant-numeric: tabular-nums; min-width: 30px; height: 30px; border-radius: 4px; display: grid; place-items: center; padding: 0 3px; }
-.cell.today .num { background: var(--green); color: #fff; border-color: var(--edge); box-shadow: 2px 2px 0 var(--hard-c); }
-.chip { display: flex; align-items: center; gap: 5px; width: 100%; border: 2px solid var(--edge); text-align: left; border-radius: 4px; padding: 3px 5px; font-size: 12px; font-weight: 700; min-width: 0; color: var(--on-pill); box-shadow: 2px 2px 0 var(--hard-c); transition: transform .08s, box-shadow .08s; }
-.chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--hard-c); }
-.chip:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--hard-c); }
-.chip .pfs { display: flex; gap: 2px; flex: none; }
-.chip .pfs .pf { min-width: 0; width: 10px; height: 10px; padding: 0; border-width: 1.5px; border-color: #0B0D0A; border-radius: 2px; font-size: 0; }
-.chip .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
-.chip svg { width: 13px; height: 13px; flex: none; }
-.more { font-size: 11px; font-weight: 800; padding-left: 4px; text-transform: uppercase; letter-spacing: .04em; }
-.dots { display: none; gap: 3px; flex-wrap: wrap; padding-left: 2px; }
-.dots i { width: 9px; height: 9px; border-radius: 2px; border: 1.5px solid var(--edge); }
-.dots i.st-pending { background: var(--pend-soft); }
-.dots i.st-scheduled { background: var(--sched-soft); }
-.dots i.st-uploaded { background: var(--green-soft); }
-@media (max-width: 720px) {
-  .cell { min-height: 66px; padding: 4px 2px; align-items: center; }
-  .num { align-self: center; }
-  .chip, .more { display: none; }
-  .dots { display: flex; justify-content: center; }
-  .dow div { padding: 8px 0; text-align: center; letter-spacing: .05em; }
-  .dow .long { display: none; } .dow .short { display: inline; }
-  .cal { box-shadow: var(--hard); }
-}
-
-/* ---------- Day panel ---------- */
-.day { background: var(--surface); border: 3px solid var(--edge); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 92px); box-shadow: var(--hard-lg); }
-@media (max-width: 980px) { .day { position: static; } }
-.day h2 { margin: 0; font-family: var(--f-display); font-weight: 900; font-stretch: 112%; font-size: 24px; line-height: 1.05; text-transform: uppercase; text-wrap: balance; }
-.day .eyebrow { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; background: var(--logo-k); color: var(--bg); padding: 2px 7px; border-radius: 3px; margin-bottom: 8px; }
-.day-list { display: flex; flex-direction: column; gap: 12px; }
-.post { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; border: var(--bw) solid var(--edge); border-radius: var(--r); padding: 10px; background: var(--surface); text-align: left; width: 100%; box-shadow: var(--hard); transition: transform .08s, box-shadow .08s; }
-.post:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--hard-c); }
-.post:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--hard-c); }
-.thumb { width: 64px; height: 64px; border-radius: 4px; border: 2px solid var(--edge); background: var(--tint); overflow: hidden; display: grid; place-items: center; font-family: var(--f-display); font-size: 11px; font-weight: 900; }
-.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.post-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.post-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.post-title { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.time { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.empty { border: 2.5px dashed var(--edge); border-radius: var(--r); padding: 18px; font-size: 14px; font-weight: 600; text-align: center; background: var(--faint); }
-
-/* ---------- Dialogs ---------- */
-dialog { border: 3px solid var(--edge); padding: 0; background: var(--surface); color: var(--ink); border-radius: 10px; box-shadow: 9px 9px 0 var(--hard-c); width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); overflow: hidden; }
-dialog::backdrop { background: rgba(5, 8, 4, .6); }
-.dlg { display: flex; flex-direction: column; max-height: calc(100dvh - 46px); }
-.dlg-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px 14px; border-bottom: 3px solid var(--edge); background: var(--green-soft); color: var(--on-pill); }
-.dlg-head h3 { margin: 0; font-family: var(--f-display); font-weight: 900; font-stretch: 112%; font-size: 22px; line-height: 1.1; flex: 1; min-width: 0; overflow-wrap: anywhere; text-transform: uppercase; }
-.dlg-head .sub { font-size: 13px; font-weight: 700; margin-top: 5px; font-family: var(--f-body); font-stretch: 100%; text-transform: none; }
-.dlg-head .x-btn { color: var(--on-pill); border: 2px solid #0B0D0A; background: #fff; border-radius: 4px; width: 32px; height: 32px; padding: 0; box-shadow: 2px 2px 0 #0B0D0A; }
-.dlg-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
-.dlg-foot { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; padding: 14px 18px 18px; border-top: 3px solid var(--edge); }
-.lbl { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; display: block; }
-.row { display: flex; gap: 14px; flex-wrap: wrap; }
-.row > * { flex: 1 1 160px; min-width: 0; }
-.field input[type="date"], .field input[type="time"], .field input[type="text"], .field textarea { width: 100%; border: var(--bw) solid var(--edge); background: var(--surface); border-radius: var(--r); padding: 9px 11px; font-weight: 500; box-shadow: 3px 3px 0 var(--hard-c); }
-.field textarea { min-height: 140px; resize: vertical; }
-.field input:focus, .field textarea:focus { outline: none; background: var(--tint); }
-.pick { display: flex; flex-wrap: wrap; gap: 9px; }
-.pick label { display: inline-flex; align-items: center; gap: 7px; border: var(--bw) solid var(--edge); border-radius: var(--r); padding: 6px 12px 6px 8px; font-size: 13px; font-weight: 700; cursor: pointer; background: var(--surface); box-shadow: 3px 3px 0 var(--hard-c); transition: transform .08s, box-shadow .08s; }
-.pick input { position: absolute; opacity: 0; pointer-events: none; }
-.pick label:has(input:checked) { background: var(--green-soft); color: var(--on-pill); transform: translate(3px, 3px); box-shadow: 0 0 0 var(--hard-c); }
-.pick label:has(input:focus-visible) { outline: 3px solid var(--green); outline-offset: 2px; }
-.x-btn { border: 0; background: none; padding: 4px 6px; border-radius: 4px; font-weight: 800; }
-.x-btn:hover { color: var(--danger); }
-.err { background: var(--danger); color: #fff; font-size: 13px; font-weight: 700; padding: 8px 12px; border: 2px solid var(--edge); border-radius: var(--r); }
-
-/* detail */
-.seg { display: inline-flex; border: var(--bw) solid var(--edge); border-radius: var(--r); overflow: hidden; box-shadow: 3px 3px 0 var(--hard-c); }
-.seg button { border: 0; background: var(--surface); padding: 7px 13px; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; display: inline-flex; gap: 6px; align-items: center; }
-.seg button + button { border-left: var(--bw) solid var(--edge); }
-.seg button svg { width: 14px; height: 14px; }
-.seg button[aria-pressed="true"] { color: var(--on-pill); }
-.seg button[aria-pressed="true"].s-pending { background: var(--pend-soft); }
-.seg button[aria-pressed="true"].s-scheduled { background: var(--sched-soft); }
-.seg button[aria-pressed="true"].s-uploaded { background: var(--green-soft); }
-.confirm { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-right: auto; font-size: 14px; font-weight: 800; }
-.confirm .danger-btn { margin: 0; background: var(--danger); color: #fff; }
-
-/* toast */
-.toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--sched-soft); color: var(--on-pill); border: var(--bw) solid #0B0D0A; box-shadow: 4px 4px 0 #0B0D0A; padding: 10px 16px; border-radius: var(--r); font-weight: 800; font-size: 14px; opacity: 0; pointer-events: none; transition: .2s; z-index: 900; max-width: calc(100vw - 32px); }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
-
-/* ---------- Loader: logo in the centre, green circle orbiting ---------- */
-.loader { position: fixed; inset: 0; z-index: 800; display: grid; place-items: center; background: var(--scrim); }
-.loader-box { display: flex; flex-direction: column; align-items: center; gap: 16px; background: var(--surface); border: 3px solid var(--edge); border-radius: 12px; box-shadow: var(--hard-lg); padding: 26px 34px 22px; }
-.spin { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
-.spin .mark { width: 62px; height: 62px; animation: breathe 1.6s ease-in-out infinite; }
-.spin .ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: orbit 1.1s linear infinite; }
-.spin .ring circle { fill: none; stroke-width: 6; }
-.spin .ring .track { stroke: var(--tint); }
-.spin .ring .arc { stroke: var(--green); stroke-linecap: round; stroke-dasharray: 120 400; }
-.loader-text { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
-@keyframes orbit { to { transform: rotate(360deg); } }
-@keyframes breathe { 50% { transform: scale(.93); } }
-
-/* ---------- Intro: Floret logo rises, wordmark slides in ---------- */
-#intro { position: fixed; inset: 0; z-index: 1000; cursor: pointer; background: #1C1C1C; display: grid; place-items: center; overflow: hidden; }
-#intro .stage { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 0 16px; }
-#intro .logo { width: clamp(110px, 22vw, 170px); height: auto; clip-path: inset(100% 0 0 0); animation: grow .9s cubic-bezier(.2, .8, .2, 1) .25s forwards; }
-#intro .word { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; color: #fff; font-size: clamp(30px, 7.5vw, 60px); letter-spacing: .04em; line-height: 1.05; display: flex; flex-wrap: wrap; justify-content: center; overflow: hidden; }
-#intro .word span { display: inline-block; transform: translateY(110%); animation: rise .6s cubic-bezier(.2, .9, .2, 1) forwards; animation-delay: calc(.9s + var(--i) * 40ms); white-space: pre; }
-#intro .word span.a { color: var(--green); }
-#intro .tag { color: #C9C3BA; font-weight: 700; letter-spacing: .4em; text-transform: uppercase; font-size: 13px; opacity: 0; animation: fade .6s ease 1.6s forwards; padding-left: .4em; text-align: center; }
-#intro .ibar { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: var(--green); transform-origin: left; transform: scaleX(0); animation: load 2.4s cubic-bezier(.6, 0, .3, 1) .2s forwards; }
-#intro.leave { animation: leave .6s cubic-bezier(.7, 0, .3, 1) forwards; }
-@keyframes grow { to { clip-path: inset(0 0 0 0); } }
-@keyframes rise { to { transform: translateY(0); } }
-@keyframes fade { to { opacity: 1; } }
-@keyframes load { to { transform: scaleX(1); } }
-@keyframes leave { to { transform: translateY(-100%); } }
-.skip { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: #8A8F96; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-
-/* ---------- Floret finish: soften the board into clean cards ---------- */
-h2, h3, .month-label, .num { font-family: var(--f-display); font-stretch: 100% !important; font-style: normal; }
-.icon-btn, .ghost, .primary, .danger-btn, .chip, .post, .pick label, .seg, .field input, .field textarea { box-shadow: none !important; transform: none !important; }
-.icon-btn, .ghost, .danger-btn { border-color: #D8D8D4; }
-.icon-btn:hover, .ghost:hover { border-color: var(--green); color: var(--green-ink); }
-.primary { border-color: var(--green); font-family: var(--f-display); font-weight: 600; letter-spacing: .06em; }
-.primary:hover { background: var(--green-ink); border-color: var(--green-ink); }
-.bar { background: #1C1C1C; color: #fff; border-bottom: 3px solid var(--green); }
-body::before { background: #1C1C1C; }
-.brand-logo { width: auto; height: auto; border: 0; box-shadow: none; background: none; gap: 12px; display: flex; align-items: center; text-decoration: none; color: inherit; }
-.brand-logo:hover { transform: none; box-shadow: none; }
-.brand-logo img { width: 42px; height: auto; display: block; }
-.brand-txt { display: flex; flex-direction: column; line-height: 1; }
-.brand-txt b { font-family: var(--f-display); font-weight: 700; font-size: 19px; letter-spacing: .05em; text-transform: uppercase; }
-.brand-txt b em { font-style: normal; color: var(--green); }
-.brand-txt span { font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: #B9B4AC; margin-top: 6px; }
-.bar .icon-btn, .bar .ghost { background: transparent; color: #fff; border-color: #4A4A4A; }
-.bar .icon-btn:hover, .bar .ghost:hover { border-color: var(--green); color: var(--green); }
-.month-label { font-weight: 700; letter-spacing: .06em; }
-.tv-link { color: #D8D3CB; font-weight: 700; font-size: 13px; text-decoration: none; border: 1px solid #4A4A4A; border-radius: var(--r); padding: 8px 12px; }
-.tv-link:hover { color: var(--green); border-color: var(--green); }
-.cal, .day { border: 1px solid var(--edge); border-radius: 14px; }
-.dow { background: var(--surface); border-bottom: 1px solid var(--edge); }
-.dow div { color: var(--muted); border-right: 0; font-weight: 700; letter-spacing: .14em; }
-.dow div:nth-child(n+6) { color: var(--green-ink); }
-.cell { border-right: 1px solid var(--edge); border-top: 1px solid var(--edge); }
-.cell.out { background: var(--faint); }
-.cell:hover { background: #FFF9F0; }
-.cell.sel { background: #FFF6E8; box-shadow: inset 0 0 0 2px var(--green); }
-.cell.today .num { background: var(--green); color: #fff; border-color: var(--green); box-shadow: none; }
-.num { font-weight: 600; }
-.chip { border: 0; border-left: 4px solid var(--on-pill); border-radius: 6px; font-weight: 600; }
-.chip.st-pending { border-left-color: #D64B3C; } .chip.st-scheduled { border-left-color: #305BA9; } .chip.st-uploaded { border-left-color: #2F8F5B; }
-.chip .pfs .pf { border: 0; border-radius: 3px; }
-.pf { border: 0; font-family: var(--f-display); font-weight: 700; }
-.status { border: 0; font-weight: 700; }
-.st-pending { color: #A33124; } .st-scheduled { color: #234786; } .st-uploaded { color: #1F6B42; }
-.dots i { border: 0; }
-.dots i.st-pending { background: #D64B3C; } .dots i.st-scheduled { background: #305BA9; } .dots i.st-uploaded { background: #2F8F5B; }
-.day h2 { font-weight: 700; letter-spacing: .02em; }
-.day .eyebrow { background: var(--tint); color: var(--green-ink); }
-.post { border-color: var(--edge); }
-.post:hover { border-color: var(--green); }
-.empty { border: 1.5px dashed #D8D8D4; color: var(--muted); }
-.notice { border: 1px solid #F0D3A6; background: var(--tint); box-shadow: none; }
-dialog { border: 0; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
-dialog::backdrop { background: rgba(28, 28, 28, .55); }
-.dlg-head { background: #1C1C1C; color: #fff; border-bottom: 3px solid var(--green); }
-.dlg-head h3 { font-weight: 700; letter-spacing: .03em; }
-.dlg-head .sub { color: #C9C3BA; }
-.dlg-head .x-btn { background: transparent; color: #fff; border: 1px solid #4A4A4A; box-shadow: none; }
-.dlg-foot { border-top: 1px solid var(--edge); }
-.field input[type="date"], .field input[type="time"], .field input[type="text"], .field textarea { border-color: #D8D8D4; }
-.field input:focus, .field textarea:focus { background: #fff; border-color: var(--green); box-shadow: 0 0 0 3px var(--tint) !important; }
-.pick label { border-color: #D8D8D4; }
-.pick label:has(input:checked) { background: var(--tint); border-color: var(--green); color: var(--on-pill); }
-.pick label:has(input[value="pending"]:checked) { background: var(--pend-soft); border-color: #D64B3C; }
-.pick label:has(input[value="scheduled"]:checked) { background: var(--sched-soft); border-color: #305BA9; }
-.pick label:has(input[value="uploaded"]:checked) { background: var(--green-soft); border-color: #2F8F5B; }
-.seg { border-color: #D8D8D4; }
-.seg button + button { border-left-color: #D8D8D4; }
-.err { border: 0; }
-.toast { background: #1C1C1C; color: #fff; border: 0; border-left: 4px solid var(--green); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
-.loader-box { border: 1px solid var(--edge); border-radius: 16px; }
-.spin .mark { width: 64px; height: auto; }
-.spin .ring .track { stroke: var(--tint); }
-:focus-visible { outline-color: var(--green); }
-/* Flostocks highlight */
-.fs-tag { display: inline-flex; align-items: center; gap: 5px; background: #0B0D0A; color: #7BD84A; font-family: var(--f-display); font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px 3px 5px; border-radius: 4px; white-space: nowrap; }
-.fs-tag svg { width: 14px; height: 14px; background: #fff; border-radius: 3px; padding: 1px; }
-.chip.fs { outline: 2px solid #2E9C00; outline-offset: -2px; }
-.chip .fsm { width: 13px; height: 13px; flex: none; background: #fff; border-radius: 3px; padding: 1px; }
-.post.fs { border-color: #2E9C00; box-shadow: inset 4px 0 0 #2E9C00 !important; }
-.dots i.fs { outline: 2px solid #2E9C00; outline-offset: 1px; }
-.br { display: inline-flex; align-items: center; gap: 7px; }
-.br img, .br svg { width: 18px; height: 18px; }
-.pick label:has(input[value="flostocks"]:checked) { background: #E6F5DC; border-color: #2E9C00; }
-.pick label:has(input[value="floret"]:checked) { background: var(--tint); border-color: var(--green); }
-@media (max-width: 720px) { .tv-link { display: none; } .brand-txt b { font-size: 16px; } .brand-logo img { width: 36px; } }
-
-@media (prefers-reduced-motion: reduce) {
-  #intro .logo, #intro .word span, #intro .tag, #intro .ibar { animation: none; clip-path: none; transform: none; opacity: 1; }
-  .spin .ring { animation-duration: 2.4s; }
-  .spin .mark { animation: none; }
-}
-
+html { color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+a { color: inherit; }
+.band { background: var(--charcoal); color: #fff; border-bottom: 3px solid var(--amber); }
+.band-in { max-width: 920px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+.brand img { width: 42px; height: auto; }
+.brand b { display: block; font-family: var(--f-head); font-weight: 700; font-size: 19px; letter-spacing: .05em; text-transform: uppercase; line-height: 1; }
+.brand b em { font-style: normal; color: var(--amber); }
+.brand span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: #B9B4AC; margin-top: 6px; }
+.tv { color: #D8D3CB; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid #4A4A4A; border-radius: 8px; padding: 8px 12px; }
+.tv:hover { color: var(--amber); border-color: var(--amber); }
+main { max-width: 920px; margin: 0 auto; padding: 32px 16px 56px; display: grid; gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; box-shadow: 0 6px 24px rgba(28, 28, 28, .06); }
+h1 { font-family: var(--f-head); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(26px, 5vw, 36px); line-height: 1.1; margin: 0 0 10px; }
+h1 em { font-style: normal; color: var(--amber); }
+h2 { font-family: var(--f-head); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 15px; margin: 0 0 14px; color: var(--slate); }
+p { margin: 0; color: var(--slate); }
+.lead { font-size: 18px; max-width: 60ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 10px; padding: 14px 20px; font-family: var(--f-head); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; font-size: 15px; text-decoration: none; border: 1px solid transparent; }
+.btn.primary { background: var(--amber); color: #fff; }
+.btn.primary:hover { background: var(--amber-deep); }
+.btn.ghost { border-color: #D8D8D4; color: var(--charcoal); background: #fff; }
+.btn.ghost:hover { border-color: var(--amber); color: var(--amber-deep); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.warn { margin-top: 18px; background: var(--amber-soft); border: 1px solid #F0D3A6; color: #7A5418; border-radius: 10px; padding: 12px 14px; font-weight: 700; font-size: 15px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+ol li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 10px; color: var(--slate); }
+ol li::before { content: counter(s); width: 30px; height: 30px; border-radius: 8px; background: var(--amber-soft); color: var(--amber-deep); font-family: var(--f-head); font-weight: 700; display: grid; place-items: center; }
+ol b { color: var(--ink); }
+.key { display: grid; gap: 10px; }
+.key div { display: flex; align-items: center; gap: 10px; color: var(--slate); font-size: 15px; }
+.chip { display: inline-block; min-width: 92px; text-align: center; border-radius: 6px; padding: 3px 10px; font-weight: 700; font-size: 13px; }
+.c-p { background: #FBE7E4; color: #A33124; } .c-s { background: #E4ECF8; color: #234786; } .c-u { background: #E2F2E8; color: #1F6B42; }
+.c-fs { background: #0B0D0A; color: #7BD84A; } .c-fc { background: var(--amber-soft); color: #9A6418; }
+small { color: var(--grey); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 </style>
 </head>
 <body>
-
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="fs-mark" viewBox="390 390 820 820"><g stroke-linejoin="round" stroke-width="14"><polygon points="600,523 832,523 652,950 418,950" fill="#2E9C00" stroke="#2E9C00"/><polygon points="958,410 1182,410 1058,702 832,702" fill="#000" stroke="#000"/><polygon points="805,763 1036,763 852,1190 620,1190" fill="#2E9C00" stroke="#2E9C00"/></g></symbol>
-    <symbol id="logo" viewBox="390 390 820 820">
-      <g stroke-linejoin="round" stroke-width="14">
-        <polygon points="600,523 832,523 652,950 418,950" style="fill:var(--logo-g);stroke:var(--logo-g)"/>
-        <polygon points="958,410 1182,410 1058,702 832,702" style="fill:var(--logo-k);stroke:var(--logo-k)"/>
-        <polygon points="805,763 1036,763 852,1190 620,1190" style="fill:var(--logo-g);stroke:var(--logo-g)"/>
-      </g>
-    </symbol>
-    <symbol id="logo-nb" viewBox="390 390 820 820">
-      <g stroke-linejoin="round" stroke-width="26" style="stroke:var(--edge)">
-        <polygon points="600,523 832,523 652,950 418,950" style="fill:var(--logo-g)"/>
-        <polygon points="958,410 1182,410 1058,702 832,702" style="fill:var(--logo-k)"/>
-        <polygon points="805,763 1036,763 852,1190 620,1190" style="fill:var(--logo-g)"/>
-      </g>
-    </symbol>
-    <symbol id="i-pending" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.4v4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1.1" fill="currentColor"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.8 8.2l2.1 2.1 4.3-4.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </defs>
-</svg>
-
-<!-- Intro -->
-<div id="intro" aria-hidden="true">
-  <div class="stage">
-    <img class="logo" src="floret-logo.png" alt="">
-    <div class="word"><span style="--i:0">F</span><span style="--i:1">l</span><span style="--i:2">o</span><span style="--i:3">r</span><span style="--i:4">e</span><span style="--i:5">t</span><span style="--i:6"> </span><span class="a" style="--i:7">C</span><span class="a" style="--i:8">a</span><span class="a" style="--i:9">p</span><span class="a" style="--i:10">i</span><span class="a" style="--i:11">t</span><span class="a" style="--i:12">a</span><span class="a" style="--i:13">l</span><span class="a" style="--i:14">s</span></div>
-    <div class="tag">Content Calendar</div>
-  </div>
-  <div class="ibar"></div>
-  <div class="skip">Tap to skip</div>
-</div>
-
-<!-- Loader -->
-<div class="loader" id="loader" hidden>
-  <div class="loader-box" role="status" aria-live="polite">
-    <div class="spin">
-      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45"/></svg>
-      <img class="mark" src="floret-logo.png" alt="">
-    </div>
-    <div class="loader-text" id="loader-text">Loading calendar</div>
-  </div>
-</div>
-
-
-<div id="app">
-<header class="bar">
-  <div class="bar-in">
-    <div class="brand">
-      <a class="brand-logo" href="./" title="Open the TV display"><img src="floret-logo.png" alt=""><span class="brand-txt"><b>Floret <em>Capitals</em></b><span>Content Calendar</span></span></a>
-    </div>
-    <div class="month-nav">
-      <button class="icon-btn" id="prev" aria-label="Previous month"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="month-label" id="month-label" aria-live="polite"></div>
-      <button class="icon-btn" id="next" aria-label="Next month"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="ghost" id="today">Today</button>
-    </div>
-    <a class="tv-link" href="./">TV display</a>
-    <button class="primary" id="add-top"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Add content</button>
+<header class="band">
+  <div class="band-in">
+    <a class="brand" href="./" title="Open the TV display"><img src="floret-logo.png" alt=""><span><b>Floret <em>Capitals</em></b><span>Content Calendar</span></span></a>
+    <a class="tv" href="./">TV display</a>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="legend" id="legend"></div>
-  <div class="notice" id="notice" hidden></div>
-  <main class="main">
-    <section class="cal" aria-label="Month calendar">
-      <div class="dow" id="dow"></div>
-      <div class="grid" id="grid"></div>
+<main>
+  <section class="card">
+    <h1>Plan content in the <em>Google Sheet</em></h1>
+    <p class="lead">Every post lives in one shared sheet. Add a row and the office TV shows it within a few minutes.</p>
+    <div class="actions">
+      <a class="btn primary" id="open" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M8 5H4v11h11v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Open the content plan
+      </a>
+      <a class="btn ghost" href="content-plan-template.xlsx" download>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download blank template
+      </a>
+    </div>
+    <div class="warn" id="warn" hidden>The sheet isn't connected yet. Once its link is added to config.js, this button opens it.</div>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <h2>Adding a post</h2>
+      <ol>
+        <li><span><b>Date:</b> double-click the cell for a calendar.</span></li>
+        <li><span><b>Time:</b> optional, typed like 6:30 PM.</span></li>
+        <li><span><b>What's being posted:</b> the title shown on the TV.</span></li>
+        <li><span><b>Brand:</b> Floret Capitals or Flostocks.</span></li>
+        <li><span><b>Platforms:</b> choose ✓ under each one it goes on.</span></li>
+        <li><span><b>Status:</b> Pending, Scheduled or Uploaded.</span></li>
+      </ol>
     </section>
-    <aside class="day" id="day" aria-live="polite"></aside>
-  </main>
-</div>
-</div>
-
-<!-- Post detail -->
-<dialog id="detail"><div class="dlg" id="detail-in"></div></dialog>
-
-<!-- Add / edit form -->
-<dialog id="editor">
-  <form class="dlg" id="form" novalidate>
-    <div class="dlg-head">
-      <h3 id="form-title">Add content</h3>
-      <button type="button" class="x-btn" id="form-close" aria-label="Close">✕</button>
-    </div>
-    <div class="dlg-body">
-      <div class="row">
-        <div class="field"><label class="lbl" for="f-date">Post date</label><input type="date" id="f-date" required></div>
-        <div class="field"><label class="lbl" for="f-time">Post time (optional)</label><input type="time" id="f-time"></div>
+    <section class="card">
+      <h2>What the colours mean</h2>
+      <div class="key">
+        <div><span class="chip c-p">Pending</span> Not ready yet</div>
+        <div><span class="chip c-s">Scheduled</span> Set up to go out</div>
+        <div><span class="chip c-u">Uploaded</span> Live</div>
+        <div><span class="chip c-fs">Flostocks</span> Highlighted in green on the TV</div>
+        <div><span class="chip c-fc">Floret Capitals</span> The default brand</div>
       </div>
-      <div class="field"><label class="lbl" for="f-title">What's being posted</label><input type="text" id="f-title" maxlength="160" required placeholder="e.g. Reel: weekly market wrap"></div>
-      <div><span class="lbl">Brand</span>
-        <div class="pick" id="f-brand">
-          <label><input type="radio" name="f-brand" id="f-br-floret" value="floret" checked><span class="br"><img src="floret-logo.png" alt="">Floret Capitals</span></label>
-          <label><input type="radio" name="f-brand" id="f-br-flostocks" value="flostocks"><span class="br"><svg aria-hidden="true"><use href="#fs-mark"/></svg>Flostocks</span></label>
-        </div>
-      </div>
-      <div><span class="lbl">Platforms</span><div class="pick" id="f-platforms"></div></div>
-      <div><span class="lbl">Status</span>
-        <div class="pick" id="f-status">
-          <label><input type="radio" name="f-status" id="f-st-pending" value="pending"><span class="status st-pending"><svg><use href="#i-pending"/></svg>Pending</span></label>
-          <label><input type="radio" name="f-status" id="f-st-scheduled" value="scheduled" checked><span class="status st-scheduled"><svg><use href="#i-clock"/></svg>Scheduled</span></label>
-          <label><input type="radio" name="f-status" id="f-st-uploaded" value="uploaded"><span class="status st-uploaded"><svg><use href="#i-check"/></svg>Uploaded</span></label>
-        </div>
-      </div>
-      <div class="err" id="f-err" hidden></div>
-    </div>
-    <div class="dlg-foot">
-      <button type="button" class="ghost" id="form-cancel">Cancel</button>
-      <button type="submit" class="primary" id="form-save">Save to calendar</button>
-    </div>
-  </form>
-</dialog>
+      <p style="margin-top:16px"><small>Notes in the sheet stay in the sheet; they aren't shown on the TV.</small></p>
+    </section>
+  </div>
+</main>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script>
-/* =====================================================================
-   The calendar saves its posts in this Supabase project. The key below
-   is the public "anon" key: it's meant to be in the page.
-   ===================================================================== */
-const SUPABASE_URL = "https://gstdjtjvlncjmyshhelx.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzdGRqdGp2bG5jam15c2hoZWx4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1NzQ3NzUsImV4cCI6MjEwODE1MDc3NX0.UZTfVQ5OyvWFVVmLmkad0EVrC4CTsKEwxuscYjAkUn8";
-
 (() => {
-  // Requests give up after 15 seconds instead of hanging when the database can't be reached.
-  const timedFetch = (url, opts) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 15000); return fetch(url, Object.assign({}, opts, { signal: c.signal })).finally(() => clearTimeout(t)); };
-  const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { fetch: timedFetch } }) : null;
-  // Flostocks posts carry this tag in their platforms list, so no database change is needed.
-  const FS = "flostocks";
-  const norm = (r) => { const pl = Array.isArray(r.platforms) ? r.platforms : []; return Object.assign({}, r, { platforms: pl.filter((k) => k !== FS), fs: pl.includes(FS) }); };
-  const CACHE = "fc-posts-v1";
-  const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
-  function fsTag() { const t = el("span", "fs-tag"); t.append(svgUse("fs-mark"), document.createTextNode("Flostocks")); return t; }
-  const PLATFORMS = [
-    { k: "instagram", label: "Instagram", short: "IG" },
-    { k: "facebook", label: "Facebook", short: "FB" },
-    { k: "linkedin", label: "LinkedIn", short: "in" },
-    { k: "x", label: "X", short: "X" },
-    { k: "tiktok", label: "TikTok", short: "TT" },
-    { k: "youtube", label: "YouTube", short: "YT" },
-  ];
-  const STATUS = {
-    pending: { label: "Pending", icon: "i-pending" },
-    scheduled: { label: "Scheduled", icon: "i-clock" },
-    uploaded: { label: "Uploaded", icon: "i-check" },
-  };
-  const DOW = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-
-  const $ = (id) => document.getElementById(id);
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const pad = (n) => String(n).padStart(2, "0");
-  const ymd = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-  const fmtTime = (t) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); return ((h % 12) || 12) + ":" + pad(m) + (h < 12 ? " AM" : " PM"); };
-  const longDate = (s) => parse(s).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const shortDate = (s) => parse(s).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  const svgUse = (id, cls) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); if (cls) s.setAttribute("class", cls); s.setAttribute("aria-hidden", "true"); const u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#" + id); s.appendChild(u); return s; };
-  const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
-
-  const state = {
-    posts: new Map(),
-    month: (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })(),
-    selected: ymd(new Date()),
-    canEdit: true, ready: false, introDone: false, detailId: null, channel: null,
-  };
-
-  /* ---------- Intro ---------- */
-  const intro = $("intro");
-  let introTimer;
-  function endIntro() {
-    if (state.introDone) return;
-    state.introDone = true;
-    clearTimeout(introTimer);
-    intro.classList.add("leave");
-    setTimeout(() => { intro.remove(); if (!state.ready) showLoader("Loading calendar"); }, 550);
-  }
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seen = false; try { seen = sessionStorage.getItem("fc-intro") === "1"; sessionStorage.setItem("fc-intro", "1"); } catch (_) {}
-  if (seen) { state.introDone = true; intro.remove(); }
-  else introTimer = setTimeout(endIntro, reduce ? 1500 : 3000);
-  intro.addEventListener("click", endIntro);
-
-  /* ---------- Loader & toast ---------- */
-  let loaderCount = 0;
-  function showLoader(text) { loaderCount++; $("loader-text").textContent = text || "Loading"; $("loader").hidden = false; }
-  function hideLoader() { loaderCount = Math.max(0, loaderCount - 1); if (!loaderCount) $("loader").hidden = true; }
-  let toastT;
-  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3600); }
-  function markReady() { if (state.ready) return; state.ready = true; if (state.introDone) hideLoader(); }
-  function notice(msg) { const n = $("notice"); n.textContent = msg || ""; n.hidden = !msg; }
-
-  /* ---------- Data ---------- */
-  function setPosts(list) {
-    const m = new Map();
-    list.forEach((r) => { if (r && r.id && r.date) m.set(r.id, norm(r)); });
-    state.posts = m;
-    renderAll();
-  }
-  async function load(silent) {
-    if (!sb) { notice("The calendar couldn't connect. Check your internet connection and reload."); return; }
-    const { data, error } = await sb.from("posts").select("id,date,time,title,platforms,status,created_at,updated_at").order("date");
-    if (error) { if (!silent) notice(/status_check|permission|policy|row-level/i.test(error.message) ? "The calendar's database needs its one-time update. See the README." : "The calendar couldn't load: " + error.message); return; }
-    notice("");
-    store.set(CACHE, JSON.stringify(data || []));
-    setPosts(data || []);
-    connectLive();
-  }
-  let reloadT;
-  function scheduleReload() { clearTimeout(reloadT); reloadT = setTimeout(() => load(true), 300); }
-  function errText(error) {
-    const msg = (error && error.message) || "";
-    if (/status_check|check constraint/i.test(msg)) return "The Pending status needs the database update in the README.";
-    if (/row-level|policy|permission/i.test(msg)) return "The calendar's database isn't open for editing yet. Run the SQL in the README.";
-    return "Saving failed: " + (msg || "check your connection and try again.");
-  }
-
-  /* ---------- Small builders ---------- */
-  function pfBadge(k) { const p = PLATFORMS.find((x) => x.k === k); const b = el("span", "pf pf-" + k, p ? p.short : k); b.title = p ? p.label : k; return b; }
-  function stKey(s) { return STATUS[s] ? s : "scheduled"; }
-  function statusPill(s) { const k = stKey(s); const p = el("span", "status st-" + k); p.append(svgUse(STATUS[k].icon), document.createTextNode(STATUS[k].label)); return p; }
-  function postLabel(p) { return p.title || "Untitled post"; }
-  function sortPosts(arr) { return arr.sort((a, b) => (a.time || "99").localeCompare(b.time || "99") || (a.created_at || "").localeCompare(b.created_at || "")); }
-  function postsOn(date) { return sortPosts([...state.posts.values()].filter((p) => p.date === date)); }
-
-  /* ---------- Legend ---------- */
-  function renderLegend() {
-    const lg = $("legend"); lg.textContent = "";
-    const a = el("div", "legend-group");
-    PLATFORMS.forEach((p) => { const i = el("span", "legend-item"); i.append(pfBadge(p.k), document.createTextNode(p.label)); a.append(i); });
-    const b = el("div", "legend-group");
-    Object.keys(STATUS).forEach((k) => b.append(statusPill(k)));
-    lg.append(a, b, fsTag());
-  }
-
-  /* ---------- Calendar ---------- */
-  function renderDow() {
-    const d = $("dow"); d.textContent = "";
-    DOW.forEach((n) => { const c = el("div"); c.append(el("span", "long", n.slice(0, 3)), el("span", "short", n[0])); d.append(c); });
-  }
-  function renderGrid() {
-    const m = state.month;
-    $("month-label").textContent = m.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-    const grid = $("grid"); grid.textContent = "";
-    const offset = (m.getDay() + 6) % 7;
-    const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
-    const cells = Math.ceil((offset + days) / 7) * 7;
-    const today = ymd(new Date());
-    for (let i = 0; i < cells; i++) {
-      const d = new Date(m.getFullYear(), m.getMonth(), 1 - offset + i);
-      const key = ymd(d);
-      const cell = el("div", "cell");
-      if (d.getMonth() !== m.getMonth()) cell.classList.add("out");
-      if (key === today) cell.classList.add("today");
-      if (key === state.selected) cell.classList.add("sel");
-      const num = el("button", "num", String(d.getDate()));
-      num.type = "button";
-      num.setAttribute("aria-label", longDate(key));
-      cell.append(num);
-      const list = postsOn(key);
-      const dots = el("div", "dots");
-      list.forEach((p, idx) => {
-        const k = stKey(p.status);
-        dots.append(el("i", "st-" + k + (p.fs ? " fs" : "")));
-        if (idx < 3) {
-          const c = el("button", "chip st-" + k + (p.fs ? " fs" : ""));
-          c.type = "button";
-          const pfs = el("span", "pfs"); (p.platforms || []).forEach((pk) => pfs.append(pfBadge(pk)));
-          if (p.fs) { const m = svgUse("fs-mark"); m.classList.add("fsm"); c.append(m); }
-          c.append(pfs, el("span", "t", postLabel(p)), svgUse(STATUS[k].icon));
-          c.title = (p.fs ? "Flostocks · " : "") + (p.time ? fmtTime(p.time) + " · " : "") + postLabel(p) + " · " + STATUS[k].label;
-          c.addEventListener("click", (e) => { e.stopPropagation(); selectDay(key); openDetail(p.id); });
-          cell.append(c);
-        }
-      });
-      if (list.length > 3) cell.append(el("div", "more", "+" + (list.length - 3) + " more"));
-      if (list.length) cell.append(dots);
-      cell.addEventListener("click", () => selectDay(key));
-      grid.append(cell);
-    }
-  }
-  function selectDay(key) {
-    state.selected = key;
-    const d = parse(key);
-    if (d.getMonth() !== state.month.getMonth() || d.getFullYear() !== state.month.getFullYear()) state.month = new Date(d.getFullYear(), d.getMonth(), 1);
-    renderGrid(); renderDay();
-  }
-
-  /* ---------- Day panel ---------- */
-  function renderDay() {
-    const box = $("day"); box.textContent = "";
-    const d = parse(state.selected);
-    const head = el("div");
-    head.append(el("div", "eyebrow", d.toLocaleDateString("en-GB", { weekday: "long" })), el("h2", null, d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })));
-    box.append(head);
-    const list = postsOn(state.selected);
-    if (!list.length) {
-      box.append(el("div", "empty", state.canEdit ? "Nothing planned for this day yet. Add what's going out." : "Nothing planned for this day."));
-    } else {
-      const wrap = el("div", "day-list");
-      list.forEach((p) => {
-        const b = el("button", "post" + (p.fs ? " fs" : "")); b.type = "button";
-        const body = el("div", "post-body");
-        const top = el("div", "post-top");
-        (p.platforms || []).forEach((k) => top.append(pfBadge(k)));
-        if (p.time) top.append(el("span", "time", fmtTime(p.time)));
-        top.append(statusPill(p.status));
-        if (p.fs) top.append(fsTag());
-        body.append(top, el("div", "post-title", postLabel(p)));
-        b.append(body);
-        b.addEventListener("click", () => openDetail(p.id));
-        wrap.append(b);
-      });
-      box.append(wrap);
-    }
-    if (state.canEdit) {
-      const add = el("button", "primary"); add.type = "button";
-      add.textContent = "Add content for this day";
-      add.addEventListener("click", () => openEditor(null, state.selected));
-      box.append(add);
-    }
-  }
-  function renderAll() { renderGrid(); renderDay(); if (state.detailId) renderDetail(); }
-
-  /* ---------- Detail ---------- */
-  const detail = $("detail");
-  function openDetail(id) { state.detailId = id; renderDetail(); if (!detail.open) detail.showModal(); }
-  detail.addEventListener("close", () => { state.detailId = null; });
-  detail.addEventListener("click", (e) => { if (e.target === detail) detail.close(); });
-
-  function renderDetail() {
-    const p = state.posts.get(state.detailId);
-    const box = $("detail-in"); box.textContent = "";
-    if (!p) { if (detail.open) detail.close(); return; }
-    const head = el("div", "dlg-head");
-    const h = el("h3", null, postLabel(p));
-    h.append(el("div", "sub", longDate(p.date) + (p.time ? " · " + fmtTime(p.time) : "")));
-    const close = el("button", "x-btn", "✕"); close.type = "button"; close.setAttribute("aria-label", "Close");
-    close.addEventListener("click", () => detail.close());
-    head.append(h, close);
-
-    const body = el("div", "dlg-body");
-    const meta = el("div", "row");
-    const pfBox = el("div"); pfBox.append(el("span", "lbl", "Platforms"));
-    const pfl = el("div", "legend-group");
-    if ((p.platforms || []).length) p.platforms.forEach((k) => { const i = el("span", "legend-item"); i.append(pfBadge(k), document.createTextNode((PLATFORMS.find((x) => x.k === k) || {}).label || k)); pfl.append(i); });
-    else pfl.append(el("span", "time", "No platform set"));
-    pfBox.append(pfl);
-    const stBox = el("div"); stBox.append(el("span", "lbl", "Status"));
-    if (state.canEdit) {
-      const seg = el("div", "seg");
-      Object.entries(STATUS).forEach(([k, v]) => {
-        const b = el("button", "s-" + k); b.type = "button";
-        b.setAttribute("aria-pressed", String(stKey(p.status) === k));
-        b.append(svgUse(v.icon), document.createTextNode(v.label));
-        b.addEventListener("click", () => setStatus(p, k));
-        seg.append(b);
-      });
-      stBox.append(seg);
-    } else stBox.append(statusPill(p.status));
-    meta.append(pfBox, stBox);
-    body.append(meta);
-    const brBox = el("div"); brBox.append(el("span", "lbl", "Brand"));
-    if (p.fs) brBox.append(fsTag()); else { const f = el("span", "legend-item"); const i = el("img"); i.src = "floret-logo.png"; i.alt = ""; i.width = 18; f.append(i, document.createTextNode("Floret Capitals")); brBox.append(f); }
-    body.append(brBox);
-    box.append(head, body);
-
-    if (state.canEdit) {
-      const foot = el("div", "dlg-foot");
-      const del = el("button", "danger-btn", "Delete post"); del.type = "button";
-      del.addEventListener("click", () => {
-        const c = el("div", "confirm");
-        c.append(document.createTextNode("Delete this post?"));
-        const yes = el("button", "danger-btn", "Delete"); yes.type = "button";
-        const no = el("button", "ghost", "Keep"); no.type = "button";
-        yes.addEventListener("click", () => deletePost(p));
-        no.addEventListener("click", () => c.replaceWith(del));
-        c.append(yes, no);
-        del.replaceWith(c);
-      });
-      const edit = el("button", "primary", "Edit post"); edit.type = "button";
-      edit.addEventListener("click", () => { detail.close(); openEditor(p); });
-      foot.append(del, edit);
-      box.append(foot);
-    }
-  }
-
-  async function setStatus(p, k) {
-    if (stKey(p.status) === k) return;
-    showLoader("Saving");
-    const { error } = await sb.from("posts").update({ status: k, updated_at: new Date().toISOString() }).eq("id", p.id);
-    hideLoader();
-    if (error) { toast(errText(error)); return; }
-    const cur = state.posts.get(p.id); if (cur) cur.status = k;
-    renderAll();
-    toast("Marked as " + STATUS[k].label.toLowerCase());
-  }
-
-  /* ---------- Editor ---------- */
-  const editor = $("editor");
-  const ed = { post: null };
-  function buildPlatformPick() {
-    const box = $("f-platforms"); box.textContent = "";
-    PLATFORMS.forEach((p) => {
-      const l = el("label");
-      const i = el("input"); i.type = "checkbox"; i.id = "f-pf-" + p.k; i.value = p.k;
-      l.append(i, pfBadge(p.k), document.createTextNode(p.label));
-      box.append(l);
-    });
-  }
-  function openEditor(post, date) {
-    ed.post = post || null;
-    $("form-title").textContent = post ? "Edit post" : "Add content";
-    $("f-date").value = post ? post.date : (date || state.selected);
-    $("f-time").value = post ? (post.time || "") : "";
-    $("f-title").value = post ? (post.title || "") : "";
-    PLATFORMS.forEach((p) => { $("f-pf-" + p.k).checked = !!(post && (post.platforms || []).includes(p.k)); });
-    $("f-st-" + (post ? stKey(post.status) : "scheduled")).checked = true;
-    $(post && post.fs ? "f-br-flostocks" : "f-br-floret").checked = true;
-    $("f-err").hidden = true;
-    editor.showModal();
-  }
-  $("form-close").addEventListener("click", () => editor.close());
-  $("form-cancel").addEventListener("click", () => editor.close());
-
-  $("form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const err = $("f-err");
-    const date = $("f-date").value;
-    const platforms = PLATFORMS.filter((p) => $("f-pf-" + p.k).checked).map((p) => p.k);
-    const title = $("f-title").value.trim();
-    if (!date) { err.hidden = false; err.textContent = "Pick the date this post goes out."; return; }
-    if (!title) { err.hidden = false; err.textContent = "Write what's being posted before saving."; return; }
-    if (!platforms.length) { err.hidden = false; err.textContent = "Choose at least one platform."; return; }
-    err.hidden = true;
-
-    const prev = ed.post;
-    const now = new Date().toISOString();
-    const row = {
-      id: prev ? prev.id : newId(),
-      date, time: $("f-time").value || "", title,
-      platforms: $("f-br-flostocks").checked ? platforms.concat(FS) : platforms,
-      status: (document.querySelector('input[name="f-status"]:checked') || {}).value || "scheduled",
-      created_at: prev ? (prev.created_at || now) : now,
-      updated_at: now,
-    };
-    editor.close();
-    showLoader("Saving to calendar");
-    const { error } = await sb.from("posts").upsert(row);
-    if (error) {
-      hideLoader();
-      err.hidden = false; err.textContent = errText(error);
-      editor.showModal();
-      return;
-    }
-    state.posts.set(row.id, norm(row));
-    hideLoader();
-    toast(prev ? "Post updated" : "Added to " + shortDate(date));
-    selectDay(date);
-  });
-
-  async function deletePost(p) {
-    detail.close();
-    showLoader("Deleting post");
-    const { error } = await sb.from("posts").delete().eq("id", p.id);
-    hideLoader();
-    if (error) { toast(errText(error)); return; }
-    state.posts.delete(p.id); renderAll();
-    toast("Post deleted");
-  }
-
-  /* ---------- Navigation ---------- */
-  $("prev").addEventListener("click", () => { state.month = new Date(state.month.getFullYear(), state.month.getMonth() - 1, 1); renderGrid(); });
-  $("next").addEventListener("click", () => { state.month = new Date(state.month.getFullYear(), state.month.getMonth() + 1, 1); renderGrid(); });
-  $("today").addEventListener("click", () => selectDay(ymd(new Date())));
-  $("add-top").addEventListener("click", () => openEditor(null, state.selected));
-
-  /* ---------- Boot ---------- */
-  renderLegend(); renderDow(); buildPlatformPick(); renderAll();
-
-  // Live updates: everyone's screen changes as soon as someone saves.
-  // Connects after a successful load; if the connection fails it stops retrying
-  // and the regular check below reconnects once the database answers again.
-  function connectLive() {
-    if (!sb || state.channel) return;
-    const ch = sb.channel("posts-live")
-      .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, scheduleReload)
-      .subscribe((status) => {
-        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
-          if (state.channel === ch) state.channel = null;
-          sb.removeChannel(ch).catch(() => {});
-        }
-      });
-    state.channel = ch;
-  }
-  // Show the last saved copy straight away while the live data loads.
-  try { const cached = JSON.parse(store.get(CACHE) || "null"); if (Array.isArray(cached)) { setPosts(cached); markReady(); } } catch (_) {}
-  setInterval(() => { if (!document.hidden) load(true); }, 120000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && state.ready) load(true); });
-
-  load().finally(markReady);
+  const url = ((window.CALENDAR_CONFIG || {}).sheetEditUrl || "").trim();
+  const open = document.getElementById("open");
+  if (url) open.href = url;
+  else { open.removeAttribute("href"); open.style.opacity = ".55"; open.style.cursor = "not-allowed"; document.getElementById("warn").hidden = false; }
 })();
 </script>
 </body>

@@ -218,19 +218,8 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
   </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script>
-const SUPABASE_URL = "https://gstdjtjvlncjmyshhelx.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzdGRqdGp2bG5jam15c2hoZWx4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1NzQ3NzUsImV4cCI6MjEwODE1MDc3NX0.UZTfVQ5OyvWFVVmLmkad0EVrC4CTsKEwxuscYjAkUn8";
-
-/* =====================================================================
-   GOOGLE SHEET: paste the sheet's "Publish to web" CSV link between the
-   quotes below. When it's set, the TV reads posts from the sheet instead
-   of Supabase. (You can also open the TV once with ?sheet=<link> on the
-   end of its address; it remembers it.)
-   ===================================================================== */
-const SHEET_CSV_URL = "";
-
 (() => {
   const PLATFORMS = { instagram: ["IG", "Instagram"], facebook: ["FB", "Facebook"], linkedin: ["in", "LinkedIn"], x: ["X", "X"], tiktok: ["TT", "TikTok"], youtube: ["YT", "YouTube"] };
   const STATUS = { pending: "Pending", scheduled: "Scheduled", uploaded: "Uploaded" };
@@ -242,13 +231,12 @@ const SHEET_CSV_URL = "";
   const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const fmtTime = (t) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); return ((h % 12) || 12) + ":" + pad(m) + " " + (h < 12 ? "AM" : "PM"); };
   const stKey = (s) => STATUS[s] ? s : "scheduled";
-  // Requests give up after 15 seconds instead of hanging when the database can't be reached.
+  // Requests give up after 15 seconds instead of hanging.
   const timedFetch = (url, opts) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 15000); return fetch(url, Object.assign({}, opts, { signal: c.signal })).finally(() => clearTimeout(t)); };
-  const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { fetch: timedFetch } }) : null;
-  // Flostocks posts carry this tag in their platforms list (set on the editing page).
+  // Flostocks posts are tagged internally with this marker in their platforms list.
   const FS = "flostocks";
   const norm = (r) => { const pl = Array.isArray(r.platforms) ? r.platforms : []; return Object.assign({}, r, { platforms: pl.filter((k) => k !== FS), fs: pl.includes(FS) }); };
-  const CACHE = "fc-posts-v1";
+  const CACHE = "fc-sheet-posts-v1";
   const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
   const fsMark = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "fsm"); s.setAttribute("aria-hidden", "true"); const u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#fs-mark"); s.appendChild(u); return s; };
   const fsTag = () => { const t = el("span", "fs-tag"); t.append(fsMark(), document.createTextNode("Flostocks")); return t; };
@@ -345,7 +333,7 @@ const SHEET_CSV_URL = "";
 
     const up = $("up"); up.textContent = "";
     const upcoming = posts.filter((p) => p.date >= today).sort((a, b) => a.date.localeCompare(b.date) || byTime(a, b));
-    if (!upcoming.length) { up.append(el("div", "empty-up", "No upcoming posts. Add them on the editing page and they'll appear here.")); return; }
+    if (!upcoming.length) { up.append(el("div", "empty-up", "No upcoming posts. Add them to the content plan sheet and they'll appear here.")); return; }
     let shown = 0, lastDate = "";
     const LIMIT = 9;
     for (const p of upcoming) {
@@ -383,16 +371,16 @@ const SHEET_CSV_URL = "";
   function renderAll() { renderGrid(); renderRail(); }
 
   /* ---------- Data ---------- */
-  function setLive(ok) {
+  function setLive(ok, why) {
     $("live").classList.toggle("off", !ok);
-    $("live").textContent = ok ? "Live" : "Reconnecting";
+    $("live").textContent = ok ? "Live" : (why || "Reconnecting");
     $("updated").innerHTML = "";
     if (lastLoad) { $("updated").append(document.createTextNode("Updated "), el("b", null, lastLoad.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }))); }
   }
   /* ---------- Google Sheet source ---------- */
   const qs = new URLSearchParams(location.search).get("sheet");
   if (qs) store.set("fc-sheet", qs);
-  const SHEET = SHEET_CSV_URL || qs || store.get("fc-sheet") || "";
+  const SHEET = ((window.CALENDAR_CONFIG || {}).sheetCsvUrl || "").trim() || qs || store.get("fc-sheet") || "";
 
   function parseCSV(text) {
     const rows = []; let row = [], cell = "", q = false;
@@ -448,35 +436,14 @@ const SHEET_CSV_URL = "";
   }
 
   async function load() {
-    if (!SHEET && !sb) { setLive(false); return; }
+    if (!SHEET) { setLive(false, "Google Sheet not connected"); return; }
     try {
-      let data;
-      if (SHEET) data = await fetchSheet();
-      else {
-        const res = await sb.from("posts").select("id,date,time,title,platforms,status,created_at").order("date");
-        if (res.error) throw res.error;
-        data = res.data;
-      }
-      posts = (data || []).filter((p) => p && p.date).map(norm);
-      store.set(CACHE, JSON.stringify(data || []));
+      const data = await fetchSheet();
+      posts = data.map(norm);
+      store.set(CACHE, JSON.stringify(data));
       lastLoad = new Date();
-      renderAll(); setLive(true); if (!SHEET) connectLive();
+      renderAll(); setLive(true);
     } catch (_) { setLive(false); }
-  }
-  // Live updates connect after a successful load. If the connection drops, stop
-  // retrying; the once-a-minute check reconnects when the database answers again.
-  let reloadT, channel = null;
-  function connectLive() {
-    if (!sb || channel) return;
-    const ch = sb.channel("tv-posts")
-      .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, () => { clearTimeout(reloadT); reloadT = setTimeout(load, 400); })
-      .subscribe((status) => {
-        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
-          if (channel === ch) channel = null;
-          sb.removeChannel(ch).catch(() => {});
-        }
-      });
-    channel = ch;
   }
   // Show the last saved copy straight away, so a reload never shows an empty screen.
   try { const cached = JSON.parse(store.get(CACHE) || "null"); if (Array.isArray(cached)) { posts = cached.filter((p) => p && p.date).map(norm); ready = true; } } catch (_) {}
