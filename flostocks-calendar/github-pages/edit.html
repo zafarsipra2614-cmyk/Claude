@@ -292,6 +292,17 @@ dialog::backdrop { background: rgba(28, 28, 28, .55); }
 .spin .mark { width: 64px; height: auto; }
 .spin .ring .track { stroke: var(--tint); }
 :focus-visible { outline-color: var(--green); }
+/* Flostocks highlight */
+.fs-tag { display: inline-flex; align-items: center; gap: 5px; background: #0B0D0A; color: #7BD84A; font-family: var(--f-display); font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px 3px 5px; border-radius: 4px; white-space: nowrap; }
+.fs-tag svg { width: 14px; height: 14px; background: #fff; border-radius: 3px; padding: 1px; }
+.chip.fs { outline: 2px solid #2E9C00; outline-offset: -2px; }
+.chip .fsm { width: 13px; height: 13px; flex: none; background: #fff; border-radius: 3px; padding: 1px; }
+.post.fs { border-color: #2E9C00; box-shadow: inset 4px 0 0 #2E9C00 !important; }
+.dots i.fs { outline: 2px solid #2E9C00; outline-offset: 1px; }
+.br { display: inline-flex; align-items: center; gap: 7px; }
+.br img, .br svg { width: 18px; height: 18px; }
+.pick label:has(input[value="flostocks"]:checked) { background: #E6F5DC; border-color: #2E9C00; }
+.pick label:has(input[value="floret"]:checked) { background: var(--tint); border-color: var(--green); }
 @media (max-width: 720px) { .tv-link { display: none; } .brand-txt b { font-size: 16px; } .brand-logo img { width: 36px; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -307,6 +318,7 @@ dialog::backdrop { background: rgba(28, 28, 28, .55); }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="fs-mark" viewBox="390 390 820 820"><g stroke-linejoin="round" stroke-width="14"><polygon points="600,523 832,523 652,950 418,950" fill="#2E9C00" stroke="#2E9C00"/><polygon points="958,410 1182,410 1058,702 832,702" fill="#000" stroke="#000"/><polygon points="805,763 1036,763 852,1190 620,1190" fill="#2E9C00" stroke="#2E9C00"/></g></symbol>
     <symbol id="logo" viewBox="390 390 820 820">
       <g stroke-linejoin="round" stroke-width="14">
         <polygon points="600,523 832,523 652,950 418,950" style="fill:var(--logo-g);stroke:var(--logo-g)"/>
@@ -396,6 +408,12 @@ dialog::backdrop { background: rgba(28, 28, 28, .55); }
         <div class="field"><label class="lbl" for="f-time">Post time (optional)</label><input type="time" id="f-time"></div>
       </div>
       <div class="field"><label class="lbl" for="f-title">What's being posted</label><input type="text" id="f-title" maxlength="160" required placeholder="e.g. Reel: weekly market wrap"></div>
+      <div><span class="lbl">Brand</span>
+        <div class="pick" id="f-brand">
+          <label><input type="radio" name="f-brand" id="f-br-floret" value="floret" checked><span class="br"><img src="floret-logo.png" alt="">Floret Capitals</span></label>
+          <label><input type="radio" name="f-brand" id="f-br-flostocks" value="flostocks"><span class="br"><svg aria-hidden="true"><use href="#fs-mark"/></svg>Flostocks</span></label>
+        </div>
+      </div>
       <div><span class="lbl">Platforms</span><div class="pick" id="f-platforms"></div></div>
       <div><span class="lbl">Status</span>
         <div class="pick" id="f-status">
@@ -425,7 +443,15 @@ const SUPABASE_URL = "https://gstdjtjvlncjmyshhelx.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdzdGRqdGp2bG5jam15c2hoZWx4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1NzQ3NzUsImV4cCI6MjEwODE1MDc3NX0.UZTfVQ5OyvWFVVmLmkad0EVrC4CTsKEwxuscYjAkUn8";
 
 (() => {
-  const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+  // Requests give up after 15 seconds instead of hanging when the database can't be reached.
+  const timedFetch = (url, opts) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 15000); return fetch(url, Object.assign({}, opts, { signal: c.signal })).finally(() => clearTimeout(t)); };
+  const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { fetch: timedFetch } }) : null;
+  // Flostocks posts carry this tag in their platforms list, so no database change is needed.
+  const FS = "flostocks";
+  const norm = (r) => { const pl = Array.isArray(r.platforms) ? r.platforms : []; return Object.assign({}, r, { platforms: pl.filter((k) => k !== FS), fs: pl.includes(FS) }); };
+  const CACHE = "fc-posts-v1";
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
+  function fsTag() { const t = el("span", "fs-tag"); t.append(svgUse("fs-mark"), document.createTextNode("Flostocks")); return t; }
   const PLATFORMS = [
     { k: "instagram", label: "Instagram", short: "IG" },
     { k: "facebook", label: "Facebook", short: "FB" },
@@ -470,7 +496,9 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     setTimeout(() => { intro.remove(); if (!state.ready) showLoader("Loading calendar"); }, 550);
   }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  introTimer = setTimeout(endIntro, reduce ? 1500 : 3000);
+  let seen = false; try { seen = sessionStorage.getItem("fc-intro") === "1"; sessionStorage.setItem("fc-intro", "1"); } catch (_) {}
+  if (seen) { state.introDone = true; intro.remove(); }
+  else introTimer = setTimeout(endIntro, reduce ? 1500 : 3000);
   intro.addEventListener("click", endIntro);
 
   /* ---------- Loader & toast ---------- */
@@ -485,7 +513,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   /* ---------- Data ---------- */
   function setPosts(list) {
     const m = new Map();
-    list.forEach((r) => { if (r && r.id && r.date) m.set(r.id, { ...r, platforms: Array.isArray(r.platforms) ? r.platforms : [] }); });
+    list.forEach((r) => { if (r && r.id && r.date) m.set(r.id, norm(r)); });
     state.posts = m;
     renderAll();
   }
@@ -494,7 +522,9 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     const { data, error } = await sb.from("posts").select("id,date,time,title,platforms,status,created_at,updated_at").order("date");
     if (error) { if (!silent) notice(/status_check|permission|policy|row-level/i.test(error.message) ? "The calendar's database needs its one-time update. See the README." : "The calendar couldn't load: " + error.message); return; }
     notice("");
+    store.set(CACHE, JSON.stringify(data || []));
     setPosts(data || []);
+    connectLive();
   }
   let reloadT;
   function scheduleReload() { clearTimeout(reloadT); reloadT = setTimeout(() => load(true), 300); }
@@ -520,7 +550,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     PLATFORMS.forEach((p) => { const i = el("span", "legend-item"); i.append(pfBadge(p.k), document.createTextNode(p.label)); a.append(i); });
     const b = el("div", "legend-group");
     Object.keys(STATUS).forEach((k) => b.append(statusPill(k)));
-    lg.append(a, b);
+    lg.append(a, b, fsTag());
   }
 
   /* ---------- Calendar ---------- */
@@ -551,13 +581,14 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
       const dots = el("div", "dots");
       list.forEach((p, idx) => {
         const k = stKey(p.status);
-        dots.append(el("i", "st-" + k));
+        dots.append(el("i", "st-" + k + (p.fs ? " fs" : "")));
         if (idx < 3) {
-          const c = el("button", "chip st-" + k);
+          const c = el("button", "chip st-" + k + (p.fs ? " fs" : ""));
           c.type = "button";
           const pfs = el("span", "pfs"); (p.platforms || []).forEach((pk) => pfs.append(pfBadge(pk)));
+          if (p.fs) { const m = svgUse("fs-mark"); m.classList.add("fsm"); c.append(m); }
           c.append(pfs, el("span", "t", postLabel(p)), svgUse(STATUS[k].icon));
-          c.title = (p.time ? fmtTime(p.time) + " · " : "") + postLabel(p) + " · " + STATUS[k].label;
+          c.title = (p.fs ? "Flostocks · " : "") + (p.time ? fmtTime(p.time) + " · " : "") + postLabel(p) + " · " + STATUS[k].label;
           c.addEventListener("click", (e) => { e.stopPropagation(); selectDay(key); openDetail(p.id); });
           cell.append(c);
         }
@@ -588,12 +619,13 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     } else {
       const wrap = el("div", "day-list");
       list.forEach((p) => {
-        const b = el("button", "post"); b.type = "button";
+        const b = el("button", "post" + (p.fs ? " fs" : "")); b.type = "button";
         const body = el("div", "post-body");
         const top = el("div", "post-top");
         (p.platforms || []).forEach((k) => top.append(pfBadge(k)));
         if (p.time) top.append(el("span", "time", fmtTime(p.time)));
         top.append(statusPill(p.status));
+        if (p.fs) top.append(fsTag());
         body.append(top, el("div", "post-title", postLabel(p)));
         b.append(body);
         b.addEventListener("click", () => openDetail(p.id));
@@ -648,6 +680,9 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     } else stBox.append(statusPill(p.status));
     meta.append(pfBox, stBox);
     body.append(meta);
+    const brBox = el("div"); brBox.append(el("span", "lbl", "Brand"));
+    if (p.fs) brBox.append(fsTag()); else { const f = el("span", "legend-item"); const i = el("img"); i.src = "floret-logo.png"; i.alt = ""; i.width = 18; f.append(i, document.createTextNode("Floret Capitals")); brBox.append(f); }
+    body.append(brBox);
     box.append(head, body);
 
     if (state.canEdit) {
@@ -701,6 +736,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     $("f-title").value = post ? (post.title || "") : "";
     PLATFORMS.forEach((p) => { $("f-pf-" + p.k).checked = !!(post && (post.platforms || []).includes(p.k)); });
     $("f-st-" + (post ? stKey(post.status) : "scheduled")).checked = true;
+    $(post && post.fs ? "f-br-flostocks" : "f-br-floret").checked = true;
     $("f-err").hidden = true;
     editor.showModal();
   }
@@ -722,7 +758,8 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     const now = new Date().toISOString();
     const row = {
       id: prev ? prev.id : newId(),
-      date, time: $("f-time").value || "", title, platforms,
+      date, time: $("f-time").value || "", title,
+      platforms: $("f-br-flostocks").checked ? platforms.concat(FS) : platforms,
       status: (document.querySelector('input[name="f-status"]:checked') || {}).value || "scheduled",
       created_at: prev ? (prev.created_at || now) : now,
       updated_at: now,
@@ -736,7 +773,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
       editor.showModal();
       return;
     }
-    state.posts.set(row.id, row);
+    state.posts.set(row.id, norm(row));
     hideLoader();
     toast(prev ? "Post updated" : "Added to " + shortDate(date));
     selectDay(date);
@@ -762,11 +799,22 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   renderLegend(); renderDow(); buildPlatformPick(); renderAll();
 
   // Live updates: everyone's screen changes as soon as someone saves.
-  if (sb) {
-    state.channel = sb.channel("posts-live")
+  // Connects after a successful load; if the connection fails it stops retrying
+  // and the regular check below reconnects once the database answers again.
+  function connectLive() {
+    if (!sb || state.channel) return;
+    const ch = sb.channel("posts-live")
       .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, scheduleReload)
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          if (state.channel === ch) state.channel = null;
+          sb.removeChannel(ch).catch(() => {});
+        }
+      });
+    state.channel = ch;
   }
+  // Show the last saved copy straight away while the live data loads.
+  try { const cached = JSON.parse(store.get(CACHE) || "null"); if (Array.isArray(cached)) { setPosts(cached); markReady(); } } catch (_) {}
   setInterval(() => { if (!document.hidden) load(true); }, 120000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && state.ready) load(true); });
 

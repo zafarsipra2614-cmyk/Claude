@@ -78,6 +78,15 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 .chip.wrap .sd, .chip.wrap .pfs { margin-top: calc(var(--u) * .35); }
 .chip .pfs { gap: calc(var(--u) * .25); }
 .chip .pf { min-width: 0; width: calc(var(--u) * 1.1); height: calc(var(--u) * 1.1); padding: 0; font-size: 0; border-radius: calc(var(--u) * .25); }
+/* Flostocks highlight: green outline, the Flostocks mark, and a black-and-green tag */
+.fsm { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); flex: none; background: #fff; border-radius: calc(var(--u) * .3); padding: calc(var(--u) * .1); }
+.chip.fs { box-shadow: inset 0 0 0 calc(var(--u) * .25) #2E9C00; }
+.chip.wrap .fsm { margin-top: calc(var(--u) * .05); }
+.fs-tag { display: inline-flex; align-items: center; gap: calc(var(--u) * .5); background: #0B0D0A; color: #7BD84A; font-family: var(--f-head); font-weight: 700; font-size: calc(var(--u) * 1.2); letter-spacing: .1em; text-transform: uppercase; padding: calc(var(--u) * .3) calc(var(--u) * .8) calc(var(--u) * .3) calc(var(--u) * .4); border-radius: calc(var(--u) * .4); line-height: 1; }
+.fs-tag .fsm { width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); }
+.item.fs .what { color: #000; }
+.item.fs { position: relative; }
+.item.fs::before { content: ""; position: absolute; left: calc(var(--u) * -1.2); top: 0; bottom: 0; width: calc(var(--u) * .45); border-radius: 9px; background: #2E9C00; }
 .chip.st-pending { background: var(--pending-soft); }
 .chip.st-scheduled { background: var(--scheduled-soft); }
 .chip.st-uploaded { background: var(--uploaded-soft); }
@@ -162,6 +171,8 @@ body { background: var(--mist); color: var(--ink); font-family: var(--f-body); f
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="fs-mark" viewBox="390 390 820 820"><g stroke-linejoin="round" stroke-width="14"><polygon points="600,523 832,523 652,950 418,950" fill="#2E9C00" stroke="#2E9C00"/><polygon points="958,410 1182,410 1058,702 832,702" fill="#000" stroke="#000"/><polygon points="805,763 1036,763 852,1190 620,1190" fill="#2E9C00" stroke="#2E9C00"/></g></symbol></defs></svg>
+
 <div class="overlay" id="intro" aria-hidden="true">
   <div class="stage">
     <img class="logo" src="floret-logo.png" alt="">
@@ -223,7 +234,16 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const fmtTime = (t) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); return ((h % 12) || 12) + ":" + pad(m) + " " + (h < 12 ? "AM" : "PM"); };
   const stKey = (s) => STATUS[s] ? s : "scheduled";
-  const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+  // Requests give up after 15 seconds instead of hanging when the database can't be reached.
+  const timedFetch = (url, opts) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 15000); return fetch(url, Object.assign({}, opts, { signal: c.signal })).finally(() => clearTimeout(t)); };
+  const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { fetch: timedFetch } }) : null;
+  // Flostocks posts carry this tag in their platforms list (set on the editing page).
+  const FS = "flostocks";
+  const norm = (r) => { const pl = Array.isArray(r.platforms) ? r.platforms : []; return Object.assign({}, r, { platforms: pl.filter((k) => k !== FS), fs: pl.includes(FS) }); };
+  const CACHE = "fc-posts-v1";
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} } };
+  const fsMark = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "fsm"); s.setAttribute("aria-hidden", "true"); const u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#fs-mark"); s.appendChild(u); return s; };
+  const fsTag = () => { const t = el("span", "fs-tag"); t.append(fsMark(), document.createTextNode("Flostocks")); return t; };
 
   let posts = [];
   let lastLoad = null;
@@ -232,7 +252,9 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
   /* ---------- Intro, then loader until data arrives ---------- */
   const intro = $("intro");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setTimeout(() => {
+  let lastIntro = 0; try { lastIntro = Number(localStorage.getItem("fc-tv-intro")) || 0; localStorage.setItem("fc-tv-intro", String(Date.now())); } catch (_) {}
+  if (Date.now() - lastIntro < 12 * 60 * 60 * 1000) { intro.remove(); introDone = true; }
+  else setTimeout(() => {
     intro.classList.add("leave");
     setTimeout(() => { intro.remove(); introDone = true; if (!ready) $("loader").hidden = false; }, 600);
   }, reduce ? 1200 : 3000);
@@ -283,8 +305,8 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
       const list = on(key);
       list.slice(0, maxChips).forEach((p) => {
         const s = stKey(p.status);
-        const c = el("div", "chip st-" + s + (list.length <= 2 ? " wrap" : ""));
-        c.append(el("i", "sd st-" + s), el("span", "t", p.title || "Untitled post"), pfs(p.platforms));
+        const c = el("div", "chip st-" + s + (list.length <= 2 ? " wrap" : "") + (p.fs ? " fs" : ""));
+        c.append(p.fs ? fsMark() : el("i", "sd st-" + s), el("span", "t", p.title || "Untitled post"), pfs(p.platforms));
         cell.append(c);
       });
       if (list.length > maxChips) cell.append(el("div", "more", "+" + (list.length - maxChips) + " more"));
@@ -296,7 +318,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     Object.keys(STATUS).forEach((k) => { const it = el("span", "it"); it.append(el("i", "sd st-" + k), document.createTextNode(STATUS[k])); a.append(it); });
     const b = el("div", "grp");
     Object.keys(PLATFORMS).forEach((k) => { const it = el("span", "it"); it.append(pf(k), document.createTextNode(PLATFORMS[k][1])); b.append(it); });
-    lg.append(a, el("span", "sep"), b);
+    lg.append(a, el("span", "sep"), b, el("span", "sep"), fsTag());
   }
 
   /* ---------- Coming up rail ---------- */
@@ -307,7 +329,8 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     const monthKey = today.slice(0, 7);
     const inMonth = posts.filter((p) => p.date.slice(0, 7) === monthKey);
     const count = (s) => inMonth.filter((p) => stKey(p.status) === s).length;
-    $("rail-sub").textContent = inMonth.length ? inMonth.length + (inMonth.length === 1 ? " post" : " posts") + " planned for " + now.toLocaleDateString("en-GB", { month: "long" }) : "Nothing planned for " + now.toLocaleDateString("en-GB", { month: "long" }) + " yet";
+    const fsN = inMonth.filter((p) => p.fs).length;
+    $("rail-sub").textContent = inMonth.length ? inMonth.length + (inMonth.length === 1 ? " post" : " posts") + " planned for " + now.toLocaleDateString("en-GB", { month: "long" }) + (fsN ? " · " + fsN + " for Flostocks" : "") : "Nothing planned for " + now.toLocaleDateString("en-GB", { month: "long" }) + " yet";
 
     const st = $("stats"); st.textContent = "";
     Object.keys(STATUS).forEach((k) => { const t = el("div", "stat st-" + k); t.append(el("b", null, String(count(k))), el("span", null, STATUS[k])); st.append(t); });
@@ -327,12 +350,13 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
         up.append(h);
       }
       const s = stKey(p.status);
-      const it = el("div", "item");
+      const it = el("div", "item" + (p.fs ? " fs" : ""));
       it.append(el("div", "when" + (p.time ? "" : " none"), p.time ? fmtTime(p.time) : "Any time"));
       const body = el("div");
       body.append(el("div", "what", p.title || "Untitled post"));
       const meta = el("div", "meta");
       meta.append(pfs(p.platforms), el("span", "st st-" + s, STATUS[s]));
+      if (p.fs) meta.append(fsTag());
       body.append(meta);
       it.append(body);
       up.append(it);
@@ -362,21 +386,40 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     try {
       const { data, error } = await sb.from("posts").select("id,date,time,title,platforms,status,created_at").order("date");
       if (error) throw error;
-      posts = (data || []).filter((p) => p && p.date).map((p) => ({ ...p, platforms: Array.isArray(p.platforms) ? p.platforms : [] }));
+      posts = (data || []).filter((p) => p && p.date).map(norm);
+      store.set(CACHE, JSON.stringify(data || []));
       lastLoad = new Date();
-      renderAll(); setLive(true);
+      renderAll(); setLive(true); connectLive();
     } catch (_) { setLive(false); }
   }
-  let reloadT;
-  if (sb) {
-    sb.channel("tv-posts").on("postgres_changes", { event: "*", schema: "public", table: "posts" }, () => { clearTimeout(reloadT); reloadT = setTimeout(load, 400); }).subscribe();
+  // Live updates connect after a successful load. If the connection drops, stop
+  // retrying; the once-a-minute check reconnects when the database answers again.
+  let reloadT, channel = null;
+  function connectLive() {
+    if (!sb || channel) return;
+    const ch = sb.channel("tv-posts")
+      .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, () => { clearTimeout(reloadT); reloadT = setTimeout(load, 400); })
+      .subscribe((status) => {
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          if (channel === ch) channel = null;
+          sb.removeChannel(ch).catch(() => {});
+        }
+      });
+    channel = ch;
   }
+  // Show the last saved copy straight away, so a reload never shows an empty screen.
+  try { const cached = JSON.parse(store.get(CACHE) || "null"); if (Array.isArray(cached)) { posts = cached.filter((p) => p && p.date).map(norm); ready = true; } } catch (_) {}
 
   /* ---------- Keep the TV current ---------- */
   let day = ymd(new Date());
   setInterval(() => { tick(); const d = ymd(new Date()); if (d !== day) { day = d; renderAll(); } }, 1000);
   setInterval(load, 60 * 1000);                                   // safety net if live updates drop
-  setTimeout(() => location.reload(), 6 * 60 * 60 * 1000);        // fresh page every 6 hours
+  // Pick up page updates once a night at 4am, but only if the site is reachable,
+  // so the TV never lands on a browser error page.
+  (function nightly() {
+    const n = new Date(), next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + (n.getHours() >= 4 ? 1 : 0), 4, 0, 0);
+    setTimeout(() => { fetch(location.href, { cache: "no-store" }).then((r) => { if (r.ok) location.reload(); else nightly(); }, nightly); }, next - n);
+  })();
   window.addEventListener("resize", () => renderAll());
 
   // Keep the screen awake where the browser allows it.
