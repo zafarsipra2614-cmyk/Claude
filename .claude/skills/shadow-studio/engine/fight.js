@@ -1,10 +1,6 @@
 // Act IV-B, "The lure": nine beats drawn with the same Kit / Later rig, lighting and props as the rest of the film.
 const FF = 600;   // arena floor
 const DARKV = { skin: '#1a1218', hood: '#1a1218', pants: '#1a1218' };
-function lerpJ(a, b, k) {
-  const L = (x, y) => Array.isArray(x) ? x.map((v, i) => L(v, y[i])) : typeof x === 'number' ? lerp(x, y, k) : (k < .5 ? x : y);
-  const o = {}; for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) o[key] = (key in a && key in b) ? L(a[key], b[key]) : (a[key] ?? b[key]); return o;
-}
 // the red void, shared by every fight beat; heat 0..1.4, peace 0..1 turns it gold
 function voidBG(g, T, heat = 1, peace = 0) {
   const sky = g.createLinearGradient(0, -700, 0, FF); sky.addColorStop(0, mix('#140406', '#3a3440', peace)); sky.addColorStop(1, mix(heat > 1 ? '#6a0e0c' : '#4a0c0c', '#c8a070', peace));

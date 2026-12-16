@@ -62,7 +62,7 @@ const EXPR = {
 };
 const ex = (a, b, k) => { const A = typeof a === 'string' ? EXPR[a] : a, B = typeof b === 'string' ? EXPR[b] : b, o = {}; for (const key in A) o[key] = lerp(A[key], B[key] ?? A[key], clamp(k)); return o; };
 
-// the cast comes from story.json (STORY is injected by build)
+// the cast and prop text come from the episode merged over defaults.json (STORY is injected by studio.py build)
 const HERO = STORY.hero, VIL = STORY.villain, VGLOW = VIL.glow;
 const KIT = { skin: HERO.skin, hood: HERO.hoodie, pants: HERO.pants, shoes: HERO.shoes, hair: HERO.hair, hairCol: HERO.hair_color, glasses: HERO.glasses };
 const SHADOW = { skin: '#06050a', hood: '#06050a', pants: '#06050a', shadow: true };
@@ -202,8 +202,54 @@ function pushupPose(t) {   // body nearly horizontal; feet stay on the floor at 
   // a straight plank: legs reach the feet, hands sit under the shoulders, the body lowers as one line
   return { hipY: lerp(-40, -30, k), lean: lerp(1.3, 1.42, k), tilt: -.1, feet: [[-44, -6], [-52, -6]], hands: [[97, -6], [86, -6]], knee: [1, 1], elbow: [-1, -1] };
 }
+function lerpJ(a, b, k) {
+  const L = (x, y) => Array.isArray(x) ? x.map((v, i) => L(v, y[i])) : typeof x === 'number' ? lerp(x, y, k) : (k < .5 ? x : y);
+  const o = {}; for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) o[key] = (key in a && key in b) ? L(a[key], b[key]) : (a[key] ?? b[key]); return o;
+}
 // Later: the same rig in plain black. st: { smile, lid, scared }
 function later(g, J, st, o = {}) {
   const E = { lid: st.lid ?? .45, tilt: st.scared ? -.45 : .3, bi: st.scared ? -9 : 5, bo: st.scared ? 3 : -2, gx: st.gx ?? .5, gy: .1, mc: (st.smile ?? .8) * .55, mo: st.mo ?? 0, eh: st.scared ? 1.25 : 1, bags: 0, tear: 0, sweat: 0, blush: 0 };
   return kit(g, SHADOW, E, J, o);
 }
+
+// ===================== library: extra poses, gestures, villain moods =====================
+// All in the actor's own frame (faces +x, floor at y 0). A gesture overrides the hands of whatever pose is under it.
+POSE.kneel = (t) => ({ hipY: -34, lean: .42, tilt: .55, feet: [[38, -6], [-36, -6]], hands: [[46, -46], [12, -58]], knee: [-1, 1], elbow: [1, 1] });
+POSE.pushup = (t) => pushupPose(t);
+POSE.crouch = (t) => POSE.crouchTie(t);
+POSE.fight = (t) => POSE.ready(t);
+POSE.cower = (t) => ({ hipY: -48, lean: .35, tilt: .5, feet: [[20, -6], [-18, -6]], hands: [[22, -196], [6, -190]], knee: [-1, -1], elbow: [1, 1] });
+POSE.jump = (t) => ({ hipY: -70, lean: .1, bob: -40, feet: [[24, -20], [-14, -12]], hands: [[60, -200], [-40, -196]], knee: [-1, -1], elbow: [1, -1] });
+const GESTURE = {
+  point:   (t) => ({ hands: [[70, -168]], elbow: [1] }),
+  beckon:  (t) => ({ hands: [[58, -170 + Math.max(0, Math.sin(t * 2.4)) * 10]], elbow: [1] }),
+  offer:   (t) => ({ hands: [[64, -130 + Math.sin(t * 2) * 3]], elbow: [1] }),
+  reach:   (t) => ({ hands: [[58, -206]], elbow: [1] }),
+  wave:    (t) => ({ hands: [[34 + Math.sin(t * 7) * 12, -214]], elbow: [1] }),
+  fist:    (t) => ({ hands: [[46, -170], [22, -142]], elbow: [1, 1] }),
+  cross:   (t) => ({ hands: [[-12, -128], [26, -124]], elbow: [1, 1] }),
+  think:   (t) => ({ hands: [[24, -186]], elbow: [1], tilt: .12 }),
+  head:    (t) => ({ hands: [[26, -204], [6, -198]], elbow: [1, 1], tilt: .4 }),      // head in hands
+  shrug:   (t) => ({ hands: [[46, -142], [-40, -142]], elbow: [-1, 1] }),
+  victory: (t) => ({ hands: POSE.victory(t).hands, elbow: [1, -1], tilt: -.15 }),
+  phone:   (t) => ({ hands: [[46, -150]], elbow: [1], phone: 1, phoneRot: .35, tilt: .18 }),
+};
+function withGesture(J, name, t) {
+  if (!name || !GESTURE[name]) return J;
+  const G = GESTURE[name](t), o = { ...J, ...G };
+  o.hands = [G.hands[0] ?? J.hands?.[0], G.hands[1] ?? (J.hands ? J.hands[1] : [-30, -86])];
+  o.elbow = [(G.elbow || [])[0] ?? (J.elbow || [1, -1])[0], (G.elbow || [])[1] ?? (J.elbow || [1, -1])[1]];
+  return o;
+}
+// villain moods for later(): how the shadow carries its face
+const VMOOD = {
+  smug:   { smile: .8, lid: .45 },
+  grin:   { smile: 1, lid: .38, mo: .25 },
+  calm:   { smile: .5, lid: .42 },
+  watch:  { smile: .2, lid: .3 },
+  angry:  { smile: -.5, lid: .2, mo: .3 },
+  roar:   { smile: -.4, lid: .05, mo: .95 },
+  scared: { smile: -.3, lid: .1, mo: .3, scared: 1 },
+};
+// ground speed (world px per pose-second at scale 1) for the travelling cycles, so feet never slide
+const STRIDE = { walk: 70, trudge: 28.5, run: 263 };

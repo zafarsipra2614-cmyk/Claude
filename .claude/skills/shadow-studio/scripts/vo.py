@@ -1,16 +1,14 @@
-# Villain voice. For each villain line in .build/cues.json:
-#   voice.source "files": use voice/<slot>.wav|mp3|m4a from the project (required)
-#   voice.source "tts":   synthesize with edge-tts (free; check its terms before monetising)
-#   voice.source "auto":  a recording if present, otherwise TTS
-# Then (unless voice.layers is false) pitch it down with rubberband and add a sub-octave and a whisper layer.
+# Villain voice: the channel's villain voice (edge-tts, pitched down with a sub-octave and a whisper layer).
+# Reads <ep>/.build/cues.json + story.json, writes <ep>/.build/audio/<line id>.wav and vo.json (durations).
+# Lines whose text and style are unchanged since the last run are reused, so re-runs are quick.
 import asyncio, json, os, ssl, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 SR = 48000
 P = Path(sys.argv[1]); B = P / ".build"; A = B / "audio"; (A / "raw").mkdir(parents=True, exist_ok=True)
-story = json.load(open(P / "story.json")); cues = json.load(open(B / "cues.json"))
-V = {"source": "auto", "dir": "voice", "tts_voice": "en-US-ChristopherNeural", "pitch": 0.8, "layers": True, **story.get("voice", {})}
+story = json.load(open(B / "story.json")); cues = json.load(open(B / "cues.json"))
+V = {"source": "tts", "dir": "voice", "tts_voice": "en-US-ChristopherNeural", "pitch": 0.8, "layers": True, **story.get("voice", {})}
 
 def ff(src, dst, af=None):
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src)] + (["-af", af] if af else []) + ["-ac", "1", "-ar", str(SR), str(dst)]
@@ -39,8 +37,13 @@ def trim(x):
     return x[max(0, idx[0] - 600): idx[-1] + 4800] if len(idx) else x
 async def main():
     info, used = {}, {}
+    import hashlib, shutil
+    (A / "cache").mkdir(exist_ok=True)
     for v in cues["vo"]:
         st, slot = v.get("style", ""), v["id"]
+        h = hashlib.sha1(f"{v['text']}|{st}|{V['tts_voice']}|{V['pitch']}|{V['layers']}".encode()).hexdigest()[:12]; cached = A / "cache" / f"{h}.wav"
+        if cached.exists():
+            shutil.copy(cached, A / f"{slot}.wav"); info[slot] = round(sf.info(str(cached)).frames / SR, 3); print(f"{slot:6} {info[slot]:5.2f}s  cached     {v['text']}"); continue
         rec = recording(slot) if V["source"] in ("files", "auto") else None
         if V["source"] == "files" and not rec: raise SystemExit(f"missing recording: {P / V['dir']}/{slot}.wav (or .mp3) for \"{v['text']}\"")
         raw = A / "raw" / f"{slot}.wav"
@@ -58,7 +61,7 @@ async def main():
         elif st == "soft": x = m * .8 + s * .14 + whisper * .3
         else: x = m + s * .24 + whisper * .2
         x = trim(x); x = x / max(1e-6, np.max(np.abs(x))) * .9
-        sf.write(A / f"{slot}.wav", x.astype(np.float32), SR); info[slot] = round(len(x) / SR, 3)
-        print(f"{slot:12} {info[slot]:5.2f}s  {used[slot]:9}  {v['text']}")
+        sf.write(A / f"{slot}.wav", x.astype(np.float32), SR); shutil.copy(A / f"{slot}.wav", cached); info[slot] = round(len(x) / SR, 3)
+        print(f"{slot:6} {info[slot]:5.2f}s  {used[slot]:9}  {v['text']}")
     json.dump(info, open(A / "vo.json", "w"), indent=1)
 asyncio.run(main())

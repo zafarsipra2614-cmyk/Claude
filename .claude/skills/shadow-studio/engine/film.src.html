@@ -13,6 +13,8 @@ html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
 <script src="env.js"></script>
 <script src="shots.js"></script>
 <script src="fight.js"></script>
+<script src="places.js"></script>
+<script src="stage.js"></script>
 <script>
 // Engine: shot sequencing, transitions, liquid wave, grain, letterbox, crisp overlays.
 const OW = 1920, OH = 1080, SC = 1.5, BAR = Math.round((OH - OW / 2.35) / 2);
@@ -24,7 +26,7 @@ const GR = [0, 1, 2, 3, 4, 5].map(i => { const c = document.createElement('canva
 const shotAt = t => CUES.shots.findIndex(s => t >= s.t0 && t < s.t1);
 function draw(ctx, i, t) {
   const sh = CUES.shots[i]; ctx.save(); ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); SHOTS[sh.id](ctx, t - sh.t0 + (sh.off || 0), t); ctx.restore();   // off: a shot extended earlier keeps its internal timing
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); (SHOTS[sh.scene] || SHOTS.title)(ctx, t - sh.t0 + (sh.off || 0), t, sh); ctx.restore();   // off: a shot extended earlier keeps its internal timing
 }
 function composite(t) {
   let i = shotAt(t); if (i < 0) i = CUES.shots.length - 1;
@@ -79,16 +81,15 @@ function chapter(t) {
     O.globalAlpha = 1;
   }
 }
-const DAYS = { run: STORY.days[0], study: STORY.days[1], pushups: STORY.days[2], checklist: STORY.days[3] };
 function overlays(t) {
   const i = shotAt(t), sh = CUES.shots[i];
-  if (sh && DAYS[sh.id]) { const u = t - sh.t0, a = Math.min(1, u / .25) * Math.min(1, (sh.t1 - t) / .2), s = lerp(1.25, 1, eout(u / .3));
-    O.save(); O.globalAlpha = clamp(a); O.translate(130, BAR + 110); O.scale(s, s); O.textAlign = 'left'; O.font = '400 92px "Patrick Hand"'; O.fillStyle = '#fff3dc'; O.shadowColor = 'rgba(0,0,0,.6)'; O.shadowBlur = 14; O.fillText(DAYS[sh.id], 0, 0); O.shadowBlur = 0; O.fillStyle = '#ffb547'; O.fillRect(0, 16, 210, 5); O.restore(); }
-  if (sh && sh.id === 'title') {
+  if (sh && sh.card) { const u = t - sh.t0, a = Math.min(1, u / .25) * Math.min(1, (sh.t1 - t) / .2), s = lerp(1.25, 1, eout(u / .3));
+    O.save(); O.globalAlpha = clamp(a); O.translate(130, BAR + 110); O.scale(s, s); O.textAlign = 'left'; O.font = '400 92px "Patrick Hand"'; O.fillStyle = '#fff3dc'; O.shadowColor = 'rgba(0,0,0,.6)'; O.shadowBlur = 14; O.fillText(sh.card, 0, 0); O.shadowBlur = 0; O.fillStyle = '#ffb547'; O.fillRect(0, 16, 210, 5); O.restore(); }
+  if (sh && sh.titlecard) {
     const u = t - sh.t0; O.textAlign = 'center';
-    O.globalAlpha = ss(.4, 1.4, u); O.font = '400 170px "Patrick Hand"'; O.fillStyle = '#efeaf4'; O.fillText(STORY.title, OW / 2, OH / 2 + 10);
+    O.globalAlpha = ss(.4, 1.4, u); O.font = '400 170px "Patrick Hand"'; O.fillStyle = '#efeaf4'; O.fillText(sh.titlecard.title ?? STORY.title, OW / 2, OH / 2 + 10);
     const ul = 700 * ss(1.0, 2.0, u), ux = OW / 2 - 350; O.strokeStyle = '#ffb547'; O.lineWidth = 9; O.lineCap = 'round'; O.beginPath(); O.moveTo(ux, OH / 2 + 62); O.lineTo(ux + ul, OH / 2 + 62); O.stroke(); O.fillStyle = '#ffb547'; O.beginPath(); O.arc(ux, OH / 2 + 62, 15, 0, 7); O.fill();
-    O.globalAlpha = ss(1.8, 2.6, u); O.font = '700 58px Gaegu'; O.fillStyle = '#d2cee0'; O.fillText(STORY.tagline, OW / 2, OH / 2 + 160); O.globalAlpha = 1;
+    O.globalAlpha = ss(1.8, 2.6, u); O.font = '700 58px Gaegu'; O.fillStyle = '#d2cee0'; O.fillText(sh.titlecard.tagline ?? STORY.tagline ?? '', OW / 2, OH / 2 + 160); O.globalAlpha = 1;
   }
 }
 function seek(t) {

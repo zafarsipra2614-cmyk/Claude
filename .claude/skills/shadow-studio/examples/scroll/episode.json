@@ -1,0 +1,83 @@
+{
+ "title": "one more scroll",
+ "tagline": "Look up. Your life is out here.",
+ "cast": { "villain": { "name": "Scroll" } },
+ "shots": [
+  { "name": "roof", "scene": "stage", "dur": 6, "in": "fade", "d": 1.2,
+    "notes": "Night. Kit alone on a rooftop, lit only by the phone. Slow push in from wide.",
+    "place": "rooftop", "opts": { "rain": 0.5 },
+    "actors": [ { "who": "hero", "x": 640, "s": 0.9, "pose": "stand", "gesture": "phone", "face": "zoned" } ],
+    "camera": [ [0, "wide"], { "t": 6, "shot": "full", "on": "hero", "dy": -10 } ] },
+
+  { "name": "walk", "scene": "stage", "dur": 7, "in": "fade", "d": 0.8,
+    "notes": "Street. Kit walks left staring at the phone; his shadow on the wall behind is the villain, growing.",
+    "place": "street", "opts": { "rain": 1 },
+    "actors": [
+      { "who": "villain", "layer": "back", "x": [[0, 1560], [7, 1080]], "dir": -1, "s": [[0, 1.3], [7, 2.6]], "pose": "trudge", "mood": [[0, "calm"], [3, "grin"]], "alpha": 0.85 },
+      { "who": "hero", "x": [[0, 1500], [7, 1100]], "dir": -1, "s": 0.95, "pose": "walk", "gesture": "phone", "face": "zoned" } ],
+    "follow": 1, "followOffset": -80,
+    "camera": [ [0, 0, 380, 1.1, 0], [7, 0, 380, 1.2, 0] ] },
+
+  { "name": "face", "scene": "stage", "dur": 4.5, "in": "cut",
+    "notes": "Close on Kit. The phone light. Then he notices the time.",
+    "place": "darkroom", "opts": { "beamX": 640 },
+    "actors": [ { "who": "hero", "x": 640, "pose": "stand", "gesture": "phone", "face": [[0, "zoned"], [2.6, "shocked"]], "glow": 0 } ],
+    "props": [ { "kind": "glow", "x": 700, "y": 400, "r": 260, "color": "150,205,255", "a": 0.35 } ],
+    "camera": [ { "t": 0, "shot": "close", "on": "hero" }, { "t": 4.5, "shot": "face", "on": "hero" } ] },
+
+  { "name": "pit", "scene": "stage", "dur": 7, "in": "fade", "d": 0.8,
+    "notes": "Rock bottom. Kit kneels in the beam; the villain stands over him offering one more scroll.",
+    "place": "darkroom",
+    "actors": [
+      { "who": "villain", "x": 820, "dir": -1, "s": 1.5, "pose": "stand", "gesture": [[0, null], [2, "offer"]], "mood": "smug" },
+      { "who": "hero", "x": 600, "s": 1.05, "pose": "kneel", "face": [[0, "hollow"], [3, "sad"]] } ],
+    "camera": [ { "t": 0, "shot": "two", "on": ["hero", "villain"] }, { "t": 7, "shot": "two", "on": ["hero", "villain"], "z": 1.45 } ] },
+
+  { "name": "dawn", "scene": "stage", "dur": 6, "in": "flash", "d": 0.6,
+    "notes": "Morning. Curtains open, light hits him. He puts the phone down and makes a fist.",
+    "place": "bedroom", "opts": { "dawn": [[0, 0.35], [2, 1]], "curtains": [[0, 0], [2, 1]], "clock": "6:00", "alarm": "6:00" },
+    "actors": [ { "who": "hero", "x": 905, "s": 1.25, "pose": "stand", "gesture": [[0, "reach"], [2.4, null], [3.6, "fist"]], "face": [[0, "neutral"], [2.2, "determined"]] } ],
+    "camera": [ [0, 990, 330, 1.45, 0.04], { "t": 3.6, "shot": "medium", "on": "hero" }, { "t": 6, "shot": "close", "on": "hero" } ] },
+
+  { "name": "fight", "scene": "stage", "dur": 6, "in": "glitch", "d": 0.6,
+    "notes": "The void. The villain looms as a giant and roars; Kit stands ready, then strikes once.",
+    "place": "void", "opts": { "heat": [[0, 1], [4, 1.4]] },
+    "actors": [
+      { "who": "villain", "x": 980, "dir": -1, "s": 2.4, "pose": "stand", "gesture": [[0, "beckon"], [2, "fist"]], "mood": [[0, "grin"], [2, "roar"], [4.3, "scared"]] },
+      { "who": "hero", "x": [[0, 420], [4, 420], [4.3, 700]], "s": 1.1, "pose": [[0, "fight"], [4, "punch"]], "face": [[0, "determined"], [3.6, "fierce"]] } ],
+    "shake": [[2, 12], [4.3, 22]], "flash": [4.3],
+    "camera": [ [0, 700, 300, 0.85, 0], [4, 600, 360, 1.1, 0], { "t": 4.3, "shot": "medium", "on": "hero", "dx": 60 }, { "t": 6, "shot": "medium", "on": "hero", "dx": 60, "z": 1.9 } ] },
+
+  { "name": "hill", "scene": "stage", "dur": 6, "in": "flash", "d": 0.8,
+    "notes": "Payoff. The hilltop at sunrise, phone nowhere. Arms up.",
+    "place": "hill", "opts": { "sun": [[0, 0.2], [6, 0.8]] },
+    "actors": [ { "who": "hero", "x": 560, "s": 0.9, "pose": "stand", "gesture": [[0, null], [2.4, "victory"]], "face": [[0, "calm"], [2.4, "joy"]] } ],
+    "camera": [ { "t": 0, "shot": "medium", "on": "hero" }, [6, 640, 340, 0.95, 0] ] },
+
+  { "name": "title", "scene": "stage", "dur": 4.5, "in": "fade", "d": 1.2, "place": "blank", "opts": { "embers": 1 }, "titlecard": {} }
+ ],
+ "lines": [
+  { "at": "roof+1.2", "text": "Just one more." },
+  { "at": "walk+2.6", "text": "Don't look up. Nothing's out there." },
+  { "at": "pit+1.0", "text": "You don't need them. You have me.", "style": "soft" },
+  { "at": "fight+2.0", "text": "YOU NEED ME!", "style": "roar" }
+ ],
+ "thoughts": [
+  { "at": "face+2.8", "d": 1.6, "text": "Where did the day go?" },
+  { "at": "dawn+3.6", "d": 2.2, "text": "Not today." },
+  { "at": "hill+2.4", "d": 3.2, "text": "I looked up." }
+ ],
+ "music": [
+  { "at": "roof", "mood": "cold" },
+  { "at": "walk", "mood": "weight" },
+  { "at": "pit", "mood": "bottom" },
+  { "at": "dawn", "mood": "turn" },
+  { "at": "fight", "mood": "fight" },
+  { "at": "hill", "mood": "triumph" },
+  { "at": "title+0.2", "mood": "finale" }
+ ],
+ "sfx": [
+  { "at": "face+2.6", "kind": "sting" },
+  { "at": "fight+4.3", "kind": "impact" }
+ ]
+}
