@@ -1,0 +1,73 @@
+{
+  "brand": "THE REBUILD",
+  "hero": {
+    "name": "Kit",
+    "skin": "#ebe7f2",
+    "hoodie": "#d9a441",
+    "pants": "#2b3147",
+    "shoes": "#f2f0f5",
+    "hair": "none",
+    "hair_color": "#2b2b38",
+    "glasses": false,
+    "outfit": "hoodie"
+  },
+  "villain": {
+    "name": "Vil",
+    "eyes": "#e2342b",
+    "glow": "230,40,30",
+    "subtitle": "#ff4e40"
+  },
+  "voice": {
+    "tts_voice": "en-US-ChristopherNeural",
+    "pitch": 0.8,
+    "layers": true
+  },
+  "props": {
+    "times": {
+      "night": "1:50",
+      "alarm1": "7:00",
+      "alarm2": "7:09",
+      "desk": "3:20",
+      "predawn": "4:58",
+      "laces": "5:58",
+      "dawn": "6:00"
+    },
+    "notes": [
+      "START\nMONDAY",
+      "START\nTOMORROW",
+      "NEXT\nWEEK"
+    ],
+    "test": {
+      "title": "MATH TEST",
+      "board": "TEST TODAY",
+      "grade": "F",
+      "note": "see me"
+    },
+    "dreams": {
+      "spine": "DREAMS",
+      "drawing": "CLIMB A MOUNTAIN",
+      "list": [
+        "RUN A MARATHON  \u2605",
+        "BUILD MY OWN GAME",
+        "LEARN GUITAR",
+        "BE SOMEONE",
+        "I'M PROUD OF"
+      ]
+    },
+    "checklist": {
+      "title": "EVERY DAY",
+      "items": [
+        "wake up at 6",
+        "study 2 hours",
+        "run 3 km",
+        "no phone till noon",
+        "read 20 pages"
+      ],
+      "calendar": "30 DAYS"
+    },
+    "finish": {
+      "arch": "FINISH",
+      "banner": "CITY RUN 10K"
+    }
+  }
+}

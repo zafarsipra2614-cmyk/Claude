@@ -1,0 +1,123 @@
+{
+ "title": "THE REBUILD",
+ "tagline": "One day, one brick.",
+ "cast": {
+  "villain": {
+   "name": "Vil"
+  }
+ },
+ "notes": "Thumbnail plates for Ep. 1, not a film. Each shot is one composed frame for scripts/thumbnail.py.",
+ "shots": [
+  {
+   "name": "beam",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "notes": "Kit stands in the beam, face lit by the phone; Vil looms over his shoulder, grinning.",
+   "place": "darkroom",
+   "opts": {
+    "beamX": 930
+   },
+   "actors": [
+    {
+     "who": "villain",
+     "x": 1005,
+     "dir": -1,
+     "s": 1.42,
+     "pose": "stand",
+     "mood": "grin"
+    },
+    {
+     "who": "hero",
+     "x": 880,
+     "s": 1.1,
+     "pose": "stand",
+     "gesture": "phone",
+     "face": "tired"
+    }
+   ],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 930,
+     "y": 390,
+     "r": 230,
+     "color": "150,205,255",
+     "a": 0.7
+    }
+   ],
+   "camera": [
+    [
+     0,
+     700,
+     372,
+     1.5,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "bedroom",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "notes": "1:50 am in the bedroom. Kit stands by the bed staring at the phone; Vil's shape fills the wall behind him.",
+   "place": "bedroom",
+   "opts": {
+    "phoneGlow": 1,
+    "clock": "1:50",
+    "dawn": 0
+   },
+   "actors": [
+    {
+     "who": "villain",
+     "layer": "back",
+     "x": 990,
+     "dir": -1,
+     "s": 1.55,
+     "pose": "stand",
+     "mood": "grin",
+     "alpha": 0.9
+    },
+    {
+     "who": "hero",
+     "x": 900,
+     "s": 1.15,
+     "outfit": "pajamas",
+     "pose": "stand",
+     "gesture": "phone",
+     "face": "tired",
+     "dir": -1
+    }
+   ],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 860,
+     "y": 400,
+     "r": 220,
+     "color": "150,205,255",
+     "a": 0.65
+    }
+   ],
+   "camera": [
+    [
+     0,
+     700,
+     372,
+     1.5,
+     0
+    ]
+   ]
+  }
+ ],
+ "lines": [],
+ "thoughts": [],
+ "music": [
+  {
+   "at": "beam",
+   "mood": "silence"
+  }
+ ],
+ "sfx": []
+}

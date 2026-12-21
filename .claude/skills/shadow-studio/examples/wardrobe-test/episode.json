@@ -1,0 +1,193 @@
+{
+ "title": "wardrobe test",
+ "tagline": "same Kit, different days",
+ "lines": [],
+ "thoughts": [],
+ "music": [
+  {
+   "at": "bed",
+   "mood": "scene"
+  }
+ ],
+ "shots": [
+  {
+   "name": "bed",
+   "scene": "stage",
+   "dur": 3.0,
+   "in": "cut",
+   "place": "bedroom",
+   "actors": [
+    {
+     "who": "hero",
+     "outfit": "pajamas",
+     "x": 560,
+     "feel": "tired"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "name": "street",
+   "scene": "stage",
+   "dur": 3.0,
+   "in": "cut",
+   "place": "street",
+   "actors": [
+    {
+     "who": "hero",
+     "outfit": "coat",
+     "x": [
+      [
+       0,
+       380
+      ],
+      [
+       3,
+       600
+      ]
+     ],
+     "pose": "walk",
+     "face": "calm"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero"
+    }
+   ],
+   "follow": 0
+  },
+  {
+   "name": "roof",
+   "scene": "stage",
+   "dur": 3.0,
+   "in": "cut",
+   "place": "rooftop",
+   "actors": [
+    {
+     "who": "hero",
+     "outfit": "hoodup",
+     "x": 640,
+     "feel": "sad"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "medium",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "name": "class",
+   "scene": "stage",
+   "dur": 3.0,
+   "in": "cut",
+   "place": "classroom",
+   "actors": [
+    {
+     "who": "hero",
+     "outfit": "shirt",
+     "x": 640,
+     "feel": "doubt"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "name": "home",
+   "scene": "stage",
+   "dur": 3.0,
+   "in": "cut",
+   "place": "blank",
+   "actors": [
+    {
+     "who": "hero",
+     "outfit": "tee",
+     "x": 640,
+     "feel": "joy"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero"
+    }
+   ],
+   "opts": {
+    "floorColor": "#15131f"
+   }
+  },
+  {
+   "name": "out",
+   "scene": "stage",
+   "dur": 3.0,
+   "in": "cut",
+   "place": "street",
+   "actors": [
+    {
+     "who": "hero",
+     "outfit": "jacket",
+     "x": 640,
+     "feel": "proud"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero"
+    }
+   ]
+  },
+  {
+   "name": "race",
+   "scene": "stage",
+   "dur": 3.0,
+   "in": "cut",
+   "place": "stadium",
+   "actors": [
+    {
+     "who": "hero",
+     "outfit": "sport",
+     "x": [
+      [
+       0,
+       300
+      ],
+      [
+       3,
+       980
+      ]
+     ],
+     "pose": "run",
+     "face": "fierce"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero"
+    }
+   ],
+   "follow": 0
+  }
+ ]
+}

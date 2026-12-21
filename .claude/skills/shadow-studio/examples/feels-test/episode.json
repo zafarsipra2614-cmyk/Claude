@@ -1,0 +1,106 @@
+{
+ "title": "feels test",
+ "tagline": "every emotion, acted with the whole body",
+ "lines": [],
+ "thoughts": [],
+ "music": [
+  {
+   "at": "reel",
+   "mood": "scene"
+  }
+ ],
+ "shots": [
+  {
+   "name": "reel",
+   "scene": "stage",
+   "dur": 22.4,
+   "in": "cut",
+   "notes": "Kit acts every feel in turn",
+   "place": "darkroom",
+   "opts": {
+    "beamX": 640
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "x": 640,
+     "feel": [
+      [
+       0.0,
+       "neutral"
+      ],
+      [
+       1.6,
+       "tired"
+      ],
+      [
+       3.2,
+       "sad"
+      ],
+      [
+       4.8,
+       "crying"
+      ],
+      [
+       6.4,
+       "scared"
+      ],
+      [
+       8.0,
+       "shocked"
+      ],
+      [
+       9.6,
+       "doubt"
+      ],
+      [
+       11.2,
+       "hopeful"
+      ],
+      [
+       12.8,
+       "determined"
+      ],
+      [
+       14.4,
+       "angry"
+      ],
+      [
+       16.0,
+       "fierce"
+      ],
+      [
+       17.6,
+       "relief"
+      ],
+      [
+       19.2,
+       "joy"
+      ],
+      [
+       20.8,
+       "proud"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero"
+    },
+    {
+     "t": 11,
+     "shot": "medium",
+     "on": "hero"
+    },
+    {
+     "t": 22.4,
+     "shot": "full",
+     "on": "hero"
+    }
+   ]
+  }
+ ]
+}
