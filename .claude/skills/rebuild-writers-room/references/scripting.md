@@ -24,7 +24,7 @@ Motivation is an emotional curve, not a speech. Build it in this order.
 4. **The turn is a choice, and it is Kit's.** No mentor, no lucky break, no speech. Something small reminds him who he wanted to be (the old notebook, a photo, a sunrise), and he decides. His caption is two or three words.
 5. **The action is small and shown up close.** A finger on the switch, laces pulled tight, a pen touching paper. Slow the cut down here: the smallest act gets the biggest framing.
 6. **Proof escalates.** DAY cards with growing numbers; each montage shot a little shorter than the one before; the music builds under them. The viewer must feel the bricks stacking.
-7. **The shadow fights back hardest right before the win.** Temptation, then doubt, then its one roar. Kit refuses each time and the win costs him effort. An easy win motivates no one.
+7. **The shadow fights back right before the win, short and crisp.** One lure, one refusal, one blow: about 30 to 40 seconds in total, with no long brawl and no melodrama. Kit refuses and the win costs him effort. An easy win motivates no one, and an overlong one bores.
 8. **Pay off on the person, not the trophy.** End the win on Kit's face and breath at the finish or the hilltop, light fully warm.
 9. **The last caption is something the viewer can say to themselves.** Present tense, under eight words ("Later never comes." / "So I started now."). Then two seconds of silence and the end card, whose motivating line turns Kit's lesson into one command for the viewer ("Switch it off. Start now."). Never repeat the last caption word for word.
 
@@ -34,13 +34,14 @@ Motivation is an emotional curve, not a speech. Build it in this order.
 
 ## Direction: how each beat should look
 
-You direct through shadow-studio's library. For every beat, choose:
+You direct through shadow-studio's library. **Build every beat as a free `stage` shot** (place, actors, poses, props, camera keys) designed for this film. Do not reuse the built-in signature scenes: the user made those, and each episode should look freshly directed. For every beat, choose:
 
 - **Framing.** Wide for loneliness and the weight; close or face for the decision and the small action; two-shot when the shadow talks to Kit; full for the payoff so the body language reads.
 - **Light.** Struggle in night and phone glow, the low point in one beam in darkness, the turn at first light, the payoff in full warm dawn or sunset. Light is the chapter marker.
 - **Camera.** Still when Kit is stuck. A slow push-in at the realisation. Movement only once Kit moves (follow on walks and runs). Every move needs a story reason (shadow-studio's hard rule).
+- **Kit's pose.** Standing, walking, running or sitting upright. Never kneeling, crouching or hunched over (no `pushup`, `crouch`, `crouchTie`, `cower`, `sitFloor`, and avoid `sitDesk`, which leans forward). At his lowest he stands still in the light.
 - **Kit's feel.** Name the feel for each beat (tired, guilty, hollow, crying, determined, fierce, relief, proud). It should change at the turn, never before.
-- **The shadow.** It grows while Kit waits and shrinks as he acts. Soft voice until it is losing, one roar, dies with its own name.
+- **The shadow.** It grows while Kit waits and shrinks as he acts. Soft voice throughout; at most one raised line per film, and usually none. It breaks apart whispering the excuse it wore.
 - **Sound.** Name the music mood per movement, and mark the one silence.
 
 ## Steps
@@ -56,7 +57,7 @@ You direct through shadow-studio's library. For every beat, choose:
    - Is the turn Kit's own choice, with no rescuer?
    - Is the action small enough to do tonight, and shown close?
    - Does the proof visibly escalate, with the music building?
-   - Does the shadow fight back hardest just before the win?
+   - Does Vil fight back just before the win, in under 40 seconds?
    - Is the last caption under eight words, present tense, and not a lecture?
    - Is the total 5:00 or under?
 6. **Shorts.** Mark 2 or 3 moments that work with no context: one exchange between Kit and the shadow with a turn in it, 20 to 50 seconds, ending on a line that lands alone. Give each its start and end beat and its own first line. shadow-studio renders 16:9, so note that Shorts need a 9:16 reframe.

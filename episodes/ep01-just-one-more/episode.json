@@ -6,243 +6,2032 @@
    "name": "Vil"
   }
  },
- "props": {
-  "notes": [
-   "START\nMONDAY",
-   "START\nTOMORROW",
-   "NEXT\nWEEK"
-  ]
- },
  "shots": [
   {
-   "name": "cold",
-   "scene": "cold",
+   "name": "dark",
+   "scene": "stage",
    "dur": 9,
    "in": "fade",
-   "d": 1.2
+   "d": 1.0,
+   "place": "road",
+   "opts": {
+    "speedlines": false
+   },
+   "notes": "Hook. The road is open and the START line is right in front of him; Kit stands still, staring at his phone. 1,095 DAYS appears on '3 years'. Vil rises behind him and lays a hand on his shoulder on 'nobody stops you but me'.",
+   "actors": [
+    {
+     "who": "villain",
+     "layer": "back",
+     "x": [
+      [
+       0,
+       330
+      ],
+      [
+       9,
+       410
+      ]
+     ],
+     "dir": 1,
+     "s": [
+      [
+       0,
+       1.5
+      ],
+      [
+       9,
+       1.8
+      ]
+     ],
+     "pose": "stand",
+     "gesture": null,
+     "mood": [
+      [
+       0,
+       "watch"
+      ],
+      [
+       6,
+       "grin"
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       4.6,
+       0
+      ],
+      [
+       6,
+       0.95
+      ]
+     ],
+     "lean": [
+      [
+       0,
+       0
+      ],
+      [
+       5.5,
+       0
+      ],
+      [
+       7,
+       0.18
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 540,
+     "s": 1.05,
+     "dir": 1,
+     "pose": "stand",
+     "gesture": "phone",
+     "face": "zoned"
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 820,
+     "y": 612,
+     "text": "S T A R T",
+     "size": 60,
+     "color": "#f4f0e6",
+     "font": "Patrick Hand"
+    },
+    {
+     "kind": "glow",
+     "x": 580,
+     "y": 360,
+     "r": 200,
+     "color": "150,205,255",
+     "a": 0.45
+    },
+    {
+     "kind": "sign",
+     "x": 860,
+     "y": 310,
+     "text": "1,095 DAYS",
+     "size": 76,
+     "color": "#fff3dc",
+     "font": "Patrick Hand",
+     "t": 2.6
+    }
+   ],
+   "camera": [
+    [
+     0,
+     700,
+     590,
+     2.6,
+     0
+    ],
+    [
+     2.4,
+     720,
+     580,
+     2.3,
+     0
+    ],
+    {
+     "t": 5.2,
+     "shot": "full",
+     "on": "hero",
+     "dx": 120,
+     "dy": -20
+    },
+    [
+     9,
+     620,
+     355,
+     1.0,
+     0
+    ]
+   ]
   },
   {
-   "name": "city",
-   "scene": "city",
+   "name": "bed",
+   "scene": "stage",
    "dur": 12,
    "in": "fade",
-   "d": 1.2
-  },
-  {
-   "name": "overhead",
-   "scene": "overhead",
-   "dur": 12,
-   "in": "zoom",
-   "d": 0.9
+   "place": "bedroom",
+   "actors": [
+    {
+     "who": "villain",
+     "layer": "back",
+     "x": [
+      [
+       0,
+       820
+      ],
+      [
+       12,
+       730
+      ]
+     ],
+     "dir": -1,
+     "s": [
+      [
+       0,
+       1.3
+      ],
+      [
+       12,
+       1.75
+      ]
+     ],
+     "pose": "stand",
+     "mood": [
+      [
+       0,
+       "watch"
+      ],
+      [
+       6,
+       "grin"
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0.8
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     900,
+     330,
+     0.9,
+     0
+    ],
+    [
+     12,
+     400,
+     380,
+     1.4,
+     0
+    ]
+   ],
+   "notes": "1:50 am. Drift from the window down to the bed; Vil fades in and grows.",
+   "d": 1.0,
+   "opts": {
+    "inBed": 1,
+    "phoneGlow": 1,
+    "clock": "1:50",
+    "rain": 0.7,
+    "curtains": 0,
+    "dawn": 0
+   }
   },
   {
    "name": "snooze",
-   "scene": "snooze",
+   "scene": "stage",
    "dur": 6,
-   "in": "cut"
+   "in": "cut",
+   "place": "bedroom",
+   "actors": [
+    {
+     "who": "villain",
+     "layer": "back",
+     "x": 1180,
+     "dir": -1,
+     "s": 1.4,
+     "pose": "stand",
+     "mood": "smug",
+     "alpha": 0.7
+    }
+   ],
+   "camera": [
+    [
+     0,
+     720,
+     470,
+     2.2,
+     0
+    ],
+    [
+     6,
+     720,
+     470,
+     2.35,
+     0
+    ]
+   ],
+   "notes": "Low on the alarm at 7:09; Kit's hand slides in and shuts it off. Vil in the background.",
+   "opts": {
+    "alarm": "7:09",
+    "clock": "7:09",
+    "dawn": 0.25,
+    "curtains": 0
+   },
+   "props": [
+    {
+     "kind": "hand",
+     "x": 610,
+     "y": 500,
+     "from": [
+      430,
+      590
+     ],
+     "t": 2.6,
+     "s": 1.0,
+     "ang": -0.2
+    }
+   ]
   },
   {
-   "name": "calendar",
-   "scene": "calendar",
+   "name": "notes",
+   "scene": "stage",
    "dur": 7,
-   "in": "cut"
+   "in": "cut",
+   "place": "blank",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 640,
+     "s": 1.2,
+     "back": true,
+     "pose": "stand",
+     "y": 760
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     360,
+     1.1,
+     0
+    ]
+   ],
+   "notes": "Straight-on at the wall; notes pop on, each struck out by the next.",
+   "opts": {
+    "top": "#3a3550",
+    "bottom": "#242033",
+    "floorColor": "#1c1928"
+   },
+   "props": [
+    {
+     "kind": "note",
+     "x": 470,
+     "y": 250,
+     "text": "START\nMONDAY",
+     "color": "#ffe27a",
+     "rot": -0.08,
+     "t": 0.5,
+     "strike": 2.2
+    },
+    {
+     "kind": "note",
+     "x": 650,
+     "y": 220,
+     "text": "START\nTOMORROW",
+     "color": "#ffb3c7",
+     "rot": 0.05,
+     "t": 2.0,
+     "strike": 4.2
+    },
+    {
+     "kind": "note",
+     "x": 820,
+     "y": 270,
+     "text": "NEXT\nWEEK",
+     "color": "#a8e6ff",
+     "rot": -0.04,
+     "t": 4.0
+    }
+   ]
   },
   {
    "name": "desk",
-   "scene": "desk",
+   "scene": "stage",
    "dur": 8,
-   "in": "cut"
+   "in": "cut",
+   "place": "bedroom",
+   "actors": [
+    {
+     "who": "villain",
+     "layer": "back",
+     "x": 1520,
+     "dir": -1,
+     "s": 1.25,
+     "pose": "stand",
+     "mood": "smug",
+     "alpha": 0.85
+    },
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       1900
+      ],
+      [
+       8,
+       1150
+      ]
+     ],
+     "dir": -1,
+     "s": 1.05,
+     "pose": "walk",
+     "gesture": "phone",
+     "face": "zoned"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     1560,
+     360,
+     1.25,
+     0
+    ],
+    [
+     8,
+     1420,
+     360,
+     1.35,
+     0
+    ]
+   ],
+   "notes": "The dream gathering dust. Kit walks past the desk staring at his phone; Vil sits in its shadow.",
+   "opts": {
+    "dust": 1,
+    "wilt": 1,
+    "lamp": 0,
+    "dawn": 0.6,
+    "curtains": 1,
+    "clock": "3:20"
+   },
+   "props": [
+    {
+     "kind": "glow",
+     "x": 1500,
+     "y": 330,
+     "r": 120,
+     "color": "150,205,255",
+     "a": 0.3
+    }
+   ]
   },
   {
    "name": "mirror",
-   "scene": "mirror",
+   "scene": "stage",
    "dur": 12,
    "in": "fade",
-   "d": 1.0
+   "place": "bathroom",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 470,
+     "y": 820,
+     "s": 1.65,
+     "back": true,
+     "pose": "stand",
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       8.4,
+       -0.06
+      ]
+     ],
+     "lean": [
+      [
+       0,
+       0
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       8.3,
+       -0.08
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     330,
+     1.0,
+     0
+    ],
+    [
+     12,
+     640,
+     300,
+     1.25,
+     0
+    ]
+   ],
+   "notes": "Over his shoulder; his reflection becomes Vil, Kit jerks back.",
+   "d": 0.8,
+   "opts": {
+    "flicker": 1,
+    "reflection": "villain",
+    "reflect": [
+     [
+      0,
+      0
+     ],
+     [
+      4.5,
+      0
+     ],
+     [
+      7,
+      1
+     ]
+    ]
+   }
   },
   {
-   "name": "class",
-   "scene": "class",
+   "name": "test",
+   "scene": "stage",
    "dur": 16,
    "in": "flash",
+   "place": "classroom",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 600,
+     "s": 1.0,
+     "pose": "stand",
+     "face": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       3,
+       "shocked"
+      ],
+      [
+       6,
+       "guilty"
+      ]
+     ]
+    },
+    {
+     "who": "folk",
+     "x": [
+      [
+       0,
+       900
+      ],
+      [
+       6,
+       1500
+      ]
+     ],
+     "s": 0.95,
+     "pose": "walk",
+     "n": 1,
+     "dir": 1,
+     "phase": 0.3
+    },
+    {
+     "who": "folk",
+     "x": [
+      [
+       0,
+       300
+      ],
+      [
+       8,
+       1500
+      ]
+     ],
+     "s": 0.95,
+     "pose": "walk",
+     "n": 3,
+     "dir": 1
+    },
+    {
+     "who": "villain",
+     "layer": "back",
+     "x": 640,
+     "s": [
+      [
+       0,
+       1.0
+      ],
+      [
+       12,
+       1.9
+      ]
+     ],
+     "pose": "stand",
+     "mood": "watch",
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       9,
+       0
+      ],
+      [
+       11,
+       0.8
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "wide",
+     "on": "hero"
+    },
+    {
+     "t": 7,
+     "shot": "medium",
+     "on": "hero"
+    },
+    {
+     "t": 16,
+     "shot": "two",
+     "on": [
+      "hero",
+      "villain"
+     ]
+    }
+   ],
+   "notes": "Big red F. Classmates leave; Vil rises on the board behind him.",
    "d": 0.5,
-   "off": -3
+   "opts": {
+    "board": "TEST TODAY"
+   },
+   "props": [
+    {
+     "kind": "sign",
+     "x": 760,
+     "y": 470,
+     "text": "F",
+     "size": 120,
+     "color": "#e2342b",
+     "t": 2.5
+    }
+   ]
   },
   {
-   "name": "street",
-   "scene": "street",
+   "name": "walk",
+   "scene": "stage",
    "dur": 16,
    "in": "fade",
-   "d": 0.8
+   "place": "street",
+   "actors": [
+    {
+     "who": "villain",
+     "layer": "back",
+     "x": [
+      [
+       0,
+       1700
+      ],
+      [
+       16,
+       900
+      ]
+     ],
+     "dir": -1,
+     "s": [
+      [
+       0,
+       1.3
+      ],
+      [
+       16,
+       2.6
+      ]
+     ],
+     "pose": "trudge",
+     "mood": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       6,
+       "grin"
+      ]
+     ],
+     "alpha": 0.85
+    },
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       1640
+      ],
+      [
+       16,
+       960
+      ]
+     ],
+     "dir": -1,
+     "s": 1.0,
+     "pose": "trudge",
+     "outfit": "hoodup",
+     "face": "hollow"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     0,
+     380,
+     1.1,
+     0
+    ],
+    [
+     16,
+     0,
+     380,
+     1.25,
+     0
+    ]
+   ],
+   "notes": "Tracking walk home; his shadow on the wall swells into Vil.",
+   "d": 0.8,
+   "opts": {
+    "rain": 1
+   },
+   "follow": 1,
+   "followOffset": -60
   },
   {
-   "name": "floor",
-   "scene": "floor",
+   "name": "beam",
+   "scene": "stage",
    "dur": 15,
    "in": "fade",
+   "place": "darkroom",
+   "actors": [
+    {
+     "who": "villain",
+     "x": [
+      [
+       0,
+       960
+      ],
+      [
+       8,
+       820
+      ]
+     ],
+     "dir": -1,
+     "s": [
+      [
+       0,
+       1.5
+      ],
+      [
+       8,
+       1.9
+      ]
+     ],
+     "pose": "stand",
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       7,
+       "offer"
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "watch"
+      ],
+      [
+       7,
+       "calm"
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 600,
+     "s": 1.0,
+     "pose": "stand",
+     "face": [
+      [
+       0,
+       "hollow"
+      ],
+      [
+       3,
+       "sad"
+      ],
+      [
+       9,
+       "crying"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "wide",
+     "on": "hero"
+    },
+    {
+     "t": 15,
+     "shot": "two",
+     "on": [
+      "hero",
+      "villain"
+     ],
+     "z": 1.15,
+     "dy": -30
+    }
+   ],
+   "notes": "Low point. Kit stands alone in the beam; Vil steps out of the dark. Then 4 s of silence.",
    "d": 1.6,
-   "notes": "Low point. Kit sits on the floor (never kneels). Camera still. After Vil's line, 4 s of near silence."
+   "opts": {
+    "beamX": 600
+   }
   },
   {
-   "name": "notebook",
-   "scene": "notebook",
-   "dur": 16.8,
+   "name": "pages",
+   "scene": "stage",
+   "dur": 7,
    "in": "fade",
-   "d": 1.6,
-   "off": -1.8
+   "place": "blank",
+   "actors": [],
+   "camera": [
+    [
+     0,
+     640,
+     360,
+     1.0,
+     0
+    ],
+    [
+     7,
+     640,
+     350,
+     1.12,
+     0
+    ]
+   ],
+   "notes": "The old notebook: his own handwriting, line by line.",
+   "d": 1.0,
+   "opts": {
+    "top": "#f3e7cf",
+    "bottom": "#e6d3ae",
+    "floorColor": "#e6d3ae",
+    "motes": 0.4
+   },
+   "props": [
+    {
+     "kind": "sign",
+     "x": 640,
+     "y": 170,
+     "text": "MY DREAMS",
+     "size": 70,
+     "color": "#3a2f2a",
+     "font": "Patrick Hand",
+     "t": 0.3
+    },
+    {
+     "kind": "sign",
+     "x": 640,
+     "y": 300,
+     "text": "climb a mountain",
+     "size": 52,
+     "color": "#3a2f2a",
+     "font": "Gaegu",
+     "t": 1.2
+    },
+    {
+     "kind": "sign",
+     "x": 640,
+     "y": 380,
+     "text": "run a marathon \u2605",
+     "size": 52,
+     "color": "#3a2f2a",
+     "font": "Gaegu",
+     "t": 2.2
+    },
+    {
+     "kind": "sign",
+     "x": 640,
+     "y": 460,
+     "text": "build my own game",
+     "size": 52,
+     "color": "#3a2f2a",
+     "font": "Gaegu",
+     "t": 3.2
+    },
+    {
+     "kind": "sign",
+     "x": 640,
+     "y": 540,
+     "text": "be someone I'm proud of",
+     "size": 52,
+     "color": "#3a2f2a",
+     "font": "Gaegu",
+     "t": 4.2
+    }
+   ]
   },
   {
-   "name": "phoneoff",
-   "scene": "phoneoff",
+   "name": "warm",
+   "scene": "stage",
    "dur": 10,
-   "in": "cut"
+   "in": "fade",
+   "place": "bedroom",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 1500,
+     "s": 1.1,
+     "pose": "stand",
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       7,
+       "fist"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       3,
+       "wonder"
+      ],
+      [
+       7,
+       "determined"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "medium",
+     "on": "hero"
+    },
+    {
+     "t": 10,
+     "shot": "close",
+     "on": "hero"
+    }
+   ],
+   "notes": "Push in as warm light rises on his face.",
+   "d": 0.8,
+   "opts": {
+    "lamp": 1,
+    "dawn": 0,
+    "curtains": 0,
+    "clock": "2:40"
+   },
+   "props": [
+    {
+     "kind": "glow",
+     "x": 1500,
+     "y": 340,
+     "r": 260,
+     "color": "255,190,110",
+     "a": [
+      [
+       0,
+       0.1
+      ],
+      [
+       7,
+       0.6
+      ]
+     ]
+    }
+   ]
   },
   {
-   "name": "shoes",
-   "scene": "shoes",
-   "dur": 6,
-   "in": "cut"
+   "name": "off",
+   "scene": "stage",
+   "dur": 10,
+   "in": "cut",
+   "place": "darkroom",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 640,
+     "s": 1.1,
+     "pose": "stand",
+     "gesture": [
+      [
+       0,
+       "phone"
+      ],
+      [
+       5.6,
+       null
+      ],
+      [
+       7.9,
+       "fist"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "doubt"
+      ],
+      [
+       4,
+       "determined"
+      ],
+      [
+       7.9,
+       "fierce"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "close",
+     "on": "hero"
+    },
+    {
+     "t": 5.4,
+     "shot": "face",
+     "on": "hero"
+    },
+    {
+     "t": 10,
+     "shot": "medium",
+     "on": "hero"
+    }
+   ],
+   "notes": "The turn. Phone glow cuts out; the beam turns gold; a fist.",
+   "opts": {
+    "beamX": 640,
+    "warm": [
+     [
+      0,
+      0
+     ],
+     [
+      5.4,
+      0
+     ],
+     [
+      8,
+      1
+     ]
+    ]
+   },
+   "props": [
+    {
+     "kind": "glow",
+     "x": 700,
+     "y": 380,
+     "r": 260,
+     "color": "150,205,255",
+     "a": [
+      [
+       0,
+       0.6
+      ],
+      [
+       5.3,
+       0.6
+      ],
+      [
+       5.5,
+       0
+      ]
+     ]
+    }
+   ]
   },
   {
-   "name": "window",
-   "scene": "window",
+   "name": "dawn",
+   "scene": "stage",
    "dur": 8,
    "in": "flash",
-   "d": 0.8
+   "place": "bedroom",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 905,
+     "s": 1.25,
+     "pose": "stand",
+     "gesture": [
+      [
+       0,
+       "reach"
+      ],
+      [
+       2.4,
+       null
+      ],
+      [
+       3.6,
+       "fist"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       2.2,
+       "determined"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     990,
+     330,
+     1.45,
+     0.04
+    ],
+    {
+     "t": 3.6,
+     "shot": "medium",
+     "on": "hero"
+    },
+    {
+     "t": 8,
+     "shot": "close",
+     "on": "hero"
+    }
+   ],
+   "notes": "Curtains thrown open; sunrise floods in.",
+   "d": 0.6,
+   "opts": {
+    "dawn": [
+     [
+      0,
+      0.35
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "curtains": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "clock": "6:00",
+    "alarm": "6:00"
+   }
   },
   {
-   "name": "run",
-   "scene": "run",
+   "name": "d1",
+   "scene": "stage",
    "dur": 4.5,
    "in": "whip",
-   "d": 0.4,
-   "card": "DAY 1"
+   "place": "road",
+   "actors": [
+    {
+     "who": "villain",
+     "x": [
+      [
+       0,
+       300
+      ],
+      [
+       4.5,
+       0
+      ]
+     ],
+     "s": 1.2,
+     "pose": "run",
+     "mood": "angry",
+     "alpha": 0.7
+    },
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       500
+      ],
+      [
+       4.5,
+       1500
+      ]
+     ],
+     "s": 1.0,
+     "outfit": "sport",
+     "pose": "run",
+     "face": "determined"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     0,
+     360,
+     1.2,
+     0
+    ]
+   ],
+   "notes": "Running at dawn, Vil falling behind.",
+   "card": "DAY 1",
+   "follow": 1,
+   "followOffset": 80
   },
   {
-   "name": "study",
-   "scene": "study",
+   "name": "d7",
+   "scene": "stage",
    "dur": 4.5,
    "in": "whip",
-   "d": 0.4,
+   "place": "bedroom",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 1500,
+     "s": 1.1,
+     "pose": "stand",
+     "gesture": "think",
+     "face": "determined"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "medium",
+     "on": "hero",
+     "dx": 40
+    },
+    {
+     "t": 4.5,
+     "shot": "medium",
+     "on": "hero",
+     "dx": 20,
+     "z": 1.9
+    }
+   ],
+   "notes": "Studying under the lamp.",
+   "opts": {
+    "lamp": 1,
+    "dawn": 0,
+    "clock": "9:30"
+   },
    "card": "DAY 7"
   },
   {
-   "name": "pushups",
-   "scene": "pushups",
+   "name": "d18",
+   "scene": "stage",
    "dur": 4.5,
    "in": "whip",
-   "d": 0.4,
+   "place": "classroom",
+   "actors": [
+    {
+     "who": "villain",
+     "layer": "back",
+     "x": 1180,
+     "s": 1.0,
+     "pose": "stand",
+     "mood": "scared",
+     "alpha": 0.35
+    },
+    {
+     "who": "hero",
+     "x": 820,
+     "s": 1.05,
+     "pose": "stand",
+     "gesture": "point",
+     "dir": -1,
+     "face": "proud"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero",
+     "dx": -120
+    }
+   ],
+   "notes": "At the board, answering; Vil fading in the corner.",
+   "opts": {
+    "board": "QUIZ: 9/10"
+   },
    "card": "DAY 18"
   },
   {
-   "name": "checklist",
-   "scene": "checklist",
+   "name": "d30",
+   "scene": "stage",
    "dur": 4.5,
    "in": "whip",
-   "d": 0.4,
+   "place": "blank",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 880,
+     "s": 1.15,
+     "pose": "stand",
+     "feel": "proud"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     340,
+     1.05,
+     0
+    ]
+   ],
+   "notes": "The checklist, all ticked. Kit proud beside it.",
+   "opts": {
+    "top": "#ffe2b0",
+    "bottom": "#ffc98a",
+    "floorColor": "#f0b070",
+    "motes": 0.5
+   },
+   "props": [
+    {
+     "kind": "sign",
+     "x": 470,
+     "y": 180,
+     "text": "EVERY DAY",
+     "size": 56,
+     "color": "#3a2f2a",
+     "font": "Patrick Hand"
+    },
+    {
+     "kind": "sign",
+     "x": 470,
+     "y": 270,
+     "text": "\u2713 wake up at 6",
+     "size": 40,
+     "color": "#3a2f2a",
+     "font": "Gaegu",
+     "t": 0.3
+    },
+    {
+     "kind": "sign",
+     "x": 470,
+     "y": 330,
+     "text": "\u2713 study 2 hours",
+     "size": 40,
+     "color": "#3a2f2a",
+     "font": "Gaegu",
+     "t": 0.7
+    },
+    {
+     "kind": "sign",
+     "x": 470,
+     "y": 390,
+     "text": "\u2713 run 3 km",
+     "size": 40,
+     "color": "#3a2f2a",
+     "font": "Gaegu",
+     "t": 1.1
+    },
+    {
+     "kind": "sign",
+     "x": 470,
+     "y": 450,
+     "text": "\u2713 phone off till noon",
+     "size": 40,
+     "color": "#3a2f2a",
+     "font": "Gaegu",
+     "t": 1.5
+    }
+   ],
    "card": "DAY 30"
   },
   {
-   "name": "voidopen",
-   "scene": "voidopen",
+   "name": "void",
+   "scene": "stage",
+   "dur": 5,
+   "in": "glitch",
+   "place": "void",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 900,
+     "dir": -1,
+     "s": 2.2,
+     "pose": "stand",
+     "mood": "grin"
+    },
+    {
+     "who": "hero",
+     "x": 520,
+     "s": 0.9,
+     "pose": "stand",
+     "dir": 1,
+     "face": [
+      [
+       0,
+       "shocked"
+      ],
+      [
+       2.5,
+       "determined"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     700,
+     310,
+     0.85,
+     0
+    ],
+    [
+     5,
+     660,
+     330,
+     0.95,
+     0
+    ]
+   ],
+   "notes": "The void. Vil waiting.",
+   "d": 0.5,
+   "opts": {
+    "heat": 0.9
+   }
+  },
+  {
+   "name": "lfeed",
+   "scene": "stage",
+   "dur": 7,
+   "in": "cut",
+   "place": "void",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 960,
+     "dir": -1,
+     "s": 2.0,
+     "pose": "stand",
+     "gesture": "beckon",
+     "mood": "grin"
+    },
+    {
+     "who": "hero",
+     "x": 560,
+     "s": 1.05,
+     "pose": "stand",
+     "gesture": [
+      [
+       0,
+       "reach"
+      ],
+      [
+       4.2,
+       "fist"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "zoned"
+      ],
+      [
+       4.2,
+       "fierce"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     700,
+     330,
+     1.0,
+     0
+    ],
+    {
+     "t": 4.4,
+     "shot": "medium",
+     "on": "hero"
+    }
+   ],
+   "notes": "Phones orbit him; his reaching hand closes into a fist; every screen cracks.",
+   "opts": {
+    "heat": 0.9
+   },
+   "props": [
+    {
+     "kind": "phones",
+     "x": 560,
+     "y": 360,
+     "r": 230,
+     "n": 7,
+     "crack": 4.4
+    },
+    {
+     "kind": "phones",
+     "x": 560,
+     "y": 360,
+     "r": 300,
+     "n": 5,
+     "crack": 4.4,
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "name": "lmirror",
+   "scene": "stage",
    "dur": 6,
-   "in": "glitch",
-   "d": 0.7
-  },
-  {
-   "name": "lurebed",
-   "scene": "lurebed",
-   "dur": 10,
-   "in": "fade",
-   "d": 0.8
-  },
-  {
-   "name": "lurefeed",
-   "scene": "lurefeed",
-   "dur": 10,
-   "in": "glitch",
-   "d": 0.5
-  },
-  {
-   "name": "luredoubt",
-   "scene": "luredoubt",
-   "dur": 10,
-   "in": "cut"
-  },
-  {
-   "name": "luremirror",
-   "scene": "luremirror",
-   "dur": 8,
-   "in": "fade",
-   "d": 0.9
-  },
-  {
-   "name": "rage",
-   "scene": "rage",
-   "dur": 12,
-   "in": "flash",
-   "d": 0.4
+   "in": "cut",
+   "place": "void",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 760,
+     "dir": -1,
+     "s": 1.0,
+     "pose": "stand",
+     "gesture": "offer",
+     "mood": "calm"
+    },
+    {
+     "who": "hero",
+     "x": 520,
+     "s": 1.0,
+     "pose": "stand",
+     "face": [
+      [
+       0,
+       "doubt"
+      ],
+      [
+       3.6,
+       "determined"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "two",
+     "on": [
+      "hero",
+      "villain"
+     ],
+     "z": 0.85
+    },
+    {
+     "t": 3.4,
+     "shot": "face",
+     "on": "hero"
+    }
+   ],
+   "notes": "Vil at Kit's size offers his hand. Kit refuses.",
+   "opts": {
+    "heat": 0.4
+   }
   },
   {
    "name": "gather",
-   "scene": "gather",
-   "dur": 10,
-   "in": "cut"
+   "scene": "stage",
+   "dur": 4,
+   "in": "cut",
+   "place": "void",
+   "actors": [
+    {
+     "who": "villain",
+     "x": [
+      [
+       0,
+       1000
+      ],
+      [
+       4,
+       900
+      ]
+     ],
+     "dir": -1,
+     "s": 1.4,
+     "pose": "stand",
+     "gesture": "reach",
+     "mood": "angry"
+    },
+    {
+     "who": "hero",
+     "x": 540,
+     "s": 1.1,
+     "pose": "ready",
+     "face": "fierce",
+     "glow": [
+      [
+       0,
+       0
+      ],
+      [
+       3.5,
+       1
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "medium",
+     "on": "hero"
+    },
+    {
+     "t": 4,
+     "shot": "close",
+     "on": "hero"
+    }
+   ],
+   "notes": "Light builds in his chest.",
+   "opts": {
+    "heat": 1.0
+   }
   },
   {
    "name": "blow",
-   "scene": "blow",
-   "dur": 3.2,
-   "in": "cut"
+   "scene": "stage",
+   "dur": 2.5,
+   "in": "cut",
+   "place": "void",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 900,
+     "dir": -1,
+     "s": 1.4,
+     "pose": "stand",
+     "mood": [
+      [
+       0,
+       "angry"
+      ],
+      [
+       0.9,
+       "scared"
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       580
+      ],
+      [
+       0.85,
+       580
+      ],
+      [
+       0.95,
+       720
+      ]
+     ],
+     "s": 1.1,
+     "pose": [
+      [
+       0,
+       "ready"
+      ],
+      [
+       0.85,
+       "punch"
+      ]
+     ],
+     "face": "fierce",
+     "glow": 1
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "two",
+     "on": [
+      "hero",
+      "villain"
+     ]
+    },
+    {
+     "t": 0.95,
+     "shot": "medium",
+     "on": "hero",
+     "dx": 80
+    }
+   ],
+   "notes": "One blow.",
+   "opts": {
+    "heat": 1.1
+   },
+   "shake": [
+    [
+     0.9,
+     16,
+     1.0
+    ]
+   ],
+   "flash": [
+    0.9
+   ]
   },
   {
    "name": "shatter",
-   "scene": "shatter",
-   "dur": 4,
-   "in": "cut"
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "place": "void",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 820,
+     "dir": -1,
+     "s": 1.4,
+     "pose": "stand",
+     "mood": "scared",
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       0.8,
+       1
+      ],
+      [
+       1.2,
+       0
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     820,
+     330,
+     1.2,
+     0
+    ]
+   ],
+   "notes": "Vil breaks into light.",
+   "opts": {
+    "heat": [
+     [
+      0,
+      1.1
+     ],
+     [
+      1.5,
+      0.3
+     ]
+    ]
+   },
+   "props": [
+    {
+     "kind": "embers",
+     "x": 820,
+     "y": 330,
+     "n": 60
+    }
+   ],
+   "flash": [
+    0.8
+   ]
   },
   {
-   "name": "aftermath",
-   "scene": "aftermath",
-   "dur": 10,
-   "in": "flash",
-   "d": 1.2
+   "name": "calm",
+   "scene": "stage",
+   "dur": 7,
+   "in": "fade",
+   "place": "void",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 640,
+     "s": 1.0,
+     "pose": "stand",
+     "feel": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       2.5,
+       "relief"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero"
+    },
+    {
+     "t": 7,
+     "shot": "medium",
+     "on": "hero"
+    }
+   ],
+   "notes": "The void turns gold and quiet.",
+   "d": 0.6,
+   "opts": {
+    "heat": 0,
+    "peace": [
+     [
+      0,
+      0.4
+     ],
+     [
+      2.5,
+      1
+     ]
+    ]
+   }
   },
   {
    "name": "finish",
-   "scene": "finish",
+   "scene": "stage",
    "dur": 11,
    "in": "fade",
-   "d": 0.8
+   "place": "stadium",
+   "actors": [
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       1400
+      ],
+      [
+       7,
+       2260
+      ],
+      [
+       8,
+       2380
+      ]
+     ],
+     "s": 1.0,
+     "outfit": "sport",
+     "pose": [
+      [
+       0,
+       "run"
+      ],
+      [
+       8,
+       "stand"
+      ]
+     ],
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       8,
+       "victory"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "strain"
+      ],
+      [
+       7,
+       "joy"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     0,
+     380,
+     1.15,
+     0
+    ]
+   ],
+   "notes": "He breaks the tape; the crowd erupts.",
+   "d": 1.0,
+   "opts": {
+    "archX": 2260,
+    "cheer": [
+     [
+      0,
+      1
+     ],
+     [
+      7,
+      2
+     ]
+    ]
+   },
+   "follow": 0,
+   "followOffset": -60
   },
   {
    "name": "hill",
-   "scene": "hill",
+   "scene": "stage",
    "dur": 9,
    "in": "fade",
-   "d": 1.0
+   "place": "hill",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 560,
+     "s": 0.95,
+     "outfit": "sport",
+     "pose": "stand",
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       2.6,
+       "victory"
+      ]
+     ],
+     "feel": [
+      [
+       0,
+       "relief"
+      ],
+      [
+       2.6,
+       "proud"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "close",
+     "on": "hero"
+    },
+    [
+     9,
+     600,
+     300,
+     0.85,
+     0
+    ]
+   ],
+   "notes": "Close on his face, then pull back to the sunrise as his arms go up.",
+   "d": 1.0,
+   "opts": {
+    "sun": [
+     [
+      0,
+      0.3
+     ],
+     [
+      9,
+      0.9
+     ]
+    ]
+   }
   },
   {
    "name": "title",
-   "scene": "title",
+   "scene": "stage",
    "dur": 5,
    "in": "fade",
+   "place": "blank",
+   "actors": [],
+   "camera": [
+    [
+     0,
+     640,
+     360,
+     1,
+     0
+    ]
+   ],
+   "notes": "End card.",
    "d": 1.2,
-   "titlecard": {},
-   "notes": "End card: the episode title, its motivating line, and THE REBUILD small underneath."
+   "opts": {
+    "embers": 1
+   },
+   "titlecard": {}
   }
  ],
  "lines": [
   {
-   "at": "cold+2.6",
-   "text": "You were going to start today. I talked you out of it."
+   "at": "dark+2.6",
+   "text": "3 years. Why do you never start? Nobody stops you but me."
   },
   {
-   "at": "overhead+7.4",
+   "at": "bed+7.4",
    "text": "Just one more. You deserve it."
   },
   {
-   "at": "snooze+2.2",
+   "at": "snooze+1.0",
    "text": "Five more minutes."
   },
   {
@@ -250,106 +2039,92 @@
    "text": "Tomorrow. Always tomorrow."
   },
   {
-   "at": "mirror+5.2",
+   "at": "mirror+8.4",
    "text": "You and me... we're the same."
   },
   {
-   "at": "class+12.4",
+   "at": "test+12.4",
    "text": "Don't think about it. Rest."
   },
   {
-   "at": "street+6.5",
+   "at": "walk+6.5",
    "text": "Every time you wait... I grow."
   },
   {
-   "at": "floor+8.4",
+   "at": "beam+8.4",
    "text": "Because it's easy.",
    "style": "soft"
   },
   {
-   "at": "phoneoff+2.6",
+   "at": "off+2.6",
    "text": "What are you doing?"
   },
   {
-   "at": "run+1.0",
+   "at": "d1+1.0",
    "text": "Stop. Come back to bed."
   },
   {
-   "at": "pushups+1.2",
+   "at": "d18+1.2",
    "text": "You'll fail anyway."
   },
   {
-   "at": "voidopen+3.4",
+   "at": "void+1.6",
    "text": "Going somewhere?"
   },
   {
-   "at": "lurebed+1.6",
-   "text": "You're so tired... lie down. Just one minute.",
-   "style": "soft"
+   "at": "lfeed+1.2",
+   "text": "Just one scroll. Everyone's having fun without you."
   },
   {
-   "at": "lurefeed+1.2",
-   "text": "Look. Everyone's having fun without you. Just one scroll."
-  },
-  {
-   "at": "luredoubt+1.6",
-   "text": "You failed before. You'll fail again."
-  },
-  {
-   "at": "luremirror+2.0",
+   "at": "lmirror+0.6",
    "text": "I'm you. Without me, you're alone.",
    "style": "soft"
   },
   {
-   "at": "rage+0.5",
-   "text": "YOU NEED ME!",
-   "style": "roar"
-  },
-  {
-   "at": "aftermath+1.6",
+   "at": "shatter+0.9",
    "text": "later...",
    "style": "dying"
   }
  ],
  "thoughts": [
   {
-   "at": "overhead+2.4",
+   "at": "bed+2.4",
    "d": 3.8,
    "text": "1:50 am. Just one more video."
   },
   {
-   "at": "calendar+2.6",
+   "at": "notes+2.6",
    "d": 3.4,
    "text": "Next week. For sure."
   },
   {
-   "at": "class+6.4",
+   "at": "test+6.4",
    "d": 3.6,
    "text": "I could have done better."
   },
   {
-   "at": "floor+2.2",
+   "at": "beam+2.2",
    "d": 4.2,
    "text": "Why do I keep doing this?"
   },
   {
-   "at": "notebook+9.0",
+   "at": "warm+2.0",
    "d": 4.4,
    "text": "I used to want so much."
   },
   {
-   "at": "phoneoff+5.4",
+   "at": "off+5.4",
    "d": 2.2,
    "text": "Not later."
   },
   {
-   "at": "phoneoff+7.9",
+   "at": "off+7.9",
    "d": 2.0,
    "text": "Now."
   },
   {
-   "at": "aftermath+4.4",
-   "d": 3.2,
+   "at": "calm+2.6",
+   "d": 3.0,
    "text": "I'm done waiting."
   },
   {
@@ -365,51 +2140,55 @@
  ],
  "music": [
   {
-   "at": "cold",
+   "at": "dark",
    "mood": "cold"
   },
   {
-   "at": "city",
+   "at": "bed",
    "mood": "loop"
   },
   {
    "at": "mirror",
-   "mood": "scene"
+   "mood": "tension"
   },
   {
-   "at": "class+0.5",
+   "at": "test+0.5",
    "mood": "weight"
   },
   {
-   "at": "floor",
+   "at": "beam",
    "mood": "bottom"
   },
   {
-   "at": "floor+10",
+   "at": "beam+10",
    "mood": "silence"
   },
   {
-   "at": "floor+14",
+   "at": "beam+14",
    "mood": "turn"
   },
   {
-   "at": "phoneoff+4",
+   "at": "off+4",
    "mood": "silence"
   },
   {
-   "at": "phoneoff+7.9",
+   "at": "off+7.9",
    "mood": "build"
   },
   {
-   "at": "window+4",
+   "at": "dawn+4",
    "mood": "groove"
   },
   {
-   "at": "voidopen",
-   "mood": "scene"
+   "at": "void",
+   "mood": "dread"
   },
   {
-   "at": "aftermath",
+   "at": "gather",
+   "mood": "gather"
+  },
+  {
+   "at": "calm",
    "mood": "resolve"
   },
   {
@@ -423,24 +2202,87 @@
  ],
  "sfx": [
   {
-   "at": "phoneoff+5.4",
+   "at": "snooze+0.3",
+   "kind": "alarm",
+   "v": 0.6,
+   "d": 2.4
+  },
+  {
+   "at": "snooze+2.8",
+   "kind": "click",
+   "v": 0.8
+  },
+  {
+   "at": "notes+0.5",
+   "kind": "tape",
+   "v": 0.5
+  },
+  {
+   "at": "notes+2.0",
+   "kind": "tape",
+   "v": 0.5
+  },
+  {
+   "at": "notes+4.0",
+   "kind": "tape",
+   "v": 0.5
+  },
+  {
+   "at": "mirror+7",
+   "kind": "sting",
+   "v": 0.5
+  },
+  {
+   "at": "test+2.5",
+   "kind": "sting",
+   "v": 0.4
+  },
+  {
+   "at": "beam+10.5",
+   "kind": "heart",
+   "v": 0.4
+  },
+  {
+   "at": "off+5.4",
    "kind": "boom",
    "v": 0.35
   },
   {
-   "at": "phoneoff+5.4",
+   "at": "off+5.4",
    "kind": "sting",
    "v": 0.6
   },
   {
-   "at": "phoneoff+7.9",
+   "at": "off+7.9",
    "kind": "boom",
    "v": 0.6
   },
   {
-   "at": "floor+10.5",
+   "at": "lfeed+4.4",
+   "kind": "shatter",
+   "v": 0.7
+  },
+  {
+   "at": "gather",
    "kind": "heart",
-   "v": 0.4
+   "v": 0.6,
+   "d": 4
+  },
+  {
+   "at": "blow+0.9",
+   "kind": "impact",
+   "v": 1
+  },
+  {
+   "at": "shatter+0.8",
+   "kind": "shatter",
+   "v": 0.8
+  },
+  {
+   "at": "finish+7",
+   "kind": "crowd",
+   "v": 0.8,
+   "d": 4
   }
  ]
 }
