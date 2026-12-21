@@ -45,7 +45,7 @@ You direct through shadow-studio's library. For every beat, choose:
 
 ## Steps
 
-1. **Hooks.** Write five cold-open lines, put them in `hooks.txt`, run `python3 ../yt-script/hookscore.py hooks.txt`, and pick the one that works best on the picture. The scorer was built for talking-head openers and rates this channel's quiet lines low (every Ep. 1 option came out WEAK), so compare the scores with each other, not with its verdict. Note in one line why the winner won.
+1. **Hooks.** Write five cold-open lines that work over the opening picture, put them in `hooks.txt`, and run `python3 ../yt-script/hookscore.py hooks.txt`. **The highest score wins. This is the user's rule.** Only if two lines tie does fit with the picture break the tie. Do not overrule the scorer on taste. If the winner runs long, make sure the cold open gives it time (a line of up to about 4 s fits the 9 s `cold` scene).
 2. **Energy curve and beats.** Fit the runtime budget. One line per beat: where Kit is, what he is doing, what it costs him. If a place or prop isn't in the library, mark it `[NEW: ...]` and either use the nearest honest alternative or tell the user it needs building.
 3. **Words.** The shadow's lines (2 to 8 words, second person), Kit's captions (first person, at most 46 characters, about one a minute), and the closing caption.
 4. **Direction.** Fill the direction column for every beat using the section above.
@@ -69,7 +69,7 @@ You direct through shadow-studio's library. For every beat, choose:
 Shadow: <name>   Small action: <...>
 
 ## Hook
-"<line>" (score), chosen because ...
+"<line>" (score): the highest score
 Also tried: "<line>" (score), ...
 
 ## Energy curve

@@ -18,14 +18,14 @@ Low point at 1:45 (38 %), the decision at 2:16 (49 %), the hardest fight at 3:36
 
 **Kit.** He never speaks; his thoughts are white captions. Signature yellow hoodie. His feel stays low (tired, guilty, hollow) until the phone goes off, and from then on it only climbs (determined, fierce, relief, proud). **Kit never kneels.** At his lowest he sits on the floor, and in the doubt lure he doubles over on his feet.
 
-**Vil.** Kit's shadow and the channel's recurring villain. In this film he wears the excuse "later". His voice is deep, close and slow, like a friend whispering from the next pillow. Never angry until he's losing. Leave pauses before the key word in each line ("He thinks I'm... his friend."). He grows taller every time Kit waits and shrinks every time Kit acts. He roars once ("YOU NEED ME!"), then dies whispering the only word he ever had: "later...".
+**Vil.** Kit's shadow and the channel's recurring villain. In this film he wears the excuse "later". His voice is deep, close and slow, like a friend whispering from the next pillow. Never angry until he's losing. Leave pauses before the key word in each line ("I talked you... out of it."). He grows taller every time Kit waits and shrinks every time Kit acts. He roars once ("YOU NEED ME!"), then dies whispering the only word he ever had: "later...".
 
 ## The film
 
 | time | shot | picture and direction | Vil says | Kit's caption | sound |
 |---|---|---|---|---|---|
 | **HOOK** | | | | | |
-| 0:00 | cold | Pure black. Two red eyes open out of the dark; a lightning flash reveals Vil's body. | "He thinks I'm... his friend." (at 0:02.6, almost tender) | | Cold |
+| 0:00 | cold | Pure black. Two red eyes open out of the dark; a lightning flash reveals Vil's body. | "You were going to start today. I talked you out of it." (at 0:02.6, quiet and almost proud) | | Cold |
 | **STRUGGLE** | | | | | |
 | 0:09 | city | Rainy night skyline, slow push into the one lit window: Kit's. | | | Loop |
 | 0:21 | overhead | Top-down on Kit in bed, phone light on his face, a slow disoriented turn. Clock reads 1:50. | "Just one more. You deserve it." (0:28) | 1:50 am. Just one more video. (0:23) | Loop |
@@ -82,10 +82,10 @@ Low point at 1:45 (38 %), the decision at 2:16 (49 %), the hardest fight at 3:36
 | 4:35 | finale |
 
 ## Hook choice
-"He thinks I'm his friend." The hook scorer rated it lowest of five (29) because it was built for talking-head openers. It wins here because, over black with two red eyes, the villain admitting he's the villain is the whole film's twist in five words. The runner-up, "You were going to start today. I talked you out of it." (43), opens Short B.
+The highest score from the hook scorer wins: "You were going to start today. I talked you out of it." (43). The others: "1:50 am. Just one more video." (39), "Every time you wait, I grow." (36), "Tomorrow. You always say tomorrow." (35), "He thinks I'm his friend." (29). Spoken over black as the red eyes open, it tells the viewer the villain has been in their own day too.
 
 ## Motivation check
-- Viewer recognises their own night in 10 seconds: yes (1:50 am, phone light).
+- Viewer recognises their own day in 10 seconds: yes ("You were going to start today", then 1:50 am and the phone light).
 - A struggle beat costs Kit something he loves: yes (the F on the test, and the dream on the dusty desk).
 - A silent low point of 3 seconds or more: yes (4 s, 1:48 to 1:52).
 - The turn is Kit's own choice, with no rescuer: yes (the notebook reminds him; he decides).
@@ -99,7 +99,7 @@ Low point at 1:45 (38 %), the decision at 2:16 (49 %), the hardest fight at 3:36
 | short | from | first line | length |
 |---|---|---|---|
 | A: "1:50 am" | overhead, snooze, calendar | "Just one more. You deserve it." | about 30 s |
-| B: "Not later. Now." | floor, notebook (trimmed), phoneoff | "You were going to start today. I talked you out of it." (new line, over the floor shot) | about 45 s |
+| B: "Not later. Now." | floor, notebook (trimmed), phoneoff | "Because it's easy." | about 45 s |
 | C: "Vil's last lie" | luremirror, rage (trimmed), blow, shatter | "I'm you. Without me, you're alone." | about 30 s |
 
 Each ends on black: THE REBUILD, then "Full film on the channel". All three need a 9:16 reframe; shadow-studio renders 16:9.
@@ -115,9 +115,9 @@ Engine changes this film does not need, but that would let it go further:
 - The villain is now **Vil** (he was called Later). His lines are unchanged; "later..." stays as his dying word because it was the excuse he lived on.
 - Cut the `eyes` shot, which repeated the overhead shot, and gave the end card 5 seconds. The film goes from 4:45 to 4:40.
 - Added the 4-second silence at the low point (a `silence` music cue at floor+10 and a soft heartbeat).
-- The hook line now has a pause: "He thinks I'm... his friend."
+- New hook, the highest-scoring line: "You were going to start today. I talked you out of it."
 - The end card now shows the episode title, the motivating line "Switch it off. Start now.", and THE REBUILD small in amber. That needed one small engine addition, the `brand` line, which is now in shadow-studio.
 
 ## Needs building
 - Nothing new for the long film.
-- Short B's new opening line needs a voice line recorded.
+- Nothing for the Shorts.

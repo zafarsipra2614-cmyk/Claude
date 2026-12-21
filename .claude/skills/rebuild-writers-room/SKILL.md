@@ -26,7 +26,7 @@ If there is no topic, choose one from the theme that is due (rotation in `channe
 
 ## 2. Script and direction (`references/scripting.md`)
 
-Write and direct the film to be **genuinely motivating and 5:00 or under**: the four movements, the shadow's lines and Kit's captions, and for every beat the direction (framing, light, camera, music). Score five hooks and pick one. Run the motivation check; any "no" gets rewritten before moving on. Mark the 2 or 3 Shorts. Write `script.md`, then write the episode's `episode.json` yourself from it (shadow-studio's `references/episode-format.md`) and carry on in `shadow-studio` to build and render it.
+Write and direct the film to be **genuinely motivating and 5:00 or under**: the four movements, the shadow's lines and Kit's captions, and for every beat the direction (framing, light, camera, music). Score five hooks; the highest score is the hook (the user's rule). Run the motivation check; any "no" gets rewritten before moving on. Mark the 2 or 3 Shorts. Write `script.md`, then write the episode's `episode.json` yourself from it (shadow-studio's `references/episode-format.md`) and carry on in `shadow-studio` to build and render it.
 
 ## 3. Thumbnail (`references/seo.md`, Thumbnail)
 
