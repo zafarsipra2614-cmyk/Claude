@@ -67,7 +67,7 @@ const EXPR = {
   tired:      { lid: .5,  tilt: -.1,  bi: -2,  bo: 1,  gx: .6,  gy: .45, mc: -.3,  mw: .9, bags: 1 },
   zoned:      { lid: .62, tilt: 0,    bi: 0,   bo: 0,  gx: .5,  gy: .55, mc: -.05, mo: .1,  eh: .9, mw: .8, bags: .9 },
   guilty:     { lid: .32, tilt: -.4,  bi: -8,  bo: 2,  bc: .2, gx: -.7, gy: .55, mc: -.3, skew: .3, bags: .5, sweat: 1, blush: .4 },
-  shocked:    { lid: 0,   tilt: 0,    bi: -12, bo: -10, bc: .8, gx: 0, gy: 0,   mc: 0,    mo: .7,  mw: .8, eh: 1.2, white: 1, bags: .3 },
+  shocked:    { lid: 0,   tilt: 0,    bi: -12, bo: -10, bc: .8, gx: 0, gy: 0,   mc: 0,    mo: .7,  mw: .8, eh: 1.28, bags: .3 },
   sad:        { lid: .36, tilt: -.65, bi: -11, bo: 4,  bc: .2, gx: .1, gy: .65, mc: -.7, wob: .5, bags: .7, tear: 1, blush: .2 },
   hollow:     { lid: .45, tilt: -.3,  bi: -5,  bo: 2,  gx: 0,   gy: .7,  mc: -.4,  mw: .85, eh: .95, bags: 1 },
   wonder:     { lid: .02, tilt: -.2,  bi: -8,  bo: -5, bc: .6, gx: .7, gy: -.2, mc: .15, mo: .2, mw: .8, eh: 1.15, bags: .3, blush: .2 },
@@ -76,7 +76,7 @@ const EXPR = {
   strain:     { lid: .4,  tilt: .5,   bi: 8,   bo: -4, bc: -.4, gx: .3, gy: .2, mc: -.35, mw: 1.2, teeth: 1, squint: .5, sweat: 1, blush: .4 },
   joy:        { lid: 0,   tilt: 0,    bi: -6,  bo: -4, bc: .6, gx: .3, gy: -.2, mc: .9,  mo: .55, mw: 1.35, blush: .5, happy: 1 },
   calm:       { lid: .18, tilt: 0,    bi: -2,  bo: -1, gx: .6,  gy: -.15, mc: .45, mw: 1.05, squint: .3, blush: .25 },
-  scared:     { lid: 0,   tilt: -.2,  bi: -12, bo: -6, bc: .5, gx: -.6, gy: .1, mc: -.4, mo: .25, mw: .8, eh: 1.15, white: 1, wob: .6, sweat: 1 },
+  scared:     { lid: 0,   tilt: -.2,  bi: -12, bo: -6, bc: .5, gx: -.6, gy: .1, mc: -.4, mo: .25, mw: .8, eh: 1.2, wob: .6, sweat: 1 },
   angry:      { lid: .15, tilt: .75,  bi: 11,  bo: -6, bc: -.8, gx: .7, gy: 0,  mc: -.5, mo: .4, mw: 1.15, teeth: .9, blush: .35 },
   crying:     { lid: .4,  tilt: -.7,  bi: -13, bo: 5,  bc: .3, gx: 0, gy: .5,   mc: -.8, mo: .45, mw: 1.2, squint: .4, cry: 1, tear: 1, blush: .5 },
   smirk:      { lid: .32, tilt: .15,  bi: 2,   bo: -4, gx: .7, gy: 0,   mc: .35, skew: .6, mw: .9 },
@@ -97,7 +97,7 @@ const SHADOW = { skin: '#06050a', hood: '#06050a', pants: '#06050a', shadow: tru
 
 // Face parameters (all optional, 0 when missing):
 //  lid upper lid 0..1, tilt lid slant (+ angry, - sad), bi/bo inner/outer brow height, bc brow arch,
-//  gx gy gaze, eh eye height, white 0..1 (wide whites with small pupils: shock, fear), squint lower lid rising (smiles, pain),
+//  gx gy gaze, eh eye height (wide eyes for shock and fear; the eyes stay black), squint lower lid rising (smiles, pain),
 //  mc mouth curve (+ smile), mo mouth open, mw mouth width (1 = normal), skew lopsided mouth (smirk, doubt),
 //  teeth 0..1 (gritted teeth), wob trembling mouth, bags, tear, cry (streams), sweat, blush
 function face(g, V, E, o = {}) {
@@ -119,17 +119,10 @@ function face(g, V, E, o = {}) {
       if (sq > .01) { g.beginPath(); g.rect(cx - rx - 4, cy - ry - 4, 2 * rx + 8, 2 * ry + 8); g.moveTo(cx - rx - 4, cy + ry + 4); g.quadraticCurveTo(cx, yLow - 7 * sq, cx + rx + 4, cy + ry + 4); g.closePath(); }
       g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.save(); g.clip();
       if (sq > .01) { g.beginPath(); g.moveTo(cx - rx - 4, yLow + 2); g.quadraticCurveTo(cx, yLow - 8 * sq, cx + rx + 4, yLow + 2); g.lineTo(cx + rx + 4, cy - ry - 4); g.lineTo(cx - rx - 4, cy - ry - 4); g.closePath(); g.clip(); }
-      const wh = !SH && v('white') > .5;
-      if (wh) {   // wide eyes: white with a small pupil
-        g.fillStyle = '#fbfaff'; g.fillRect(cx - rx - 2, cy - ry - 2, 2 * rx + 4, 2 * ry + 4);
-        g.fillStyle = '#16141f'; g.beginPath(); g.arc(cx + gx * .6, cy + gy * .6, 3.8, 0, 7); g.fill();
-      } else {
-        g.fillStyle = SH ? VIL.eyes : '#16141f'; g.fillRect(cx - rx - 2, cy - ry - 2, 2 * rx + 4, 2 * ry + 4);
-        g.fillStyle = SH ? 'rgba(255,190,180,.6)' : '#fff'; g.beginPath(); g.arc(cx - 2.7, cy - ry * .45, 2.9, 0, 7); g.fill(); g.beginPath(); g.arc(cx + 2.6, cy + ry * .12, 1.3, 0, 7); g.fill();
-        if (o.reflect) { g.fillStyle = `rgba(190,226,255,${o.reflect})`; g.fillRect(cx + 1, cy - 3, 3, 5); }
-      }
+      g.fillStyle = SH ? VIL.eyes : '#16141f'; g.fillRect(cx - rx - 2, cy - ry - 2, 2 * rx + 4, 2 * ry + 4);
+      g.fillStyle = SH ? 'rgba(255,190,180,.6)' : '#fff'; g.beginPath(); g.arc(cx - 2.7, cy - ry * .45, 2.9, 0, 7); g.fill(); g.beginPath(); g.arc(cx + 2.6, cy + ry * .12, 1.3, 0, 7); g.fill();
+      if (o.reflect) { g.fillStyle = `rgba(190,226,255,${o.reflect})`; g.fillRect(cx + 1, cy - 3, 3, 5); }
       g.restore(); g.restore();
-      if (wh) { g.strokeStyle = '#16141f'; g.lineWidth = 2.2; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.stroke(); }
       // lash line along the upper lid, and a soft lower lid when squinting
       if (!SH && (lid > .04 || Math.abs(v('tilt')) > .06)) {
         const c = y => clamp(y, cy - ry, cy + ry); g.strokeStyle = '#16141f'; g.lineWidth = 3;
