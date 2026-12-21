@@ -90,6 +90,7 @@ function overlays(t) {
     O.globalAlpha = ss(.4, 1.4, u); O.font = '400 170px "Patrick Hand"'; O.fillStyle = '#efeaf4'; O.fillText(sh.titlecard.title ?? STORY.title, OW / 2, OH / 2 + 10);
     const ul = 700 * ss(1.0, 2.0, u), ux = OW / 2 - 350; O.strokeStyle = '#ffb547'; O.lineWidth = 9; O.lineCap = 'round'; O.beginPath(); O.moveTo(ux, OH / 2 + 62); O.lineTo(ux + ul, OH / 2 + 62); O.stroke(); O.fillStyle = '#ffb547'; O.beginPath(); O.arc(ux, OH / 2 + 62, 15, 0, 7); O.fill();
     O.globalAlpha = ss(1.8, 2.6, u); O.font = '700 58px Gaegu'; O.fillStyle = '#d2cee0'; O.fillText(sh.titlecard.tagline ?? STORY.tagline ?? '', OW / 2, OH / 2 + 160); O.globalAlpha = 1;
+    const brand = sh.titlecard.brand ?? STORY.brand ?? ''; if (brand) { O.globalAlpha = .8 * ss(2.6, 3.3, u); O.font = '400 40px "Patrick Hand"'; O.letterSpacing = '12px'; O.fillStyle = '#ffb547'; O.fillText(brand, OW / 2 + 6, OH - BAR - 48); O.letterSpacing = '0px'; O.globalAlpha = 1; }
   }
 }
 function seek(t) {

@@ -3,7 +3,8 @@
 ```json
 {
   "title": "one more scroll",                 // the end title card (lower case suits the channel look)
-  "tagline": "Look up. Your life is out here.",
+  "tagline": "Look up. Your life is out here.",  // the motivating line under the title on the end card
+  "brand": "THE REBUILD",                        // optional: the small line at the bottom of the end card (default from defaults.json)
   "cast": { "villain": { "name": "Scroll" } }, // optional: overrides defaults.json (hero/villain colours, names)
   "props": { "test": { "grade": "D" } },       // optional: text the signature scenes draw (see defaults.json)
   "shots": [ ... ],

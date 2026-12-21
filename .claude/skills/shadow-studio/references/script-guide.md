@@ -1,8 +1,8 @@
 # Writing an episode
 
-The channel formula: **a habit becomes a character.** The villain is Kit's own shadow: the excuse, the urge or the fear, given a body and a voice. It is never a stranger. The story is Kit's, and the villain only talks.
+The channel formula: **a habit becomes a character.** The villain is **Vil**, Kit's own shadow, in every episode: each film he wears a different excuse, urge or fear (later, one more scroll, you'll fail anyway) and gives it a body and a voice. He is never a stranger. The story is Kit's, and the villain only talks.
 
-## Shape (scale it to the length: 45 s to 6 min)
+## Shape (scale it to the length: 45 s to 5 min; long videos never run past 5:00)
 1. **Cold open (0-5 s).** Darkness, red eyes, one line from the villain that reframes the habit as a friend ("He thinks I'm his friend.").
 2. **The loop.** Two to four quick scenes of the habit costing Kit something real: sleep, a test, friends, a dream. The villain voices the excuse each time.
 3. **The weight.** The cost lands. Rain, walking alone, the villain growing bigger. Kit's caption asks the question the viewer is asking themselves.
@@ -11,13 +11,15 @@ The channel formula: **a habit becomes a character.** The villain is Kit's own s
 6. **Proof.** A montage of days, each with a DAY card.
 7. **The fight.** The villain fights back in its world (the void). It tries to lure Kit back, once per temptation, and Kit refuses each time. Then one blow, never a long brawl.
 8. **Payoff.** A win the viewer can feel (finish line, hilltop, a full notebook) and Kit's last caption: the lesson in under 8 words.
-9. **Title card** with the tagline.
+9. **End card** (5 s): set the episode `title` to the video's title and `tagline` to its motivating line (a short command for the viewer). THE REBUILD appears small underneath on its own (the `brand` in defaults.json).
+
+Kit never kneels: at his lowest he sits (`sitFloor`) or doubles over on his feet.
 
 ## The villain's voice
 - It speaks in second person, softly, like a friend: "You deserve it." "Just one minute."
 - 2 to 8 words per line; one idea per line. Lines over 4 seconds feel like lectures.
 - It gets louder only when it's losing ("YOU NEED ME!" as a roar, once per episode).
-- It dies with its own name ("later...").
+- He dies whispering the excuse he wore this episode ("later...").
 
 ## Kit's captions
 - First person, present tense, at most 46 characters. Most are 2 to 6 words.

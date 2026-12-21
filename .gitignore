@@ -2,3 +2,6 @@ sukuk-explainer/render/
 sukuk-explainer/frames/
 sukuk-explainer/render.log
 procrastination-test/render/
+episodes/*/.build/
+episodes/*/*/.build/
+episodes/*/*.mp4

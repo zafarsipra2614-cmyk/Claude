@@ -1,4 +1,5 @@
 {
+  "brand": "THE REBUILD",
   "hero": {
     "name": "Kit",
     "skin": "#ebe7f2",
@@ -11,7 +12,7 @@
     "outfit": "hoodie"
   },
   "villain": {
-    "name": "Later",
+    "name": "Vil",
     "eyes": "#e2342b",
     "glow": "230,40,30",
     "subtitle": "#ff4e40"
