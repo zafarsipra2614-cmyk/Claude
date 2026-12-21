@@ -71,7 +71,7 @@ function drawActor(g, a, lt, floor, T) {
   else if (a.who === 'folk') { const V = FOLK[(a.look_id ?? a.n ?? 0) % FOLK.length]; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
   else if (a.who === 'dark') { const lau = a.laugh ? Math.abs(Math.sin(T * 7 + (a.n || 0))) * 6 : 0; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, DARKV, { ...EXPR.neutral, mc: .9, mo: a.laugh ? .6 : 0, lid: .5 }, { ...S.J, bob: -lau }));
     if (a.laugh) { const hx = S.x + r.head[0] * S.s * S.dir, hy = S.y + (r.head[1] - lau) * S.s; g.strokeStyle = 'rgba(255,70,55,.85)'; g.lineWidth = 4; g.beginPath(); g.arc(hx + 5 * S.dir, hy + 12, 11, .15 * Math.PI, .85 * Math.PI); g.stroke(); } }
-  else r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, KIT, faceOf(a, lt), S.J));
+  else { const V = { ...KIT, outfit: a.outfit !== undefined ? kStep(a.outfit, lt, KIT.outfit) : KIT.outfit }; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
   g.restore();
   const head = [S.x + r.head[0] * S.s * S.dir, S.y + r.head[1] * S.s];
   if (a.who === 'villain' && a.eyeglow !== false) glow(g, head[0] + 6 * S.s * S.dir, head[1], 40 * S.s, VGLOW, .25 * clamp(S.alpha));

@@ -29,6 +29,8 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 
 **Gestures** (override the hands of any pose): `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`. `head` is head in hands.
 
+**Outfits** (`outfit` on the hero, or the cast default): `hoodie`, `hoodup`, `tee`, `jacket`, `pajamas`, `shirt`, `sport`, `coat`. See `references/kit-wardrobe.png`.
+
 **Feels (use these first for Kit):** `neutral`, `tired`, `zoned`, `guilty`, `shocked`, `sad`, `hollow`, `wonder`, `determined`, `fierce`, `strain`, `joy`, `calm`, `scared`, `angry`, `crying`, `smirk`, `doubt`, `relief`, `hopeful`, `proud`. Each is the emotion acted with the whole body: face, posture, arms, head angle and its own idle motion. See `references/kit-feels.png`.
 
 **Kit's faces** (the same names, face only, for close-ups or when a pose is set): see `references/kit-faces.png`. Faces blink on their own, and a change of face blinks through it.

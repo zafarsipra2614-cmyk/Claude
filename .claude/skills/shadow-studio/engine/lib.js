@@ -26,11 +26,18 @@ function tube(g, pts, w, fill, line) {
   g.strokeStyle = fill; g.lineWidth = w; g.stroke();
 }
 // an arm: tapers smoothly from shoulder (18.5) to wrist (14.5), with a soft ribbed cuff at the wrist
-function arm(g, S, E, Hd, fill, line, cuff) {
+function arm(g, S, E, Hd, fill, line, cuff, short) {
   g.lineCap = g.lineJoin = 'round';
   const dx = Hd[0] - E[0], dy = Hd[1] - E[1], d = Math.hypot(dx, dy) || 1, C = [Hd[0] - dx / d * 8, Hd[1] - dy / d * 8];
   const pts = []; for (let i = 0; i <= 8; i++) { const k = i / 8; pts.push(i <= 4 ? [lerp(S[0], E[0], k * 2), lerp(S[1], E[1], k * 2)] : [lerp(E[0], C[0], k * 2 - 1), lerp(E[1], C[1], k * 2 - 1)]); }
   const wid = i => lerp(18.5, 14.5, i / 8);
+  if (short) {   // bare arm, then a short sleeve over the top of the upper arm
+    const [skin, sline] = short, M = [lerp(S[0], E[0], .55), lerp(S[1], E[1], .55)];
+    for (const [col, extra] of [[sline, 4.2], [skin, 0]]) { g.strokeStyle = col; for (let i = 0; i < 8; i++) { g.lineWidth = wid(i + .5) - 2.5 + extra; g.beginPath(); g.moveTo(...pts[i]); g.lineTo(...pts[i + 1]); g.stroke(); } }
+    g.strokeStyle = line; g.lineWidth = 25.5; g.beginPath(); g.moveTo(...S); g.lineTo(...M); g.stroke();
+    g.strokeStyle = fill; g.lineWidth = 21; g.beginPath(); g.moveTo(...S); g.lineTo(...M); g.stroke();
+    return;
+  }
   for (const [col, extra] of [[line, 4.5], [fill, 0]]) {
     g.strokeStyle = col;
     for (let i = 0; i < 8; i++) { g.lineWidth = wid(i + .5) + extra; g.beginPath(); g.moveTo(...pts[i]); g.lineTo(...pts[i + 1]); g.stroke(); }
@@ -92,7 +99,7 @@ const ex = (a, b, k) => { const A = typeof a === 'string' ? EXPR[a] : a, B = typ
 
 // the cast and prop text come from the episode merged over defaults.json (STORY is injected by studio.py build)
 const HERO = STORY.hero, VIL = STORY.villain, VGLOW = VIL.glow;
-const KIT = { skin: HERO.skin, hood: HERO.hoodie, pants: HERO.pants, shoes: HERO.shoes, hair: HERO.hair, hairCol: HERO.hair_color, glasses: HERO.glasses };
+const KIT = { skin: HERO.skin, hood: HERO.hoodie, pants: HERO.pants, shoes: HERO.shoes, hair: HERO.hair, hairCol: HERO.hair_color, glasses: HERO.glasses, outfit: HERO.outfit || 'hoodie' };
 const SHADOW = { skin: '#06050a', hood: '#06050a', pants: '#06050a', shadow: true };
 
 // Face parameters (all optional, 0 when missing):
@@ -190,6 +197,24 @@ function hair(g, V) {
 }
 function glasses(g) { g.strokeStyle = '#1e1b28'; g.lineWidth = 2.6; for (const x of [-18, 18]) { g.beginPath(); g.roundRect(x - 13, -13, 26, 24, 9); g.stroke(); } g.beginPath(); g.moveTo(-5, -3); g.lineTo(5, -3); g.stroke(); }
 
+// ===================== wardrobe =====================
+// Kit's outfits: only the clothes change; head, face and proportions never do. top/pants/shoes null = the cast colours.
+//  style: hoodie | tee | jacket | pajamas | shirt | sport | coat; sleeves: long | short; legs: long | shorts; hood: up | down
+const OUTFIT = {
+  hoodie:  { style: 'hoodie', top: null,      pants: null,      shoes: null, sleeves: 'long', legs: 'long', hood: 'down', desc: 'the everyday hoodie (his signature look)' },
+  hoodup:  { style: 'hoodie', top: null,      pants: null,      shoes: null, sleeves: 'long', legs: 'long', hood: 'up',   desc: 'hood pulled up: hiding, rain, low days' },
+  tee:     { style: 'tee',    top: '#4e7f72', pants: '#3c5683', shoes: null, sleeves: 'short', legs: 'long', accent: '#c9c5d4', desc: 'plain t-shirt and jeans: home, summer, a fresh start' },
+  jacket:  { style: 'jacket', top: '#56643c', pants: '#2b3147', shoes: null, sleeves: 'long', legs: 'long', inner: '#e9e7ef', desc: 'olive jacket open over a tee: going out, a new chapter' },
+  pajamas: { style: 'pajamas', top: '#9fbbe3', pants: '#9fbbe3', shoes: '#dfe6f2', sleeves: 'long', legs: 'long', accent: '#7f9fd1', desc: 'striped pajamas and slippers: bedroom, late nights, mornings' },
+  shirt:   { style: 'shirt',  top: '#c9d8ee', pants: '#4a4f63', shoes: '#2c2a35', sleeves: 'long', legs: 'long', accent: '#2b3a6b', desc: 'white shirt and tie: school, interview, office' },
+  sport:   { style: 'sport',  top: '#d4493c', pants: '#22232e', shoes: null, sleeves: 'short', legs: 'shorts', accent: '#f4f2f8', desc: 'running tee, shorts and race bib: training, the race' },
+  coat:    { style: 'coat',   top: '#3d3a4c', pants: '#2b3147', shoes: '#2c2a35', sleeves: 'long', legs: 'long', accent: '#c23b30', desc: 'long winter coat and red scarf: cold streets, walking alone' },
+};
+function outfitOf(V) {
+  const O = OUTFIT[V.outfit] || OUTFIT.hoodie;
+  return { ...O, top: O.top || V.hood, pants: O.pants || V.pants, shoes: O.shoes || V.shoes };
+}
+
 // ===================== the rig =====================
 // J: { hipY, lean (torso, radians, + leans forward toward +x), feet:[near,far], hands:[near,far], knee:[sign,sign], elbow:[sign,sign],
 //      tilt (head), fx (face offset), phone (0..1 screen light), glow (0..1 chest light), back (seen from behind) }
@@ -199,10 +224,56 @@ function ik(S, Hd, L1, L2, sgn, lock = 0) {   // lock: a limb this close to full
   if (lock) a *= ss(1, 1 - lock, d / (L1 + L2));
   return [S[0] + Math.cos(th + sgn * a) * L1, S[1] + Math.sin(th + sgn * a) * L1];
 }
+// clothing details for every style but the hoodie (drawn in the torso's frame; by shifts with the hip)
+function topDetails(g, style, OF, V, by, body, J) {
+  const ac = OF.accent, ln = rgba(V.hood, .55);
+  g.save(); smooth(g, body); g.clip();
+  if (style === 'pajamas') { g.strokeStyle = ac; g.lineWidth = 4; g.beginPath(); for (let x = -46; x <= 50; x += 13) { g.moveTo(x, -180 + by); g.lineTo(x, -40 + by); } g.stroke(); }
+  if (style === 'sport') { g.fillStyle = rgba(V.hood, .8); g.fillRect(-60, -70 + by, 120, 20); }
+  if (style === 'coat') { g.fillStyle = rgba(V.hood, .85); g.fillRect(-60, -100 + by, 120, 7); }   // belt line
+  g.restore();
+  if (J.back) return;
+  g.lineCap = 'round';
+  if (style === 'tee' || style === 'sport') {   // ribbed crew neck
+    g.strokeStyle = rgba(V.hood, .7); g.lineWidth = 4; g.beginPath(); g.ellipse(8, -170 + by, 24, 8, 0, .1, Math.PI - .1); g.stroke();
+    if (style === 'sport') {   // race bib
+      g.fillStyle = ac; g.strokeStyle = '#b9b4c6'; g.lineWidth = 1.5; g.beginPath(); g.roundRect(-6, -136 + by, 38, 28, 3); g.fill(); g.stroke();
+      g.fillStyle = '#c94f3a'; g.fillRect(-6, -136 + by, 38, 6);
+      g.fillStyle = '#2a2433'; g.font = 'bold 15px sans-serif'; g.textAlign = 'center'; g.fillText('24', 13, -113 + by);
+      for (const x of [-3, 29]) { g.fillStyle = '#9a96a8'; g.beginPath(); g.arc(x, -127 + by, 1.6, 0, 7); g.fill(); }
+    } else { g.strokeStyle = rgba(V.hood, .8); g.lineWidth = 1.6; g.beginPath(); g.moveTo(-30, -100 + by); g.quadraticCurveTo(-10, -92 + by, 4, -98 + by); g.stroke(); }   // a soft fold
+  }
+  if (style === 'jacket') {   // open front over a tee, collar, zip edges, pocket flaps
+    g.fillStyle = OF.inner; g.beginPath(); g.moveTo(-2, -170 + by); g.lineTo(20, -170 + by); g.lineTo(24, -60 + by); g.lineTo(-6, -60 + by); g.closePath(); g.fill();
+    g.strokeStyle = rgba(V.hood, .6); g.lineWidth = 3; g.beginPath(); g.moveTo(-2, -168 + by); g.lineTo(-6, -60 + by); g.moveTo(20, -168 + by); g.lineTo(24, -60 + by); g.stroke();
+    g.fillStyle = rgba(V.hood, 1.15); for (const [x0, x1] of [[-2, -18], [20, 36]]) { g.beginPath(); g.moveTo(x0, -172 + by); g.lineTo(x1, -176 + by); g.lineTo(x0 + (x1 - x0) * .3, -148 + by); g.closePath(); g.fill(); }
+    g.strokeStyle = rgba(V.hood, .62); g.lineWidth = 2.2; g.beginPath(); g.moveTo(-36, -96 + by); g.lineTo(-14, -96 + by); g.moveTo(30, -96 + by); g.lineTo(44, -96 + by); g.stroke();
+    g.fillStyle = rgba(V.hood, .8); g.fillRect(-52, -70 + by, 104, 9);
+  }
+  if (style === 'pajamas' || style === 'shirt') {   // collar and buttons
+    g.fillStyle = rgba(V.hood, 1.1); g.strokeStyle = ln; g.lineWidth = 1.6;
+    for (const [x0, x1] of [[6, -14], [10, 30]]) { g.beginPath(); g.moveTo(x0, -170 + by); g.lineTo(x1, -174 + by); g.lineTo(x0 + (x1 - x0) * .35, -154 + by); g.closePath(); g.fill(); g.stroke(); }
+    g.fillStyle = '#f4f2f8'; for (let y = -146; y <= -82; y += 16) { g.beginPath(); g.arc(9, y + by, 2.2, 0, 7); g.fill(); }
+    if (style === 'shirt') {   // tie
+      g.fillStyle = ac; g.beginPath(); g.moveTo(6, -166 + by); g.lineTo(14, -166 + by); g.lineTo(12, -158 + by); g.lineTo(17, -112 + by); g.lineTo(10, -102 + by); g.lineTo(3, -112 + by); g.lineTo(8, -158 + by); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-50, -70 + by); g.lineTo(50, -70 + by); g.stroke();
+    }
+  }
+  if (style === 'coat') {   // lapels, double row of buttons, then the scarf
+    g.strokeStyle = rgba(V.hood, .6); g.lineWidth = 2.4; g.beginPath(); g.moveTo(10, -170 + by); g.lineTo(-4, -130 + by); g.lineTo(10, -40 + by); g.stroke();
+    g.fillStyle = rgba(V.hood, 1.5); for (let y = -120; y <= -60; y += 20) for (const x of [16, 32]) { g.beginPath(); g.arc(x, y + by, 2.6, 0, 7); g.fill(); }
+    g.fillStyle = ac; g.beginPath(); g.ellipse(8, -168 + by, 34, 12, 0, 0, 7); g.fill();
+    g.beginPath(); g.roundRect(18, -168 + by, 13, 50, 4); g.fill();
+    g.strokeStyle = rgba(ac, .7); g.lineWidth = 1.6; g.beginPath(); for (let y = -126; y <= -120; y += 3) { g.moveTo(19, y + by); g.lineTo(30, y + by); } g.stroke();
+    g.strokeStyle = rgba(ac, .75); g.lineWidth = 1.8; g.beginPath(); g.moveTo(-20, -170 + by); g.quadraticCurveTo(8, -162 + by, 36, -170 + by); g.stroke();
+  }
+}
 function kit(g, V, E, J, o = {}) {
+  const OF = V.shadow ? null : outfitOf(V); if (OF) V = { ...V, hood: OF.top, pants: OF.pants, shoes: OF.shoes };
   const SH = !!V.shadow, hipY = J.hipY ?? -62, lean = J.lean ?? 0, rim = 'rgba(150,160,230,.18)';
   const skinLine = SH ? rim : rgba(V.skin, .42), bodyLine = SH ? rim : rgba(V.hood, .45), armLine = SH ? rim : rgba(V.hood, .3);
   const sleeve = SH ? V.hood : rgba(V.hood, 1.12), sleeveFar = SH ? V.hood : rgba(V.hood, .7);
+  const shortS = k => OF && OF.sleeves === 'short' ? [rgba(V.skin, k), rgba(V.skin, .42)] : null;
   const rot = (p) => { const c = Math.cos(lean), s = Math.sin(lean), x = p[0], y = p[1] - hipY; return [x * c - y * s, hipY + x * s + y * c]; };
   let shN = rot([10, hipY - 98]), shF = rot([-6, hipY - 100]); const headC = rot([J.hx ?? 0, hipY - 160]);
   const hipN = [6, hipY], hipF = [-8, hipY];
@@ -237,6 +308,9 @@ function kit(g, V, E, J, o = {}) {
     g.fillStyle = up; g.strokeStyle = '#8e8aa0'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(x - 10, y + 6); g.lineTo(x - 10, y - 3); g.quadraticCurveTo(x - 9, y - 6, x - 3, y - 6); g.lineTo(x + 4, y - 5);
     g.quadraticCurveTo(x + 19, y - 2, x + 20, y + 6); g.closePath(); g.fill(); g.stroke();          // upper with a rounded toe
+    if (OF && OF.style !== 'hoodie' && OF.style !== 'tee' && OF.style !== 'jacket' && OF.style !== 'sport') {   // slippers and dress shoes: a plain sole, no laces
+      g.fillStyle = OF.style === 'pajamas' ? '#b9c3d6' : '#16141f'; g.beginPath(); g.roundRect(x - 11, y + 5, 31, 4, 2); g.fill(); return;
+    }
     g.fillStyle = '#c94f3a'; g.beginPath(); g.roundRect(x - 12, y + 4, 33, 5, 2.5); g.fill();         // red sole
     g.strokeStyle = '#a8a3b8'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x + 1, y - 4); g.lineTo(x + 4, y); g.moveTo(x + 5, y - 4); g.lineTo(x + 8, y); g.stroke();   // laces
     g.strokeStyle = '#8e8aa0'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + 11, y + 4); g.quadraticCurveTo(x + 14, y - 1, x + 19, y + 3); g.stroke();                    // toe cap
@@ -244,19 +318,32 @@ function kit(g, V, E, J, o = {}) {
   };
   g.save(); g.translate(0, (J.bob || 0) - lift);
   // far arm, far leg (behind the body)
-  if (!J.back) { arm(g, shF, elF, hands[1], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .6)); hand(hands[1], .82); }
+  if (!J.back) { arm(g, shF, elF, hands[1], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .6), shortS(.82)); hand(hands[1], .82); }
   const hem = (K, F, k) => { if (SH) return; const dx = F[0] - K[0], dy = F[1] - K[1], d = Math.hypot(dx, dy) || 1;   // turned-up hem above the shoe
     g.strokeStyle = rgba(V.pants, k); g.lineWidth = 19; g.lineCap = 'butt'; g.beginPath(); g.moveTo(F[0] - dx / d * 9, F[1] - dy / d * 9); g.lineTo(F[0] - dx / d * 3, F[1] - dy / d * 3); g.stroke(); g.lineCap = 'round'; };
-  tube(g, [hipF, kneeF, feet[1]], 20, SH ? V.pants : rgba(V.pants, .8), SH ? rim : rgba(V.pants, .5)); hem(kneeF, feet[1], .62); shoe(feet[1], .8, 1);
-  tube(g, [hipN, kneeN, feet[0]], 20, V.pants, SH ? rim : rgba(V.pants, .5)); hem(kneeN, feet[0], .78);
+  const leg = (H, K, F, k) => {
+    if (OF && OF.legs === 'shorts') {   // bare legs, white socks, shorts to just above the knee
+      tube(g, [H, K, F], 16, rgba(V.skin, k), skinLine);
+      const dx = F[0] - K[0], dy = F[1] - K[1], d = Math.hypot(dx, dy) || 1;
+      g.strokeStyle = rgba('#f4f2f8', k); g.lineWidth = 16; g.lineCap = 'butt'; g.beginPath(); g.moveTo(F[0] - dx / d * 13, F[1] - dy / d * 13); g.lineTo(F[0] - dx / d * 3, F[1] - dy / d * 3); g.stroke(); g.lineCap = 'round';
+      const M = [lerp(H[0], K[0], .78), lerp(H[1], K[1], .78)]; tube(g, [H, M], 25, rgba(V.pants, k), rgba(V.pants, .5));
+      return;
+    }
+    tube(g, [H, K, F], 20, SH ? V.pants : rgba(V.pants, k), SH ? rim : rgba(V.pants, .5)); hem(K, F, k * .78);
+  };
+  leg(hipF, kneeF, feet[1], .8); shoe(feet[1], .8, 1);
+  leg(hipN, kneeN, feet[0], 1);
   shoe(feet[0], 1, 0);
   // torso (rotated about the hip)
   g.save(); g.translate(0, hipY); g.rotate(lean); g.translate(0, -hipY);
-  const by = hipY + 62, body = [[-34, -172 + by], [34, -172 + by], [45, -150 + by], [50, -96 + by], [48, -62 + by], [0, -56 + by], [-48, -62 + by], [-50, -96 + by], [-45, -150 + by]];
-  if (!SH) { g.fillStyle = rgba(V.hood, .8); g.beginPath(); g.ellipse(J.back ? 0 : -6, -172 + by, 46, 20, 0, 0, 7); g.fill(); }
+  const by = hipY + 62, long = OF && OF.style === 'coat' ? 20 : 0;
+  const body = [[-34, -172 + by], [34, -172 + by], [45, -150 + by], [50, -96 + by], [48 + long * .1, -62 + by + long], [0, -56 + by + long], [-48 - long * .1, -62 + by + long], [-50, -96 + by], [-45, -150 + by]];
+  const style = OF ? OF.style : 'hoodie';
+  if (!SH && style === 'hoodie' && OF.hood !== 'up') { g.fillStyle = rgba(V.hood, .8); g.beginPath(); g.ellipse(J.back ? 0 : -6, -172 + by, 46, 20, 0, 0, 7); g.fill(); }
   g.fillStyle = V.hood; smooth(g, body); g.fill();
   if (!SH) {
     const bg = g.createLinearGradient(-50, 0, 50, 0); bg.addColorStop(0, 'rgba(20,10,30,.25)'); bg.addColorStop(.4, 'rgba(0,0,0,0)'); g.fillStyle = bg; smooth(g, body); g.fill();
+    if (style === 'hoodie') {
     // ribbed hem band and side seam, clipped to the hoodie
     g.save(); smooth(g, body); g.clip();
     g.fillStyle = rgba(V.hood, .8); g.fillRect(-60, -74 + by, 120, 24);
@@ -276,23 +363,35 @@ function kit(g, V, E, J, o = {}) {
       g.strokeStyle = '#efeaf4'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(2, -166 + by); g.quadraticCurveTo(0, -152 + by, 3, -140 + by); g.moveTo(16, -166 + by); g.quadraticCurveTo(19, -152 + by, 17, -142 + by); g.stroke();
       g.strokeStyle = '#b9b4c6'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(3, -142 + by); g.lineTo(3.3, -137 + by); g.moveTo(17, -144 + by); g.lineTo(16.8, -139 + by); g.stroke();
     } else { g.fillStyle = rgba(V.hood, .78); g.beginPath(); g.ellipse(0, -150 + by, 34, 26, 0, 0, Math.PI); g.fill(); g.strokeStyle = rgba(V.hood, .6); g.lineWidth = 2; g.beginPath(); g.moveTo(0, -126 + by); g.lineTo(0, -150 + by); g.stroke(); }
+      } else topDetails(g, style, OF, V, by, body, J);
   }
   g.strokeStyle = bodyLine; g.lineWidth = 2.6; smooth(g, body); g.stroke();
   if (J.glow > 0) { glow(g, 8, -120 + by, 120, '255,200,110', .55 * J.glow); glow(g, 8, -120 + by, 40, '255,240,200', .8 * J.glow); }
   g.restore();
   // head
-  g.save(); g.translate(...headC); g.rotate((J.tilt || 0) + lean * .4); head(g, V, E, { fx: J.fx ?? 6, back: J.back, reflect: o.reflect }); g.restore();
+  const hoodUp = OF && OF.style === 'hoodie' && OF.hood === 'up';
+  g.save(); g.translate(...headC); g.rotate((J.tilt || 0) + lean * .4);
+  if (hoodUp) { g.fillStyle = rgba(V.hood, .82); g.beginPath(); g.ellipse(-4, 4, 62, 60, 0, 0, 7); g.fill(); g.strokeStyle = bodyLine; g.lineWidth = 2.6; g.stroke(); }
+  head(g, V, E, { fx: J.fx ?? 6, back: J.back, reflect: o.reflect });
+  if (hoodUp) {
+    if (J.back) { g.fillStyle = V.hood; g.beginPath(); g.ellipse(0, 0, 58, 56, 0, 0, 7); g.fill(); }
+    else {   // the rim of the hood around the face
+      g.strokeStyle = rgba(V.hood, .9); g.lineWidth = 17; g.beginPath(); g.arc(4, 4, 52, Math.PI * .78, Math.PI * 2.22); g.stroke();
+      g.strokeStyle = rgba(V.hood, .6); g.lineWidth = 2; g.beginPath(); g.arc(4, 4, 44, Math.PI * .8, Math.PI * 2.2); g.stroke();
+    }
+  }
+  g.restore();
   // near arm in front, with a contact shadow so it never melts into the hoodie
   if (!J.back) {
     if (!SH) { g.save(); g.translate(3, 4); g.strokeStyle = 'rgba(10,6,20,.28)'; g.lineWidth = 25; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...shN); g.lineTo(...elN); g.lineTo(...hands[0]); g.stroke(); g.restore(); }
-    arm(g, shN, elN, hands[0], sleeve, armLine, SH ? 0 : rgba(V.hood, .92)); hand(hands[0], 1);
+    arm(g, shN, elN, hands[0], sleeve, armLine, SH ? 0 : rgba(V.hood, .92), shortS(1)); hand(hands[0], 1);
     if (J.phone > 0) {
       const p = hands[0]; g.save(); g.translate(p[0] + 6, p[1] - 10); g.rotate(J.phoneRot ?? .25);
       g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-10, -16, 20, 32, 4); g.fill();
       g.fillStyle = `rgba(190,226,255,${.92 * J.phone})`; g.beginPath(); g.roundRect(-8, -13, 16, 26, 3); g.fill(); g.restore();
       g.fillStyle = V.skin; g.beginPath(); g.arc(p[0] + 3, p[1] - 4, 6, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2; g.stroke();
     }
-  } else { arm(g, shN, elN, hands[0], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .62)); hand(hands[0], .85); }
+  } else { arm(g, shN, elN, hands[0], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .62), shortS(.85)); hand(hands[0], .85); }
   g.restore();
   const up = p => [p[0], p[1] - lift];   // callers add bob themselves
   return { head: up(headC), hand: up(hands[0]), chest: up(rot([8, hipY - 58])) };
