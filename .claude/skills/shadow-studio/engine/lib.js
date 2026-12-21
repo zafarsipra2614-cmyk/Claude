@@ -208,13 +208,11 @@ const OUTFIT = {
   pajamas: { style: 'pajamas', top: '#9fbbe3', pants: '#9fbbe3', shoes: '#dfe6f2', sleeves: 'long', legs: 'long', accent: '#7f9fd1', desc: 'striped pajamas and slippers: bedroom, late nights, mornings' },
   shirt:   { style: 'shirt',  top: '#c9d8ee', pants: '#4a4f63', shoes: '#2c2a35', sleeves: 'long', legs: 'long', accent: '#2b3a6b', desc: 'white shirt and tie: school, interview, office' },
   sport:   { style: 'sport',  top: '#d4493c', pants: '#22232e', shoes: null, sleeves: 'short', legs: 'shorts', accent: '#f4f2f8', desc: 'running tee, shorts and race bib: training, the race' },
-  plain:   { style: 'plain', top: 'skin', pants: 'skin', shoes: 'skin', sleeves: 'long', legs: 'long', desc: 'no clothes: a plain white figure, all one colour like the head' },
   coat:    { style: 'coat',   top: '#3d3a4c', pants: '#2b3147', shoes: '#2c2a35', sleeves: 'long', legs: 'long', accent: '#c23b30', desc: 'long winter coat and red scarf: cold streets, walking alone' },
 };
 function outfitOf(V) {
   const O = OUTFIT[V.outfit] || OUTFIT.hoodie;
-  const sk = c => c === 'skin' ? V.skin : c;
-  return { ...O, top: sk(O.top) || V.hood, pants: sk(O.pants) || V.pants, shoes: sk(O.shoes) || V.shoes };
+  return { ...O, top: O.top || V.hood, pants: O.pants || V.pants, shoes: O.shoes || V.shoes };
 }
 
 // ===================== the rig =====================
@@ -228,7 +226,6 @@ function ik(S, Hd, L1, L2, sgn, lock = 0) {   // lock: a limb this close to full
 }
 // clothing details for every style but the hoodie (drawn in the torso's frame; by shifts with the hip)
 function topDetails(g, style, OF, V, by, body, J) {
-  if (style === 'plain') return;
   const ac = OF.accent, ln = rgba(V.hood, .55);
   g.save(); smooth(g, body); g.clip();
   if (style === 'pajamas') { g.strokeStyle = ac; g.lineWidth = 4; g.beginPath(); for (let x = -46; x <= 50; x += 13) { g.moveTo(x, -180 + by); g.lineTo(x, -40 + by); } g.stroke(); }
@@ -274,9 +271,8 @@ function topDetails(g, style, OF, V, by, body, J) {
 function kit(g, V, E, J, o = {}) {
   const OF = V.shadow ? null : outfitOf(V); if (OF) V = { ...V, hood: OF.top, pants: OF.pants, shoes: OF.shoes };
   const SH = !!V.shadow, hipY = J.hipY ?? -62, lean = J.lean ?? 0, rim = 'rgba(150,160,230,.18)';
-  const skinLine = SH ? rim : rgba(V.skin, .42), bodyLine = SH ? rim : rgba(V.hood, OF && OF.style === 'plain' ? .42 : .45), armLine = SH ? rim : rgba(V.hood, .3);
+  const skinLine = SH ? rim : rgba(V.skin, .42), bodyLine = SH ? rim : rgba(V.hood, .45), armLine = SH ? rim : rgba(V.hood, .3);
   const sleeve = SH ? V.hood : rgba(V.hood, 1.12), sleeveFar = SH ? V.hood : rgba(V.hood, .7);
-  const PL = OF && OF.style === 'plain';
   const shortS = k => OF && OF.sleeves === 'short' ? [rgba(V.skin, k), rgba(V.skin, .42)] : null;
   const rot = (p) => { const c = Math.cos(lean), s = Math.sin(lean), x = p[0], y = p[1] - hipY; return [x * c - y * s, hipY + x * s + y * c]; };
   let shN = rot([10, hipY - 98]), shF = rot([-6, hipY - 100]); const headC = rot([J.hx ?? 0, hipY - 160]);
@@ -307,7 +303,6 @@ function kit(g, V, E, J, o = {}) {
     shoeAt(f, k);
   };
   const shoeAt = (f, k) => {
-    if (PL) { const x = f[0], y = f[1]; g.fillStyle = rgba(V.skin, k < 1 ? .9 : 1); g.strokeStyle = rgba(V.skin, .42); g.lineWidth = 2.4; g.beginPath(); g.ellipse(x + 5, y + 2, 14, 7, 0, 0, 7); g.fill(); g.stroke(); return; }
     if (SH) { g.fillStyle = V.pants; g.beginPath(); g.ellipse(f[0] + 4, f[1] + 2, 13, 7, 0, 0, 7); g.fill(); return; }
     const x = f[0], y = f[1], up = rgba(V.shoes || '#f2f0f5', k < 1 ? .9 : 1);
     g.fillStyle = up; g.strokeStyle = '#8e8aa0'; g.lineWidth = 2;
@@ -323,7 +318,7 @@ function kit(g, V, E, J, o = {}) {
   };
   g.save(); g.translate(0, (J.bob || 0) - lift);
   // far arm, far leg (behind the body)
-  if (!J.back) { arm(g, shF, elF, hands[1], sleeveFar, armLine, SH || PL ? 0 : rgba(V.hood, .6), shortS(.82)); hand(hands[1], .82); }
+  if (!J.back) { arm(g, shF, elF, hands[1], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .6), shortS(.82)); hand(hands[1], .82); }
   const hem = (K, F, k) => { if (SH) return; const dx = F[0] - K[0], dy = F[1] - K[1], d = Math.hypot(dx, dy) || 1;   // turned-up hem above the shoe
     g.strokeStyle = rgba(V.pants, k); g.lineWidth = 19; g.lineCap = 'butt'; g.beginPath(); g.moveTo(F[0] - dx / d * 9, F[1] - dy / d * 9); g.lineTo(F[0] - dx / d * 3, F[1] - dy / d * 3); g.stroke(); g.lineCap = 'round'; };
   const leg = (H, K, F, k) => {
@@ -334,7 +329,7 @@ function kit(g, V, E, J, o = {}) {
       const M = [lerp(H[0], K[0], .78), lerp(H[1], K[1], .78)]; tube(g, [H, M], 25, rgba(V.pants, k), rgba(V.pants, .5));
       return;
     }
-    tube(g, [H, K, F], 20, SH ? V.pants : rgba(V.pants, k), SH ? rim : rgba(V.pants, PL ? .42 : .5)); if (!PL) hem(K, F, k * .78);
+    tube(g, [H, K, F], 20, SH ? V.pants : rgba(V.pants, k), SH ? rim : rgba(V.pants, .5)); hem(K, F, k * .78);
   };
   leg(hipF, kneeF, feet[1], .8); shoe(feet[1], .8, 1);
   leg(hipN, kneeN, feet[0], 1);
@@ -389,7 +384,7 @@ function kit(g, V, E, J, o = {}) {
   // near arm in front, with a contact shadow so it never melts into the hoodie
   if (!J.back) {
     if (!SH) { g.save(); g.translate(3, 4); g.strokeStyle = 'rgba(10,6,20,.28)'; g.lineWidth = 25; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...shN); g.lineTo(...elN); g.lineTo(...hands[0]); g.stroke(); g.restore(); }
-    arm(g, shN, elN, hands[0], PL ? V.skin : sleeve, PL ? rgba(V.skin, .42) : armLine, SH || PL ? 0 : rgba(V.hood, .92), shortS(1)); hand(hands[0], 1);
+    arm(g, shN, elN, hands[0], sleeve, armLine, SH ? 0 : rgba(V.hood, .92), shortS(1)); hand(hands[0], 1);
     if (J.phone > 0) {
       const p = hands[0]; g.save(); g.translate(p[0] + 6, p[1] - 10); g.rotate(J.phoneRot ?? .25);
       g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-10, -16, 20, 32, 4); g.fill();
