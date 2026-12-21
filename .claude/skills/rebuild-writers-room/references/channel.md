@@ -10,7 +10,7 @@ Tagline: **One day, one brick.** The idea behind it: nobody rebuilds a life in o
 The films star two characters, in every episode:
 
 - **Kit**, who never speaks (his thoughts are white captions). He never kneels: at his lowest he sits on the floor or doubles over on his feet.
-- **Vil**, Kit's shadow and the channel's one villain. Each episode Vil wears a different excuse, urge or fear (later, one more scroll, you'll fail anyway) and speaks it in a soft, close voice like a friend. He grows when Kit waits and shrinks when Kit acts. He roars once per film, and dies whispering that episode's excuse. Vil is the name viewers learn; use it in descriptions, Shorts titles and pinned comments.
+- **Vil**, Kit's shadow and the channel's one villain. Each episode Vil wears a different excuse, urge or fear (later, one more scroll, you'll fail anyway) and speaks it in a soft, close voice like a friend. He grows when Kit waits and shrinks when Kit acts. He rarely raises his voice, and he dies whispering that episode's excuse. Fights are short and crisp. Vil is the name viewers learn; use it in descriptions, Shorts titles and pinned comments.
 
 The animation, cast and look live in `shadow-studio`.
 
