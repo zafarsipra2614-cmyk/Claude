@@ -51,7 +51,7 @@ function bedVision(g, lt, T, kitE, kx, withKit = true) {
   g.fillStyle = '#e8d8c0'; g.beginPath(); g.moveTo(820, FF - 130); g.lineTo(880, FF - 136); g.lineTo(850, FF - 100); g.closePath(); g.fill();
   // Later stands on the far side of the bed, facing Kit, pointing down at the turned-back blanket: lie down here
   const beck = Math.max(0, Math.sin(T * 2.4)) * 8;
-  at(g, 1185, FF, 1.1, -1, () => later(g, { ...POSE.stand(lt), lean: .12, tilt: .1, hands: [[60, -118 + beck], [-26, -92]], elbow: [1, -1] }, { smile: .75, lid: .45, gx: .7 }));
+  at(g, 1185, FF, 1.1, -1, () => later(g, { ...POSE.stand(lt), lean: .12, tilt: .1, hands: [[48, -120 + beck], [-26, -92]], elbow: [1, -1] }, { smile: .75, lid: .45, gx: .7 }));
   glow(g, 760, FF - 160, 300, '255,210,150', .25);
   if (withKit) kitAt(g, kx, FF, 1.1, kitE, POSE.stand(lt));
 }
@@ -102,8 +102,8 @@ SHOTS.lurefeed = (g, lt, T) => {
   g.restore(); tint(g, '#5070ff', .1, 'soft-light'); vign(g, .82);
 };
 
-// 20. lure 3: the doubt. Failed tests storm around him, silhouettes laugh; he kneels, rises, the papers burn.
-const KNEEL = { hipY: -34, lean: .42, tilt: .55, feet: [[38, -6], [-36, -6]], hands: [[46, -46], [12, -58]], knee: [-1, 1], elbow: [1, 1] };
+// 20. lure 3: the doubt. Failed tests storm around him, silhouettes laugh; he doubles over on his feet, head in his hands, straightens, the papers burn.
+const BOWED = { hipY: -60, lean: .3, tilt: .5, feet: [[14, -6], [-14, -6]], hands: [[30, -178], [12, -172]], elbow: [1, 1], knee: [-1, -1] };
 SHOTS.luredoubt = (g, lt, T) => {
   const up = ss(4.6, 6.8, lt), burn = ss(7.0, 8.2, lt), kx = 600;
   const cam = camAt(lt, [[0, 640, 250, .82, .05], [4.6, 630, 280, .9, .05], [6.8, 610, 470, 1.45, -.04], [10, 610, 460, 1.5, -.035]]);
@@ -116,7 +116,7 @@ SHOTS.luredoubt = (g, lt, T) => {
     const hxw = x + r.head[0] * .85 * (i % 2 ? -1 : 1), hy = FF + (r.head[1] - bob) * .85;
     g.strokeStyle = `rgba(255,70,55,${.85 * (1 - burn)})`; g.lineWidth = 4; g.beginPath(); g.arc(hxw + (i % 2 ? -5 : 5), hy + 12, 11, .15 * Math.PI, .85 * Math.PI); g.stroke();
   }
-  const pose = lerpJ(KNEEL, POSE.stand(lt), up);
+  const pose = lerpJ(BOWED, POSE.stand(lt), up);
   kitAt(g, kx, FF, 1.15, up < .5 ? ex('sad', 'hollow', ss(0, 3, lt)) : ex('determined', 'fierce', burn), pose);
   for (let i = 0; i < 46; i++) {
     const a = i * 2.39 + lt * (1.2 + hash(i) * .8), R = 140 + hash(i * 3) * 380, x = kx + Math.cos(a) * R, y = 330 + Math.sin(a * 1.3) * (90 + hash(i * 5) * 120) - lt * 4;
@@ -138,7 +138,7 @@ SHOTS.luremirror = (g, lt, T) => {
   g.fillStyle = '#060509'; g.fillRect(-600, -600, 2500, 1500); g.fillStyle = '#0b0a10'; g.fillRect(-600, FF, 2500, 400);
   beam(g, [[600, -200], [680, -200], [900, FF], [380, FF]], '190,200,255', .13, .05, [640, -200], [640, FF]);
   g.fillStyle = 'rgba(190,200,255,.1)'; g.beginPath(); g.ellipse(640, FF + 4, 260, 26, 0, 0, 7); g.fill();
-  at(g, lx, FF, s, -1, () => later(g, { ...POSE.stand(lt), hands: [[64 + Math.sin(T * 2) * 3, -128], [-28, -88]], elbow: [1, -1] }, { smile: .5, lid: .42, gx: .7 }));
+  at(g, lx, FF, s, -1, () => later(g, { ...POSE.stand(lt), hands: [[48 + Math.sin(T * 2) * 3, -122], [-28, -88]], elbow: [1, -1] }, { smile: .5, lid: .42, gx: .7 }));
   glow(g, lx - 14, hy, 40, VGLOW, .25);
   kitAt(g, kx, FF, s, ex('hollow', 'determined', ss(4.8, 6, lt)), POSE.stand(lt));
   g.restore(); vign(g, .9);
@@ -218,7 +218,7 @@ SHOTS.gather = (g, lt, T) => {
   if (lt < 7) {                                  // POV from behind Kit: Later lunges at us
     const u = lt - 4.2, k = eio(u / 2.8);
     g.save(); applyCam(g, [640, 330, 1, 0]); voidBG(g, T, 1.2); g.restore();
-    at(g, 700, 900 + lerp(260, 0, k), lerp(3.6, 5.2, k), -1, () => later(g, { hipY: -62, lean: .35, feet: [[16, -6], [-16, -6]], hands: [[120, -150], [100, -110]], elbow: [1, 1], tilt: .2 }, { smile: .2, lid: .2, mo: .5, gx: .3 }));
+    at(g, 700, 900 + lerp(260, 0, k), lerp(3.6, 5.2, k), -1, () => later(g, { hipY: -62, lean: .35, feet: [[16, -6], [-16, -6]], hands: [[54, -148], [40, -114]], elbow: [1, 1], tilt: .2 }, { smile: .2, lid: .2, mo: .5, gx: .3 }));
     glow(g, 660, 900 + lerp(260, 0, k) - 222 * lerp(3.6, 5.2, k), 160, VGLOW, .35);
     glow(g, 360, 600, 380 * pulse, '255,200,120', .45);
     kitAt(g, 360, 900, 2.8, EXPR.fierce, { ...POSE.ready(lt), back: true, glow: 1.4 });
@@ -231,22 +231,60 @@ SHOTS.gather = (g, lt, T) => {
   tint(g, '#ff9a40', .14, 'soft-light'); vign(g, .9);
 };
 
-// 24. one blow: the leap, an inverted freeze frame, the impact
+// 24. one blow, one continuous motion: Kit loads the punch (sinks, fist cocked back, light gathering in it), springs,
+// tucks in the air with the fist still cocked, and unloads it into Later's chest at the top of the leap.
+// An inverted freeze frame holds the contact, then the impact. One camera move follows the whole thing.
+const BLOW = { load: .85, push: 1.0, hit: 1.5, freeze: .35, end: 3.2 };
+const BLOW_K = [   // [time, Kit's pose in his own frame]
+  [0,    { hipY: -58, lean: .12, tilt: .05, feet: [[24, -6], [-22, -6]], hands: [[46, -150], [24, -140]], elbow: [1, 1], knee: [-1, -1] }],
+  [.85,  { hipY: -44, lean: .5, tilt: .15, feet: [[34, -6], [-34, -6]], hands: [[-30, -112], [46, -146]], elbow: [-1, 1], knee: [-1, -1] }],   // loaded: low, fist cocked back
+  [1.0,  { hipY: -66, lean: .42, tilt: .1, feet: [[12, -6], [-44, -26]], hands: [[-36, -128], [42, -158]], elbow: [-1, 1], knee: [-1, -1] }],  // push-off: legs drive, back foot leaves
+  [1.3,  { hipY: -62, lean: .3, tilt: .05, feet: [[26, -48], [-6, -34]], hands: [[-34, -150], [34, -152]], elbow: [-1, 1], knee: [-1, -1] }],  // tucked in the air, fist still cocked
+  [1.5,  { hipY: -62, lean: .2, tilt: 0, feet: [[-14, -22], [-42, -10]], hands: [[122, -170], [-28, -128]], elbow: [1, -1], knee: [-1, -1], armLock: true }],  // the punch lands
+];
+const BLOW_LAND = { hipY: -46, lean: .35, tilt: .2, feet: [[30, -6], [-30, -6]], hands: [[52, -128], [-10, -116]], elbow: [1, 1], knee: [-1, -1] };
+const BLOW_UP = { hipY: -60, lean: .1, tilt: .05, feet: [[22, -6], [-22, -6]], hands: [[30, -112], [-12, -106]], elbow: [1, 1], knee: [-1, -1] };
+function blowPose(lt) {
+  const fall = BLOW.hit + BLOW.freeze + .25;   // after the impact he drops, lands in a crouch and rises
+  if (lt > fall) { const k = clamp((lt - fall) / .42), u = clamp((lt - fall - .42) / .6);
+    return u > 0 ? lerpJ(BLOW_LAND, BLOW_UP, eio(u)) : lerpJ(BLOW_K[BLOW_K.length - 1][1], { ...BLOW_LAND, feet: [[20, -14], [-20, -10]] }, eio(k)); }
+  if (lt >= BLOW_K[BLOW_K.length - 1][0]) return BLOW_K[BLOW_K.length - 1][1];
+  for (let i = 0; i < BLOW_K.length - 1; i++) {
+    const [t0, A] = BLOW_K[i], [t1, B] = BLOW_K[i + 1];
+    if (lt <= t1) { const k = (lt - t0) / (t1 - t0); return lerpJ(A, B, i === BLOW_K.length - 2 ? eout(k) : eio(k)); }   // the strike snaps out
+  }
+}
 SHOTS.blow = (g, lt, T) => {
-  const hit = .55, k = clamp(lt / hit), freeze = lt > hit && lt < hit + .5;
+  const { load, push, hit, freeze } = BLOW, boom = hit + freeze, after = lt > boom;
+  const KS = 1.1, X0 = 360, CX = 712, CY = 437, fall = boom + .25;                  // contact: Kit's body here puts the fist on Later's chest
+  const v = clamp((lt - push) / (hit - push));
+  const fk = clamp((lt - fall) / .42);                            // the drop back to the floor: gravity, then the landing
+  const kx = lt < push ? X0 - 14 * ss(0, load, lt) : lerp(X0 - 14, CX, eout(v)) - (after ? 16 * ss(boom, fall, lt) + 70 * eout(fk) : 0);
+  const ky = lt < push ? FF : lt > fall ? lerp(CY, FF, fk * fk) : lerp(FF, CY, v) - Math.sin(v * Math.PI) * 130;
+  const cam = camAt(Math.min(lt, hit), [[0, 520, 330, .86, 0], [hit, 690, 292, .72, 0]]);
   const draw = () => {
-    g.save(); applyCam(g, [700, 300, .74, 0], lt > hit + .5 ? shakeOf(lt, [hit + .5], 26, 3) : 0, T); voidBG(g, T, 1.3);
-    giant(g, 920, 3.2, { hipY: -62, lean: .35, feet: [[16, -6], [-16, -6]], hands: [[120, -150], [100, -110]], elbow: [1, 1] }, { smile: .2, lid: lt > hit + .5 ? 0 : .25, mo: .4, scared: lt > hit + .5 });
-    if (lt > hit + .5) cracksOn(g, 920, 3.2, 2 + (lt - hit - .5) * 3);
-    const kx = lerp(300, 760, eout(k)), ky = lerp(FF, 340, Math.sin(k * Math.PI / 2));
-    g.strokeStyle = 'rgba(255,230,180,.35)'; g.lineWidth = 3; if (lt < hit) for (let i = 0; i < 10; i++) { const y = ky - 60 - i * 24; g.beginPath(); g.moveTo(kx - 260 - hash(i) * 120, y); g.lineTo(kx - 60, y); g.stroke(); }
-    kitAt(g, kx, ky, 1.1, EXPR.fierce, { ...POSE.punch(lt, Math.min(1, k * 1.4)), glow: 1.6 });
-    if (lt > hit + .5) { const u = (lt - hit - .5) / .9; for (let r = 0; r < 3; r++) { g.strokeStyle = `rgba(255,236,200,${clamp(1 - u - r * .2)})`; g.lineWidth = 10 * (1 - u) + 2; g.beginPath(); g.arc(850, 230, 40 + (u + r * .25) * 420, 0, 7); g.stroke(); } }
+    g.save(); applyCam(g, cam, after ? shakeOf(lt, [boom], 26, 3) : 0, T); voidBG(g, T, 1.3);
+    // Later looms with its arms low and open, reaching for him; it flinches as the punch comes, then is thrown back
+    const fear = ss(push, hit, lt), thrown = ss(boom, boom + .5, lt);
+    const LJ = lerpJ(lerpJ({ hipY: -62, lean: .28, tilt: .15, feet: [[16, -6], [-16, -6]], hands: [[64, -122], [40, -112]], elbow: [1, 1] },
+                           { hipY: -62, lean: .05, tilt: -.1, feet: [[16, -6], [-16, -6]], hands: [[40, -190], [24, -176]], elbow: [1, 1] }, fear),
+                     { hipY: -62, lean: -.25, tilt: -.35, feet: [[10, -6], [-24, -6]], hands: [[-30, -186], [-44, -170]], elbow: [-1, -1] }, thrown);
+    giant(g, 930, 2.6, LJ, { smile: lerp(.6, -.4, fear), lid: after ? 0 : lerp(.35, .1, fear), mo: lerp(.1, .5, fear), scared: fear > .5 });
+    if (after) cracksOn(g, 930, 2.6, 2 + (lt - boom) * 3);
+    // speed lines behind him while he flies
+    if (lt > push && lt < hit) { g.strokeStyle = `rgba(255,230,180,${.4 * (1 - v * .4)})`; g.lineWidth = 3; for (let i = 0; i < 9; i++) { const y = ky - 70 - i * 22; g.beginPath(); g.moveTo(kx - 220 - hash(i) * 140, y + 30 * v); g.lineTo(kx - 50, y); g.stroke(); } }
+    const J = blowPose(lt), E = lt < load * .4 ? EXPR.determined : EXPR.fierce;
+    const r = kitAt(g, kx, ky, KS, E, { ...J, glow: lerp(.6, 1.6, ss(0, hit, lt)) });
+    // the fist gathers light while it is loaded and blazes on the strike
+    const fx = kx + r.hand[0] * KS, fy = ky + r.hand[1] * KS, charge = ss(.1, load, lt);
+    glow(g, fx, fy, 50 + 110 * charge, '255,210,140', .25 + .55 * charge);
+    if (lt < hit) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 16; i++) { const a = i * 2.4 + T * 3, rr = (1 - ((lt * 1.6 + hash(i)) % 1)) * 120 * charge; g.strokeStyle = `rgba(255,220,150,${.6 * charge})`; g.lineWidth = 2; g.beginPath(); g.moveTo(fx + Math.cos(a) * rr, fy + Math.sin(a) * rr); g.lineTo(fx + Math.cos(a) * (rr + 14), fy + Math.sin(a) * (rr + 14)); g.stroke(); } g.restore(); }
+    if (after) { const u = (lt - boom) / .9; for (let q = 0; q < 3; q++) { g.strokeStyle = `rgba(255,236,200,${clamp(1 - u - q * .2)})`; g.lineWidth = 10 * (1 - u) + 2; g.beginPath(); g.arc(fx + 10, fy, 40 + (u + q * .25) * 420, 0, 7); g.stroke(); } }
     g.restore();
   };
   draw();
-  if (freeze) { g.save(); g.globalCompositeOperation = 'difference'; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.restore(); g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#888'; g.fillRect(0, 0, W, H); g.restore(); }
-  if (lt > hit + .5) { g.fillStyle = `rgba(255,248,235,${Math.exp(-(lt - hit - .5) * 4)})`; g.fillRect(0, 0, W, H); }
+  if (lt > hit && lt < boom) { g.save(); g.globalCompositeOperation = 'difference'; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.restore(); g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#888'; g.fillRect(0, 0, W, H); g.restore(); }
+  if (after) { g.fillStyle = `rgba(255,248,235,${Math.exp(-(lt - boom) * 4)})`; g.fillRect(0, 0, W, H); }
   vign(g, .8);
 };
 

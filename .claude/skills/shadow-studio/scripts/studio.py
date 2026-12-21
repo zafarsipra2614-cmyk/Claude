@@ -26,7 +26,7 @@ HERO_MAX = 46          # characters per caption line
 NATURAL = {"cold": 9, "city": 12, "overhead": 12, "eyes": 6, "snooze": 6, "calendar": 7, "desk": 8, "mirror": 12, "class": 16,
            "street": 16, "floor": 15.2, "notebook": 16.8, "phoneoff": 10, "shoes": 6, "window": 8, "run": 4.5, "study": 4.5,
            "pushups": 4.5, "checklist": 4.5, "voidopen": 6, "lurebed": 10, "lurefeed": 10, "luredoubt": 10, "luremirror": 8,
-           "rage": 12, "gather": 10, "blow": 2, "shatter": 4, "aftermath": 10, "finish": 11, "hill": 9, "title": 4}
+           "rage": 12, "gather": 10, "blow": 3.2, "shatter": 4, "aftermath": 10, "finish": 11, "hill": 9, "title": 4}
 TRANSITIONS = {"cut", "fade", "flash", "whip", "zoom", "glitch"}
 MOODS = {"cold", "loop", "tension", "weight", "bottom", "turn", "build", "groove", "dread", "fight", "gather", "resolve",
          "triumph", "finale", "scene", "silence"}
@@ -251,7 +251,7 @@ def catalog_episode(lib):
     add("camera: two", place="darkroom", actors=[{"who": "hero", "x": 560, "face": "sad"}, {"who": "villain", "x": 780, "dir": -1, "s": 1.3}], camera=[{"t": 0, "shot": "two", "on": ["hero", "villain"]}])
     add("actors: folk + dark (laugh)", place="classroom", actors=[{"who": "folk", "n": i, "x": 300 + i * 120, "s": .85} for i in range(5)] + [{"who": "dark", "n": i, "laugh": True, "x": 960 + i * 110, "s": .85, "dir": -1} for i in range(3)], camera=[[0, "wide"]])
     add("props: phones", place="void", props=[{"kind": "phones", "layer": "back"}, {"kind": "phones"}], actors=[{"who": "hero", "face": "zoned", "gesture": "reach"}], camera=[[0, "wide"]])
-    add("props: papers", place="void", props=[{"kind": "papers"}], actors=[{"who": "hero", "pose": "kneel", "face": "sad"}], camera=[[0, "wide"]])
+    add("props: papers", place="void", props=[{"kind": "papers"}], actors=[{"who": "hero", "feel": "crying"}], camera=[[0, "wide"]])
     add("props: notes + sign", place="blank", props=[{"kind": "note", "x": 420, "y": 300, "text": "START\nMONDAY", "strike": 0}, {"kind": "note", "x": 700, "y": 330, "text": "NEXT\nWEEK", "color": "#f29bb0", "rot": .06}, {"kind": "sign", "x": 640, "y": 520, "text": "a sign: any words", "size": 56}], camera=[[0, "wide"]])
     for k in lib["scenes"]:
         if k in NATURAL: shots.append({"scene": k, "dur": NATURAL[k], "in": "cut", "sample": .55}); labels.append(f"signature: {k} ({NATURAL[k]}s)")

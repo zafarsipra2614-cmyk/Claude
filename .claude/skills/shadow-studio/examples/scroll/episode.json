@@ -26,11 +26,11 @@
     "camera": [ { "t": 0, "shot": "close", "on": "hero" }, { "t": 4.5, "shot": "face", "on": "hero" } ] },
 
   { "name": "pit", "scene": "stage", "dur": 7, "in": "fade", "d": 0.8,
-    "notes": "Rock bottom. Kit kneels in the beam; the villain stands over him offering one more scroll.",
+    "notes": "Rock bottom. Kit stands slumped in the beam; the villain stands over him offering one more scroll.",
     "place": "darkroom",
     "actors": [
       { "who": "villain", "x": 820, "dir": -1, "s": 1.5, "pose": "stand", "gesture": [[0, null], [2, "offer"]], "mood": "smug" },
-      { "who": "hero", "x": 600, "s": 1.05, "pose": "kneel", "face": [[0, "hollow"], [3, "sad"]] } ],
+      { "who": "hero", "x": 600, "s": 1.05, "feel": [[0, "hollow"], [3, "sad"]] } ],
     "camera": [ { "t": 0, "shot": "two", "on": ["hero", "villain"] }, { "t": 7, "shot": "two", "on": ["hero", "villain"], "z": 1.45 } ] },
 
   { "name": "dawn", "scene": "stage", "dur": 6, "in": "flash", "d": 0.6,

@@ -25,7 +25,7 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 - `folk`: classmates and crowd, 5 colourways (`n` 0-4).
 - `dark`: dark silhouettes; `laugh: true` adds red grins and bobbing.
 
-**Poses:** `stand`, `slump`, `scroll`, `walk`, `trudge`, `run`, `sitFloor`, `sitDesk`, `crouchTie`, `ready`, `punch`, `victory`, `kneel`, `pushup`, `crouch`, `fight`, `cower`, `jump`. Travelling poses (walk, trudge, run) match their leg speed to `x` movement.
+**Poses:** `stand`, `slump`, `scroll`, `walk`, `trudge`, `run`, `sitFloor`, `sitDesk`, `crouchTie`, `ready`, `punch`, `victory`, `pushup`, `crouch`, `fight`, `cower`, `jump`. Travelling poses (walk, trudge, run) match their leg speed to `x` movement.
 
 **Gestures** (override the hands of any pose): `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`. `head` is head in hands.
 
@@ -86,7 +86,7 @@ Hand-built set pieces with their own camera, acting and sound. Prop text comes f
 - `voidopen`: 6s. The void opens: tiny Kit in the red world, close reaction, the villain towers behind him.
 - `lurebed`: 10s. Lure 1: a warm vision of the bed; the villain beckons; the vision tears open.
 - `lurefeed`: 10s. Lure 2: phones orbit Kit; his reaching hand becomes a fist; every screen cracks.
-- `luredoubt`: 10s. Lure 3: failed tests (test.grade) storm around him, dark figures laugh; he kneels, rises, the papers burn.
+- `luredoubt`: 10s. Lure 3: failed tests (test.grade) storm around him, dark figures laugh; he doubles over on his feet, head in his hands, straightens, the papers burn.
 - `luremirror`: 8s. Lure 4: the villain at Kit's size, face to face, offering its hand; close-ups on both.
 - `rage`: 12s. The villain's fury: crash out to the giant, swipe and roll, tendrils, the slam, Kit leaps across rocks.
 - `gather`: 10s. Kit gathers himself: heartbeat, light building in his chest, the villain bearing down.

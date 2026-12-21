@@ -383,9 +383,10 @@ def sc_rage(o, d):
     put(music, strings([57, 64, 69, 72], 2.6, 1.6, .2, g=.12), o + 9.4)
     for q in (9.6, 10.4, 11.2): put(sfx, whoosh(.4, .4), o + q)
 def sc_gather(o, d): put(sfx, thud(.8), o + .5); m_gather(o + .2, o + d, {})
-def sc_blow(o, d):
-    put(sfx, whoosh(.5, .9), o + .05); S_("impact", o + 1.05, {})
-    for k in range(14): put(sfx, np.sin(2 * np.pi * (1200 + k * 180) * tt(.25)) * np.exp(-tt(.25) * 9) * .05, o + 1.35 + k * .13)
+def sc_blow(o, d):   # the load (a rising draw of breath and power), the spring, the strike, the frozen beat, then the impact
+    put(sfx, whoosh(.85, .45), o + .02); put(sfx, thud(.55), o + 1.0); put(sfx, whoosh(.5, .9), o + 1.0)
+    S_("impact", o + 1.85, {})
+    for k in range(14): put(sfx, np.sin(2 * np.pi * (1200 + k * 180) * tt(.25)) * np.exp(-tt(.25) * 9) * .05, o + 2.15 + k * .07)
 def sc_shatter(o, d):
     b = o + 1.2; put(music, boom(1.3, 4), b); put(music, crash(1.0, 4), b); put(sfx, shatter(1.0), b + .02); put(music, braam([24, 36, 43], 3.5, .7), b)
     put(music, choir([48, 55, 60, 64, 67], 5.5, .05, 3, g=.2), b + .05); put(music, strings([60, 64, 67, 72], 5.5, .05, 3, g=.12), b + .05)

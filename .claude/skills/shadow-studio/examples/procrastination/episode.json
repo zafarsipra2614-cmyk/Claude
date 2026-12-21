@@ -192,7 +192,7 @@
   {
    "name": "blow",
    "scene": "blow",
-   "dur": 2,
+   "dur": 3.2,
    "in": "cut"
   },
   {

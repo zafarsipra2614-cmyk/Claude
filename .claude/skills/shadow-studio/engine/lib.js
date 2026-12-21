@@ -48,6 +48,20 @@ function arm(g, S, E, Hd, fill, line, cuff, short) {
     g.strokeStyle = line; g.lineWidth = 1.3; g.beginPath(); g.moveTo(B[0] + nx * 6.5, B[1] + ny * 6.5); g.lineTo(B[0] - nx * 6.5, B[1] - ny * 6.5); g.stroke();
   }
 }
+// The shadow's near arm: arm and hand are one silhouette. Only the outer contour gets the faint rim, so it reads as a
+// limb against the same-black body (no ring around the hand, no line where the hand meets the wrist). The arm tapers
+// from a soft shoulder to the wrist, and the hand is a slightly flattened mitten pointing along the forearm.
+function shadowArm(g, S, E, Hd, fill) {
+  const dx = Hd[0] - E[0], dy = Hd[1] - E[1], a = Math.atan2(dy, dx);
+  const path = (w) => {
+    g.lineCap = g.lineJoin = 'round';
+    for (let i = 0; i < 8; i++) { const k0 = i / 8, k1 = (i + 1) / 8, P = k => k <= .5 ? [lerp(S[0], E[0], k * 2), lerp(S[1], E[1], k * 2)] : [lerp(E[0], Hd[0], k * 2 - 1), lerp(E[1], Hd[1], k * 2 - 1)];
+      g.lineWidth = lerp(21, 15, (i + .5) / 8) + w; g.beginPath(); g.moveTo(...P(k0)); g.lineTo(...P(k1)); g.stroke(); }
+    g.save(); g.translate(...Hd); g.rotate(a); g.beginPath(); g.ellipse(3, 0, 12.5 + w / 2, 10.5 + w / 2, 0, 0, 7); g.fill(); g.restore();
+  };
+  g.strokeStyle = g.fillStyle = 'rgba(150,160,230,.2)'; path(4);
+  g.strokeStyle = g.fillStyle = fill; path(0);
+}
 function glow(g, x, y, R, col, a) {
   if (a <= 0) return;
   g.save(); g.globalCompositeOperation = 'lighter';
@@ -280,7 +294,7 @@ function kit(g, V, E, J, o = {}) {
   let feet = J.feet || [[8, -6], [-10, -6]], hands = J.hands || [[16, hipY - 22], [-14, hipY - 22]];
   const reach = (A, P, L) => { const dx = P[0] - A[0], dy = P[1] - A[1], d = Math.hypot(dx, dy); return d > L - .5 ? [A[0] + dx / d * (L - .5), A[1] + dy / d * (L - .5)] : P; };   // limbs never stretch past their length
   // Legs are 70 long. Upright poses (hip near -62) lift the whole body by up to 14 so the legs stand straight;
-  // sitting, kneeling and low crouches (hip at -40 or lower) and desk sitting (hip above -90) get no lift.
+  // sitting and low crouches (hip at -40 or lower) and desk sitting (hip above -90) get no lift.
   const lift = hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14;
   feet = feet.map(f => [f[0], f[1] + lift]);
   // heel-toe roll: a positive footRot lifts the heel around the toe, a negative one lifts the toe around the heel; the ankle follows
@@ -384,7 +398,8 @@ function kit(g, V, E, J, o = {}) {
   // near arm in front, with a contact shadow so it never melts into the hoodie
   if (!J.back) {
     if (!SH) { g.save(); g.translate(3, 4); g.strokeStyle = 'rgba(10,6,20,.28)'; g.lineWidth = 25; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...shN); g.lineTo(...elN); g.lineTo(...hands[0]); g.stroke(); g.restore(); }
-    arm(g, shN, elN, hands[0], sleeve, armLine, SH ? 0 : rgba(V.hood, .92), shortS(1)); hand(hands[0], 1);
+    if (SH) shadowArm(g, shN, elN, hands[0], V.skin);
+    else { arm(g, shN, elN, hands[0], sleeve, armLine, rgba(V.hood, .92), shortS(1)); hand(hands[0], 1); }
     if (J.phone > 0) {
       const p = hands[0]; g.save(); g.translate(p[0] + 6, p[1] - 10); g.rotate(J.phoneRot ?? .25);
       g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-10, -16, 20, 32, 4); g.fill();
@@ -456,7 +471,6 @@ function later(g, J, st, o = {}) {
 
 // ===================== library: extra poses, gestures, villain moods =====================
 // All in the actor's own frame (faces +x, floor at y 0). A gesture overrides the hands of whatever pose is under it.
-POSE.kneel = (t) => ({ hipY: -34, lean: .42, tilt: .55, feet: [[38, -6], [-36, -6]], hands: [[46, -46], [12, -58]], knee: [-1, 1], elbow: [1, 1] });
 POSE.pushup = (t) => pushupPose(t);
 POSE.crouch = (t) => POSE.crouchTie(t);
 POSE.fight = (t) => POSE.ready(t);

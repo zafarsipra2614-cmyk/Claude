@@ -293,7 +293,7 @@ SHOTS.run = (g, lt, T) => {
   g.fillStyle = '#2a2030'; g.fillRect(kx - 1500, F, 3000, 400); g.fillStyle = '#ffd08a'; for (let x = Math.floor((kx - 900) / 120) * 120; x < kx + 1200; x += 120) g.fillRect(x, F + 40, 60, 6);
   g.strokeStyle = 'rgba(255,230,190,.35)'; g.lineWidth = 2; for (let i = 0; i < 18; i++) { const y = 200 + hash(i) * 380, x = kx - 600 + ((hash(i * 3) * 1600 - lt * 900) % 1600 + 1600) % 1600; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 80 + hash(i * 5) * 120, y); g.stroke(); }
   const lx = kx - 230 - lt * 60;
-  at(g, lx, F, 1.0, 1, () => later(g, { ...POSE.run(lt * .8), hands: [[90, -150], [60, -140]], elbow: [1, 1] }, { smile: .2, lid: .3, gx: .7 }));
+  at(g, lx, F, 1.0, 1, () => later(g, { ...POSE.run(lt * .8), hands: [[56, -150], [-24, -112]], elbow: [1, -1] }, { smile: .2, lid: .3, gx: .7 }));
   at(g, kx, F, 1.05, 1, () => kit(g, KIT, EXPR.determined, POSE.run(lt)));
   g.restore(); tint(g, '#ffb070', .1, 'soft-light'); vign(g, .65);
 };
