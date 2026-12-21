@@ -122,9 +122,10 @@ function glasses(g) { g.strokeStyle = '#1e1b28'; g.lineWidth = 2.6; for (const x
 // ===================== the rig =====================
 // J: { hipY, lean (torso, radians, + leans forward toward +x), feet:[near,far], hands:[near,far], knee:[sign,sign], elbow:[sign,sign],
 //      tilt (head), fx (face offset), phone (0..1 screen light), glow (0..1 chest light), back (seen from behind) }
-function ik(S, Hd, L1, L2, sgn) {
+function ik(S, Hd, L1, L2, sgn, lock = 0) {   // lock: a limb this close to full reach (fraction) eases to dead straight
   const dx = Hd[0] - S[0], dy = Hd[1] - S[1], d = Math.min(Math.hypot(dx, dy), L1 + L2 - .01), th = Math.atan2(dy, dx);
-  const a = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+  let a = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+  if (lock) a *= ss(1, 1 - lock, d / (L1 + L2));
   return [S[0] + Math.cos(th + sgn * a) * L1, S[1] + Math.sin(th + sgn * a) * L1];
 }
 function kit(g, V, E, J, o = {}) {
@@ -136,8 +137,12 @@ function kit(g, V, E, J, o = {}) {
   const hipN = [6, hipY], hipF = [-8, hipY];
   let feet = J.feet || [[8, -6], [-10, -6]], hands = J.hands || [[16, hipY - 22], [-14, hipY - 22]];
   const reach = (A, P, L) => { const dx = P[0] - A[0], dy = P[1] - A[1], d = Math.hypot(dx, dy); return d > L - .5 ? [A[0] + dx / d * (L - .5), A[1] + dy / d * (L - .5)] : P; };   // limbs never stretch past their length
-  hands = [reach(shN, hands[0], 62), reach(shF, hands[1], 62)]; feet = [reach(hipN, feet[0], 62), reach(hipF, feet[1], 62)];
-  const kneeN = ik(hipN, feet[0], 30, 32, (J.knee || [-1, -1])[0]), kneeF = ik(hipF, feet[1], 30, 32, (J.knee || [-1, -1])[1]);
+  // Legs are 70 long. Upright poses (hip near -62) lift the whole body by up to 14 so the legs stand straight;
+  // sitting, kneeling and low crouches (hip at -40 or lower) and desk sitting (hip above -90) get no lift.
+  const lift = hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14;
+  feet = feet.map(f => [f[0], f[1] + lift]);
+  hands = [reach(shN, hands[0], 62), reach(shF, hands[1], 62)]; feet = [reach(hipN, feet[0], 70), reach(hipF, feet[1], 70)];
+  const kneeN = ik(hipN, feet[0], 34, 36, (J.knee || [-1, -1])[0], .05), kneeF = ik(hipF, feet[1], 34, 36, (J.knee || [-1, -1])[1], .05);
   const elN = ik(shN, hands[0], 32, 30, (J.elbow || [1, 1])[0]), elF = ik(shF, hands[1], 32, 30, (J.elbow || [1, 1])[1]);
   const hand = (p, k) => { g.fillStyle = SH ? V.skin : rgba(V.skin, k); g.beginPath(); g.arc(...p, 11.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2.6; g.stroke(); };
   const shoe = (f, k, i) => {
@@ -145,7 +150,7 @@ function kit(g, V, E, J, o = {}) {
     g.fillStyle = rgba(V.shoes || '#f2f0f5', k < 1 ? .9 : 1); g.beginPath(); g.roundRect(f[0] - 10, f[1] - 4, 28, 12, [6, 8, 3, 3]); g.fill(); g.strokeStyle = '#8e8aa0'; g.lineWidth = 2; g.stroke();
     g.fillStyle = '#c94f3a'; g.fillRect(f[0] - 10, f[1] + 5, 28, 3);
   };
-  g.save(); g.translate(0, J.bob || 0);
+  g.save(); g.translate(0, (J.bob || 0) - lift);
   // far arm, far leg (behind the body)
   if (!J.back) { tube(g, [shF, elF, hands[1]], 17, sleeveFar, armLine); hand(hands[1], .82); }
   tube(g, [hipF, kneeF, feet[1]], 20, SH ? V.pants : rgba(V.pants, .8), SH ? rim : rgba(V.pants, .5)); shoe(feet[1], .8);
@@ -179,16 +184,17 @@ function kit(g, V, E, J, o = {}) {
     }
   } else { tube(g, [shN, elN, hands[0]], 17, sleeveFar, armLine); hand(hands[0], .85); }
   g.restore();
-  return { head: headC, hand: hands[0], chest: rot([8, hipY - 58]) };
+  const up = p => [p[0], p[1] - lift];   // callers add bob themselves
+  return { head: up(headC), hand: up(hands[0]), chest: up(rot([8, hipY - 58])) };
 }
 
 // ===================== poses (all face +x) =====================
 const POSE = {
   stand: (t) => { const s = Math.sin(t * 1.3) * 2; return { feet: [[10, -6], [-10, -6]], hands: [[30 + s, -86], [-30 - s, -86]], elbow: [1, -1] }; },
-  slump: (t) => ({ hipY: -60, lean: .18, tilt: .25, feet: [[10, -6], [-10, -6]], hands: [[26, -82], [-20, -84]], elbow: [1, -1] }),
+  slump: (t) => ({ hipY: -62, lean: .18, tilt: .25, feet: [[10, -6], [-10, -6]], hands: [[26, -82], [-20, -84]], elbow: [1, -1] }),
   scroll: (t) => { const th = Math.max(0, Math.sin(t * 3.1)) ** 8 * 3; return { tilt: .18, feet: [[10, -6], [-10, -6]], hands: [[46 + th * .3, -150 - th], [-30, -86]], elbow: [1, -1], phone: 1, phoneRot: .35 }; },
   walk: (t, sp = 1) => { const ph = t * 5 * sp, s = Math.sin(ph), c = Math.cos(ph); return { bob: -Math.abs(c) * 4, feet: [[s * 22, -6 - Math.max(0, c) * 9], [-s * 22, -6 - Math.max(0, -c) * 9]], hands: [[-s * 20 + 6, -88], [s * 20 - 6, -88]], elbow: [1, -1] }; },
-  trudge: (t) => { const ph = t * 3.2, s = Math.sin(ph), c = Math.cos(ph); return { hipY: -60, lean: .2, tilt: .3, bob: -Math.abs(c) * 2, feet: [[s * 14, -6 - Math.max(0, c) * 4], [-s * 14, -6 - Math.max(0, -c) * 4]], hands: [[-s * 6 + 18, -84], [s * 6 - 10, -86]], elbow: [1, -1] }; },
+  trudge: (t) => { const ph = t * 3.2, s = Math.sin(ph), c = Math.cos(ph); return { hipY: -62, lean: .2, tilt: .3, bob: -Math.abs(c) * 2, feet: [[s * 14, -6 - Math.max(0, c) * 4], [-s * 14, -6 - Math.max(0, -c) * 4]], hands: [[-s * 6 + 18, -84], [s * 6 - 10, -86]], elbow: [1, -1] }; },
   run: (t) => { const ph = t * 9, s = Math.sin(ph), c = Math.cos(ph); return { lean: .28, bob: -Math.abs(c) * 9, feet: [[s * 46 + 8, -6 - Math.max(0, c) * 26], [-s * 46 + 8, -6 - Math.max(0, -c) * 26]], hands: [[-s * 34 + 30, -120 + c * 10], [s * 34 + 10, -118 - c * 10]], elbow: [1, 1] }; },
   sitFloor: (t) => { const b = Math.sin(t * 1.4) * 1.5; return { hipY: -26, lean: .32, tilt: .5, feet: [[52, -6], [40, -6]], hands: [[44, -86 + b], [30, -84 + b]], knee: [-1, -1], elbow: [-1, -1] }; },
   sitDesk: (t, write) => { const w = write ? Math.sin(t * 9) * 3 : 0; return { hipY: -100, lean: .22, tilt: .32, feet: [[40, -6], [30, -6]], hands: [[86 + w, -150 + Math.abs(w) * .4], [70, -146]], knee: [-1, -1], elbow: [1, 1] }; },
