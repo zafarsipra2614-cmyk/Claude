@@ -157,6 +157,12 @@ function kit(g, V, E, J, o = {}) {
   // sitting, kneeling and low crouches (hip at -40 or lower) and desk sitting (hip above -90) get no lift.
   const lift = hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14;
   feet = feet.map(f => [f[0], f[1] + lift]);
+  // heel-toe roll: a positive footRot lifts the heel around the toe, a negative one lifts the toe around the heel; the ankle follows
+  const fr = J.footRot || [0, 0];
+  const pivotOf = (f, r) => r > 0 ? [f[0] + 18, f[1] + 8] : [f[0] - 10, f[1] + 8];
+  const spin = (P, C, r) => { const c = Math.cos(r), s = Math.sin(r), x = P[0] - C[0], y = P[1] - C[1]; return [C[0] + x * c - y * s, C[1] + x * s + y * c]; };
+  const footRaw = feet.map(f => f.slice());
+  feet = feet.map((f, i) => fr[i] ? spin(f, pivotOf(f, fr[i]), fr[i]) : f);
   // a raised hand lifts its shoulder a little (up to 7) and pulls it toward the hand
   const shrug = (S, P) => { const k = clamp((S[1] - P[1]) / 70); return [S[0] + k * 3, S[1] - k * 7]; };
   shN = shrug(shN, hands[0]); shF = shrug(shF, hands[1]);
@@ -167,6 +173,10 @@ function kit(g, V, E, J, o = {}) {
   const elN = ik(shN, hands[0], 32, 30, (J.elbow || [1, 1])[0]), elF = ik(shF, hands[1], 32, 30, (J.elbow || [1, 1])[1]);
   const hand = (p, k) => { g.fillStyle = SH ? V.skin : rgba(V.skin, k); g.beginPath(); g.arc(...p, 11.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2.6; g.stroke(); };
   const shoe = (f, k, i) => {
+    if (fr[i]) { const C = pivotOf(footRaw[i], fr[i]); g.save(); g.translate(...C); g.rotate(fr[i]); g.translate(-C[0], -C[1]); shoeAt(footRaw[i], k); g.restore(); return; }
+    shoeAt(f, k);
+  };
+  const shoeAt = (f, k) => {
     if (SH) { g.fillStyle = V.pants; g.beginPath(); g.ellipse(f[0] + 4, f[1] + 2, 13, 7, 0, 0, 7); g.fill(); return; }
     const x = f[0], y = f[1], up = rgba(V.shoes || '#f2f0f5', k < 1 ? .9 : 1);
     g.fillStyle = up; g.strokeStyle = '#8e8aa0'; g.lineWidth = 2;
@@ -182,9 +192,9 @@ function kit(g, V, E, J, o = {}) {
   if (!J.back) { arm(g, shF, elF, hands[1], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .6)); hand(hands[1], .82); }
   const hem = (K, F, k) => { if (SH) return; const dx = F[0] - K[0], dy = F[1] - K[1], d = Math.hypot(dx, dy) || 1;   // turned-up hem above the shoe
     g.strokeStyle = rgba(V.pants, k); g.lineWidth = 19; g.lineCap = 'butt'; g.beginPath(); g.moveTo(F[0] - dx / d * 9, F[1] - dy / d * 9); g.lineTo(F[0] - dx / d * 3, F[1] - dy / d * 3); g.stroke(); g.lineCap = 'round'; };
-  tube(g, [hipF, kneeF, feet[1]], 20, SH ? V.pants : rgba(V.pants, .8), SH ? rim : rgba(V.pants, .5)); hem(kneeF, feet[1], .62); shoe(feet[1], .8);
+  tube(g, [hipF, kneeF, feet[1]], 20, SH ? V.pants : rgba(V.pants, .8), SH ? rim : rgba(V.pants, .5)); hem(kneeF, feet[1], .62); shoe(feet[1], .8, 1);
   tube(g, [hipN, kneeN, feet[0]], 20, V.pants, SH ? rim : rgba(V.pants, .5)); hem(kneeN, feet[0], .78);
-  shoe(feet[0], 1);
+  shoe(feet[0], 1, 0);
   // torso (rotated about the hip)
   g.save(); g.translate(0, hipY); g.rotate(lean); g.translate(0, -hipY);
   const by = hipY + 62, body = [[-34, -172 + by], [34, -172 + by], [45, -150 + by], [50, -96 + by], [48, -62 + by], [0, -56 + by], [-48, -62 + by], [-50, -96 + by], [-45, -150 + by]];
@@ -233,13 +243,40 @@ function kit(g, V, E, J, o = {}) {
   return { head: up(headC), hand: up(hands[0]), chest: up(rot([8, hipY - 58])) };
 }
 
+// ===================== gait =====================
+// One leg's walk cycle. ph: 0..1. Stance (0..duty): the foot is planted and slides back at exactly the ground speed,
+// heel strike rolls onto the sole, then the heel peels up for push-off. Swing: the foot lifts, passes and reaches forward.
+// L = stance travel = speed * duty / freq, so a planted foot never slides against the floor.
+function gaitFoot(ph, L, duty, lift, x0) {
+  ph = ((ph % 1) + 1) % 1;
+  if (ph < duty) {
+    const s = ph / duty, rot = s < .14 ? -.24 * (1 - s / .14) : s > .68 ? .4 * ((s - .68) / .32) ** 1.4 : 0;
+    return { p: [x0 + L / 2 - L * s, -6], rot, k: 1 - s };
+  }
+  const s = (ph - duty) / (1 - duty), e = s * s * (3 - 2 * s);
+  const rot = s < .35 ? .4 * (1 - s / .35) ** 1.5 : s > .7 ? -.24 * ((s - .7) / .3) : 0;
+  return { p: [x0 - L / 2 + L * e, -6 - lift * Math.sin(Math.PI * Math.min(1, s * 1.08))], rot, k: -1 };
+}
+// a whole body walk: f cycles/s, speed px/s (must match STRIDE), duty, lift, bob, arm swing, lean
+function gait(t, o) {
+  const ph = t * o.f, L = o.speed * o.duty / o.f;
+  const N = gaitFoot(ph, L, o.duty, o.lift, o.x0 ?? 2), F = gaitFoot(ph + .5, L, o.duty, o.lift, (o.x0 ?? 2) - 6);
+  // the body is highest as the planted leg passes under the hip, lowest at heel strike
+  const mid = o.duty / 2, bob = -o.bob * (.5 + .5 * Math.cos(4 * Math.PI * (ph - mid)));
+  // arms swing against their own side's leg, a beat behind (follow-through); the forward hand rises a little
+  const sw = x => Math.sin(2 * Math.PI * (x - .06)), aN = -sw(ph + .25) * o.arm, aF = -sw(ph + .75) * o.arm;
+  const hand = (a, x0) => [x0 + a, o.handY - Math.max(0, a) * .35];
+  return { hipY: o.hipY ?? -62, lean: o.lean, tilt: (o.tilt || 0) + Math.cos(4 * Math.PI * (ph - mid)) * .015, bob,
+    feet: [N.p, F.p], footRot: [N.rot, F.rot], hands: [hand(aN, o.hx ?? 14), hand(aF, (o.hx ?? 14) - 30)], elbow: [1, -1] };
+}
+
 // ===================== poses (all face +x) =====================
 const POSE = {
   stand: (t) => { const s = Math.sin(t * 1.3) * 2; return { feet: [[10, -6], [-10, -6]], hands: [[22 + s, -100], [-18 - s, -100]], elbow: [1, -1] }; },
   slump: (t) => ({ hipY: -62, lean: .18, tilt: .25, feet: [[10, -6], [-10, -6]], hands: [[26, -82], [-20, -84]], elbow: [1, -1] }),
   scroll: (t) => { const th = Math.max(0, Math.sin(t * 3.1)) ** 8 * 3; return { tilt: .18, feet: [[10, -6], [-10, -6]], hands: [[46 + th * .3, -150 - th], [-30, -86]], elbow: [1, -1], phone: 1, phoneRot: .35 }; },
-  walk: (t, sp = 1) => { const ph = t * 5 * sp, s = Math.sin(ph), c = Math.cos(ph); return { bob: -Math.abs(c) * 4, feet: [[s * 22, -6 - Math.max(0, c) * 9], [-s * 22, -6 - Math.max(0, -c) * 9]], hands: [[-s * 20 + 6, -88], [s * 20 - 6, -88]], elbow: [1, -1] }; },
-  trudge: (t) => { const ph = t * 3.2, s = Math.sin(ph), c = Math.cos(ph); return { hipY: -62, lean: .2, tilt: .3, bob: -Math.abs(c) * 2, feet: [[s * 14, -6 - Math.max(0, c) * 4], [-s * 14, -6 - Math.max(0, -c) * 4]], hands: [[-s * 6 + 18, -84], [s * 6 - 10, -86]], elbow: [1, -1] }; },
+  walk: (t, sp = 1) => gait(t * sp, { f: 5 / (2 * Math.PI), speed: 70, duty: .6, lift: 10, bob: 3.2, arm: 22, handY: -98, lean: .05 }),
+  trudge: (t) => gait(t, { f: 3.2 / (2 * Math.PI), speed: 28.5, duty: .68, lift: 3.5, bob: 1.4, arm: 4, handY: -96, hx: 18, lean: .2, tilt: .3 }),   // heavy: short low steps, feet barely clear the floor
   run: (t) => { const ph = t * 9, s = Math.sin(ph), c = Math.cos(ph); return { lean: .28, bob: -Math.abs(c) * 9, feet: [[s * 46 + 8, -6 - Math.max(0, c) * 26], [-s * 46 + 8, -6 - Math.max(0, -c) * 26]], hands: [[-s * 34 + 30, -120 + c * 10], [s * 34 + 10, -118 - c * 10]], elbow: [1, 1] }; },
   sitFloor: (t) => { const b = Math.sin(t * 1.4) * 1.5; return { hipY: -26, lean: .32, tilt: .5, feet: [[52, -6], [40, -6]], hands: [[44, -86 + b], [30, -84 + b]], knee: [-1, -1], elbow: [-1, -1] }; },
   sitDesk: (t, write) => { const w = write ? Math.sin(t * 9) * 3 : 0; return { hipY: -100, lean: .22, tilt: .32, feet: [[40, -6], [30, -6]], hands: [[86 + w, -150 + Math.abs(w) * .4], [70, -146]], knee: [-1, -1], elbow: [1, 1] }; },
