@@ -24,6 +24,22 @@ function tube(g, pts, w, fill, line) {
   g.strokeStyle = line; g.lineWidth = w + 4.5; g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.stroke();
   g.strokeStyle = fill; g.lineWidth = w; g.stroke();
 }
+// an arm: tapers smoothly from shoulder (18.5) to wrist (14.5), with a soft ribbed cuff at the wrist
+function arm(g, S, E, Hd, fill, line, cuff) {
+  g.lineCap = g.lineJoin = 'round';
+  const dx = Hd[0] - E[0], dy = Hd[1] - E[1], d = Math.hypot(dx, dy) || 1, C = [Hd[0] - dx / d * 8, Hd[1] - dy / d * 8];
+  const pts = []; for (let i = 0; i <= 8; i++) { const k = i / 8; pts.push(i <= 4 ? [lerp(S[0], E[0], k * 2), lerp(S[1], E[1], k * 2)] : [lerp(E[0], C[0], k * 2 - 1), lerp(E[1], C[1], k * 2 - 1)]); }
+  const wid = i => lerp(18.5, 14.5, i / 8);
+  for (const [col, extra] of [[line, 4.5], [fill, 0]]) {
+    g.strokeStyle = col;
+    for (let i = 0; i < 8; i++) { g.lineWidth = wid(i + .5) + extra; g.beginPath(); g.moveTo(...pts[i]); g.lineTo(...pts[i + 1]); g.stroke(); }
+  }
+  if (cuff) {   // cuff: a slightly darker end of the sleeve with one rib line
+    const B = [C[0] - dx / d * 6, C[1] - dy / d * 6], nx = -dy / d, ny = dx / d;
+    g.strokeStyle = cuff; g.lineWidth = 14; g.lineCap = 'butt'; g.beginPath(); g.moveTo(...B); g.lineTo(...C); g.stroke(); g.lineCap = 'round';
+    g.strokeStyle = line; g.lineWidth = 1.3; g.beginPath(); g.moveTo(B[0] + nx * 6.5, B[1] + ny * 6.5); g.lineTo(B[0] - nx * 6.5, B[1] - ny * 6.5); g.stroke();
+  }
+}
 function glow(g, x, y, R, col, a) {
   if (a <= 0) return;
   g.save(); g.globalCompositeOperation = 'lighter';
@@ -133,7 +149,7 @@ function kit(g, V, E, J, o = {}) {
   const skinLine = SH ? rim : rgba(V.skin, .42), bodyLine = SH ? rim : rgba(V.hood, .45), armLine = SH ? rim : rgba(V.hood, .3);
   const sleeve = SH ? V.hood : rgba(V.hood, 1.12), sleeveFar = SH ? V.hood : rgba(V.hood, .7);
   const rot = (p) => { const c = Math.cos(lean), s = Math.sin(lean), x = p[0], y = p[1] - hipY; return [x * c - y * s, hipY + x * s + y * c]; };
-  const shN = rot([10, hipY - 98]), shF = rot([-6, hipY - 100]), headC = rot([J.hx ?? 0, hipY - 160]);
+  let shN = rot([10, hipY - 98]), shF = rot([-6, hipY - 100]); const headC = rot([J.hx ?? 0, hipY - 160]);
   const hipN = [6, hipY], hipF = [-8, hipY];
   let feet = J.feet || [[8, -6], [-10, -6]], hands = J.hands || [[16, hipY - 22], [-14, hipY - 22]];
   const reach = (A, P, L) => { const dx = P[0] - A[0], dy = P[1] - A[1], d = Math.hypot(dx, dy); return d > L - .5 ? [A[0] + dx / d * (L - .5), A[1] + dy / d * (L - .5)] : P; };   // limbs never stretch past their length
@@ -141,20 +157,34 @@ function kit(g, V, E, J, o = {}) {
   // sitting, kneeling and low crouches (hip at -40 or lower) and desk sitting (hip above -90) get no lift.
   const lift = hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14;
   feet = feet.map(f => [f[0], f[1] + lift]);
-  hands = [reach(shN, hands[0], 62), reach(shF, hands[1], 62)]; feet = [reach(hipN, feet[0], 70), reach(hipF, feet[1], 70)];
+  // a raised hand lifts its shoulder a little (up to 7) and pulls it toward the hand
+  const shrug = (S, P) => { const k = clamp((S[1] - P[1]) / 70); return [S[0] + k * 3, S[1] - k * 7]; };
+  shN = shrug(shN, hands[0]); shF = shrug(shF, hands[1]);
+  // arms never lock: a soft elbow at full stretch reads relaxed instead of a rod (J.armLock straightens a punch or a point)
+  const AR = J.armLock ? 61.5 : 61;
+  hands = [reach(shN, hands[0], AR), reach(shF, hands[1], AR)]; feet = [reach(hipN, feet[0], 70), reach(hipF, feet[1], 70)];
   const kneeN = ik(hipN, feet[0], 34, 36, (J.knee || [-1, -1])[0], .05), kneeF = ik(hipF, feet[1], 34, 36, (J.knee || [-1, -1])[1], .05);
   const elN = ik(shN, hands[0], 32, 30, (J.elbow || [1, 1])[0]), elF = ik(shF, hands[1], 32, 30, (J.elbow || [1, 1])[1]);
   const hand = (p, k) => { g.fillStyle = SH ? V.skin : rgba(V.skin, k); g.beginPath(); g.arc(...p, 11.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2.6; g.stroke(); };
   const shoe = (f, k, i) => {
     if (SH) { g.fillStyle = V.pants; g.beginPath(); g.ellipse(f[0] + 4, f[1] + 2, 13, 7, 0, 0, 7); g.fill(); return; }
-    g.fillStyle = rgba(V.shoes || '#f2f0f5', k < 1 ? .9 : 1); g.beginPath(); g.roundRect(f[0] - 10, f[1] - 4, 28, 12, [6, 8, 3, 3]); g.fill(); g.strokeStyle = '#8e8aa0'; g.lineWidth = 2; g.stroke();
-    g.fillStyle = '#c94f3a'; g.fillRect(f[0] - 10, f[1] + 5, 28, 3);
+    const x = f[0], y = f[1], up = rgba(V.shoes || '#f2f0f5', k < 1 ? .9 : 1);
+    g.fillStyle = up; g.strokeStyle = '#8e8aa0'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(x - 10, y + 6); g.lineTo(x - 10, y - 3); g.quadraticCurveTo(x - 9, y - 6, x - 3, y - 6); g.lineTo(x + 4, y - 5);
+    g.quadraticCurveTo(x + 19, y - 2, x + 20, y + 6); g.closePath(); g.fill(); g.stroke();          // upper with a rounded toe
+    g.fillStyle = '#c94f3a'; g.beginPath(); g.roundRect(x - 12, y + 4, 33, 5, 2.5); g.fill();         // red sole
+    g.strokeStyle = '#a8a3b8'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x + 1, y - 4); g.lineTo(x + 4, y); g.moveTo(x + 5, y - 4); g.lineTo(x + 8, y); g.stroke();   // laces
+    g.strokeStyle = '#8e8aa0'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + 11, y + 4); g.quadraticCurveTo(x + 14, y - 1, x + 19, y + 3); g.stroke();                    // toe cap
+    g.fillStyle = '#c94f3a'; g.fillRect(x - 11, y - 4, 3, 7);                                          // heel tab
   };
   g.save(); g.translate(0, (J.bob || 0) - lift);
   // far arm, far leg (behind the body)
-  if (!J.back) { tube(g, [shF, elF, hands[1]], 17, sleeveFar, armLine); hand(hands[1], .82); }
-  tube(g, [hipF, kneeF, feet[1]], 20, SH ? V.pants : rgba(V.pants, .8), SH ? rim : rgba(V.pants, .5)); shoe(feet[1], .8);
-  tube(g, [hipN, kneeN, feet[0]], 20, V.pants, SH ? rim : rgba(V.pants, .5)); shoe(feet[0], 1);
+  if (!J.back) { arm(g, shF, elF, hands[1], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .6)); hand(hands[1], .82); }
+  const hem = (K, F, k) => { if (SH) return; const dx = F[0] - K[0], dy = F[1] - K[1], d = Math.hypot(dx, dy) || 1;   // turned-up hem above the shoe
+    g.strokeStyle = rgba(V.pants, k); g.lineWidth = 19; g.lineCap = 'butt'; g.beginPath(); g.moveTo(F[0] - dx / d * 9, F[1] - dy / d * 9); g.lineTo(F[0] - dx / d * 3, F[1] - dy / d * 3); g.stroke(); g.lineCap = 'round'; };
+  tube(g, [hipF, kneeF, feet[1]], 20, SH ? V.pants : rgba(V.pants, .8), SH ? rim : rgba(V.pants, .5)); hem(kneeF, feet[1], .62); shoe(feet[1], .8);
+  tube(g, [hipN, kneeN, feet[0]], 20, V.pants, SH ? rim : rgba(V.pants, .5)); hem(kneeN, feet[0], .78);
+  shoe(feet[0], 1);
   // torso (rotated about the hip)
   g.save(); g.translate(0, hipY); g.rotate(lean); g.translate(0, -hipY);
   const by = hipY + 62, body = [[-34, -172 + by], [34, -172 + by], [45, -150 + by], [50, -96 + by], [48, -62 + by], [0, -56 + by], [-48, -62 + by], [-50, -96 + by], [-45, -150 + by]];
@@ -162,10 +192,25 @@ function kit(g, V, E, J, o = {}) {
   g.fillStyle = V.hood; smooth(g, body); g.fill();
   if (!SH) {
     const bg = g.createLinearGradient(-50, 0, 50, 0); bg.addColorStop(0, 'rgba(20,10,30,.25)'); bg.addColorStop(.4, 'rgba(0,0,0,0)'); g.fillStyle = bg; smooth(g, body); g.fill();
+    // ribbed hem band and side seam, clipped to the hoodie
+    g.save(); smooth(g, body); g.clip();
+    g.fillStyle = rgba(V.hood, .8); g.fillRect(-60, -74 + by, 120, 24);
+    g.strokeStyle = rgba(V.hood, .66); g.lineWidth = 1.4; g.beginPath();
+    for (let x = -44; x <= 44; x += 6) { g.moveTo(x, -72 + by); g.lineTo(x, -58 + by); } g.stroke();
+    g.strokeStyle = rgba(V.hood, .62); g.lineWidth = 2; g.beginPath(); g.moveTo(-50, -74 + by); g.lineTo(50, -74 + by); g.stroke();
+    g.restore();
     if (!J.back) {
-      g.fillStyle = rgba(V.hood, .84); g.beginPath(); g.roundRect(-18, -110 + by, 44, 26, 9); g.fill();
-      g.strokeStyle = '#efeaf4'; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(4, -168 + by); g.lineTo(3, -146 + by); g.moveTo(18, -168 + by); g.lineTo(19, -146 + by); g.stroke();
-    } else { g.fillStyle = rgba(V.hood, .78); g.beginPath(); g.ellipse(0, -150 + by, 34, 26, 0, 0, Math.PI); g.fill(); }
+      // kangaroo pocket: wide trapezoid with curved hand openings
+      g.fillStyle = rgba(V.hood, .93);
+      g.beginPath(); g.moveTo(-14, -112 + by); g.lineTo(26, -112 + by); g.quadraticCurveTo(30, -96 + by, 38, -82 + by); g.lineTo(-26, -82 + by); g.quadraticCurveTo(-18, -96 + by, -14, -112 + by); g.closePath(); g.fill();
+      g.strokeStyle = rgba(V.hood, .72); g.lineWidth = 1.6; g.beginPath(); g.moveTo(-14, -112 + by); g.lineTo(26, -112 + by); g.stroke();
+      g.strokeStyle = rgba(V.hood, .55); g.lineWidth = 2.4; g.beginPath(); g.moveTo(-14, -112 + by); g.quadraticCurveTo(-22, -100 + by, -26, -82 + by); g.moveTo(26, -112 + by); g.quadraticCurveTo(34, -100 + by, 38, -82 + by); g.stroke();
+      // hood opening: a darker collar under the chin
+      g.fillStyle = rgba(V.hood, .62); g.beginPath(); g.ellipse(8, -170 + by, 30, 9, 0, 0, Math.PI); g.fill();
+      // drawstrings with aglets
+      g.strokeStyle = '#efeaf4'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(2, -166 + by); g.quadraticCurveTo(0, -152 + by, 3, -140 + by); g.moveTo(16, -166 + by); g.quadraticCurveTo(19, -152 + by, 17, -142 + by); g.stroke();
+      g.strokeStyle = '#b9b4c6'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(3, -142 + by); g.lineTo(3.3, -137 + by); g.moveTo(17, -144 + by); g.lineTo(16.8, -139 + by); g.stroke();
+    } else { g.fillStyle = rgba(V.hood, .78); g.beginPath(); g.ellipse(0, -150 + by, 34, 26, 0, 0, Math.PI); g.fill(); g.strokeStyle = rgba(V.hood, .6); g.lineWidth = 2; g.beginPath(); g.moveTo(0, -126 + by); g.lineTo(0, -150 + by); g.stroke(); }
   }
   g.strokeStyle = bodyLine; g.lineWidth = 2.6; smooth(g, body); g.stroke();
   if (J.glow > 0) { glow(g, 8, -120 + by, 120, '255,200,110', .55 * J.glow); glow(g, 8, -120 + by, 40, '255,240,200', .8 * J.glow); }
@@ -175,14 +220,14 @@ function kit(g, V, E, J, o = {}) {
   // near arm in front, with a contact shadow so it never melts into the hoodie
   if (!J.back) {
     if (!SH) { g.save(); g.translate(3, 4); g.strokeStyle = 'rgba(10,6,20,.28)'; g.lineWidth = 25; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...shN); g.lineTo(...elN); g.lineTo(...hands[0]); g.stroke(); g.restore(); }
-    tube(g, [shN, elN, hands[0]], 17, sleeve, armLine); hand(hands[0], 1);
+    arm(g, shN, elN, hands[0], sleeve, armLine, SH ? 0 : rgba(V.hood, .92)); hand(hands[0], 1);
     if (J.phone > 0) {
       const p = hands[0]; g.save(); g.translate(p[0] + 6, p[1] - 10); g.rotate(J.phoneRot ?? .25);
       g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-10, -16, 20, 32, 4); g.fill();
       g.fillStyle = `rgba(190,226,255,${.92 * J.phone})`; g.beginPath(); g.roundRect(-8, -13, 16, 26, 3); g.fill(); g.restore();
       g.fillStyle = V.skin; g.beginPath(); g.arc(p[0] + 3, p[1] - 4, 6, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2; g.stroke();
     }
-  } else { tube(g, [shN, elN, hands[0]], 17, sleeveFar, armLine); hand(hands[0], .85); }
+  } else { arm(g, shN, elN, hands[0], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .62)); hand(hands[0], .85); }
   g.restore();
   const up = p => [p[0], p[1] - lift];   // callers add bob themselves
   return { head: up(headC), hand: up(hands[0]), chest: up(rot([8, hipY - 58])) };
@@ -190,7 +235,7 @@ function kit(g, V, E, J, o = {}) {
 
 // ===================== poses (all face +x) =====================
 const POSE = {
-  stand: (t) => { const s = Math.sin(t * 1.3) * 2; return { feet: [[10, -6], [-10, -6]], hands: [[30 + s, -86], [-30 - s, -86]], elbow: [1, -1] }; },
+  stand: (t) => { const s = Math.sin(t * 1.3) * 2; return { feet: [[10, -6], [-10, -6]], hands: [[22 + s, -100], [-18 - s, -100]], elbow: [1, -1] }; },
   slump: (t) => ({ hipY: -62, lean: .18, tilt: .25, feet: [[10, -6], [-10, -6]], hands: [[26, -82], [-20, -84]], elbow: [1, -1] }),
   scroll: (t) => { const th = Math.max(0, Math.sin(t * 3.1)) ** 8 * 3; return { tilt: .18, feet: [[10, -6], [-10, -6]], hands: [[46 + th * .3, -150 - th], [-30, -86]], elbow: [1, -1], phone: 1, phoneRot: .35 }; },
   walk: (t, sp = 1) => { const ph = t * 5 * sp, s = Math.sin(ph), c = Math.cos(ph); return { bob: -Math.abs(c) * 4, feet: [[s * 22, -6 - Math.max(0, c) * 9], [-s * 22, -6 - Math.max(0, -c) * 9]], hands: [[-s * 20 + 6, -88], [s * 20 - 6, -88]], elbow: [1, -1] }; },
@@ -200,7 +245,7 @@ const POSE = {
   sitDesk: (t, write) => { const w = write ? Math.sin(t * 9) * 3 : 0; return { hipY: -100, lean: .22, tilt: .32, feet: [[40, -6], [30, -6]], hands: [[86 + w, -150 + Math.abs(w) * .4], [70, -146]], knee: [-1, -1], elbow: [1, 1] }; },
   crouchTie: (t) => { const p = Math.sin(t * 6) * 4; return { hipY: -52, lean: .95, tilt: .4, feet: [[40, -6], [-10, -6]], hands: [[44 + p, -16], [30 - p, -14]], knee: [-1, -1], elbow: [1, 1] }; },
   ready: (t) => { const b = Math.sin(t * 4) * 2; return { hipY: -58, lean: .12, feet: [[24, -6], [-22, -6]], hands: [[46, -150 + b], [24, -140 - b]], elbow: [1, 1] }; },
-  punch: (t, k) => { const e = Math.sin(clamp(k) * Math.PI); return { hipY: -58, lean: .12 + e * .25, feet: [[30 + e * 10, -6], [-26, -6]], hands: [[46 + e * 70, -150 - e * 6], [20, -138]], elbow: [1, 1] }; },
+  punch: (t, k) => { const e = Math.sin(clamp(k) * Math.PI); return { hipY: -58, lean: .12 + e * .25, feet: [[30 + e * 10, -6], [-26, -6]], hands: [[46 + e * 70, -150 - e * 6], [20, -138]], elbow: [1, 1], armLock: e > .6 }; },
   victory: (t) => { const b = Math.sin(t * 5) * 4; return { tilt: -.15, feet: [[14, -6], [-14, -6]], hands: [[66, -180 + b], [-60, -214 - b]], elbow: [1, -1] }; },   // fist pump: arms clear of the face
 };
 function pushupPose(t) {   // body nearly horizontal; feet stay on the floor at the back, hands on the floor under the shoulders
@@ -227,7 +272,7 @@ POSE.fight = (t) => POSE.ready(t);
 POSE.cower = (t) => ({ hipY: -48, lean: .35, tilt: .5, feet: [[20, -6], [-18, -6]], hands: [[22, -196], [6, -190]], knee: [-1, -1], elbow: [1, 1] });
 POSE.jump = (t) => ({ hipY: -70, lean: .1, bob: -40, feet: [[24, -20], [-14, -12]], hands: [[60, -200], [-40, -196]], knee: [-1, -1], elbow: [1, -1] });
 const GESTURE = {
-  point:   (t) => ({ hands: [[70, -168]], elbow: [1] }),
+  point:   (t) => ({ hands: [[70, -168]], elbow: [1], armLock: true }),
   beckon:  (t) => ({ hands: [[58, -170 + Math.max(0, Math.sin(t * 2.4)) * 10]], elbow: [1] }),
   offer:   (t) => ({ hands: [[64, -130 + Math.sin(t * 2) * 3]], elbow: [1] }),
   reach:   (t) => ({ hands: [[58, -206]], elbow: [1] }),
