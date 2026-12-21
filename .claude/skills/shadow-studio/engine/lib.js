@@ -6,6 +6,7 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 const eio = k => (k = clamp(k), k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 const eout = k => 1 - Math.pow(1 - clamp(k), 3);
+const eback = k => { k = clamp(k) - 1; return 1 + 2.2 * k * k * k + 1.2 * k * k; };   // eases in, overshoots a touch, settles
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const rgba = (h, k = 1, a = 1) => { const c = hx(h); return `rgba(${Math.min(255, c[0] * k) | 0},${Math.min(255, c[1] * k) | 0},${Math.min(255, c[2] * k) | 0},${a})`; };
@@ -62,53 +63,114 @@ function applyCam(g, c, shake = 0, t = 0) {
 
 // ===================== faces =====================
 const EXPR = {
-  neutral:    { lid: .2,  tilt: 0,    bi: 0,   bo: 0,  gx: .4,  gy: .1,  mc: 0,    mo: 0,   eh: 1,    bags: .2, tear: 0, sweat: 0, blush: 0 },
-  tired:      { lid: .5,  tilt: -.1,  bi: -2,  bo: 1,  gx: .6,  gy: .45, mc: -.3,  mo: 0,   eh: 1,    bags: 1,  tear: 0, sweat: 0, blush: 0 },
-  zoned:      { lid: .62, tilt: 0,    bi: 0,   bo: 0,  gx: .5,  gy: .55, mc: -.05, mo: .1,  eh: .9,   bags: .9, tear: 0, sweat: 0, blush: 0 },
-  guilty:     { lid: .32, tilt: -.4,  bi: -8,  bo: 2,  gx: -.7, gy: .55, mc: -.3,  mo: 0,   eh: 1,    bags: .5, tear: 0, sweat: 1, blush: .4 },
-  shocked:    { lid: 0,   tilt: 0,    bi: -11, bo: -9, gx: 0,   gy: 0,   mc: 0,    mo: .85, eh: 1.25, bags: .4, tear: 0, sweat: 0, blush: 0 },
-  sad:        { lid: .36, tilt: -.65, bi: -11, bo: 4,  gx: .1,  gy: .65, mc: -.65, mo: 0,   eh: 1,    bags: .7, tear: 1, sweat: 0, blush: .2 },
-  hollow:     { lid: .45, tilt: -.3,  bi: -5,  bo: 2,  gx: 0,   gy: .7,  mc: -.4,  mo: 0,   eh: .95,  bags: 1,  tear: 0, sweat: 0, blush: 0 },
-  wonder:     { lid: .05, tilt: -.2,  bi: -7,  bo: -4, gx: .7,  gy: -.1, mc: .15,  mo: .15, eh: 1.15, bags: .4, tear: 0, sweat: 0, blush: .2 },
-  determined: { lid: .22, tilt: .35,  bi: 6,   bo: -3, gx: .6,  gy: 0,   mc: -.05, mo: 0,   eh: 1,    bags: .3, tear: 0, sweat: 0, blush: 0 },
-  fierce:     { lid: .12, tilt: .55,  bi: 9,   bo: -5, gx: .8,  gy: -.05, mc: -.2, mo: .55, eh: 1.08, bags: .1, tear: 0, sweat: 1, blush: 0 },
-  strain:     { lid: .5,  tilt: .5,   bi: 8,   bo: -4, gx: .3,  gy: .2,  mc: -.4,  mo: .2,  eh: 1,    bags: .2, tear: 0, sweat: 1, blush: .3 },
-  joy:        { lid: 0,   tilt: 0,    bi: -6,  bo: -3, gx: .3,  gy: -.2, mc: .9,   mo: .45, eh: 1,    bags: 0,  tear: 0, sweat: 0, blush: .5, happy: 1 },
-  calm:       { lid: .18, tilt: 0,    bi: -2,  bo: -1, gx: .6,  gy: -.15, mc: .3,  mo: 0,   eh: 1,    bags: 0,  tear: 0, sweat: 0, blush: .25 },
+  neutral:    { lid: .03, tilt: 0,    bi: 0,   bo: 0,  gx: .4,  gy: .1,  mc: 0,    mo: 0,   bags: .15 },
+  tired:      { lid: .5,  tilt: -.1,  bi: -2,  bo: 1,  gx: .6,  gy: .45, mc: -.3,  mw: .9, bags: 1 },
+  zoned:      { lid: .62, tilt: 0,    bi: 0,   bo: 0,  gx: .5,  gy: .55, mc: -.05, mo: .1,  eh: .9, mw: .8, bags: .9 },
+  guilty:     { lid: .32, tilt: -.4,  bi: -8,  bo: 2,  bc: .2, gx: -.7, gy: .55, mc: -.3, skew: .3, bags: .5, sweat: 1, blush: .4 },
+  shocked:    { lid: 0,   tilt: 0,    bi: -12, bo: -10, bc: .8, gx: 0, gy: 0,   mc: 0,    mo: .7,  mw: .8, eh: 1.2, white: 1, bags: .3 },
+  sad:        { lid: .36, tilt: -.65, bi: -11, bo: 4,  bc: .2, gx: .1, gy: .65, mc: -.7, wob: .5, bags: .7, tear: 1, blush: .2 },
+  hollow:     { lid: .45, tilt: -.3,  bi: -5,  bo: 2,  gx: 0,   gy: .7,  mc: -.4,  mw: .85, eh: .95, bags: 1 },
+  wonder:     { lid: .02, tilt: -.2,  bi: -8,  bo: -5, bc: .6, gx: .7, gy: -.2, mc: .15, mo: .2, mw: .8, eh: 1.15, bags: .3, blush: .2 },
+  determined: { lid: .22, tilt: .35,  bi: 6,   bo: -3, bc: -.5, gx: .6, gy: 0,  mc: -.15, mw: .8, bags: .2 },
+  fierce:     { lid: .12, tilt: .55,  bi: 9,   bo: -5, bc: -.7, gx: .8, gy: -.05, mc: -.25, mo: .35, mw: 1.1, teeth: .8, eh: 1.08, sweat: 1 },
+  strain:     { lid: .4,  tilt: .5,   bi: 8,   bo: -4, bc: -.4, gx: .3, gy: .2, mc: -.35, mw: 1.2, teeth: 1, squint: .5, sweat: 1, blush: .4 },
+  joy:        { lid: 0,   tilt: 0,    bi: -6,  bo: -4, bc: .6, gx: .3, gy: -.2, mc: .9,  mo: .55, mw: 1.35, blush: .5, happy: 1 },
+  calm:       { lid: .18, tilt: 0,    bi: -2,  bo: -1, gx: .6,  gy: -.15, mc: .45, mw: 1.05, squint: .3, blush: .25 },
+  scared:     { lid: 0,   tilt: -.2,  bi: -12, bo: -6, bc: .5, gx: -.6, gy: .1, mc: -.4, mo: .25, mw: .8, eh: 1.15, white: 1, wob: .6, sweat: 1 },
+  angry:      { lid: .15, tilt: .75,  bi: 11,  bo: -6, bc: -.8, gx: .7, gy: 0,  mc: -.5, mo: .4, mw: 1.15, teeth: .9, blush: .35 },
+  crying:     { lid: .4,  tilt: -.7,  bi: -13, bo: 5,  bc: .3, gx: 0, gy: .5,   mc: -.8, mo: .45, mw: 1.2, squint: .4, cry: 1, tear: 1, blush: .5 },
+  smirk:      { lid: .32, tilt: .15,  bi: 2,   bo: -4, gx: .7, gy: 0,   mc: .35, skew: .6, mw: .9 },
+  doubt:      { lid: .25, tilt: -.15, bi: -7,  bo: 3,  bc: .3, gx: -.6, gy: -.35, mc: -.2, skew: -.5, mw: .8 },
+  relief:     { lid: .55, tilt: -.25, bi: -5,  bo: 0,  gx: .3, gy: .2,  mc: .5,  squint: .2, blush: .2 },
+  hopeful:    { lid: 0,   tilt: -.1,  bi: -8,  bo: -5, bc: .5, gx: .5, gy: -.6, mc: .3, mo: .12, mw: .9, eh: 1.1, blush: .3 },
+  proud:      { lid: .3,  tilt: .1,   bi: -3,  bo: -3, gx: .6, gy: -.2, mc: .75, mw: 1.2, squint: .45, blush: .3 },
 };
-const ex = (a, b, k) => { const A = typeof a === 'string' ? EXPR[a] : a, B = typeof b === 'string' ? EXPR[b] : b, o = {}; for (const key in A) o[key] = lerp(A[key], B[key] ?? A[key], clamp(k)); return o; };
+const FACE0 = { eh: 1, mw: 1 };
+const ex = (a, b, k) => { const A = typeof a === 'string' ? EXPR[a] : a, B = typeof b === 'string' ? EXPR[b] : b, o = {};
+  for (const key of new Set([...Object.keys(A), ...Object.keys(B)])) o[key] = lerp(A[key] ?? FACE0[key] ?? 0, B[key] ?? FACE0[key] ?? 0, clamp(k));
+  o.happy = clamp(k) < .5 ? A.happy : B.happy; return o; };
 
 // the cast and prop text come from the episode merged over defaults.json (STORY is injected by studio.py build)
 const HERO = STORY.hero, VIL = STORY.villain, VGLOW = VIL.glow;
 const KIT = { skin: HERO.skin, hood: HERO.hoodie, pants: HERO.pants, shoes: HERO.shoes, hair: HERO.hair, hairCol: HERO.hair_color, glasses: HERO.glasses };
 const SHADOW = { skin: '#06050a', hood: '#06050a', pants: '#06050a', shadow: true };
 
+// Face parameters (all optional, 0 when missing):
+//  lid upper lid 0..1, tilt lid slant (+ angry, - sad), bi/bo inner/outer brow height, bc brow arch,
+//  gx gy gaze, eh eye height, white 0..1 (wide whites with small pupils: shock, fear), squint lower lid rising (smiles, pain),
+//  mc mouth curve (+ smile), mo mouth open, mw mouth width (1 = normal), skew lopsided mouth (smirk, doubt),
+//  teeth 0..1 (gritted teeth), wob trembling mouth, bags, tear, cry (streams), sweat, blush
 function face(g, V, E, o = {}) {
-  const exs = [-18, 18], ey = 0, gx = E.gx * 3, gy = E.gy * 2.5, SH = !!V.shadow;
-  g.lineCap = 'round';
-  if (!SH && E.bags > .02) { g.strokeStyle = rgba(V.skin, .6, .7 * E.bags); g.lineWidth = 2.2; for (const x of exs) { g.beginPath(); g.moveTo(x - 9, ey + 16); g.quadraticCurveTo(x, ey + 20, x + 9, ey + 16); g.stroke(); } }
+  const v = k => E[k] || 0, SH = !!V.shadow, exs = [-19, 19], ey = -1, gx = v('gx') * 3.2, gy = v('gy') * 2.6;
+  const ink = SH ? '#25212f' : '#2f2a3c';
+  g.lineCap = g.lineJoin = 'round';
+  if (!SH && v('bags') > .02) { g.strokeStyle = rgba(V.skin, .62, .6 * v('bags')); g.lineWidth = 2; for (const x of exs) { g.beginPath(); g.moveTo(x - 9, ey + 18); g.quadraticCurveTo(x, ey + 22, x + 9, ey + 18); g.stroke(); } }
   for (const [i, x] of exs.entries()) {
-    const rx = 7.5, ry = 10.5 * E.eh, inner = i === 0 ? 1 : -1, cx = x + gx, cy = ey + gy;
-    if (E.happy && !SH) { g.strokeStyle = '#16141f'; g.lineWidth = 3.4; g.beginPath(); g.arc(x, ey + 4, 8, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); }
-    else {
-      g.save(); g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.clip();
-      g.fillStyle = SH ? VIL.eyes : '#16141f'; g.fillRect(cx - rx, cy - ry, 2 * rx, 2 * ry);
-      g.fillStyle = SH ? 'rgba(255,190,180,.6)' : '#fff'; g.beginPath(); g.arc(cx - 2.5, cy - ry * .45, 2.6, 0, 7); g.fill(); g.beginPath(); g.arc(cx + 2.4, cy + ry * .1, 1.2, 0, 7); g.fill();
-      if (o.reflect) { g.fillStyle = `rgba(190,226,255,${o.reflect})`; g.fillRect(cx + 1, cy - 3, 3, 5); }
-      const base = cy - ry + E.lid * 2 * ry, tl = E.tilt * 6, yIn = base + tl, yOut = base - tl;
-      g.fillStyle = V.skin; g.beginPath(); g.moveTo(cx - inner * (rx + 2), cy - ry - 2); g.lineTo(cx + inner * (rx + 2), cy - ry - 2); g.lineTo(cx + inner * (rx + 2), yIn); g.lineTo(cx - inner * (rx + 2), yOut); g.closePath(); g.fill();
-      g.restore();
-      if (!SH && (E.lid > .04 || Math.abs(E.tilt) > .06)) { const c = y => clamp(y, cy - ry, cy + ry); g.strokeStyle = rgba(V.skin, .45); g.lineWidth = 2.4; g.beginPath(); g.moveTo(cx - inner * rx, c(yOut)); g.lineTo(cx + inner * rx, c(yIn)); g.stroke(); }
+    const inner = i === 0 ? 1 : -1, rx = 8.5, ry = 12 * (E.eh ?? 1), cx = x + gx, cy = ey + gy;
+    if (E.happy && !SH) {   // closed happy eyes: upturned arcs
+      g.strokeStyle = '#16141f'; g.lineWidth = 3.6; g.beginPath(); g.arc(x, ey + 5, 9, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+    } else {
+      // the visible eye: between the upper lid line and the lower lid curve, so no dark shows under the lids
+      const lid = clamp(v('lid')), base = cy - ry + lid * 2 * ry, tl = v('tilt') * 6.5, yIn = base + tl, yOut = base - tl;
+      const sq = clamp(v('squint')), yLow = cy + ry - sq * ry * 1.1;
+      g.save(); g.beginPath();
+      g.moveTo(cx - inner * (rx + 3), yOut); g.lineTo(cx + inner * (rx + 3), yIn);
+      g.lineTo(cx + inner * (rx + 3), cy + ry + 3); g.lineTo(cx - inner * (rx + 3), cy + ry + 3); g.closePath(); g.clip();
+      if (sq > .01) { g.beginPath(); g.rect(cx - rx - 4, cy - ry - 4, 2 * rx + 8, 2 * ry + 8); g.moveTo(cx - rx - 4, cy + ry + 4); g.quadraticCurveTo(cx, yLow - 7 * sq, cx + rx + 4, cy + ry + 4); g.closePath(); }
+      g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.save(); g.clip();
+      if (sq > .01) { g.beginPath(); g.moveTo(cx - rx - 4, yLow + 2); g.quadraticCurveTo(cx, yLow - 8 * sq, cx + rx + 4, yLow + 2); g.lineTo(cx + rx + 4, cy - ry - 4); g.lineTo(cx - rx - 4, cy - ry - 4); g.closePath(); g.clip(); }
+      const wh = !SH && v('white') > .5;
+      if (wh) {   // wide eyes: white with a small pupil
+        g.fillStyle = '#fbfaff'; g.fillRect(cx - rx - 2, cy - ry - 2, 2 * rx + 4, 2 * ry + 4);
+        g.fillStyle = '#16141f'; g.beginPath(); g.arc(cx + gx * .6, cy + gy * .6, 3.8, 0, 7); g.fill();
+      } else {
+        g.fillStyle = SH ? VIL.eyes : '#16141f'; g.fillRect(cx - rx - 2, cy - ry - 2, 2 * rx + 4, 2 * ry + 4);
+        g.fillStyle = SH ? 'rgba(255,190,180,.6)' : '#fff'; g.beginPath(); g.arc(cx - 2.7, cy - ry * .45, 2.9, 0, 7); g.fill(); g.beginPath(); g.arc(cx + 2.6, cy + ry * .12, 1.3, 0, 7); g.fill();
+        if (o.reflect) { g.fillStyle = `rgba(190,226,255,${o.reflect})`; g.fillRect(cx + 1, cy - 3, 3, 5); }
+      }
+      g.restore(); g.restore();
+      if (wh) { g.strokeStyle = '#16141f'; g.lineWidth = 2.2; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.stroke(); }
+      // lash line along the upper lid, and a soft lower lid when squinting
+      if (!SH && (lid > .04 || Math.abs(v('tilt')) > .06)) {
+        const c = y => clamp(y, cy - ry, cy + ry); g.strokeStyle = '#16141f'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(cx - inner * (rx + 1), c(yOut)); g.lineTo(cx + inner * (rx + 1), c(yIn)); g.stroke();
+      }
+      if (!SH && sq > .05) { g.strokeStyle = rgba(V.skin, .55); g.lineWidth = 2.2; g.beginPath(); g.moveTo(cx - rx, yLow + 3); g.quadraticCurveTo(cx, yLow - 7 * sq, cx + rx, yLow + 3); g.stroke(); }
     }
-    g.strokeStyle = SH ? '#25212f' : '#3a3648'; g.lineWidth = 4;
-    g.beginPath(); g.moveTo(x + inner * 2, ey - 20 + E.bi); g.lineTo(x - inner * 9, ey - 19 + E.bo); g.stroke();
+    // brow: a tapered curve; bc arches it
+    const bx0 = x + inner * 3, by0 = ey - 24 + v('bi'), bx1 = x - inner * 11, by1 = ey - 22 + v('bo'), arch = 3 + v('bc') * 4;
+    g.strokeStyle = ink; g.lineWidth = 5; g.beginPath(); g.moveTo(bx0, by0); g.quadraticCurveTo((bx0 + bx1) / 2, (by0 + by1) / 2 - arch, bx1, by1); g.stroke();
+    g.lineWidth = 3; g.beginPath(); g.moveTo(bx1, by1); g.lineTo(bx1 - inner * 2, by1 + 1.5); g.stroke();
   }
-  if (!SH && E.blush > .02) { g.fillStyle = `rgba(240,120,130,${.38 * E.blush})`; for (const x of [-30, 30]) { g.beginPath(); g.ellipse(x, ey + 18, 8, 4.5, 0, 0, 7); g.fill(); } }
-  const my = 24, mw = 9 * (E.mo > .5 ? .8 : 1), cyy = my - E.mc * 5, mid = my + E.mc * 4;
-  if (E.mo > .05) { g.fillStyle = SH ? '#3a0c0a' : '#3b1f2a'; g.beginPath(); g.moveTo(-mw, cyy); g.quadraticCurveTo(0, mid - 3, mw, cyy); g.quadraticCurveTo(0, mid + E.mo * 15, -mw, cyy); g.fill(); }
-  else { g.strokeStyle = SH ? '#5a1c18' : '#2a2433'; g.lineWidth = 2.8; g.beginPath(); g.moveTo(-mw, cyy); g.quadraticCurveTo(0, mid, mw, cyy); g.stroke(); }
-  if (!SH && E.tear > .02) { g.fillStyle = `rgba(160,205,255,${.9 * E.tear})`; g.beginPath(); g.moveTo(-24, ey + 12); g.quadraticCurveTo(-18, ey + 24, -24, ey + 28); g.quadraticCurveTo(-30, ey + 24, -24, ey + 12); g.fill(); }
-  if (!SH && E.sweat > .02) { g.fillStyle = `rgba(170,215,255,${.85 * E.sweat})`; g.beginPath(); g.moveTo(-40, -34); g.quadraticCurveTo(-47, -20, -40, -16); g.quadraticCurveTo(-33, -20, -40, -34); g.fill(); }
+  if (!SH && v('blush') > .02) { g.fillStyle = `rgba(240,120,130,${.4 * v('blush')})`; for (const x of [-32, 32]) { g.beginPath(); g.ellipse(x, ey + 20, 9, 5, 0, 0, 7); g.fill(); } }
+  // mouth
+  const my = ey + 29, mw = 11 * (E.mw ?? 1), mc = v('mc'), mo = clamp(v('mo')), sk = v('skew') * 5;
+  const L = [-mw, my - mc * 5 + sk], R = [mw, my - mc * 5 - sk], mid = my + mc * 5;
+  if (mo > .05) {
+    const open = mo * 19, top = mid - 2 - mo * 2;
+    g.save(); g.beginPath(); g.moveTo(...L); g.quadraticCurveTo(0, top, ...R); g.quadraticCurveTo(0, mid + open, ...L); g.closePath();
+    g.fillStyle = SH ? '#3a0c0a' : '#3b1f2a'; g.fill(); g.clip();
+    if (!SH) {
+      if (v('teeth') > .05) { g.fillStyle = '#f4f2f8'; g.fillRect(-mw, top - 6, 2 * mw, 6 + 5 * v('teeth')); }
+      if (mo > .3) { g.fillStyle = '#d9707e'; g.beginPath(); g.ellipse(0, mid + open * .62, mw * .55, open * .3, 0, 0, 7); g.fill(); }
+    }
+    g.restore();
+    g.strokeStyle = SH ? '#5a1c18' : '#2a2433'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(...L); g.quadraticCurveTo(0, top, ...R); g.quadraticCurveTo(0, mid + open, ...L); g.closePath(); g.stroke();
+  } else if (v('teeth') > .3 && !SH) {   // gritted teeth, mouth closed
+    const h = 7 * v('teeth'); g.fillStyle = '#f4f2f8'; g.strokeStyle = '#2a2433'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(L[0], L[1] - h / 2); g.quadraticCurveTo(0, mid - h / 2 - 2, R[0], R[1] - h / 2); g.lineTo(R[0], R[1] + h / 2); g.quadraticCurveTo(0, mid + h / 2 + 2, L[0], L[1] + h / 2); g.closePath(); g.fill(); g.stroke();
+    g.lineWidth = 1.2; g.beginPath(); g.moveTo(L[0] + 1, (L[1] + R[1]) / 2); g.quadraticCurveTo(0, mid, R[0] - 1, (L[1] + R[1]) / 2); for (const x of [-mw * .5, 0, mw * .5]) { g.moveTo(x, mid - h / 2 - 1); g.lineTo(x, mid + h / 2 + 1); } g.stroke();
+  } else {
+    g.strokeStyle = SH ? '#5a1c18' : '#2a2433'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(...L);
+    if (v('wob') > .02) { for (let k = 1; k <= 12; k++) { const u = k / 12, x = lerp(L[0], R[0], u), y = lerp(L[1], R[1], u) + (mid - my + mc * 5) * 4 * u * (1 - u) + Math.sin(u * Math.PI * 4) * 1.6 * v('wob'); g.lineTo(x, y); } }
+    else g.quadraticCurveTo(0, mid, ...R);
+    g.stroke();
+    if (!SH && Math.abs(mc) > .5) { g.lineWidth = 1.8; g.strokeStyle = 'rgba(42,36,51,.6)'; for (const P of [L, R]) { const d = P[0] > 0 ? 1 : -1; g.beginPath(); g.moveTo(P[0] + d * 1, P[1] - 3 * Math.sign(mc)); g.lineTo(P[0] + d * 2.5, P[1] + 1.5 * Math.sign(mc)); g.stroke(); } }
+  }
+  if (!SH && v('tear') > .02) { g.fillStyle = `rgba(160,205,255,${.9 * clamp(v('tear'))})`; g.beginPath(); g.moveTo(-26, ey + 14); g.quadraticCurveTo(-20, ey + 26, -26, ey + 30); g.quadraticCurveTo(-32, ey + 26, -26, ey + 14); g.fill(); }
+  if (!SH && v('cry') > .02) { g.strokeStyle = `rgba(160,205,255,${.75 * clamp(v('cry'))})`; g.lineWidth = 4; for (const x of [-21, 17]) { g.beginPath(); g.moveTo(x, ey + 11); g.quadraticCurveTo(x - 2, ey + 26, x + 1, ey + 40); g.stroke(); } }
+  if (!SH && v('sweat') > .02) { g.fillStyle = `rgba(170,215,255,${.85 * v('sweat')})`; g.beginPath(); g.moveTo(-42, -36); g.quadraticCurveTo(-49, -22, -42, -18); g.quadraticCurveTo(-35, -22, -42, -36); g.fill(); }
 }
 // a head on its own (close-ups, overhead shot); faces +x
 function head(g, V, E, o = {}) {
@@ -329,6 +391,42 @@ function withGesture(J, name, t) {
   o.elbow = [(G.elbow || [])[0] ?? (J.elbow || [1, -1])[0], (G.elbow || [])[1] ?? (J.elbow || [1, -1])[1]];
   return o;
 }
+// ===================== feels: an emotion acted with the whole body =====================
+// face + pose + gesture + body overrides (tilt = head down/up, lean = torso forward/back) + an idle motion of its own
+// (breathing, sighs, trembling) so a held emotion never freezes. hands are in the actor frame like POSE.
+const FEEL = {
+  neutral:    { face: 'neutral', pose: 'stand', idle: (t, J) => ({ bob: Math.sin(t * 1.6) * .8 }) },
+  tired:      { face: 'tired', pose: 'slump', J: { tilt: .3, lean: .16, hands: [[18, -98], [-8, -98]] }, idle: t => ({ bob: Math.sin(t * .9) * 1.4, tilt: .3 + Math.sin(t * .9) * .03 }) },
+  zoned:      { face: 'zoned', pose: 'stand', J: { tilt: .18, lean: .06, hands: [[18, -99], [-12, -99]] }, idle: t => ({ bob: Math.sin(t * .8) * .6 }) },
+  guilty:     { face: 'guilty', pose: 'stand', J: { tilt: .4, lean: .12, hands: [[26, -108], [18, -104]], elbow: [1, 1] }, idle: t => ({ tilt: .4 + Math.sin(t * 1.3) * .03 }) },
+  shocked:    { face: 'shocked', pose: 'stand', J: { tilt: -.14, lean: -.12, hands: [[44, -168], [30, -162]], elbow: [1, 1] }, idle: t => ({ bob: -Math.abs(Math.sin(t * 9)) * .8 }) },
+  sad:        { face: 'sad', pose: 'slump', J: { tilt: .45, lean: .22, hands: [[16, -96], [2, -96]] }, idle: t => { const s = Math.max(0, Math.sin(t * .7)) ** 6; return { bob: s * 2.5, tilt: .45 + s * .06 }; } },   // a slow sigh
+  hollow:     { face: 'hollow', pose: 'slump', J: { tilt: .32, lean: .16, hands: [[14, -97], [-4, -97]] }, idle: t => ({ bob: Math.sin(t * .6) * .6 }) },
+  wonder:     { face: 'wonder', pose: 'stand', J: { tilt: -.22, lean: -.05, hands: [[42, -124], [-28, -120]], elbow: [1, -1] }, idle: t => ({ tilt: -.22 + Math.sin(t * .8) * .03 }) },
+  determined: { face: 'determined', pose: 'stand', J: { tilt: .06, lean: .06, feet: [[18, -6], [-16, -6]], hands: [[26, -104], [-12, -104]] }, idle: t => ({ bob: Math.sin(t * 1.4) * 1 }) },
+  fierce:     { face: 'fierce', pose: 'ready', idle: t => ({ bob: Math.sin(t * 4) * 1.5 }) },
+  strain:     { face: 'strain', pose: 'ready', J: { lean: .26, tilt: .12, hipY: -56 }, idle: t => ({ bob: Math.sin(t * 13) * .9 }) },   // shaking with effort
+  joy:        { face: 'joy', pose: 'stand', J: { tilt: -.12, lean: -.06, hands: [[64, -128], [-48, -132]], elbow: [-1, 1] }, idle: t => ({ bob: -Math.abs(Math.sin(t * 5)) * 5 }) },   // a little bounce
+  calm:       { face: 'calm', pose: 'stand', J: { tilt: -.04, hands: [[20, -100], [-16, -100]] }, idle: t => ({ bob: Math.sin(t * 1.1) * 1.2 }) },   // slow breathing
+  scared:     { face: 'scared', pose: 'stand', J: { hipY: -56, tilt: .12, lean: -.14, feet: [[4, -6], [-20, -6]], hands: [[40, -190], [26, -182]], elbow: [1, 1] }, idle: t => ({ bob: Math.sin(t * 26) * .7, fx: 6 + Math.sin(t * 23) * .4 }) },   // trembling
+  angry:      { face: 'angry', pose: 'stand', J: { tilt: .12, lean: .18, feet: [[20, -6], [-16, -6]], hands: [[4, -110], [-26, -108]], elbow: [-1, -1] }, idle: t => ({ bob: Math.sin(t * 3.2) * 2 }) },   // heaving
+  crying:     { face: 'crying', pose: 'slump', gesture: 'head', J: { hipY: -58, lean: .3, tilt: .5 }, idle: t => { const s = Math.max(0, Math.sin(t * 5)); return { bob: s * 2.2, tilt: .5 + s * .05 }; } },   // sobs
+  smirk:      { face: 'smirk', pose: 'stand', gesture: 'cross', J: { tilt: -.08, lean: -.05 }, idle: t => ({ bob: Math.sin(t * 1.2) * .8 }) },
+  doubt:      { face: 'doubt', pose: 'stand', gesture: 'think', J: { tilt: .22 }, idle: t => ({ tilt: .22 + Math.sin(t * .9) * .04 }) },
+  relief:     { face: 'relief', pose: 'stand', J: { tilt: -.14, lean: -.04, hands: [[26, -148], [-16, -100]], elbow: [1, -1] }, idle: t => { const s = Math.max(0, Math.sin(t * .8)) ** 3; return { bob: s * 3 }; } },   // a long exhale
+  hopeful:    { face: 'hopeful', pose: 'stand', J: { tilt: -.24, lean: -.03, hands: [[34, -148], [24, -144]], elbow: [1, 1] }, idle: t => ({ tilt: -.24 + Math.sin(t * 1) * .02 }) },
+  proud:      { face: 'proud', pose: 'stand', J: { tilt: -.12, lean: -.08, feet: [[16, -6], [-14, -6]], hands: [[20, -100], [-16, -100]] }, idle: t => ({ bob: Math.sin(t * 1.2) * 1 }) },   // stands tall: chest out, chin up
+};
+// the body of a feel at time t: base pose, its gesture, its overrides, then its idle motion
+function feelBody(name, t) {
+  const F = FEEL[name] || FEEL.neutral;
+  let J = (POSE[F.pose] || POSE.stand)(t);
+  if (F.gesture) J = withGesture(J, F.gesture, t);
+  J = { ...J, ...(F.J || {}) };
+  if (F.idle) { const I = F.idle(t, J); J = { ...J, ...I, bob: (J.bob || 0) + (I.bob || 0) }; }
+  return J;
+}
+
 // villain moods for later(): how the shadow carries its face
 const VMOOD = {
   smug:   { smile: .8, lid: .45 },

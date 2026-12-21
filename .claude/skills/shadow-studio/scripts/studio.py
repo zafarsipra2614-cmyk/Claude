@@ -117,6 +117,8 @@ def check_stage(name, s, lib):
             if p not in lib["poses"]: e.append(f"shot '{name}' actor {j + 1}: unknown pose '{p}'")
         for p in names(a.get("gesture")):
             if p is not None and p not in lib["gestures"]: e.append(f"shot '{name}' actor {j + 1}: unknown gesture '{p}'")
+        for p in names(a.get("feel")):
+            if p not in lib["feels"]: e.append(f"shot '{name}' actor {j + 1}: unknown feel '{p}' (feels: {', '.join(lib['feels'])})")
         for p in names(a.get("face")):
             if p not in lib["faces"]: e.append(f"shot '{name}' actor {j + 1}: unknown face '{p}'")
         for p in names(a.get("mood")):
@@ -226,7 +228,7 @@ def cmd_library():
     lib = library()
     print("SIGNATURE SCENES:", ", ".join(s for s in lib["scenes"] if s not in ("stage", "arena", "ch2", "ch3", "ch4", "ch5")))
     print("\nPLACES:"); [print(f"  {k:10} floor {v['floor']:4}  {v['desc']}") for k, v in lib["places"].items()]
-    for k in ("poses", "gestures", "faces", "moods", "props", "frames"): print(f"\n{k.upper()}:", ", ".join(lib[k]))
+    for k in ("feels", "poses", "gestures", "faces", "moods", "props", "frames"): print(f"\n{k.upper()}:", ", ".join(lib[k]))
     print("\nMUSIC MOODS:", ", ".join(sorted(MOODS))); print("SOUNDS:", ", ".join(sorted(SOUNDS)))
 
 def catalog_episode(lib):
@@ -238,6 +240,7 @@ def catalog_episode(lib):
         if p == "bathroom": actor.update({"y": 820, "s": 1.65, "back": True})
         add(f"place: {p}", place=p, actors=[actor], camera=[cam or [0, "wide"]])
     for k in lib["poses"]: add(f"pose: {k}", place="blank", opts={"floorColor": "#15131f"}, actors=[{"who": "hero", "pose": k, "face": "neutral"}], camera=[{"t": 0, "shot": "full", "on": "hero"}])
+    for k in lib["feels"]: add(f"feel: {k}", place="blank", opts={"floorColor": "#15131f"}, actors=[{"who": "hero", "feel": k}], camera=[{"t": 0, "shot": "full", "on": "hero"}])
     for k in lib["gestures"]: add(f"gesture: {k}", place="blank", opts={"floorColor": "#15131f"}, actors=[{"who": "hero", "pose": "stand", "gesture": k}], camera=[{"t": 0, "shot": "full", "on": "hero"}])
     for k in lib["faces"]: add(f"face: {k}", place="darkroom", actors=[{"who": "hero", "face": k}], camera=[{"t": 0, "shot": "close", "on": "hero"}])
     for k in lib["moods"]: add(f"villain mood: {k}", place="void", actors=[{"who": "villain", "dir": -1, "mood": k}], camera=[{"t": 0, "shot": "close", "on": "villain"}])

@@ -1,6 +1,6 @@
 # The visual library
 
-Picture sheets of everything below: `references/catalog/catalog01-07.jpg` (redraw with `studio.py catalog`).
+Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw with `studio.py catalog`).
 
 ## Places (for the stage)
 
@@ -29,7 +29,9 @@ Picture sheets of everything below: `references/catalog/catalog01-07.jpg` (redra
 
 **Gestures** (override the hands of any pose): `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`. `head` is head in hands.
 
-**Kit's faces:** `neutral`, `tired`, `zoned`, `guilty`, `shocked`, `sad`, `hollow`, `wonder`, `determined`, `fierce`, `strain`, `joy`, `calm`. Faces blink on their own.
+**Feels (use these first for Kit):** `neutral`, `tired`, `zoned`, `guilty`, `shocked`, `sad`, `hollow`, `wonder`, `determined`, `fierce`, `strain`, `joy`, `calm`, `scared`, `angry`, `crying`, `smirk`, `doubt`, `relief`, `hopeful`, `proud`. Each is the emotion acted with the whole body: face, posture, arms, head angle and its own idle motion. See `references/kit-feels.png`.
+
+**Kit's faces** (the same names, face only, for close-ups or when a pose is set): see `references/kit-faces.png`. Faces blink on their own, and a change of face blinks through it.
 
 **Villain moods:** `smug`, `grin`, `calm`, `watch`, `angry`, `roar`, `scared`.
 

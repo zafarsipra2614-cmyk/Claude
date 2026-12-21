@@ -34,6 +34,10 @@ function actorState(a, lt, floor) {
   const [p0, p1, pk, since] = kName(a.pose, lt, 'stand');
   const pt = (travelled(a.x, lt) / (Math.max(.2, s) * (STRIDE[p1] || 70))) + (a.phase || 0);
   let J = poseOf(p1, pt, lt, since); if (pk < 1 && p0 !== p1 && p1 !== 'punch') J = lerpJ(poseOf(p0, pt, lt), J, eio(pk));
+  if (a.feel && !a.pose) {   // a feel acts the emotion with the whole body (a pose or gesture on the shot wins)
+    const [e0, e1, ek] = kName(a.feel, lt, 'neutral');
+    J = ek < 1 && e0 !== e1 ? lerpJ(feelBody(e0, lt), feelBody(e1, lt), eback(ek)) : feelBody(e1, lt);
+  }
   const [g0, g1, gk] = kName(a.gesture, lt, null);
   const Jg0 = withGesture(J, g0, lt), Jg1 = withGesture(J, g1, lt);
   J = gk < 1 && g0 !== g1 ? lerpJ(Jg0, Jg1, eio(gk)) : Jg1;
@@ -45,8 +49,10 @@ function actorState(a, lt, floor) {
   return { x, y, s, dir, alpha, J };
 }
 function faceOf(a, lt) {
-  const [f0, f1, fk] = kName(a.face, lt, 'neutral');
+  const fsrc = a.face ?? (a.feel ? (Array.isArray(a.feel) ? a.feel.map(([t, n]) => [t, (FEEL[n] || FEEL.neutral).face]) : (FEEL[a.feel] || FEEL.neutral).face) : undefined);
+  const [f0, f1, fk] = kName(fsrc, lt, 'neutral');
   const E = blinkLid(fk < 1 && f0 !== f1 ? ex(f0, f1, eio(fk)) : { ...(EXPR[f1] || EXPR.neutral) }, lt + (a.phase || 0) * 1.7, 3.6 + (a.phase || 0) * .4);
+  if (fk < 1 && f0 !== f1) { const b = Math.sin(Math.PI * clamp(fk / .7)) ** 2; E.lid = lerp(E.lid ?? 0, 1, b); E.happy = b > .5 ? 0 : E.happy; }   // a face change is acted: the eyes blink through it
   if (a.look) { E.gx = kNum(a.look[0], lt); E.gy = kNum(a.look[1], lt); }
   return E;
 }
@@ -74,7 +80,7 @@ function drawActor(g, a, lt, floor, T) {
 
 // ---------- camera framing presets ----------
 // visible height of the letterboxed frame is ~544 world units at zoom 1
-const FRAME = { full: [235, 1.55, 112], medium: [150, 1.5, 150], close: [100, 1.45, 196], face: [62, 1.35, 216], wide: null };
+const FRAME = { full: [235, 1.55, 122], medium: [170, 1.5, 186], close: [115, 1.45, 222], face: [62, 1.35, 234], wide: null };   // [height to fit, margin, centre above the floor]; Kit's head top is ~286 up
 function resolveCam(sh, lt, floor) {
   const keys = (sh.camera || [[0, 'wide']]).map(k => {
     if (Array.isArray(k) && typeof k[1] === 'number') return k;
