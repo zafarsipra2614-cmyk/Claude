@@ -1,0 +1,167 @@
+{
+ "title": "THE REBUILD",
+ "tagline": "One day, one brick.",
+ "cast": {
+  "villain": {
+   "name": "Vil"
+  }
+ },
+ "notes": "Thumbnail plates for Ep. 2, not a film. Each shot is one composed frame for scripts/thumbnail.py.",
+ "shots": [
+  {
+   "name": "tower",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "notes": "Kit with one small page at the foot of an endless tower.",
+   "place": "darkroom",
+   "opts": {
+    "beamX": 850
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "pose": "stand",
+     "x": 790,
+     "s": 1.1,
+     "gesture": "holdPage",
+     "face": "doubt",
+     "tilt": -0.12
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 1000,
+     "y": 562,
+     "w": 230,
+     "h": 1300,
+     "seed": 5,
+     "lit": 0.5,
+     "layer": "mid"
+    },
+    {
+     "kind": "glow",
+     "x": 985,
+     "y": 250,
+     "r": 330,
+     "color": "215,215,255",
+     "a": 0.2,
+     "layer": "mid"
+    },
+    {
+     "kind": "glow",
+     "x": 800,
+     "y": 300,
+     "r": 260,
+     "color": "255,236,205",
+     "a": 0.36
+    },
+    {
+     "kind": "glow",
+     "x": 885,
+     "y": 375,
+     "r": 170,
+     "color": "255,240,215",
+     "a": 0.9
+    }
+   ],
+   "camera": [
+    [
+     0,
+     600,
+     366,
+     1.5,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "clockwork",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "notes": "Kit holds the timer at 5:00 in front of the tower.",
+   "place": "darkroom",
+   "opts": {
+    "beamX": 850,
+    "warm": 1
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "pose": "stand",
+     "x": 790,
+     "s": 1.1,
+     "face": "hopeful",
+     "gesture": "receive",
+     "tilt": -0.05
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 1000,
+     "y": 562,
+     "w": 230,
+     "h": 1300,
+     "seed": 5,
+     "lit": 1,
+     "layer": "mid"
+    },
+    {
+     "kind": "glow",
+     "x": 985,
+     "y": 250,
+     "r": 330,
+     "color": "215,215,255",
+     "a": 0.4,
+     "layer": "mid"
+    },
+    {
+     "kind": "glow",
+     "x": 885,
+     "y": 385,
+     "r": 190,
+     "color": "255,190,100",
+     "a": 0.5,
+     "layer": "mid"
+    },
+    {
+     "kind": "timer",
+     "x": 893,
+     "y": 380,
+     "s": 0.8,
+     "left": 300,
+     "held": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "glow",
+     "x": 780,
+     "y": 290,
+     "r": 190,
+     "color": "255,236,205",
+     "a": 0.36
+    },
+    {
+     "kind": "glow",
+     "x": 900,
+     "y": 385,
+     "r": 130,
+     "color": "255,150,90",
+     "a": 0.22
+    }
+   ],
+   "camera": [
+    [
+     0,
+     600,
+     366,
+     1.5,
+     0
+    ]
+   ]
+  }
+ ]
+}

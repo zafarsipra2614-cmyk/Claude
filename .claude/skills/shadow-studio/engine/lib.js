@@ -62,9 +62,9 @@ function shadowArm(g, S, E, Hd, fill) {
     }
     const a = Math.atan2(Hd[1] - E[1], Hd[0] - E[0]), hr = 12.5 + w / 2, a0 = Math.atan2(E[1] - S[1], E[0] - S[0]);
     g.beginPath(); g.moveTo(...L[0]); g.lineTo(...L[1]); g.lineTo(...L[2]);
-    g.ellipse(Hd[0] + Math.cos(a) * 3, Hd[1] + Math.sin(a) * 3, hr, hr * .84, a, -Math.PI / 2, Math.PI / 2);   // the mitten hand
+    g.ellipse(Hd[0] + Math.cos(a) * 3, Hd[1] + Math.sin(a) * 3, hr, hr * .84, a, Math.PI / 2, -Math.PI / 2, true);   // the mitten hand
     g.lineTo(...R[2]); g.lineTo(...R[1]); g.lineTo(...R[0]);
-    g.arc(S[0], S[1], wd[0], a0 - Math.PI * 1.5, a0 - Math.PI / 2, true);   // rounded shoulder
+    g.arc(S[0], S[1], wd[0], a0 - Math.PI / 2, a0 - Math.PI * 1.5, true);   // rounded shoulder
     g.closePath(); g.fill('nonzero');
   };
   g.fillStyle = 'rgba(160,165,235,.34)'; outline(3.5);
@@ -304,7 +304,7 @@ function kit(g, V, E, J, o = {}) {
   const reach = (A, P, L) => { const dx = P[0] - A[0], dy = P[1] - A[1], d = Math.hypot(dx, dy); return d > L - .5 ? [A[0] + dx / d * (L - .5), A[1] + dy / d * (L - .5)] : P; };   // limbs never stretch past their length
   // Legs are 70 long. Upright poses (hip near -62) lift the whole body by up to 14 so the legs stand straight;
   // sitting and low crouches (hip at -40 or lower) and desk sitting (hip above -90) get no lift.
-  const lift = (hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14) - (SH && hipY > -90 ? 9 : 0);   // Vil stands with soft, bent knees: never stiff sticks
+  const lift = (hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14) - (SH && hipY > -90 ? (J.soft ?? 9) : 0);   // Vil stands with soft, bent knees: never stiff sticks
   feet = feet.map(f => [f[0], f[1] + lift]);
   // heel-toe roll: a positive footRot lifts the heel around the toe, a negative one lifts the toe around the heel; the ankle follows
   const fr = J.footRot || [0, 0];
@@ -421,11 +421,13 @@ function kit(g, V, E, J, o = {}) {
       const p = hands[0]; g.save(); g.translate(p[0] - 6, p[1] + 6); g.rotate(-.08);
       g.fillStyle = '#f4f1ea'; g.strokeStyle = 'rgba(40,30,50,.35)'; g.lineWidth = 2; g.beginPath(); g.rect(0, -92, 70, 92); g.fill(); g.stroke();
       g.strokeStyle = '#b9c4d8'; g.lineWidth = 1.6; for (let y = -62; y < -6; y += 10) { g.beginPath(); g.moveTo(6, y); g.lineTo(64, y); g.stroke(); }
-      g.fillStyle = '#3a3448'; g.font = '700 11px Gaegu'; g.textAlign = 'left'; g.fillText('MATHS TEST', 6, -78);
+      g.fillStyle = '#3a3448'; g.font = '700 11px Gaegu'; g.textAlign = 'left'; g.fillText(J.paperText ?? 'MATHS TEST', 6, -78);
       const k = J.paperGrade ?? 1; if (k > 0) { g.save(); g.translate(44, -40); g.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); g.globalAlpha *= k; g.fillStyle = '#e2342b'; g.font = '700 40px "Patrick Hand"'; g.textAlign = 'center'; g.fillText('F', 0, 14); g.strokeStyle = '#e2342b'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.stroke(); g.restore(); }
       g.restore();
       g.fillStyle = V.skin; g.beginPath(); g.arc(p[0] + 2, p[1] - 4, 6.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2; g.stroke();
     }
+    if (J.pen) { const p = hands[0]; g.strokeStyle = '#2b3a6b'; g.lineWidth = 4.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(p[0] + 9, p[1] + 10); g.lineTo(p[0] - 5, p[1] - 22); g.stroke();
+      g.fillStyle = V.skin; g.beginPath(); g.arc(p[0] + 4, p[1] + 1, 6, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2; g.stroke(); }
     if (J.phone > 0) {
       const p = hands[0]; g.save(); g.translate(p[0] + 6, p[1] - 10); g.rotate(J.phoneRot ?? .25);
       g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-10, -16, 20, 32, 4); g.fill();
@@ -525,6 +527,12 @@ POSE.curl = (t) => { const c = k => .5 - .5 * Math.cos(k), a = c(t * 2.2), b = c
 // shadowbox: guard up, quick jab-cross combinations with a breath between
 POSE.shadowbox = (t) => { const c = (t * .8) % 1, j = c < .24 ? Math.sin(c / .24 * Math.PI) : 0, x = c > .3 && c < .56 ? Math.sin((c - .3) / .26 * Math.PI) : 0, b = Math.sin(t * 6) * 2;
   return { hipY: -58, lean: .1 + x * .12, bob: b * .5, feet: [[26, -6], [-22, -6]], hands: [[46 + j * 50, -150 - j * 4 + b], [24 + x * 70, -142 - x * 6 - b]], elbow: [1, 1], armLock: j > .7 || x > .7 }; };
+// jacks: jumping jacks, arms sweeping out and up as the feet jump apart
+POSE.jacks = (t) => { const ph = t * 1.05, k = .5 - .5 * Math.cos(2 * Math.PI * ph), a = lerp(1.35, -.72, k), h = Math.abs(Math.sin(2 * Math.PI * ph)), c = Math.cos(a) * 68, s = Math.sin(a) * 68;
+  return { bob: -h * 13, feet: [[lerp(9, 34, k), -6], [lerp(-9, -34, k), -6]], footRot: [h * .22, h * .22], hands: [[32 + c, -158 + s], [-28 - c, -160 + s]], elbow: [-1, 1], knee: [-1, 1] }; };
+// ---- sitting upright at a table (seat about 40 up, tabletop about 94 up, both times the actor's scale) ----
+POSE.sit = (t) => { const b = Math.sin(t * 1.1) * .8; return { hipY: -40, lean: .03, tilt: .1, bob: b * .4, feet: [[46, -6], [34, -6]], hands: [[70, -106], [54, -106]], knee: [-1, -1], elbow: [1, 1] }; };
+POSE.write = (t) => { const w = Math.sin(t * 8.5), d = Math.sin(t * .9); return { ...POSE.sit(t), lean: .07, tilt: .2, hands: [[70 + w * 2.4 + d * 5, -108 + Math.abs(w) * 1.6], [50, -106]], pen: 1 }; };
 // stretch: arms overhead, a slow reach and breathe
 POSE.stretch = (t) => { const k = .5 + .5 * Math.sin(t * 1.1); return { lean: -.04 - k * .05, tilt: -.1 * k, feet: [[16, -6], [-16, -6]], hands: [[58 + k * 4, -196 - k * 8], [-52 - k * 4, -200 - k * 8]], elbow: [-1, 1] }; };   // arms wide and high, breathing in
 POSE.cower = (t) => ({ hipY: -48, lean: .35, tilt: .5, feet: [[20, -6], [-18, -6]], hands: [[22, -196], [6, -190]], knee: [-1, -1], elbow: [1, 1] });
@@ -547,6 +555,13 @@ const GESTURE = {
   phone:   (t) => ({ hands: [[46, -150]], elbow: [1], phone: 1, phoneRot: .35, tilt: .18 }),
   // holds his marked test up by its corner, looking down at it; the red F stamps on at 2.5 s into the shot
   holdTest: (t) => ({ hands: [[58, -112]], elbow: [1], paper: 1, paperGrade: ss(2.5, 2.75, t), tilt: .22 }),
+  // holds a clean page up by its corner and looks down at it
+  holdPage: (t) => ({ hands: [[58, -112]], elbow: [1], paper: 1, paperGrade: 0, paperText: 'page 1', tilt: .2 }),
+  holdLast: (t) => ({ ...GESTURE.holdPage(t), paperText: 'page 30' }),
+  // a clear hello: the arm out and up, well away from the face
+  hello:   (t) => ({ hands: [[80 + Math.sin(t * 6) * 7, -204 + Math.cos(t * 6) * 2]], elbow: [-1] }),
+  // an open hand held out low in front, waiting for something to land on it
+  receive: (t) => ({ hands: [[62, -118 + Math.sin(t * 1.5) * 1.5]], elbow: [1], tilt: -.12 }),
   // grabs the curtain's edge high up and pulls it open, then lets go at 3.4 s (pair with curtains keyed by pullOpenK)
   pullOpen: (t) => { const k = pullOpenK(t); return { hands: [[lerp(92, 40, k), lerp(-176, -142, k)]], elbow: [-1] }; },
 };

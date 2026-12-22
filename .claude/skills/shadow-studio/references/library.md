@@ -14,8 +14,9 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `rooftop` | 600 | Night city from a rooftop: moon, drifting clouds, two skyline layers with lit windows, a roof ledge to stand on. Options: rain 0-1, moon (default true). |
 | `darkroom` | 562 | Rock bottom: pure black with one cold beam of light from above onto a pool on the floor at x 640. Good for lonely, quiet moments. Options: beamX (default 640), warm (0-1: the beam turns gold). |
 | `road` | 580 | Dawn road for running and training: pink-gold sky, rising sun, two parallax skylines, lane marks. Any x works; the set follows the camera. Options: speedlines (default true). |
-| `hill` | 472 | The hilltop at sunrise: a big sun low on the horizon, city far below, birds. The summit is at x 560 (floor 472); keep actors within 470-650. Options: sun 0-1 (how far it has risen). |
+| `hill` | 472 | The hilltop at sunrise: a big sun low on the horizon, city far below, birds. The summit is at x 560 (floor 472); keep actors within 470-650. Options: sun 0-1 (how far it has risen), warm: 1 (a softer orange sun). |
 | `stadium` | 590 | A race finish: daytime sky, packed cheering stands, banner (props.finish.banner), orange track, a finish arch (props.finish.arch) at x = archX (default 2260). Options: archX, cheer 0-2 (crowd energy). |
+| `kitchen` | 600 | Kit's kitchen table at night or dawn: window, wall clock, fridge with the friends' photo, one lamp, a chair. Seat Kit at x 590, scale 1.15, with pose `sit` or `write`. Options: dawn 0-1, lamp 0-1, rain 0-1, hour (wall clock, keyed: it can spin), photo "gap" / "full" / "none", table (false removes it). |
 | `blank` | 600 | An empty graded backdrop for title cards, inserts or symbolic moments. Options: top, bottom (hex colours), floorColor, motes (0-1), embers (0-1). |
 
 ## Actors
@@ -25,9 +26,9 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 - `folk`: classmates and crowd, 5 colourways (`n` 0-4).
 - `dark`: dark silhouettes; `laugh: true` adds red grins and bobbing.
 
-**Poses:** `stand`, `slump`, `scroll`, `walk`, `trudge`, `run`, `sitFloor`, `sitDesk`, `crouchTie`, `ready`, `punch`, `victory`, `pushup`, `crouch`, `fight`, `cower`, `jump`, and the work (all upright): `jumprope` (hops with a skipping rope), `curl` (alternating dumbbell curls), `shadowbox` (jab-cross combinations; pair with the `bag` prop), `stretch` (arms wide and high). Travelling poses (walk, trudge, run) take their steps from the actor's real `x` movement: steady speed through a segment, planted feet that never slide, cadence and step length that grow naturally with speed, and a real step back if he moves against the way he faces. Natural speeds at scale 1: trudge 25 to 45 px/s, walk 70 to 110, run 200 to 330.
+**Poses:** `stand`, `slump`, `scroll`, `walk`, `trudge`, `run`, `sitFloor`, `sitDesk`, `crouchTie`, `ready`, `punch`, `victory`, `pushup`, `crouch`, `fight`, `cower`, `jump`, and the work (all upright): `jumprope` (hops with a skipping rope), `curl` (alternating dumbbell curls), `shadowbox` (jab-cross combinations; pair with the `bag` prop), `stretch` (arms wide and high), `jacks` (jumping jacks). At a table: `sit` (upright, hands down) and `write` (sitting, pen moving). Travelling poses (walk, trudge, run) take their steps from the actor's real `x` movement: steady speed through a segment, planted feet that never slide, cadence and step length that grow naturally with speed, and a real step back if he moves against the way he faces. Natural speeds at scale 1: trudge 25 to 45 px/s, walk 70 to 110, run 200 to 330.
 
-**Gestures** (override the hands of any pose): `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`, `armsUp` (both fists up and out in a wide V, clear of the head: the win), `wipe` (wipes his brow), `breathe` (hands on hips, catching his breath). `holdTest` (holds a marked test up by its corner; the red F stamps on 2.5 s into the shot). `pullOpen` (grabs the bedroom curtain and pulls it open; key the bedroom `curtains` option so its edge follows his hand, as Ep. 1's dawn shot does). `head` is head in hands.
+**Gestures** (override the hands of any pose): `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`, `armsUp` (both fists up and out in a wide V, clear of the head: the win), `wipe` (wipes his brow), `breathe` (hands on hips, catching his breath). `holdTest` (holds a marked test up by its corner; the red F stamps on 2.5 s into the shot). `pullOpen` (grabs the bedroom curtain and pulls it open; key the bedroom `curtains` option so its edge follows his hand, as Ep. 1's dawn shot does). `head` is head in hands. `holdPage` (holds up a page headed "page 1") and `holdLast` ("page 30"), `receive` (open palm held out, for something falling into it or resting on it), `hello` (a relaxed greeting wave).
 
 **Outfits** (`outfit` on the hero, or the cast default): `hoodie`, `hoodup`, `tee`, `jacket`, `pajamas`, `shirt`, `sport`, `coat`. See `references/kit-wardrobe.png`.
 
@@ -56,6 +57,13 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `paper` | a test paper with a grade (put it at Kit's hand with gesture `phone` so he holds it): x, y, s, rot, text, grade, gradeAt (time the grade stamps on), t |
 | `bag` | heavy punching bag hanging from above: x, top; it swings with `shadowbox` combinations (hits: false to keep it still) |
 | `tape` | finish-line tape across the arch: x, y, w, t (time the runner breaks it) |
+| `tower` | a leaning pile of pages: x, y (its foot), w, h (keyed, so it can grow or fall), lit 0-1, warm 0-1, seed, neat |
+| `stairs` | page piles as a staircase, for an actor with `stairs`: x (left edge), y, w and h (one step), n, top (landing width), lit (steps glowing gold, keyed), show (steps built so far, keyed) |
+| `sheet` | one loose page fluttering down: from [x, y], to [x, y], t0, t1, s |
+| `timer` | the red kitchen timer: x, y, s, left (seconds, keyed) or run [t0, start seconds, speed], ring [t0, t1], held: true (no shadow; use layer `mid` so Kit's `receive` hand sits in front) |
+| `page` | a page filling the frame, written on by hand: x, y, s, rot, title, lines [{text, t, d, strike}], hand: true (Kit's writing hand) |
+| `photo` | the friends' photo close up, x, y, s, rot, full (true: Kit is in it; false: a gap where he should be), t (fades in) |
+| `litwindow` | a lit window high on a wall with Kit in it and Vil behind him: x, y, w, h, face, vil, kit, light (all keyable) |
 | `shards` | Vil breaking apart into dark shards and red light: x, y, t, n, r (set his alpha to 0 at the same moment) |
 
 Props draw in front of actors unless `layer` is `back` (behind everything) or `mid` (behind actors, in front of the place).

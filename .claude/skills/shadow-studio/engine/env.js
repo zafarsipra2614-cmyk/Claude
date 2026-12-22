@@ -164,3 +164,49 @@ function streetlamp(g, x, y, on = 1) {
 }
 // a classmate / crowd member: a Kit-shaped bean in another colour
 const FOLK = [{ skin: '#dfc6b0', hood: '#5a6a8a', pants: '#2a2e3c' }, { skin: '#9a6a4f', hood: '#7a4a5a', pants: '#262a36' }, { skin: '#e7d6c6', hood: '#4f7a6a', pants: '#2c3044' }, { skin: '#c79a7a', hood: '#6a5a8a', pants: '#283041' }, { skin: '#f0e0d6', hood: '#8a6a4a', pants: '#2b2f3a' }];
+
+// ---------- paper, clocks and the kitchen timer ----------
+// a pile of loose pages from base y up to height h; the same seed always gives the same pile, so it can grow in shot
+function paperPile(g, x, y, w, h, o = {}) {
+  const T = o.layer ?? 9, n = Math.floor(h / T), seed = o.seed ?? 1, lit = o.lit ?? .5, warm = o.warm ?? 0;
+  const m3 = (a, b, c) => { const A = hx(a), B = hx(b), D = hx(c); return `rgb(${[0, 1, 2].map(i => lerp(lerp(A[i], B[i], lit), D[i], warm * .75) | 0).join(',')})`; };   // shade, then gold
+  const top = m3('#5c5a66', '#efe9da', '#ffdf9e'), low = m3('#3a3944', '#b9b2a4', '#d79a4e');
+  for (let i = 0; i < n; i++) {
+    const r = hash(seed * 7.3 + i), dx = (hash(seed + i * 3.1) - .5) * w * .1 + Math.sin(i * .21 + seed) * w * .035, ww = w * (.93 + r * .1), yy = y - (i + 1) * T;
+    g.fillStyle = r > .45 ? top : low; g.fillRect(x - ww / 2 + dx, yy, ww, T - .8);
+    g.fillStyle = 'rgba(10,8,24,.32)'; g.fillRect(x - ww / 2 + dx, yy + T - 2.2, ww, 2.2);
+    if (hash(seed * 3 + i * 5.7) > .9 && !o.neat) { const sd = hash(i * 9.1 + seed) > .5 ? 1 : -1; g.save(); g.translate(x + sd * ww * .48 + dx, yy + 3); g.rotate(sd * (.12 + r * .3)); g.fillStyle = top; g.fillRect(-w * .12, 0, w * .24, 3); g.restore(); }   // a loose corner sticking out
+  }
+  if (n > 0) { const sh = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); sh.addColorStop(0, 'rgba(8,6,22,.42)'); sh.addColorStop(.45, 'rgba(8,6,22,0)'); sh.addColorStop(1, 'rgba(8,6,22,.3)'); g.fillStyle = sh; g.fillRect(x - w * .5, y - n * T, w, n * T); }
+}
+// a kitchen timer: a coloured wedge shows the minutes left and the digits spell them out. left: seconds; ringing shakes it
+function kitchenTimer(g, x, y, s, left, T, ringing, held) {
+  g.save(); g.translate(x + (ringing ? Math.sin(T * 70) * 2.4 * s : 0), y); if (ringing) g.rotate(Math.sin(T * 55) * .05); g.scale(s, s);
+  if (!held) { g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(4, 70, 66, 9, 0, 0, 7); g.fill(); }
+  g.fillStyle = '#b8472f'; for (const d of [-1, 1]) { g.beginPath(); g.roundRect(d * 34 - 9, 56, 18, 15, 5); g.fill(); }
+  g.fillStyle = '#d9583b'; g.strokeStyle = '#7c2a1b'; g.lineWidth = 4; g.beginPath(); g.roundRect(-64, -64, 128, 128, 34); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.roundRect(-54, -58, 108, 16, 8); g.fill();
+  g.fillStyle = '#fbf6ea'; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fill(); g.strokeStyle = '#7c2a1b'; g.lineWidth = 3; g.stroke();
+  const k = clamp(left / 300), a0 = -Math.PI / 2;
+  if (k > .001) { g.fillStyle = '#ffb547'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 45, a0, a0 + k * Math.PI * 2 - .0001); g.closePath(); g.fill(); }
+  g.strokeStyle = '#4a3a34'; g.lineCap = 'round'; for (let i = 0; i < 20; i++) { const a = i / 20 * 6.2832, r = i % 4 ? 43 : 39; g.lineWidth = i % 4 ? 1.6 : 3; g.beginPath(); g.moveTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a) * 47, Math.sin(a) * 47); g.stroke(); }
+  g.save(); g.rotate(k * Math.PI * 2); g.fillStyle = '#4a2018'; g.beginPath(); g.roundRect(-4, -40, 8, 26, 4); g.fill(); g.restore();
+  g.fillStyle = '#fbf6ea'; g.strokeStyle = '#7c2a1b'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(-31, -16, 62, 32, 12); g.fill(); g.stroke();
+  const sec = Math.ceil(left - 1e-6); g.fillStyle = '#2a1c1a'; g.font = '400 29px "Patrick Hand"'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(`${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`, 0, 10);
+  g.restore();
+}
+// the friends' photo: three friends on a hilltop at sunrise with a space in the middle, or (full) with Kit in it
+function friendsPhoto(g, x, y, s, rot, full) {
+  g.save(); g.translate(x, y); g.rotate(rot || 0); g.scale(s, s);
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(-104, -80, 216, 176); g.fillStyle = '#f6f1e6'; g.fillRect(-108, -84, 216, 176);
+  g.beginPath(); g.rect(-98, -74, 196, 132); g.clip();
+  const sky = g.createLinearGradient(0, -74, 0, 40); sky.addColorStop(0, '#7a5a9a'); sky.addColorStop(.6, '#ff9a6a'); sky.addColorStop(1, '#ffd98a'); g.fillStyle = sky; g.fillRect(-98, -74, 196, 132);
+  g.fillStyle = '#fff1c8'; g.beginPath(); g.arc(58, 4, 15, 0, 7); g.fill(); glow(g, 58, 4, 70, '255,215,140', .5);
+  g.fillStyle = '#4a2a4a'; g.beginPath(); g.moveTo(-98, 34); g.quadraticCurveTo(-50, 14, 0, 28); g.quadraticCurveTo(50, 12, 98, 32); g.lineTo(98, 60); g.lineTo(-98, 60); g.fill();
+  g.fillStyle = '#241630'; g.beginPath(); g.moveTo(-98, 52); g.quadraticCurveTo(0, 30, 98, 52); g.lineTo(98, 60); g.lineTo(-98, 60); g.fill();
+  const up = { ...POSE.stand(0), hands: [[84, -196], [-42, -86]] }, joy = { ...EXPR.joy, gx: 0, gy: 0 };
+  const who = [[FOLK[1], -74, 1, up], [FOLK[2], -38, 1, POSE.stand(0)], [FOLK[3], 48, -1, POSE.stand(0)]]; if (full) who.push([KIT, 4, 1, GESTURE_J('armsUp')]);
+  for (const [V, px, d, J] of who) at(g, px, 47, .3, d, () => kit(g, V, joy, J));
+  g.restore();
+}
+function GESTURE_J(n) { return withGesture(POSE.stand(0), n, 0); }
