@@ -114,7 +114,13 @@ function bedroom(g, t, o = {}) {
   const bg2 = g.createLinearGradient(0, F - 200, 0, F - 70); bg2.addColorStop(0, '#4b5394'); bg2.addColorStop(1, '#2a305c');
   g.fillStyle = bg2; g.beginPath(); g.moveTo(top[0][0], F - 70); g.lineTo(...top[0]); for (let i = 1; i < top.length - 1; i++) g.quadraticCurveTo(...top[i], (top[i][0] + top[i + 1][0]) / 2, (top[i][1] + top[i + 1][1]) / 2); g.lineTo(...top[top.length - 1]); g.lineTo(616, F - 70); g.closePath(); g.fill();
   g.strokeStyle = '#6a70a2'; g.lineWidth = 3; g.stroke();
-  if (lump) { g.save(); g.translate(168, F - 150); head(g, KIT, EXPR.zoned, { back: true }); g.restore(); }
+  if (lump && !o.kitFace) { g.save(); g.translate(168, F - 150); head(g, KIT, EXPR.zoned, { back: true }); g.restore(); }
+  if (lump && o.kitFace) {   // head on the pillow facing us, the phone held up beside it
+    g.save(); g.translate(172, F - 164); g.rotate(-.22); head(g, KIT, EXPR.zoned); g.restore();
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const [c, w] of [[rgba(KIT.hood, .35), 25], [KIT.hood, 20]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(222, F - 126); g.lineTo(292, F - 128); g.lineTo(263, F - 165); g.stroke(); }
+    g.translate(254, F - 182); g.rotate(-.3); g.fillStyle = '#11131f'; g.strokeStyle = '#cfe4ff'; g.lineWidth = 3; g.beginPath(); g.roundRect(-14, -28, 28, 54, 6); g.fill(); g.stroke(); g.fillStyle = 'rgba(190,225,255,.9)'; g.fillRect(-9, -22, 5, 40);
+    g.fillStyle = KIT.skin; g.strokeStyle = rgba(KIT.skin, .42); g.lineWidth = 2; g.beginPath(); g.ellipse(6, 18, 14, 12, 0, 0, 7); g.fill(); g.stroke(); g.restore(); }
   if (o.phoneGlow) glow(g, 230, F - 190, 160, '150,205,255', .5 * o.phoneGlow);
   // nightstand + alarm clock
   const [s0, s1] = BR.stand; g.fillStyle = '#1a1d30'; g.strokeStyle = '#4e5375'; g.beginPath(); g.roundRect(s0, F - 120, s1 - s0, 120, 6); g.fill(); g.stroke();

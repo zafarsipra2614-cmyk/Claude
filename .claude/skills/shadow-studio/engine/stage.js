@@ -153,6 +153,16 @@ const PROPS = {
   embers: (g, p, lt, T) => embers(g, T, p.x ?? 640, p.y ?? 600, p.spread ?? 1400, p.n ?? 60, kNum(p.a ?? .8, lt), p.up ?? 40),
   motes: (g, p, lt, T) => motes(g, T, p.x ?? -200, p.y ?? 0, p.w ?? 1700, p.h ?? 720, p.n ?? 50, p.color || '210,215,255', kNum(p.a ?? .3, lt), p.rise ?? 4),
   rain: (g, p, lt, T, cam) => rain(g, T, cam[0] - 1000, -200, 2000, 1000, p.n ?? 380, kNum(p.a ?? .3, lt), .2, 1100),
+  alarmReach: (g, p, lt) => { const k = eio(ss(p.t ?? 2.2, (p.t ?? 2.2) + .7, lt)) * (1 - eio(ss(p.out ?? 4.4, (p.out ?? 4.4) + .7, lt))); if (k <= 0) return;
+    const tap = Math.sin(Math.PI * clamp((lt - (p.t ?? 2.2) - .7) / .4)) * 9, S = [540, 512], W = [lerp(585, 672, k), lerp(522, 424, k) + tap], El = [lerp(560, 624, k), lerp(540, 492, k)];
+    g.save(); g.globalAlpha = clamp(k * 4); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const [c, w] of [[rgba(KIT.hood, .35), 34], [KIT.hood, 29]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(...S); g.quadraticCurveTo(...El, ...W); g.stroke(); }
+    const ang = Math.atan2(W[1] - El[1], W[0] - El[0]) * (1 - k) + .12 * k; g.translate(...W); g.rotate(ang);
+    g.strokeStyle = rgba(KIT.hood, .6); g.lineWidth = 31; g.lineCap = 'butt'; g.beginPath(); g.moveTo(-9, 0); g.lineTo(1, 0); g.stroke();
+    g.fillStyle = KIT.skin; g.strokeStyle = rgba(KIT.skin, .42); g.lineWidth = 2;
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(22 - Math.abs(i - 1.5) * 2, -14 + i * 6.6, 30, 7.4, 3.7); g.fill(); g.stroke(); }
+    g.beginPath(); g.ellipse(17, 0, 19, 15, 0, 0, 7); g.fill(); g.stroke();
+    g.save(); g.translate(14, 13); g.rotate(.55); g.beginPath(); g.roundRect(0, -5, 23, 10, 5); g.fill(); g.stroke(); g.restore(); g.restore(); },
   hand: (g, p, lt) => { const k = p.t !== undefined ? eout(ss(p.t, p.t + .3, lt)) : 1; hand2(g, lerp(p.from?.[0] ?? p.x, p.x, k), lerp(p.from?.[1] ?? p.y, p.y, k), p.s ?? .9, KIT.skin, KIT.hood, p.ang ?? 0); },
   // a heavy punching bag hanging from above at x; it swings with Kit's shadowbox combinations (hits: false keeps it still)
   bag: (g, p, lt) => { const x = p.x ?? 760, top = p.top ?? 200, c = (lt * .8) % 1, hit = p.hits === false ? 0 : (c > .1 && c < .5 ? Math.sin((c - .1) / .4 * Math.PI) : 0) + (c > .3 && c < .75 ? Math.sin((c - .3) / .45 * Math.PI) * .8 : 0), ang = hit * .07 + Math.sin(lt * 1.7) * .015;
