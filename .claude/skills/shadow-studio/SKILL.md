@@ -33,7 +33,8 @@ For a change after approval, edit `episode.json`, then run `stills <ep> <shot na
 - Hands look natural: arms never stretch (the rig caps them), gestures read clearly, and hands don't cover the face unless the beat is grief or shock.
 - Text must be legible: captions are at most 46 characters, one subtitle on screen at a time, and on-screen props are big enough to read at phone size.
 - No section-title dividers. The episode flows as one film; places, light and music mark the chapters.
-- Walking and running characters move at the speed of their legs (the stage does this when `x` is keyed and the pose is walk, trudge or run).
+- Walks are real walks. The stage moves a walking, trudging or running actor at one steady speed through each `x` segment and drives the legs from that movement, so planted feet never slide, at any speed or scale. Give walks a natural speed (walk about 70 to 110 px/s at scale 1, run 200 to 330) and face the way they travel. `studio.py check` warns when a walk would shuffle, scurry or go backwards: fix every one of those warnings before the render.
+- Pace is cinematic: about 12 to 16 story shots for a 4-minute film (montage and fight count as one each), story shots of 8 to 15 s, a beat of picture before and after every line, and silences. When over time, cut a beat; never speed one up.
 - Music follows the emotion: low and sparse while Kit is down, building at the decision, full at the win.
 
 ## Files

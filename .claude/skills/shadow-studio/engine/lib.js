@@ -52,15 +52,23 @@ function arm(g, S, E, Hd, fill, line, cuff, short) {
 // limb against the same-black body (no ring around the hand, no line where the hand meets the wrist). The arm tapers
 // from a soft shoulder to the wrist, and the hand is a slightly flattened mitten pointing along the forearm.
 function shadowArm(g, S, E, Hd, fill) {
-  const dx = Hd[0] - E[0], dy = Hd[1] - E[1], a = Math.atan2(dy, dx);
-  const path = (w) => {
-    g.lineCap = g.lineJoin = 'round';
-    for (let i = 0; i < 8; i++) { const k0 = i / 8, k1 = (i + 1) / 8, P = k => k <= .5 ? [lerp(S[0], E[0], k * 2), lerp(S[1], E[1], k * 2)] : [lerp(E[0], Hd[0], k * 2 - 1), lerp(E[1], Hd[1], k * 2 - 1)];
-      g.lineWidth = lerp(21, 15, (i + .5) / 8) + w; g.beginPath(); g.moveTo(...P(k0)); g.lineTo(...P(k1)); g.stroke(); }
-    g.save(); g.translate(...Hd); g.rotate(a); g.beginPath(); g.ellipse(3, 0, 12.5 + w / 2, 10.5 + w / 2, 0, 0, 7); g.fill(); g.restore();
+  // one closed outline (shoulder to elbow to wrist, rounded mitten at the end, rounded shoulder) filled once, so it stays
+  // a single clean shape even when Vil is drawn see-through (separate strokes would overlap into beads)
+  const outline = (w) => {
+    const pts = [S, E, Hd], wd = [21 + w, 18 + w, 15 + w].map(x => x / 2), L = [], R = [];
+    for (let i = 0; i < 3; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(2, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
+      L.push([pts[i][0] + nx * wd[i], pts[i][1] + ny * wd[i]]); R.push([pts[i][0] - nx * wd[i], pts[i][1] - ny * wd[i]]);
+    }
+    const a = Math.atan2(Hd[1] - E[1], Hd[0] - E[0]), hr = 12.5 + w / 2, a0 = Math.atan2(E[1] - S[1], E[0] - S[0]);
+    g.beginPath(); g.moveTo(...L[0]); g.lineTo(...L[1]); g.lineTo(...L[2]);
+    g.ellipse(Hd[0] + Math.cos(a) * 3, Hd[1] + Math.sin(a) * 3, hr, hr * .84, a, -Math.PI / 2, Math.PI / 2);   // the mitten hand
+    g.lineTo(...R[2]); g.lineTo(...R[1]); g.lineTo(...R[0]);
+    g.arc(S[0], S[1], wd[0], a0 - Math.PI * 1.5, a0 - Math.PI / 2, true);   // rounded shoulder
+    g.closePath(); g.fill('nonzero');
   };
-  g.strokeStyle = g.fillStyle = 'rgba(150,160,230,.2)'; path(4);
-  g.strokeStyle = g.fillStyle = fill; path(0);
+  g.fillStyle = 'rgba(160,165,235,.34)'; outline(3.5);
+  g.fillStyle = '#17131f'; outline(0);   // a touch lighter than his body, so the arm and hand read as solid shapes
 }
 function glow(g, x, y, R, col, a) {
   if (a <= 0) return;
@@ -289,13 +297,14 @@ function kit(g, V, E, J, o = {}) {
   const sleeve = SH ? V.hood : rgba(V.hood, 1.12), sleeveFar = SH ? V.hood : rgba(V.hood, .7);
   const shortS = k => OF && OF.sleeves === 'short' ? [rgba(V.skin, k), rgba(V.skin, .42)] : null;
   const rot = (p) => { const c = Math.cos(lean), s = Math.sin(lean), x = p[0], y = p[1] - hipY; return [x * c - y * s, hipY + x * s + y * c]; };
-  let shN = rot([10, hipY - 98]), shF = rot([-6, hipY - 100]); const headC = rot([J.hx ?? 0, hipY - 160]);
+  // shoulders at the sides of the chest, so arms hang beside the body, not down its middle
+  let shN = rot([32, hipY - 96]), shF = rot([-28, hipY - 98]); const headC = rot([J.hx ?? 0, hipY - 160]);
   const hipN = [6, hipY], hipF = [-8, hipY];
   let feet = J.feet || [[8, -6], [-10, -6]], hands = J.hands || [[16, hipY - 22], [-14, hipY - 22]];
   const reach = (A, P, L) => { const dx = P[0] - A[0], dy = P[1] - A[1], d = Math.hypot(dx, dy); return d > L - .5 ? [A[0] + dx / d * (L - .5), A[1] + dy / d * (L - .5)] : P; };   // limbs never stretch past their length
   // Legs are 70 long. Upright poses (hip near -62) lift the whole body by up to 14 so the legs stand straight;
   // sitting and low crouches (hip at -40 or lower) and desk sitting (hip above -90) get no lift.
-  const lift = hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14;
+  const lift = (hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14) - (SH && hipY > -90 ? 9 : 0);   // Vil stands with soft, bent knees: never stiff sticks
   feet = feet.map(f => [f[0], f[1] + lift]);
   // heel-toe roll: a positive footRot lifts the heel around the toe, a negative one lifts the toe around the heel; the ankle follows
   const fr = J.footRot || [0, 0];
@@ -307,10 +316,10 @@ function kit(g, V, E, J, o = {}) {
   const shrug = (S, P) => { const k = clamp((S[1] - P[1]) / 70); return [S[0] + k * 3, S[1] - k * 7]; };
   shN = shrug(shN, hands[0]); shF = shrug(shF, hands[1]);
   // arms never lock: a soft elbow at full stretch reads relaxed instead of a rod (J.armLock straightens a punch or a point)
-  const AR = J.armLock ? 61.5 : 61;
+  const AR = J.armLock ? 70.5 : 70;   // upper arm 37 + forearm 34: the hands hang to the bottom of the hoodie
   hands = [reach(shN, hands[0], AR), reach(shF, hands[1], AR)]; feet = [reach(hipN, feet[0], 70), reach(hipF, feet[1], 70)];
   const kneeN = ik(hipN, feet[0], 34, 36, (J.knee || [-1, -1])[0], .05), kneeF = ik(hipF, feet[1], 34, 36, (J.knee || [-1, -1])[1], .05);
-  const elN = ik(shN, hands[0], 32, 30, (J.elbow || [1, 1])[0]), elF = ik(shF, hands[1], 32, 30, (J.elbow || [1, 1])[1]);
+  const elN = ik(shN, hands[0], 37, 34, (J.elbow || [1, 1])[0]), elF = ik(shF, hands[1], 37, 34, (J.elbow || [1, 1])[1]);
   const hand = (p, k) => { g.fillStyle = SH ? V.skin : rgba(V.skin, k); g.beginPath(); g.arc(...p, 11.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2.6; g.stroke(); };
   const shoe = (f, k, i) => {
     if (fr[i]) { const C = pivotOf(footRaw[i], fr[i]); g.save(); g.translate(...C); g.rotate(fr[i]); g.translate(-C[0], -C[1]); shoeAt(footRaw[i], k); g.restore(); return; }
@@ -331,8 +340,15 @@ function kit(g, V, E, J, o = {}) {
     g.fillStyle = '#c94f3a'; g.fillRect(x - 11, y - 4, 3, 7);                                          // heel tab
   };
   g.save(); g.translate(0, (J.bob || 0) - lift);
+  // a skipping rope: one loop between the hands; behind the body on the way over, in front on the way under
+  const rope = (front) => { if (J.rope === undefined) return; const th = J.rope * 2 * Math.PI, inFront = Math.sin(th) > 0; if (inFront !== front) return;
+    const A = hands[1], B = hands[0], R = 150, cy = -90 + Math.cos(th) * R;
+    g.strokeStyle = SH ? V.skin : (J.ropeColor || '#f2ede4'); g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(...A); g.bezierCurveTo(A[0] - 18, cy, B[0] + 18, cy, B[0], B[1]); g.stroke(); };
+  const dumbbell = (p, k) => { if (J.hold !== 'dumbbell') return; g.save(); g.translate(...p); g.rotate(-.2); g.fillStyle = rgba('#5a5868', k); g.fillRect(-20, -4, 40, 8); g.fillStyle = rgba('#24222e', k);
+    g.beginPath(); g.roundRect(-30, -16, 12, 32, 4); g.roundRect(18, -16, 12, 32, 4); g.fill(); g.restore(); };
+  rope(false);
   // far arm, far leg (behind the body)
-  if (!J.back) { arm(g, shF, elF, hands[1], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .6), shortS(.82)); hand(hands[1], .82); }
+  if (!J.back) { arm(g, shF, elF, hands[1], sleeveFar, armLine, SH ? 0 : rgba(V.hood, .6), shortS(.82)); dumbbell(hands[1], .82); hand(hands[1], .82); }
   const hem = (K, F, k) => { if (SH) return; const dx = F[0] - K[0], dy = F[1] - K[1], d = Math.hypot(dx, dy) || 1;   // turned-up hem above the shoe
     g.strokeStyle = rgba(V.pants, k); g.lineWidth = 19; g.lineCap = 'butt'; g.beginPath(); g.moveTo(F[0] - dx / d * 9, F[1] - dy / d * 9); g.lineTo(F[0] - dx / d * 3, F[1] - dy / d * 3); g.stroke(); g.lineCap = 'round'; };
   const leg = (H, K, F, k) => {
@@ -399,7 +415,17 @@ function kit(g, V, E, J, o = {}) {
   if (!J.back) {
     if (!SH) { g.save(); g.translate(3, 4); g.strokeStyle = 'rgba(10,6,20,.28)'; g.lineWidth = 25; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(...shN); g.lineTo(...elN); g.lineTo(...hands[0]); g.stroke(); g.restore(); }
     if (SH) shadowArm(g, shN, elN, hands[0], V.skin);
-    else { arm(g, shN, elN, hands[0], sleeve, armLine, rgba(V.hood, .92), shortS(1)); hand(hands[0], 1); }
+    else { arm(g, shN, elN, hands[0], sleeve, armLine, rgba(V.hood, .92), shortS(1)); dumbbell(hands[0], 1); hand(hands[0], 1); }
+    rope(true);
+    if (J.paper > 0) {   // the marked test, pinched at its bottom-left corner: the sheet in front of his fingers, his thumb over it
+      const p = hands[0]; g.save(); g.translate(p[0] - 6, p[1] + 6); g.rotate(-.08);
+      g.fillStyle = '#f4f1ea'; g.strokeStyle = 'rgba(40,30,50,.35)'; g.lineWidth = 2; g.beginPath(); g.rect(0, -92, 70, 92); g.fill(); g.stroke();
+      g.strokeStyle = '#b9c4d8'; g.lineWidth = 1.6; for (let y = -62; y < -6; y += 10) { g.beginPath(); g.moveTo(6, y); g.lineTo(64, y); g.stroke(); }
+      g.fillStyle = '#3a3448'; g.font = '700 11px Gaegu'; g.textAlign = 'left'; g.fillText('MATHS TEST', 6, -78);
+      const k = J.paperGrade ?? 1; if (k > 0) { g.save(); g.translate(44, -40); g.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); g.globalAlpha *= k; g.fillStyle = '#e2342b'; g.font = '700 40px "Patrick Hand"'; g.textAlign = 'center'; g.fillText('F', 0, 14); g.strokeStyle = '#e2342b'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.stroke(); g.restore(); }
+      g.restore();
+      g.fillStyle = V.skin; g.beginPath(); g.arc(p[0] + 2, p[1] - 4, 6.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2; g.stroke();
+    }
     if (J.phone > 0) {
       const p = hands[0]; g.save(); g.translate(p[0] + 6, p[1] - 10); g.rotate(J.phoneRot ?? .25);
       g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-10, -16, 20, 32, 4); g.fill();
@@ -426,33 +452,48 @@ function gaitFoot(ph, L, duty, lift, x0) {
   const rot = s < .35 ? .4 * (1 - s / .35) ** 1.5 : s > .7 ? -.24 * ((s - .7) / .3) : 0;
   return { p: [x0 - L / 2 + L * e, -6 - lift * Math.sin(Math.PI * Math.min(1, s * 1.08))], rot, k: -1 };
 }
-// a whole body walk: f cycles/s, speed px/s (must match STRIDE), duty, lift, bob, arm swing, lean
-function gait(t, o) {
-  const ph = t * o.f, L = o.speed * o.duty / o.f;
+// a whole body walk from a phase. ph: cycles (0..1 is one full stride, left and right step); v: ground speed in
+// local px/s (world speed / scale). The planted foot slides back at exactly v, so it never skates on the floor.
+// o: duty (share of the cycle a foot is planted; under .5 gives a flight phase, i.e. running), lift, bob, arm swing, lean
+function gaitPh(ph, v, f, o) {
+  const L = v * o.duty / Math.max(1e-3, f);
   const N = gaitFoot(ph, L, o.duty, o.lift, o.x0 ?? 2), F = gaitFoot(ph + .5, L, o.duty, o.lift, (o.x0 ?? 2) - 6);
-  // the body is highest as the planted leg passes under the hip, lowest at heel strike
-  const mid = o.duty / 2, bob = -o.bob * (.5 + .5 * Math.cos(4 * Math.PI * (ph - mid)));
+  // the body is highest as the planted leg passes under the hip, lowest at heel strike (a runner is highest in flight)
+  const mid = o.duty / 2, w = .5 + .5 * Math.cos(4 * Math.PI * (ph - mid)), bob = -o.bob * (o.duty < .5 ? 1 - w : w);
   // arms swing against their own side's leg, a beat behind (follow-through); the forward hand rises a little
   const sw = x => Math.sin(2 * Math.PI * (x - .06)), aN = -sw(ph + .25) * o.arm, aF = -sw(ph + .75) * o.arm;
-  const hand = (a, x0) => [x0 + a, o.handY - Math.max(0, a) * .35];
+  const hand = (a, x0) => [x0 + a, o.handY - Math.max(0, a) * (o.rise ?? .35)];
   return { hipY: o.hipY ?? -62, lean: o.lean, tilt: (o.tilt || 0) + Math.cos(4 * Math.PI * (ph - mid)) * .015, bob,
-    feet: [N.p, F.p], footRot: [N.rot, F.rot], hands: [hand(aN, o.hx ?? 14), hand(aF, (o.hx ?? 14) - 30)], elbow: [1, -1] };
+    feet: [N.p, F.p], footRot: [N.rot, F.rot], hands: [hand(aN, o.hx ?? 14), hand(aF, (o.hx ?? 14) - 30)], elbow: o.elbow || [1, -1] };
 }
+// The travelling cycles. v0: natural ground speed (px/s at scale 1), f0: strides per second at v0, maxL: the longest
+// planted-foot travel the legs allow. Faster or slower than v0, the cadence changes with the square root of the speed (a runner's
+// cadence barely changes: k .25) and the step length takes the rest, the way people actually speed up; past maxL the cadence rises instead. So any speed a
+// shot asks for gives feet that stay planted and steps that look natural.
+const GAIT = {
+  walk:   { v0: 70,   f0: .8,  maxL: 82, duty: .6,  lift: 10,  bob: 3.2, arm: 26, handY: -96, hx: 30, lean: .05 },
+  trudge: { v0: 28.5, f0: .51, maxL: 46, duty: .68, lift: 3.5, bob: 1.4, arm: 4,  handY: -96, hx: 18, lean: .2, tilt: .3 },   // heavy: short low steps
+  run:    { v0: 263,  f0: 1.45, k: .25, maxL: 110, duty: .36, lift: 30, bob: 7, arm: 44, handY: -112, hx: 26, rise: .7, lean: .28, elbow: [1, 1] },   // elbows bent, hands pump from behind the hip to chest height
+};
+function gaitRate(name, v) { const G = GAIT[name]; if (!G || v <= 0) return 0; return Math.max(G.f0 * (v / G.v0) ** (G.k ?? .5), v * G.duty / G.maxL); }
+function travelPose(name, ph, v) { const G = GAIT[name]; return gaitPh(ph, v, gaitRate(name, v) || G.f0, G); }
+// time-based versions for the signature scenes: at the natural speed
+function gait(t, o) { return gaitPh(t * o.f, o.speed, o.f, o); }
 
 // ===================== poses (all face +x) =====================
 const POSE = {
-  stand: (t) => { const s = Math.sin(t * 1.3) * 2; return { feet: [[10, -6], [-10, -6]], hands: [[22 + s, -100], [-18 - s, -100]], elbow: [1, -1] }; },
-  slump: (t) => ({ hipY: -62, lean: .18, tilt: .25, feet: [[10, -6], [-10, -6]], hands: [[26, -82], [-20, -84]], elbow: [1, -1] }),
+  stand: (t) => { const s = Math.sin(t * 1.3) * 1.5; return { feet: [[10, -6], [-10, -6]], hands: [[44 + s, -84], [-42 - s, -86]], elbow: [-1, 1] }; },   // arms hang at his sides
+  slump: (t) => ({ hipY: -62, lean: .18, tilt: .25, feet: [[10, -6], [-10, -6]], hands: [[44, -84], [-42, -86]], elbow: [-1, 1] }),
   scroll: (t) => { const th = Math.max(0, Math.sin(t * 3.1)) ** 8 * 3; return { tilt: .18, feet: [[10, -6], [-10, -6]], hands: [[46 + th * .3, -150 - th], [-30, -86]], elbow: [1, -1], phone: 1, phoneRot: .35 }; },
-  walk: (t, sp = 1) => gait(t * sp, { f: 5 / (2 * Math.PI), speed: 70, duty: .6, lift: 10, bob: 3.2, arm: 22, handY: -98, lean: .05 }),
-  trudge: (t) => gait(t, { f: 3.2 / (2 * Math.PI), speed: 28.5, duty: .68, lift: 3.5, bob: 1.4, arm: 4, handY: -96, hx: 18, lean: .2, tilt: .3 }),   // heavy: short low steps, feet barely clear the floor
+  walk: (t, sp = 1) => travelPose('walk', t * sp * GAIT.walk.f0, GAIT.walk.v0),
+  trudge: (t) => travelPose('trudge', t * GAIT.trudge.f0, GAIT.trudge.v0),   // heavy: short low steps, feet barely clear the floor
   run: (t) => { const ph = t * 9, s = Math.sin(ph), c = Math.cos(ph); return { lean: .28, bob: -Math.abs(c) * 9, feet: [[s * 46 + 8, -6 - Math.max(0, c) * 26], [-s * 46 + 8, -6 - Math.max(0, -c) * 26]], hands: [[-s * 34 + 30, -120 + c * 10], [s * 34 + 10, -118 - c * 10]], elbow: [1, 1] }; },
   sitFloor: (t) => { const b = Math.sin(t * 1.4) * 1.5; return { hipY: -26, lean: .32, tilt: .5, feet: [[52, -6], [40, -6]], hands: [[44, -86 + b], [30, -84 + b]], knee: [-1, -1], elbow: [-1, -1] }; },
   sitDesk: (t, write) => { const w = write ? Math.sin(t * 9) * 3 : 0; return { hipY: -100, lean: .22, tilt: .32, feet: [[40, -6], [30, -6]], hands: [[86 + w, -150 + Math.abs(w) * .4], [70, -146]], knee: [-1, -1], elbow: [1, 1] }; },
   crouchTie: (t) => { const p = Math.sin(t * 6) * 4; return { hipY: -52, lean: .95, tilt: .4, feet: [[40, -6], [-10, -6]], hands: [[44 + p, -16], [30 - p, -14]], knee: [-1, -1], elbow: [1, 1] }; },
   ready: (t) => { const b = Math.sin(t * 4) * 2; return { hipY: -58, lean: .12, feet: [[24, -6], [-22, -6]], hands: [[46, -150 + b], [24, -140 - b]], elbow: [1, 1] }; },
   punch: (t, k) => { const e = Math.sin(clamp(k) * Math.PI); return { hipY: -58, lean: .12 + e * .25, feet: [[30 + e * 10, -6], [-26, -6]], hands: [[46 + e * 70, -150 - e * 6], [20, -138]], elbow: [1, 1], armLock: e > .6 }; },
-  victory: (t) => { const b = Math.sin(t * 5) * 4; return { tilt: -.15, feet: [[14, -6], [-14, -6]], hands: [[66, -180 + b], [-60, -214 - b]], elbow: [1, -1] }; },   // fist pump: arms clear of the face
+  victory: (t) => { const b = Math.sin(t * 5) * 4; return { tilt: -.15, feet: [[14, -6], [-14, -6]], hands: [[94, -192 + b], [-44, -88]], elbow: [-1, 1] }; },   // one fist punched up and out past the head, the other arm down
 };
 function pushupPose(t) {   // body nearly horizontal; feet stay on the floor at the back, hands on the floor under the shoulders
   const k = (Math.sin(t * 3.2) + 1) / 2;
@@ -465,7 +506,7 @@ function lerpJ(a, b, k) {
 }
 // Later: the same rig in plain black. st: { smile, lid, scared }
 function later(g, J, st, o = {}) {
-  const E = { lid: st.lid ?? .45, tilt: st.scared ? -.45 : .3, bi: st.scared ? -9 : 5, bo: st.scared ? 3 : -2, gx: st.gx ?? .5, gy: .1, mc: (st.smile ?? .8) * .55, mo: st.mo ?? 0, eh: st.scared ? 1.25 : 1, bags: 0, tear: 0, sweat: 0, blush: 0 };
+  const E = { lid: st.lid ?? .45, tilt: st.scared ? -.45 : .3, bi: st.scared ? -9 : 5, bo: st.scared ? 3 : -2, gx: st.gx ?? .5, gy: st.gy ?? .1, mc: (st.smile ?? .8) * .55, mo: st.mo ?? 0, eh: st.scared ? 1.25 : 1, bags: 0, tear: 0, sweat: 0, blush: 0 };
   return kit(g, SHADOW, E, J, o);
 }
 
@@ -474,6 +515,18 @@ function later(g, J, st, o = {}) {
 POSE.pushup = (t) => pushupPose(t);
 POSE.crouch = (t) => POSE.crouchTie(t);
 POSE.fight = (t) => POSE.ready(t);
+// ---- the work: upright training moves (Kit never kneels or lies down) ----
+// jumprope: small hops, one turn of the rope per hop
+POSE.jumprope = (t) => { const ph = t * 2.1, h = Math.abs(Math.sin(Math.PI * ph)), w = Math.sin(2 * Math.PI * ph) * 5;
+  return { bob: -h * 16, lean: .02, feet: [[8, -6 - h * 3], [-6, -6 - h * 3]], footRot: [h * .25, h * .25], hands: [[52 + w * .4, -100 + w], [-56 - w * .4, -100 - w]], elbow: [-1, 1], rope: (ph + .5) % 1 }; };
+// curl: alternating dumbbell curls, slow and controlled
+POSE.curl = (t) => { const c = k => .5 - .5 * Math.cos(k), a = c(t * 2.2), b = c(t * 2.2 + Math.PI);
+  return { lean: -.03, feet: [[14, -6], [-14, -6]], hands: [[44 - a * 6, -96 - a * 64], [-50 + b * 4, -96 - b * 64]], elbow: [-1, 1], hold: 'dumbbell' }; };
+// shadowbox: guard up, quick jab-cross combinations with a breath between
+POSE.shadowbox = (t) => { const c = (t * .8) % 1, j = c < .24 ? Math.sin(c / .24 * Math.PI) : 0, x = c > .3 && c < .56 ? Math.sin((c - .3) / .26 * Math.PI) : 0, b = Math.sin(t * 6) * 2;
+  return { hipY: -58, lean: .1 + x * .12, bob: b * .5, feet: [[26, -6], [-22, -6]], hands: [[46 + j * 50, -150 - j * 4 + b], [24 + x * 70, -142 - x * 6 - b]], elbow: [1, 1], armLock: j > .7 || x > .7 }; };
+// stretch: arms overhead, a slow reach and breathe
+POSE.stretch = (t) => { const k = .5 + .5 * Math.sin(t * 1.1); return { lean: -.04 - k * .05, tilt: -.1 * k, feet: [[16, -6], [-16, -6]], hands: [[58 + k * 4, -196 - k * 8], [-52 - k * 4, -200 - k * 8]], elbow: [-1, 1] }; };   // arms wide and high, breathing in
 POSE.cower = (t) => ({ hipY: -48, lean: .35, tilt: .5, feet: [[20, -6], [-18, -6]], hands: [[22, -196], [6, -190]], knee: [-1, -1], elbow: [1, 1] });
 POSE.jump = (t) => ({ hipY: -70, lean: .1, bob: -40, feet: [[24, -20], [-14, -12]], hands: [[60, -200], [-40, -196]], knee: [-1, -1], elbow: [1, -1] });
 const GESTURE = {
@@ -487,9 +540,18 @@ const GESTURE = {
   think:   (t) => ({ hands: [[24, -186]], elbow: [1], tilt: .12 }),
   head:    (t) => ({ hands: [[26, -204], [6, -198]], elbow: [1, 1], tilt: .4 }),      // head in hands
   shrug:   (t) => ({ hands: [[46, -142], [-40, -142]], elbow: [-1, 1] }),
-  victory: (t) => ({ hands: POSE.victory(t).hands, elbow: [1, -1], tilt: -.15 }),
+  victory: (t) => ({ hands: POSE.victory(t).hands, elbow: [-1, 1], tilt: -.15 }),
+  armsUp:  (t) => { const b = Math.sin(t * 2.4) * 3; return { hands: [[86, -200 + b], [-84, -202 - b]], elbow: [-1, 1], tilt: -.18 }; },   // both fists up and out in a wide V, well clear of the head: the win
+  wipe:    (t) => ({ hands: [[46 + Math.sin(t * 5) * 6, -226]], elbow: [1], tilt: .16 }),   // drags the back of his hand across his brow   // wipes his brow
+  breathe: (t) => { const b = Math.sin(t * 3) * 3; return { hands: [[44, -98 + b], [-48, -98 + b]], elbow: [-1, 1], akimbo: 1, tilt: .1 + Math.sin(t * 3) * .03, bob: b * .5 }; },   // hands on hips, catching his breath
   phone:   (t) => ({ hands: [[46, -150]], elbow: [1], phone: 1, phoneRot: .35, tilt: .18 }),
+  // holds his marked test up by its corner, looking down at it; the red F stamps on at 2.5 s into the shot
+  holdTest: (t) => ({ hands: [[58, -112]], elbow: [1], paper: 1, paperGrade: ss(2.5, 2.75, t), tilt: .22 }),
+  // grabs the curtain's edge high up and pulls it open, then lets go at 3.4 s (pair with curtains keyed by pullOpenK)
+  pullOpen: (t) => { const k = pullOpenK(t); return { hands: [[lerp(92, 40, k), lerp(-176, -142, k)]], elbow: [-1] }; },
 };
+// how far the curtain is pulled at time t, for pullOpen; key the bedroom's "curtains" option to match
+function pullOpenK(t) { return ss(.4, 3, t); }
 function withGesture(J, name, t) {
   if (!name || !GESTURE[name]) return J;
   const G = GESTURE[name](t), o = { ...J, ...G };
@@ -502,18 +564,18 @@ function withGesture(J, name, t) {
 // (breathing, sighs, trembling) so a held emotion never freezes. hands are in the actor frame like POSE.
 const FEEL = {
   neutral:    { face: 'neutral', pose: 'stand', idle: (t, J) => ({ bob: Math.sin(t * 1.6) * .8 }) },
-  tired:      { face: 'tired', pose: 'slump', J: { tilt: .3, lean: .16, hands: [[18, -98], [-8, -98]] }, idle: t => ({ bob: Math.sin(t * .9) * 1.4, tilt: .3 + Math.sin(t * .9) * .03 }) },
-  zoned:      { face: 'zoned', pose: 'stand', J: { tilt: .18, lean: .06, hands: [[18, -99], [-12, -99]] }, idle: t => ({ bob: Math.sin(t * .8) * .6 }) },
+  tired:      { face: 'tired', pose: 'slump', J: { tilt: .3, lean: .16, hands: [[44, -84], [-42, -86]], elbow: [-1, 1] }, idle: t => ({ bob: Math.sin(t * .9) * 1.4, tilt: .3 + Math.sin(t * .9) * .03 }) },
+  zoned:      { face: 'zoned', pose: 'stand', J: { tilt: .18, lean: .06, hands: [[44, -84], [-42, -86]], elbow: [-1, 1] }, idle: t => ({ bob: Math.sin(t * .8) * .6 }) },
   guilty:     { face: 'guilty', pose: 'stand', J: { tilt: .4, lean: .12, hands: [[26, -108], [18, -104]], elbow: [1, 1] }, idle: t => ({ tilt: .4 + Math.sin(t * 1.3) * .03 }) },
   shocked:    { face: 'shocked', pose: 'stand', J: { tilt: -.14, lean: -.12, hands: [[44, -168], [30, -162]], elbow: [1, 1] }, idle: t => ({ bob: -Math.abs(Math.sin(t * 9)) * .8 }) },
-  sad:        { face: 'sad', pose: 'slump', J: { tilt: .45, lean: .22, hands: [[16, -96], [2, -96]] }, idle: t => { const s = Math.max(0, Math.sin(t * .7)) ** 6; return { bob: s * 2.5, tilt: .45 + s * .06 }; } },   // a slow sigh
-  hollow:     { face: 'hollow', pose: 'slump', J: { tilt: .32, lean: .16, hands: [[14, -97], [-4, -97]] }, idle: t => ({ bob: Math.sin(t * .6) * .6 }) },
+  sad:        { face: 'sad', pose: 'slump', J: { tilt: .45, lean: .22, hands: [[42, -84], [-40, -86]], elbow: [-1, 1] }, idle: t => { const s = Math.max(0, Math.sin(t * .7)) ** 6; return { bob: s * 2.5, tilt: .45 + s * .06 }; } },   // a slow sigh
+  hollow:     { face: 'hollow', pose: 'slump', J: { tilt: .32, lean: .16, hands: [[42, -84], [-40, -86]], elbow: [-1, 1] }, idle: t => ({ bob: Math.sin(t * .6) * .6 }) },
   wonder:     { face: 'wonder', pose: 'stand', J: { tilt: -.22, lean: -.05, hands: [[42, -124], [-28, -120]], elbow: [1, -1] }, idle: t => ({ tilt: -.22 + Math.sin(t * .8) * .03 }) },
-  determined: { face: 'determined', pose: 'stand', J: { tilt: .06, lean: .06, feet: [[18, -6], [-16, -6]], hands: [[26, -104], [-12, -104]] }, idle: t => ({ bob: Math.sin(t * 1.4) * 1 }) },
+  determined: { face: 'determined', pose: 'stand', J: { tilt: .06, lean: .06, feet: [[18, -6], [-16, -6]], hands: [[46, -84], [-44, -86]], elbow: [-1, 1] }, idle: t => ({ bob: Math.sin(t * 1.4) * 1 }) },
   fierce:     { face: 'fierce', pose: 'ready', idle: t => ({ bob: Math.sin(t * 4) * 1.5 }) },
   strain:     { face: 'strain', pose: 'ready', J: { lean: .26, tilt: .12, hipY: -56 }, idle: t => ({ bob: Math.sin(t * 13) * .9 }) },   // shaking with effort
   joy:        { face: 'joy', pose: 'stand', J: { tilt: -.12, lean: -.06, hands: [[64, -128], [-48, -132]], elbow: [-1, 1] }, idle: t => ({ bob: -Math.abs(Math.sin(t * 5)) * 5 }) },   // a little bounce
-  calm:       { face: 'calm', pose: 'stand', J: { tilt: -.04, hands: [[20, -100], [-16, -100]] }, idle: t => ({ bob: Math.sin(t * 1.1) * 1.2 }) },   // slow breathing
+  calm:       { face: 'calm', pose: 'stand', J: { tilt: -.04, hands: [[44, -84], [-42, -86]], elbow: [-1, 1] }, idle: t => ({ bob: Math.sin(t * 1.1) * 1.2 }) },   // slow breathing
   scared:     { face: 'scared', pose: 'stand', J: { hipY: -56, tilt: .12, lean: -.14, feet: [[4, -6], [-20, -6]], hands: [[40, -190], [26, -182]], elbow: [1, 1] }, idle: t => ({ bob: Math.sin(t * 26) * .7, fx: 6 + Math.sin(t * 23) * .4 }) },   // trembling
   angry:      { face: 'angry', pose: 'stand', J: { tilt: .12, lean: .18, feet: [[20, -6], [-16, -6]], hands: [[4, -110], [-26, -108]], elbow: [-1, -1] }, idle: t => ({ bob: Math.sin(t * 3.2) * 2 }) },   // heaving
   crying:     { face: 'crying', pose: 'slump', gesture: 'head', J: { hipY: -58, lean: .3, tilt: .5 }, idle: t => { const s = Math.max(0, Math.sin(t * 5)); return { bob: s * 2.2, tilt: .5 + s * .05 }; } },   // sobs
@@ -521,7 +583,7 @@ const FEEL = {
   doubt:      { face: 'doubt', pose: 'stand', gesture: 'think', J: { tilt: .22 }, idle: t => ({ tilt: .22 + Math.sin(t * .9) * .04 }) },
   relief:     { face: 'relief', pose: 'stand', J: { tilt: -.14, lean: -.04, hands: [[26, -148], [-16, -100]], elbow: [1, -1] }, idle: t => { const s = Math.max(0, Math.sin(t * .8)) ** 3; return { bob: s * 3 }; } },   // a long exhale
   hopeful:    { face: 'hopeful', pose: 'stand', J: { tilt: -.24, lean: -.03, hands: [[34, -148], [24, -144]], elbow: [1, 1] }, idle: t => ({ tilt: -.24 + Math.sin(t * 1) * .02 }) },
-  proud:      { face: 'proud', pose: 'stand', J: { tilt: -.12, lean: -.08, feet: [[16, -6], [-14, -6]], hands: [[20, -100], [-16, -100]] }, idle: t => ({ bob: Math.sin(t * 1.2) * 1 }) },   // stands tall: chest out, chin up
+  proud:      { face: 'proud', pose: 'stand', J: { tilt: -.12, lean: -.08, feet: [[16, -6], [-14, -6]], hands: [[46, -84], [-44, -86]], elbow: [-1, 1] }, idle: t => ({ bob: Math.sin(t * 1.2) * 1 }) },   // stands tall: chest out, chin up
 };
 // the body of a feel at time t: base pose, its gesture, its overrides, then its idle motion
 function feelBody(name, t) {
@@ -542,6 +604,9 @@ const VMOOD = {
   angry:  { smile: -.5, lid: .2, mo: .3 },
   roar:   { smile: -.4, lid: .05, mo: .95 },
   scared: { smile: -.3, lid: .1, mo: .3, scared: 1 },
+  tense:  { smile: -.1, lid: .24 },            // something is going wrong for him
+  sneer:  { smile: .35, lid: .32, mo: .1 },    // contempt, a lie he's enjoying
+  hurt:   { smile: -.4, lid: .3, mo: .15 },    // stung: Kit just refused him
 };
-// ground speed (world px per pose-second at scale 1) for the travelling cycles, so feet never slide
+// the travelling poses (their cycles follow the actor's real ground speed, see GAIT)
 const STRIDE = { walk: 70, trudge: 28.5, run: 263 };

@@ -25,9 +25,9 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 - `folk`: classmates and crowd, 5 colourways (`n` 0-4).
 - `dark`: dark silhouettes; `laugh: true` adds red grins and bobbing.
 
-**Poses:** `stand`, `slump`, `scroll`, `walk`, `trudge`, `run`, `sitFloor`, `sitDesk`, `crouchTie`, `ready`, `punch`, `victory`, `pushup`, `crouch`, `fight`, `cower`, `jump`. Travelling poses (walk, trudge, run) match their leg speed to `x` movement.
+**Poses:** `stand`, `slump`, `scroll`, `walk`, `trudge`, `run`, `sitFloor`, `sitDesk`, `crouchTie`, `ready`, `punch`, `victory`, `pushup`, `crouch`, `fight`, `cower`, `jump`, and the work (all upright): `jumprope` (hops with a skipping rope), `curl` (alternating dumbbell curls), `shadowbox` (jab-cross combinations; pair with the `bag` prop), `stretch` (arms wide and high). Travelling poses (walk, trudge, run) take their steps from the actor's real `x` movement: steady speed through a segment, planted feet that never slide, cadence and step length that grow naturally with speed, and a real step back if he moves against the way he faces. Natural speeds at scale 1: trudge 25 to 45 px/s, walk 70 to 110, run 200 to 330.
 
-**Gestures** (override the hands of any pose): `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`. `head` is head in hands.
+**Gestures** (override the hands of any pose): `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`, `armsUp` (both fists up and out in a wide V, clear of the head: the win), `wipe` (wipes his brow), `breathe` (hands on hips, catching his breath). `holdTest` (holds a marked test up by its corner; the red F stamps on 2.5 s into the shot). `pullOpen` (grabs the bedroom curtain and pulls it open; key the bedroom `curtains` option so its edge follows his hand, as Ep. 1's dawn shot does). `head` is head in hands.
 
 **Outfits** (`outfit` on the hero, or the cast default): `hoodie`, `hoodup`, `tee`, `jacket`, `pajamas`, `shirt`, `sport`, `coat`. See `references/kit-wardrobe.png`.
 
@@ -35,7 +35,7 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 
 **Kit's faces** (the same names, face only, for close-ups or when a pose is set): see `references/kit-faces.png`. Faces blink on their own, and a change of face blinks through it.
 
-**Villain moods:** `smug`, `grin`, `calm`, `watch`, `angry`, `roar`, `scared`.
+**Villain moods:** `smug`, `grin`, `calm`, `watch`, `angry`, `roar`, `scared`, `tense` (it's going wrong for him), `sneer` (enjoying a lie), `hurt` (stung by a refusal). Key them like faces and change them on story beats: Vil reacts to everything Kit does. His mouth moves on his own lines automatically (`talk: false` to stop it), and his eyes follow Kit (`watch: false`, or `look`, to override).
 
 ## Camera framings
 
@@ -53,6 +53,10 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `embers`, `motes`, `rain` | particles |
 | `hand` | big close-up hand + sleeve: x, y, s, ang, from [x, y], t (slides in) |
 | `clock` | red alarm-clock digits: x, y, text, s |
+| `paper` | a test paper with a grade (put it at Kit's hand with gesture `phone` so he holds it): x, y, s, rot, text, grade, gradeAt (time the grade stamps on), t |
+| `bag` | heavy punching bag hanging from above: x, top; it swings with `shadowbox` combinations (hits: false to keep it still) |
+| `tape` | finish-line tape across the arch: x, y, w, t (time the runner breaks it) |
+| `shards` | Vil breaking apart into dark shards and red light: x, y, t, n, r (set his alpha to 0 at the same moment) |
 
 Props draw in front of actors unless `layer` is `back` (behind everything) or `mid` (behind actors, in front of the place).
 

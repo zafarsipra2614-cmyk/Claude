@@ -64,11 +64,14 @@ function captions(t) {
   const lines = [];
   for (const c of CUES.kit) if (t >= c.t - .2 && t < c.t + c.d + .4) lines.push({ text: c.text, col: '239,234,246', a: Math.min(1, (t - c.t + .2) / .3) * Math.min(1, (c.t + c.d + .4 - t) / .4) });
   for (const v of CUES.vo) { const d = CUES.voDur[v.id]; if (t >= v.t - .1 && t < v.t + d + .6) lines.push({ text: v.text, col: hx(STORY.villain.subtitle).join(','), a: Math.min(1, (t - v.t + .1) / .25) * Math.min(1, (v.t + d + .6 - t) / .4), red: 1 }); }
-  for (const l of lines) {
-    O.font = '700 58px Gaegu, "Patrick Hand", cursive'; O.fillStyle = `rgba(${l.col},${clamp(l.a)})`;
+  lines.forEach((l, i) => {   // two at once (Kit and Vil) stack instead of overlapping
+    const y = OH - BAR / 2 + 20 + (lines.length > 1 ? (i - (lines.length - 1) / 2) * 52 : 0);
+    O.font = '700 58px Gaegu, "Patrick Hand", cursive'; O.lineJoin = 'round';
+    O.strokeStyle = `rgba(0,0,0,${.75 * clamp(l.a)})`; O.lineWidth = 8; O.strokeText(l.text, OW / 2, y);
+    O.fillStyle = `rgba(${l.col},${clamp(l.a)})`;
     if (l.red) { O.shadowColor = `rgba(${VGLOW},.55)`; O.shadowBlur = 18; }
-    O.fillText(l.text, OW / 2, OH - BAR / 2 + 20); O.shadowBlur = 0;
-  }
+    O.fillText(l.text, OW / 2, y); O.shadowBlur = 0;
+  });
 }
 function chapter(t) {
   for (const c of CUES.chapters) {

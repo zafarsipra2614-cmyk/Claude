@@ -400,13 +400,25 @@ def sc_hill(o, d): put(sfx, wind(d + .5, .7), o); put(sfx, birds(d - 1, .4), o +
 SCENE_AUDIO = {k[3:]: v for k, v in list(globals().items()) if k.startswith("sc_")}
 
 # ======================= automatic sound for stage shots =======================
-STRIDE = {"walk": (70, 5), "trudge": (28.5, 3.2), "run": (263, 9)}   # ground speed, cycle rate (matches engine)
+GAIT = {"walk": (70, .8, 82, .6, .5), "trudge": (28.5, .51, 46, .68, .5), "run": (263, 1.45, 110, .36, .25)}   # v0, f0, maxL, duty, k (matches engine/lib.js GAIT)
+def gait_rate(pose, v):
+    v0, f0, ml, du, k = GAIT[pose]; return 0 if v <= 0 else max(f0 * (v / v0) ** k, v * du / ml)
 def eio(k): k = min(1, max(0, k)); return 4 * k ** 3 if k < .5 else 1 - (-2 * k + 2) ** 3 / 2
 def knum(v, t):
     if not isinstance(v, list) or not v or not isinstance(v[0], list): return v
     if t <= v[0][0]: return v[0][1]
     for a, b in zip(v, v[1:]):
         if t <= b[0]: return a[1] + (b[1] - a[1]) * eio((t - a[0]) / max(1e-3, b[0] - a[0]))
+    return v[-1][1]
+def xat(a, t):   # matches engine/stage.js xAt: a walk, trudge or run through a whole segment moves at one steady speed
+    v = a.get("x", 640)
+    if not isinstance(v, list) or not v or not isinstance(v[0], list): return v
+    if t <= v[0][0]: return v[0][1]
+    for A, B in zip(v, v[1:]):
+        if t <= B[0]:
+            r = (t - A[0]) / max(1e-3, B[0] - A[0])
+            lin = a.get("ease") != "eased" and kstep(a.get("pose"), A[0] + 1e-3, "stand") in GAIT and kstep(a.get("pose"), B[0] - 1e-3, "stand") in GAIT
+            return A[1] + (B[1] - A[1]) * (r if lin else eio(r))
     return v[-1][1]
 def kstep(v, t, d):
     if v is None: return d
@@ -429,17 +441,19 @@ def stage_audio(sh, prev):
     if sh.get("in") == "whip": put(sfx, whoosh(.5, .55), o - .25)
     if sh.get("in") == "glitch": put(sfx, glitch(.6, .5), o - .3)
     for x in sh.get("shake", []): put(sfx, thud(min(1.2, (x[1] if len(x) > 1 else 14) / 14)), o + x[0])
-    for a in sh.get("actors", []):   # footsteps exactly on the walk cycle's foot contacts
+    for a in sh.get("actors", []):   # footsteps exactly on the walk cycle's heel strikes (same phase as the engine)
         if a.get("silent"): continue
-        s = knum(a.get("s", 1), 0) or 1; dist, last = 0.0, None; px = knum(a.get("x", 640), 0); count = None
-        for i in range(int(d * 60)):
-            u = i / 60; pose = kstep(a.get("pose"), u, "stand"); x = knum(a.get("x", 640), u); dist += abs(x - px); px = x
-            if pose not in STRIDE: count = None; continue
-            sp, rate = STRIDE[pose]; ph = (dist / (max(.2, s) * sp) + a.get("phase", 0)) * rate; c = int(ph / math.pi + .5)
-            if count is not None and c != count and abs(x - knum(a.get("x", 640), max(0, u - .2))) > .5:
-                v = {"walk": .3, "trudge": .25, "run": .4}[pose] * min(1, s) * (.6 if a.get("who") in ("villain", "dark") else 1)
-                put(sfx, step(v, sh.get("place") in ("street",) and op.get("rain", 1) > 0), o + u, 1, max(-.8, min(.8, (x - 640) / 900)))
-            count = c
+        ph, last, dt = a.get("phase", 0), None, 1 / 120
+        for i in range(int(d / dt)):
+            u = (i + .5) * dt; pose = kstep(a.get("pose"), u, "stand")
+            if pose not in GAIT: last = None; continue
+            s = max(.2, knum(a.get("s", 1), u) or 1); dr = -1 if kstep(a.get("dir", 1), u, 1) < 0 else 1
+            v = (xat(a, u + dt / 2) - xat(a, u - dt / 2)) * dr / dt / s
+            ph += math.copysign(gait_rate(pose, abs(v)), v) * dt; c = math.floor(ph * 2)
+            if last is not None and c != last and abs(v) > 1:
+                vol = {"walk": .3, "trudge": .25, "run": .4}[pose] * min(1, s) * (.6 if a.get("who") in ("villain", "dark") else 1)
+                put(sfx, step(vol, sh.get("place") in ("street",) and op.get("rain", 1) > 0), o + u, 1, max(-.8, min(.8, (xat(a, u) - 640) / 900)))
+            last = c
 
 # ======================= assemble =======================
 for m in C["music"]: MOODS[m["mood"]](m["t0"], m["t1"], m)

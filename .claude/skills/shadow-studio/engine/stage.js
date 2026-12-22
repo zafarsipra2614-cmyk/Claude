@@ -21,19 +21,40 @@ function kName(v, t, def) {
 }
 function kStep(v, t, def) { const r = kName(v, t, def); return r[1]; }
 
-// how far an actor has travelled along x by time t (so walk/run cycles match the ground speed)
-function travelled(xk, t) { if (!Array.isArray(xk) || !Array.isArray(xk[0])) return 0; let d = 0, p = kNum(xk, 0); for (let u = .05; u <= t + 1e-6; u += .05) { const q = kNum(xk, u); d += Math.abs(q - p); p = q; } return d; }
+// An actor's x. Numbers ease between keys, except while the actor walks, trudges or runs through the whole segment:
+// then x moves at one steady speed, as feet do. (Easing a walk makes the walker speed up and slow down for no reason.)
+function travelSeg(a, t0, t1) { const p0 = kStep(a.pose, t0 + 1e-3, 'stand'), p1 = kStep(a.pose, t1 - 1e-3, 'stand'); return p0 in STRIDE && p1 in STRIDE; }
+function xAt(a, t) {
+  const v = a.x ?? 640; if (!Array.isArray(v) || !Array.isArray(v[0])) return v;
+  if (t <= v[0][0]) return v[0][1];
+  for (let i = 0; i < v.length - 1; i++) { const A = v[i], B = v[i + 1]; if (t <= B[0]) { const r = (t - A[0]) / Math.max(1e-3, B[0] - A[0]); return lerp(A[1], B[1], a.ease !== 'eased' && travelSeg(a, A[0], B[0]) ? r : eio(r)); } }
+  return v[v.length - 1][1];
+}
+// The walk cycle's phase (in strides) and local speed at time t, integrated from the actor's real movement, so a planted
+// foot stays put on the floor at any speed, scale or camera. Moving against the way he faces, the cycle runs backwards
+// (a real step back, not a moonwalk). Cached per actor at 1/120 s.
+const GAIT_DT = 1 / 120, gaitCache = new WeakMap();
+function localSpeed(a, u) { const s = Math.max(.2, kNum(a.s ?? 1, u)), d = kStep(a.dir ?? 1, u, 1) < 0 ? -1 : 1; return (xAt(a, u + GAIT_DT / 2) - xAt(a, u - GAIT_DT / 2)) * d / GAIT_DT / s; }
+function gaitStep(p, v) { return p in GAIT ? Math.sign(v) * gaitRate(p, Math.abs(v)) : 0; }
+function gaitPhase(a, t) {
+  let c = gaitCache.get(a); if (!c) { c = [0]; gaitCache.set(a, c); }
+  const n = Math.max(0, Math.floor(t / GAIT_DT));
+  for (let i = c.length; i <= n; i++) { const u = (i - .5) * GAIT_DT, p = kStep(a.pose, u, 'stand'); c.push(c[i - 1] + gaitStep(p, localSpeed(a, u)) * GAIT_DT); }
+  const p = kStep(a.pose, t, 'stand'), v = localSpeed(a, t);
+  return [c[n] + gaitStep(p, v) * (t - n * GAIT_DT) + (a.phase || 0), Math.abs(v)];
+}
 
-function poseOf(name, pt, lt, since = 1) {
+function poseOf(name, ph, v, lt, since = 1) {
   if (name === 'punch') return POSE.punch(lt, Math.min(.5, since / .3));   // the arm snaps out and stays out
-  const f = POSE[name] || POSE.stand; return f(name in STRIDE ? pt : lt);
+  if (name in GAIT) return v > 1 ? travelPose(name, ph, v) : POSE.stand(lt);   // a walker who isn't moving stands
+  return (POSE[name] || POSE.stand)(lt);
 }
 function actorState(a, lt, floor) {
-  const x = kNum(a.x ?? 640, lt), y = kNum(a.y ?? floor, lt), s = kNum(a.s ?? 1, lt), alpha = kNum(a.alpha ?? 1, lt);
+  const x = xAt(a, lt), y = kNum(a.y ?? floor, lt), s = kNum(a.s ?? 1, lt), alpha = kNum(a.alpha ?? 1, lt);
   const dir = kStep(a.dir ?? 1, lt, 1);
   const [p0, p1, pk, since] = kName(a.pose, lt, 'stand');
-  const pt = (travelled(a.x, lt) / (Math.max(.2, s) * (STRIDE[p1] || 70))) + (a.phase || 0);
-  let J = poseOf(p1, pt, lt, since); if (pk < 1 && p0 !== p1 && p1 !== 'punch') J = lerpJ(poseOf(p0, pt, lt), J, eio(pk));
+  const [ph, v] = gaitPhase(a, lt);
+  let J = poseOf(p1, ph, v, lt, since); if (pk < 1 && p0 !== p1 && p1 !== 'punch') J = lerpJ(poseOf(p0, ph, v, lt), J, eio(pk));
   if (a.feel && !a.pose) {   // a feel acts the emotion with the whole body (a pose or gesture on the shot wins)
     const [e0, e1, ek] = kName(a.feel, lt, 'neutral');
     J = ek < 1 && e0 !== e1 ? lerpJ(feelBody(e0, lt), feelBody(e1, lt), eback(ek)) : feelBody(e1, lt);
@@ -56,10 +77,18 @@ function faceOf(a, lt) {
   if (a.look) { E.gx = kNum(a.look[0], lt); E.gy = kNum(a.look[1], lt); }
   return E;
 }
-function moodOf(a, lt) {
+// Vil speaks: his mouth moves while one of his lines plays (T is film time), unless "talk": false
+function talking(T) { if (typeof CUES === 'undefined' || !CUES || !CUES.vo) return 0; for (const v of CUES.vo) { const d = (CUES.voDur || {})[v.id] || 2; if (T >= v.t && T < v.t + d) { const u = T - v.t, env = Math.min(1, u / .08) * Math.min(1, (d - u) / .15); return env * clamp(.35 + .4 * Math.sin(u * 15.7) * Math.sin(u * 5.3 + 1) + .25 * Math.sin(u * 23)); } } return 0; }
+let STAGE_HERO = null;   // where Kit is in the current shot, so Vil's eyes can follow him
+function moodOf(a, lt, T) {
   const [m0, m1, mk] = kName(a.mood, lt, 'smug'), A = VMOOD[m0] || VMOOD.smug, B = VMOOD[m1] || VMOOD.smug, k = mk < 1 ? eio(mk) : 1;
   const st = {}; for (const key of new Set([...Object.keys(A), ...Object.keys(B)])) st[key] = lerp(A[key] ?? 0, B[key] ?? 0, k);
   st.scared = (k > .5 ? B : A).scared; if (a.look) st.gx = kNum(a.look[0], lt);
+  else if (STAGE_HERO && a.watch !== false) {   // his eyes follow Kit
+    const vx = kNum(a.x ?? 640, lt), d = kStep(a.dir ?? 1, lt, 1) < 0 ? -1 : 1, s = kNum(a.s ?? 1, lt);
+    st.gx = clamp((STAGE_HERO.x - vx) * d / 260, -1, 1) * .8; st.gy = clamp((STAGE_HERO.hy - (kNum(a.y ?? STAGE_HERO.floor, lt) - 160 * s)) / 300, -.6, .8);
+  }
+  if (T !== undefined && a.talk !== false) { const m = talking(T); if (m > 0) st.mo = Math.max(st.mo ?? 0, .15) + m * .75; }
   return st;
 }
 // draw one actor; returns its head position in world space (for glows and camera framing)
@@ -67,7 +96,7 @@ function drawActor(g, a, lt, floor, T) {
   const S = actorState(a, lt, floor); if (S.alpha <= 0) return null;
   g.save(); g.globalAlpha = clamp(S.alpha);
   let r;
-  if (a.who === 'villain') r = at(g, S.x, S.y, S.s, S.dir, () => later(g, S.J, moodOf(a, lt)));
+  if (a.who === 'villain') r = at(g, S.x, S.y, S.s, S.dir, () => later(g, S.J, moodOf(a, lt, T)));
   else if (a.who === 'folk') { const V = FOLK[(a.look_id ?? a.n ?? 0) % FOLK.length]; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
   else if (a.who === 'dark') { const lau = a.laugh ? Math.abs(Math.sin(T * 7 + (a.n || 0))) * 6 : 0; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, DARKV, { ...EXPR.neutral, mc: .9, mo: a.laugh ? .6 : 0, lid: .5 }, { ...S.J, bob: -lau }));
     if (a.laugh) { const hx = S.x + r.head[0] * S.s * S.dir, hy = S.y + (r.head[1] - lau) * S.s; g.strokeStyle = 'rgba(255,70,55,.85)'; g.lineWidth = 4; g.beginPath(); g.arc(hx + 5 * S.dir, hy + 12, 11, .15 * Math.PI, .85 * Math.PI); g.stroke(); } }
@@ -98,7 +127,7 @@ function resolveCam(sh, lt, floor) {
   });
   // a follow camera tracks an actor's x between keys (for walks and runs)
   const c = camAt(lt, keys);
-  if (sh.follow !== undefined) { const a = (sh.actors || [])[sh.follow]; if (a) c[0] = kNum(a.x, lt) + (sh.followOffset || 0); }
+  if (sh.follow !== undefined) { const a = (sh.actors || [])[sh.follow]; if (a) c[0] = xAt(a, lt) + (sh.followOffset || 0); }
   return c;
 }
 
@@ -125,6 +154,27 @@ const PROPS = {
   motes: (g, p, lt, T) => motes(g, T, p.x ?? -200, p.y ?? 0, p.w ?? 1700, p.h ?? 720, p.n ?? 50, p.color || '210,215,255', kNum(p.a ?? .3, lt), p.rise ?? 4),
   rain: (g, p, lt, T, cam) => rain(g, T, cam[0] - 1000, -200, 2000, 1000, p.n ?? 380, kNum(p.a ?? .3, lt), .2, 1100),
   hand: (g, p, lt) => { const k = p.t !== undefined ? eout(ss(p.t, p.t + .3, lt)) : 1; hand2(g, lerp(p.from?.[0] ?? p.x, p.x, k), lerp(p.from?.[1] ?? p.y, p.y, k), p.s ?? .9, KIT.skin, KIT.hood, p.ang ?? 0); },
+  // a heavy punching bag hanging from above at x; it swings with Kit's shadowbox combinations (hits: false keeps it still)
+  bag: (g, p, lt) => { const x = p.x ?? 760, top = p.top ?? 200, c = (lt * .8) % 1, hit = p.hits === false ? 0 : (c > .1 && c < .5 ? Math.sin((c - .1) / .4 * Math.PI) : 0) + (c > .3 && c < .75 ? Math.sin((c - .3) / .45 * Math.PI) * .8 : 0), ang = hit * .07 + Math.sin(lt * 1.7) * .015;
+    g.save(); g.translate(x, -400); g.rotate(-ang); g.strokeStyle = '#3a3846'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, top + 400); g.stroke(); g.translate(0, top + 400);
+    g.fillStyle = p.color || '#8c2f2a'; g.beginPath(); g.roundRect(-38, 0, 76, 230, 26); g.fill(); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(-38, 40, 76, 10); g.fillRect(-38, 180, 76, 10);
+    g.fillStyle = 'rgba(255,255,255,.08)'; g.beginPath(); g.roundRect(-30, 8, 14, 214, 7); g.fill(); g.restore(); },
+  // a test paper with a grade on it (in a hand or on a desk): text, grade, rot, s, t (appears)
+  paper: (g, p, lt) => { const a = ss(p.t ?? 0, (p.t ?? 0) + .3, lt); if (a <= 0) return; g.save(); g.globalAlpha = a; g.translate(p.x, p.y); g.rotate(p.rot ?? -.06); g.scale(p.s ?? 1, p.s ?? 1);
+    g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(-56, -70, 120, 150); g.fillStyle = '#f4f1e8'; g.fillRect(-60, -76, 120, 150);
+    g.strokeStyle = '#b9c4d8'; g.lineWidth = 2; for (let y = -40; y < 66; y += 14) { g.beginPath(); g.moveTo(-48, y); g.lineTo(48, y); g.stroke(); }
+    g.fillStyle = '#3a3448'; g.font = '700 16px Gaegu'; g.textAlign = 'left'; g.fillText(p.text || 'TEST', -48, -52);
+    if (p.grade) { const k = p.gradeAt !== undefined ? eout(ss(p.gradeAt, p.gradeAt + .25, lt)) : 1; if (k > 0) { g.save(); g.translate(26, -6); g.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); g.globalAlpha = a * k; g.fillStyle = '#e2342b'; g.font = '700 64px "Patrick Hand"'; g.textAlign = 'center'; g.fillText(p.grade, 0, 22); g.strokeStyle = '#e2342b'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 36, 0, 7); g.stroke(); g.restore(); } }
+    g.restore(); },
+  // the finish tape: stretched across at x until the runner breaks it at t, then the two ends fall away
+  tape: (g, p, lt) => { const x = p.x ?? 2260, y = p.y ?? 470, h = p.w ?? 70, k = p.t !== undefined ? eout(ss(p.t, p.t + .6, lt)) : 0; g.strokeStyle = p.color || '#f4f0e6'; g.lineWidth = 6; g.lineCap = 'round';
+    if (k <= 0) { g.beginPath(); g.moveTo(x - h, y - 2); g.quadraticCurveTo(x, y + 4, x + h, y - 2); g.stroke(); return; }
+    g.beginPath(); g.moveTo(x - h, y - 2); g.quadraticCurveTo(x - h * .6 + k * 30, y + 30 * k, x - h * .2 + k * 40, y + 80 * k); g.stroke();
+    g.beginPath(); g.moveTo(x + h, y - 2); g.quadraticCurveTo(x + h * .6 - k * 10, y + 30 * k, x + h * .2 + k * 70, y + 90 * k); g.stroke(); },
+  // Vil breaking apart: dark shards fly outward and fade from (x, y) at t, his red light leaking out
+  shards: (g, p, lt) => { const t0 = p.t ?? 0, u = lt - t0; if (u < 0 || u > 2.4) return; const n = p.n ?? 46, R = p.r ?? 160;
+    for (let i = 0; i < n; i++) { const a = i * 2.399 + (i % 5) * .3, sp = 220 + (i * 37 % 260), x = p.x + Math.cos(a) * (R * ((i * 13 % 10) / 10) + sp * u), y = p.y + Math.sin(a) * (R * 1.4 * ((i * 7 % 10) / 10) + sp * u * .8) + 120 * u * u, sz = 10 + (i * 11 % 18), f = clamp(1 - u / 2.2);
+      g.save(); g.translate(x, y); g.rotate(a + u * (3 + i % 4)); g.globalAlpha = f; g.fillStyle = i % 6 === 0 ? `rgba(${VGLOW},.9)` : '#0b0810'; g.beginPath(); g.moveTo(-sz, -sz * .4); g.lineTo(sz * .8, -sz * .6); g.lineTo(sz * .3, sz * .7); g.closePath(); g.fill(); g.restore(); } },
   clock: (g, p) => { g.fillStyle = '#0a0b12'; g.beginPath(); g.roundRect(p.x - 10, p.y - 8, 110 * (p.s || 1), 52 * (p.s || 1), 8); g.fill(); seg7(g, p.text || STORY.times.night, p.x, p.y, 14 * (p.s || 1), '#ff4a3a'); },
 };
 
@@ -136,6 +186,8 @@ SHOTS.stage = (g, lt, T, sh) => {
   g.save(); applyCam(g, cam, shake, T);
   P.draw(g, T, oo, cam);
   const props = sh.props || [], actors = sh.actors || [];
+  const hero = actors.find(a => (a.who ?? 'hero') === 'hero'); STAGE_HERO = null;
+  if (hero) { const H = actorState(hero, lt, floor); STAGE_HERO = { x: H.x, hy: H.y - 170 * H.s, floor }; }
   for (const p of props) if (p.layer === 'back' && PROPS[p.kind]) PROPS[p.kind](g, p, lt, T, cam);
   for (const a of actors) if (a.layer === 'back') drawActor(g, a, lt, floor, T);
   if (P.front) P.front(g, T, oo, cam);
