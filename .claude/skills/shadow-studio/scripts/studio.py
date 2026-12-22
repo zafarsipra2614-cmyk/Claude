@@ -14,7 +14,7 @@
   studio.py library                  print the library (scenes, places, poses, gestures, faces, moods, props)
   studio.py catalog                  draw the visual library sheets -> references/catalog/
 """
-import json, os, re, subprocess, sys, shutil
+import json, math, os, re, subprocess, sys, shutil
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -60,7 +60,7 @@ def timeline(ep, lib=None, voice_durations=None):
         if s.get("in", "cut") not in TRANSITIONS: errs.append(f"shot '{name}': transition '{s.get('in')}' is not one of {sorted(TRANSITIONS)}")
         if scene in NATURAL and abs(dur - NATURAL[scene]) > NATURAL[scene] * .25 and not s.get("off"):
             warns.append(f"shot '{name}': signature scene '{scene}' is timed for {NATURAL[scene]}s; at {dur}s its beats will be cut or held")
-        if scene == "stage" and lib: errs += check_stage(name, s, lib)
+        if scene == "stage" and lib: errs += check_stage(name, s, lib); warns += walk_notes(name, s)
         sh = {k: v for k, v in s.items() if k not in ("name", "dur", "notes")}
         sh.update({"name": name, "scene": scene, "t0": round(t, 3), "t1": round(t + dur, 3), "in": s.get("in", "cut"), "d": s.get("d", {"cut": 0, "fade": .8, "flash": .5, "whip": .4, "zoom": .9, "glitch": .6}.get(s.get("in", "cut"), 0))})
         names[name] = sh; shots.append(sh); t += dur
@@ -131,6 +131,31 @@ def check_stage(name, s, lib):
         shot = k.get("shot") if isinstance(k, dict) else (k[1] if isinstance(k, list) and len(k) > 1 and isinstance(k[1], str) else None)
         if shot and shot not in lib["frames"] + ["two"]: e.append(f"shot '{name}': camera framing '{shot}' is not one of {lib['frames'] + ['two']}")
     return e
+
+GAIT = {"walk": (70, .8, 82, .6, .5), "trudge": (28.5, .51, 46, .68, .5), "run": (263, 1.45, 110, .36, .25)}   # v0, f0, maxL, duty, k (engine/lib.js)
+STEPS_OK = {"walk": (1.1, 2.4), "trudge": (.7, 1.6), "run": (2.2, 3.6)}   # natural steps per second
+def walk_notes(name, s):
+    """Warn when a walk, trudge or run would look wrong: shuffling, scurrying, or travelling backwards."""
+    w = []
+    def kv(v, t):
+        if not isinstance(v, list) or not v or not isinstance(v[0], list): return v
+        for A, B in zip(v, v[1:]):
+            if A[0] <= t <= B[0]: return A[1]
+        return v[-1][1] if t > v[-1][0] else v[0][1]
+    for j, a in enumerate(s.get("actors", [])):
+        xs = a.get("x")
+        if not (isinstance(xs, list) and xs and isinstance(xs[0], list)): continue
+        for A, B in zip(xs, xs[1:]):
+            mid = (A[0] + B[0]) / 2; pose = kv(a.get("pose"), mid) if isinstance(a.get("pose"), list) else a.get("pose")
+            if pose not in GAIT or B[0] <= A[0]: continue
+            sc = kv(a.get("s", 1), mid) or 1; v = (B[1] - A[1]) / (B[0] - A[0]); dr = -1 if (kv(a.get("dir", 1), mid) or 1) < 0 else 1
+            who = a.get("who", "hero"); lv = abs(v) / sc; v0, f0, ml, du, k = GAIT[pose]
+            steps = 2 * max(f0 * (lv / v0) ** k, lv * du / ml) if lv else 0; lo, hi = STEPS_OK[pose]
+            tag = f"shot '{name}' {who} {pose} {A[0]}-{B[0]}s"
+            if v * dr < 0 and abs(v) > 5: w.append(f"{tag}: moves against the way he faces (set dir to {-dr}), or he steps backwards")
+            if steps and steps < lo: w.append(f"{tag}: only {steps:.1f} steps/s, a slow-motion shuffle (cover more ground or use a slower pose)")
+            if steps > hi: w.append(f"{tag}: {steps:.1f} steps/s, a scurry (cover less ground, give it more time, or {'run' if pose != 'run' else 'cut the distance'})")
+    return w
 
 # ---------------- build the player ----------------
 def player_html(cues, story):

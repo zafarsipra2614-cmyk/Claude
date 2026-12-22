@@ -15,7 +15,7 @@
     "name": "Vil",
     "eyes": "#e2342b",
     "glow": "230,40,30",
-    "subtitle": "#ff4e40"
+    "subtitle": "#ff7566"
   },
   "voice": {
     "tts_voice": "en-US-ChristopherNeural",

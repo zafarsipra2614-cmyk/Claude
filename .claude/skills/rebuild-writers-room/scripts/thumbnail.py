@@ -12,7 +12,7 @@ grades it for phone size, and sets the text. Output, in <ep>/thumbnails/:
     sheet.jpg           every option at full size and at phone-feed size (about 168 px wide)
 
 Times are "shotname+seconds" like the episode file, or plain seconds. --corner is where the text sits:
-bl, br, tl, tr (bottom-left by default). --accent N paints the Nth word (1-based) in the channel's
+bl, br, tl, tr, or ml, mr (left or right, centred top to bottom); bottom-left by default. --accent N paints the Nth word (1-based) in the channel's
 amber. The text is the film's own end-card font (Patrick Hand), thickened so it holds at feed size,
 white with a dark outline, to match the video style. --font hand uses the caption font (Gaegu) and
 --font heavy a blocky Inter Display Black. --max-width sets how much of the
@@ -108,7 +108,7 @@ def set_text(im, text, corner, accent, max_width=.46):
     stroke = max(5, size // (22 if heavy else 18))
     block_h = lh * len(lines)
     pad = 48
-    y0 = pad if corner[0] == "t" else H - pad - block_h - round(size * 0.12)
+    y0 = pad if corner[0] == "t" else (H - block_h) // 2 if corner[0] == "m" else H - pad - block_h - round(size * 0.12)
     # soft dark pool behind the text so it holds on any frame
     pool = Image.new("L", (W, H), 0)
     pd = ImageDraw.Draw(pool)
@@ -167,7 +167,7 @@ def main():
     ap.add_argument("--text", required=True, help="three words at most")
     ap.add_argument("--at", action="append", required=True, help="shotname+seconds or seconds; repeat for options")
     ap.add_argument("--focus", type=float, action="append", help="horizontal crop centre 0-1, one per --at or one for all")
-    ap.add_argument("--corner", default="bl", choices=["bl", "br", "tl", "tr"])
+    ap.add_argument("--corner", default="bl", choices=["bl", "br", "tl", "tr", "ml", "mr"])
     ap.add_argument("--accent", type=int, default=0, help="1-based word to paint amber")
     ap.add_argument("--font", default="title", choices=sorted(FONTS))
     ap.add_argument("--max-width", type=float, default=.46)

@@ -28,7 +28,7 @@ They do not need to be told they are lazy. They need to feel seen, then be hande
 4. **One small action.** A concrete act Kit takes (phone off, laces tied, one page written), then proof it added up. The fight with the shadow lives here when there is one.
 5. **End card** (5 s, near-black): the episode's title, big; beneath it the episode's motivating line, a short command the viewer can act on tonight ("Switch it off. Start now."); and THE REBUILD small in amber at the bottom as the channel's signature.
 
-Length: long videos **5:00 or under**, ideally 3:30 to 4:45. Never over five minutes. Shorts under 60 seconds, cut from the long video (see `scripting.md`).
+Length: long videos **5:00 or under**, ideally 3:30 to 4:45. Never over five minutes. Style: a cinematic, documentary-style story told at a pace the viewer can follow, with long holds and silences, so it hits them (see Pacing in `scripting.md`). Fewer beats, never faster beats. Shorts under 60 seconds, cut from the long video (see `scripting.md`).
 
 ## Themes
 

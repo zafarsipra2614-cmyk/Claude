@@ -12,7 +12,21 @@ You are the writer and the director. The script is written in shadow-studio's te
 | One small action | proof (DAY cards), the fight if any, payoff | 1:20 to 2:00 |
 | End | end card: title, motivating line, THE REBUILD | 0:05 |
 
-If the total passes 5:00, cut struggle beats first (two strong ones beat four average ones), then shorten the fight. Never cut the low point, the turn or the payoff.
+If the total passes 5:00, cut struggle beats first (two strong ones beat four average ones), then shorten the fight. Never cut the low point, the turn or the payoff. **Never make a beat faster to save time: cut a beat instead.**
+
+## Pacing: a cinematic story, not a montage (the user's rule)
+
+The film is a short documentary-style story the viewer can follow without effort, and it has to hit them. That needs room to breathe.
+
+- **Few shots, long holds.** About 12 to 16 story shots for a 4-minute film (the proof montage and the fight each count as one). A story shot holds 8 to 15 seconds, and a close-up of a small act holds at least 4. Only the proof montage cuts faster (4 to 6 s a shot, never under 3).
+- **One idea per shot.** Each shot shows one thing happening. If a viewer couldn't say in five words what just happened, the shot is doing too much or is too short.
+- **Let the picture land before words.** Every shot opens with 1.5 to 2.5 s of picture before any line or caption, and a line leaves at least 1.5 s of picture after it before the cut.
+- **Silence is a tool.** At least three moments with no words at all: the low point (5 s or more), the decision, and the last breath before the end card. Music can drop out entirely for one of them.
+- **Vil speaks slowly and rarely.** One line per shot at most, with a pause on both sides. He is calm and certain, never hurried.
+- **Soft transitions.** Fades and slow dissolves between chapters; hard cuts only inside a scene or in the montage. Whips and glitches are for Vil's attacks only, at most twice per film.
+- **Slow camera.** Push-ins and pans take the whole shot (8 s or more), never a quick zoom. A still camera is the default.
+- **Walks are real walks.** A walk crosses a natural distance for its time (about 70 to 110 px/s at scale 1, about 1.5 to 2 steps a second). Don't push Kit across the frame to save time: give the walk the time or cut it. `studio.py check` warns when a walk would shuffle, scurry or go backwards; fix every walk warning.
+- **The story reads with the sound off.** Light, place and Kit's body carry the story; words only deepen it.
 
 ## How to make it motivating
 
@@ -23,7 +37,7 @@ Motivation is an emotional curve, not a speech. Build it in this order.
 3. **Let the low point breathe.** Rock bottom gets 3 to 5 seconds of near silence with no words over it, one light source, the camera still. Viewers need room to feel it themselves. This is where they decide whether to keep watching.
 4. **The turn is a choice, and it is Kit's.** No mentor, no lucky break, no speech. Something small reminds him who he wanted to be (the old notebook, a photo, a sunrise), and he decides. His caption is two or three words.
 5. **The action is small and shown up close.** A finger on the switch, laces pulled tight, a pen touching paper. Slow the cut down here: the smallest act gets the biggest framing.
-6. **Proof escalates.** DAY cards with growing numbers; each montage shot a little shorter than the one before; the music builds under them. The viewer must feel the bricks stacking.
+6. **Show the work, and show it being hard.** Between the turn and the win, give 4 to 6 short beats of Kit actually doing the work (running, jump rope, curls, the heavy bag, studying with the phone face down), each 6 to 9 s with a DAY card. At least two of them show him struggling: he stops, doubts, wipes his brow or catches his breath, then starts again. At least one shows the old pull (the phone lights up, Vil whispers) and Kit ignoring it. The viewer must feel the bricks stacking and believe the change was earned.
 7. **The shadow fights back right before the win, short and crisp.** One lure, one refusal, one blow: about 30 to 40 seconds in total, with no long brawl and no melodrama. Kit refuses and the win costs him effort. An easy win motivates no one, and an overlong one bores.
 8. **Pay off on the person, not the trophy.** End the win on Kit's face and breath at the finish or the hilltop, light fully warm.
 9. **The last caption is something the viewer can say to themselves.** Present tense, under eight words ("Later never comes." / "So I started now."). Then two seconds of silence and the end card, whose motivating line turns Kit's lesson into one command for the viewer ("Switch it off. Start now."). Never repeat the last caption word for word.
@@ -41,6 +55,7 @@ You direct through shadow-studio's library. **Build every beat as a free `stage`
 - **Camera.** Still when Kit is stuck. A slow push-in at the realisation. Movement only once Kit moves (follow on walks and runs). Every move needs a story reason (shadow-studio's hard rule).
 - **Kit's pose.** Standing, walking, running or sitting upright. Never kneeling, crouching or hunched over (no `pushup`, `crouch`, `crouchTie`, `cower`, `sitFloor`, and avoid `sitDesk`, which leans forward). At his lowest he stands still in the light.
 - **Kit's feel.** Name the feel for each beat (tired, guilty, hollow, crying, determined, fierce, relief, proud). It should change at the turn, never before.
+- **The shadow's face acts.** Key Vil's mood on every story beat, never one mood for a whole shot: he sneers while he lies, grins when Kit gives in, tenses when Kit looks at his dreams, flinches into anger when Kit resists, looks hurt when refused, and is scared at the end. Keep his head in frame whenever he is in the shot.
 - **The shadow.** It grows while Kit waits and shrinks as he acts. Soft voice throughout; at most one raised line per film, and usually none. It breaks apart whispering the excuse it wore.
 - **Sound.** Name the music mood per movement, and mark the one silence.
 
@@ -58,6 +73,9 @@ You direct through shadow-studio's library. **Build every beat as a free `stage`
    - Is the action small enough to do tonight, and shown close?
    - Does the proof visibly escalate, with the music building?
    - Does Vil fight back just before the win, in under 40 seconds?
+   - Does Kit visibly work for the change, struggling at least twice, before the win?
+   - Does Vil's expression change on every beat, with his head in frame?
+   - Pacing: 16 story shots or fewer, story shots of 8 s or more, three wordless moments, and no walk warnings from `studio.py check`?
    - Is the last caption under eight words, present tense, and not a lecture?
    - Is the total 5:00 or under?
 6. **Shorts.** Mark 2 or 3 moments that work with no context: one exchange between Kit and the shadow with a turn in it, 20 to 50 seconds, ending on a line that lands alone. Give each its start and end beat and its own first line. shadow-studio renders 16:9, so note that Shorts need a 9:16 reframe.
