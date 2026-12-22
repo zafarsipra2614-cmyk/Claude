@@ -13,20 +13,12 @@
    "scene": "stage",
    "dur": 3,
    "in": "cut",
-   "notes": "Kit stands in the beam, face lit by the phone; Vil looms over his shoulder, grinning.",
+   "notes": "Kit alone in the beam, face lit by the phone.",
    "place": "darkroom",
    "opts": {
     "beamX": 930
    },
    "actors": [
-    {
-     "who": "villain",
-     "x": 1005,
-     "dir": -1,
-     "s": 1.42,
-     "pose": "stand",
-     "mood": "grin"
-    },
     {
      "who": "hero",
      "x": 880,
