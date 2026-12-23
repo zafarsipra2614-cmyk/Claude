@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding invitation sample</title>
+<meta name="claude:search" content="An animated digital wedding invitation sample. Tap the wax seal to open the envelope, and use Change details to try your own names, date and venue. Teal envelope, arched card and jasmine strands.">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#161c3d;font:16px Georgia,serif;display:flex;flex-direction:column}
+iframe{flex:1;width:100%;border:0;min-height:0}
+button{font:inherit;cursor:pointer}
+.bar{padding:8px;text-align:center}
+.bar button,#done{background:#fbfaf7;color:#1f2a52;border:0;border-radius:24px;padding:10px 22px}
+dialog{margin:auto auto 0;width:min(440px,100%);max-width:100%;max-height:80%;border:0;border-radius:18px 18px 0 0;padding:20px;background:#fbfaf7;color:#1f2a52}
+dialog::backdrop{background:rgba(8,10,30,.45)}
+label{display:block;margin-bottom:12px;font-size:14px}
+input{display:block;width:100%;margin-top:4px;padding:9px;font:16px Georgia,serif;border:1px solid #b9b4a4;border-radius:6px;background:#fff;color:#1f2a52}
+</style>
+</head>
+<body>
+<iframe id="card" src="card.html" title="Invitation"></iframe>
+<div class="bar"><button id="edit" type="button">Change details</button></div>
+<dialog id="sheet"><form method="dialog" id="form"><button id="done">Show my card</button></form></dialog>
+<script>
+(async () => {
+  const frame = document.getElementById('card'), form = document.getElementById('form'), sheet = document.getElementById('sheet');
+  const { fields } = await (await fetch('card.json')).json();
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('invite-preview')) || {}; } catch {}
+  for (const f of fields) {
+    const label = document.createElement('label'), input = document.createElement('input');
+    input.name = f.key; input.type = f.type || 'text'; if (f.max) input.maxLength = f.max;
+    input.value = saved[f.key] ?? f.default;
+    label.append(f.label, input);
+    form.insertBefore(label, form.lastElementChild);
+  }
+  const values = () => Object.fromEntries(new FormData(form));
+  const send = open => frame.contentWindow.postMessage({ type: 'card:data', data: values(), open }, '*');
+  addEventListener('message', e => { if (e.source === frame.contentWindow && e.data?.type === 'card:ready') send(false); });
+  send(false);
+  document.getElementById('edit').onclick = () => sheet.showModal();
+  sheet.addEventListener('close', () => { send(true); try { localStorage.setItem('invite-preview', JSON.stringify(values())); } catch {} });
+})();
+</script>
+</body>
+</html>

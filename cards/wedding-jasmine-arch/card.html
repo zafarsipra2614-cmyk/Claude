@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding invitation</title>
+<link rel="stylesheet" href="card.css">
+</head>
+<body>
+<main id="stage">
+  <div id="envelope">
+    <svg class="back" viewBox="0 0 330 230" aria-hidden="true">
+      <defs>
+        <pattern id="jaali" width="30" height="30" patternUnits="userSpaceOnUse">
+          <path d="M15 2 18.8 11.2 28 15 18.8 18.8 15 28 11.2 18.8 2 15 11.2 11.2Z M0 0 4 4M30 0 26 4M0 30 4 26M30 30 26 26" fill="none" stroke="#e2c27a" stroke-width=".8"/>
+        </pattern>
+      </defs>
+      <rect width="330" height="230" rx="4" fill="#0b3a43"/>
+      <rect width="330" height="230" rx="4" fill="url(#jaali)" opacity=".55"/>
+    </svg>
+  </div>
+
+  <article id="card" aria-live="polite">
+    <svg class="paper" viewBox="0 0 350 680" aria-hidden="true">
+      <path fill="#fbfaf7" d="M0 680V170C0 112 38 96 78 82 122 66 154 46 175 0 196 46 228 66 272 82 312 96 350 112 350 170V680Z"/>
+      <path fill="none" stroke="#b08a3e" stroke-width="1.2" d="M12 668V172C12 122 46 108 84 94 124 80 154 62 175 26 196 62 226 80 266 94 304 108 338 122 338 172V668Z"/>
+      <path fill="none" stroke="#b08a3e" stroke-width=".5" d="M17 663V173C17 126 50 113 86 99 126 85 155 67 175 35 195 67 224 85 264 99 300 113 333 126 333 173V663Z"/>
+    </svg>
+    <div class="content">
+      <p class="hosts reveal" data-f="hosts"></p>
+      <h1>
+        <span class="name" data-f="nameOne"></span>
+        <span class="amp reveal">and</span>
+        <span class="name" data-f="nameTwo"></span>
+      </h1>
+      <p class="ask reveal">invite you to their wedding</p>
+      <div class="when reveal">
+        <span id="weekday"></span>
+        <strong id="day"></strong>
+        <span id="month"></span>
+      </div>
+      <p class="time reveal" id="time"></p>
+      <p class="venue reveal"><span data-f="venue"></span><br><span data-f="city"></span></p>
+      <p class="msg reveal" data-f="message"></p>
+      <p class="count reveal" id="count"></p>
+      <a class="map reveal" id="map" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </article>
+
+  <div id="front" aria-hidden="true">
+    <svg viewBox="0 0 330 230">
+      <path d="M0 0 165 128 330 0V226Q330 230 326 230H4Q0 230 0 226Z" fill="#14606b"/>
+      <path d="M0 230 140 108M330 230 190 108" stroke="#0e4a54" stroke-width="1.5" fill="none"/>
+      <path d="M0 0 165 128 330 0" stroke="#e2c27a" stroke-width="1" fill="none" opacity=".7"/>
+    </svg>
+  </div>
+  <div id="flap" aria-hidden="true"><i class="outer"></i><i class="inner"></i></div>
+
+  <button id="seal" type="button" aria-label="Open the invitation">
+    <span class="half l"></span><span class="half r"></span><span id="initials"></span>
+  </button>
+  <p id="hint">Tap the seal to open</p>
+
+  <svg id="garlands" viewBox="0 0 390 720" aria-hidden="true"></svg>
+  <button id="replay" type="button">Close and open again</button>
+</main>
+<script src="lib/gsap.min.js"></script>
+<script src="card.js"></script>
+</body>
+</html>

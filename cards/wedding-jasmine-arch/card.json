@@ -1,0 +1,16 @@
+{
+  "id": "wedding-jasmine-arch",
+  "name": "Jasmine Arch",
+  "type": "wedding",
+  "entry": "card.html",
+  "fields": [
+    { "key": "nameOne", "label": "First name", "max": 18, "default": "Ayla" },
+    { "key": "nameTwo", "label": "Second name", "max": 18, "default": "Rayan" },
+    { "key": "hosts", "label": "Invitation line", "max": 80, "default": "Together with their families" },
+    { "key": "date", "label": "Date", "type": "date", "default": "2027-04-17" },
+    { "key": "time", "label": "Time", "type": "time", "default": "18:30" },
+    { "key": "venue", "label": "Venue", "max": 40, "default": "The Orchard Pavilion" },
+    { "key": "city", "label": "City", "max": 40, "default": "Lahore" },
+    { "key": "message", "label": "Message", "max": 120, "default": "Dinner and celebration to follow. We would love to have you with us." }
+  ]
+}
