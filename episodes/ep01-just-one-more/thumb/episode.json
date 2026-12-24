@@ -9,105 +9,155 @@
  "notes": "Thumbnail plates for Ep. 1, not a film. Each shot is one composed frame for scripts/thumbnail.py.",
  "shots": [
   {
-   "name": "beam",
+   "name": "scroll",
    "scene": "stage",
    "dur": 3,
    "in": "cut",
-   "notes": "Kit alone in the beam, face lit by the phone.",
-   "place": "darkroom",
+   "place": "blank",
    "opts": {
-    "beamX": 930
+    "top": "#1c2f8f",
+    "bottom": "#0b1240",
+    "floorColor": "#0b1240",
+    "motes": 0
+   },
+   "look": {
+    "a": 0,
+    "vign": 0.25
    },
    "actors": [
     {
      "who": "hero",
-     "x": 880,
-     "s": 1.1,
+     "x": 712,
+     "y": 600,
+     "s": 1,
      "pose": "stand",
-     "gesture": "phone",
-     "face": "tired"
+     "face": "hollow",
+     "gesture": "offer",
+     "tilt": 0.06,
+     "look": [
+      0.9,
+      0.5
+     ],
+     "outfit": "hoodie"
     }
    ],
    "props": [
     {
      "kind": "glow",
-     "x": 930,
-     "y": 390,
-     "r": 230,
-     "color": "150,205,255",
-     "a": 0.7
-    }
-   ],
-   "camera": [
-    [
-     0,
-     700,
-     372,
-     1.5,
-     0
-    ]
-   ]
-  },
-  {
-   "name": "bedroom",
-   "scene": "stage",
-   "dur": 3,
-   "in": "cut",
-   "notes": "1:50 am in the bedroom. Kit stands by the bed staring at the phone; Vil's shape fills the wall behind him.",
-   "place": "bedroom",
-   "opts": {
-    "phoneGlow": 1,
-    "clock": "1:50",
-    "dawn": 0
-   },
-   "actors": [
-    {
-     "who": "villain",
-     "layer": "back",
-     "x": 990,
-     "dir": -1,
-     "s": 1.55,
-     "pose": "stand",
-     "mood": "grin",
-     "alpha": 0.9
+     "x": 712,
+     "y": 350,
+     "r": 260,
+     "color": "90,150,255",
+     "a": 0.9,
+     "layer": "back"
     },
     {
-     "who": "hero",
-     "x": 900,
-     "s": 1.15,
-     "outfit": "pajamas",
-     "pose": "stand",
-     "gesture": "phone",
-     "face": "tired",
-     "dir": -1
-    }
-   ],
-   "props": [
+     "kind": "bigphone",
+     "x": 790,
+     "y": 425,
+     "s": 0.84,
+     "time": "1:50",
+     "layer": "mid",
+     "rot": 0.12
+    },
     {
      "kind": "glow",
-     "x": 860,
+     "x": 745,
      "y": 400,
-     "r": 220,
+     "r": 110,
      "color": "150,205,255",
-     "a": 0.65
+     "a": 0.35
     }
    ],
    "camera": [
     [
      0,
-     700,
-     372,
-     1.5,
+     650,
+     398,
+     2.6,
      0
     ]
-   ]
+   ],
+   "notes": "Kit worn out at 1:50, one more video already waiting on the phone."
+  },
+  {
+   "name": "zoned",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#1c2f8f",
+    "bottom": "#0b1240",
+    "floorColor": "#0b1240",
+    "motes": 0
+   },
+   "look": {
+    "a": 0,
+    "vign": 0.25
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "x": 712,
+     "y": 600,
+     "s": 1,
+     "pose": "stand",
+     "face": "zoned",
+     "gesture": "offer",
+     "tilt": 0.06,
+     "look": [
+      0.9,
+      0.5
+     ],
+     "outfit": "hoodie"
+    }
+   ],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 712,
+     "y": 350,
+     "r": 260,
+     "color": "90,150,255",
+     "a": 0.9,
+     "layer": "back"
+    },
+    {
+     "kind": "bigphone",
+     "x": 790,
+     "y": 425,
+     "s": 0.84,
+     "time": "1:50",
+     "layer": "mid",
+     "rot": 0.12
+    },
+    {
+     "kind": "glow",
+     "x": 745,
+     "y": 400,
+     "r": 110,
+     "color": "150,205,255",
+     "a": 0.35
+    }
+   ],
+   "camera": [
+    [
+     0,
+     650,
+     398,
+     2.6,
+     0
+    ]
+   ],
+   "notes": "Same plate, Kit switched off instead of sad."
   }
  ],
  "lines": [],
  "thoughts": [],
  "music": [
   {
-   "at": "beam",
+   "at": "scroll",
    "mood": "silence"
   }
  ],

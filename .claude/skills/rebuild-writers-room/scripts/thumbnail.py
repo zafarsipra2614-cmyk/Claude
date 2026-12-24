@@ -14,9 +14,9 @@ grades it for phone size, and sets the text. Output, in <ep>/thumbnails/:
 Times are "shotname+seconds" like the episode file, or plain seconds. --corner is where the text sits:
 bl, br, tl, tr, or ml, mr (left or right, centred top to bottom); bottom-left by default. --accent N paints the Nth word (1-based) in the channel's
 amber. The text is the film's own end-card font (Patrick Hand), thickened so it holds at feed size,
-white with a dark outline, to match the video style. --font hand uses the caption font (Gaegu) and
+white with a dark outline, to match the video style, broken over up to three lines to be as big as it can. --font hand uses the caption font (Gaegu) and
 --font heavy a blocky Inter Display Black. --max-width sets how much of the
-width the text may take (default .46), so keep the subject in the other part with --focus.
+width the text may take (default .46), so keep the subject in the other part with --focus. --pool 150 shades a busy frame behind the text.
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -82,39 +82,40 @@ def picture(frame, focus):
     return im
 
 
-def fit_lines(text, max_w, draw, max_h=H * 0.62):
+def fit_lines(text, max_w, draw, max_h=H * 0.86):
+    """The biggest setting that fits: every way of breaking the words over one to three lines is tried."""
     words = text.split()
-    best = None
-    for size in range(220, 60, -6):
+    breaks = [[]]
+    for i in range(1, len(words)):
+        breaks += [b + [i] for b in breaks]
+    layouts = [[words[a:b] for a, b in zip([0] + c, c + [len(words)])] for c in sorted(breaks, key=len)]
+    for size in range(230, 60, -5):
         font = ImageFont.truetype(str(FONT), size)
-        for split in range(1, len(words) + 1):     # one or two lines, the longest line decides
-            lines = [words[:split], words[split:]] if split < len(words) else [words]
-            widths = [draw.textlength(" ".join(l), font=font) for l in lines if l]
-            if max(widths) <= max_w and size * 0.95 * len(widths) <= max_h:
-                best = (font, [l for l in lines if l])
-                break
-        if best:
-            return best
+        for lines in layouts:
+            if max(draw.textlength(" ".join(l), font=font) for l in lines) <= max_w and size * 0.92 * len(lines) <= max_h:
+                return font, lines
     return ImageFont.truetype(str(FONT), 60), [words]
 
 
-def set_text(im, text, corner, accent, max_width=.46):
+def set_text(im, text, corner, accent, max_width=.46, pool_a=150):
     d = ImageDraw.Draw(im)
     font, lines = fit_lines(text.upper(), W * max_width, d)
     size = font.size
     heavy = FONT == FONTS["heavy"]
     lh = round(size * (1.0 if heavy else 0.92))
-    bold = 0 if heavy else max(2, size // 64)
+    bold = 0 if heavy else max(2, size // 38)
     stroke = max(5, size // (22 if heavy else 18))
     block_h = lh * len(lines)
     pad = 48
-    y0 = pad if corner[0] == "t" else (H - block_h) // 2 if corner[0] == "m" else H - pad - block_h - round(size * 0.12)
+    # centre on the ink, not the line boxes: the font leaves empty space above its capitals
+    top, bottom = font.getbbox("H")[1], lh * (len(lines) - 1) + font.getbbox("H")[3]
+    y0 = pad if corner[0] == "t" else (H - top - bottom) // 2 if corner[0] == "m" else H - pad - block_h - round(size * 0.12)
     # soft dark pool behind the text so it holds on any frame
     pool = Image.new("L", (W, H), 0)
     pd = ImageDraw.Draw(pool)
     bw = max(d.textlength(" ".join(l), font=font) for l in lines)
     bx = pad if corner[1] == "l" else W - pad - bw
-    pd.rounded_rectangle((bx - 40, y0 - 30, bx + bw + 40, y0 + block_h + 40), 40, fill=150)
+    pd.rounded_rectangle((bx - 40, y0 - 30, bx + bw + 40, y0 + block_h + 40), 40, fill=pool_a)
     pool = pool.filter(ImageFilter.GaussianBlur(40))
     im.paste(Image.new("RGB", (W, H), INK), (0, 0), pool)
     d = ImageDraw.Draw(im)
@@ -171,6 +172,7 @@ def main():
     ap.add_argument("--accent", type=int, default=0, help="1-based word to paint amber")
     ap.add_argument("--font", default="title", choices=sorted(FONTS))
     ap.add_argument("--max-width", type=float, default=.46)
+    ap.add_argument("--pool", type=int, default=0, help="0-255: dark shade behind the text, only for a busy film frame")
     a = ap.parse_args()
     global FONT
     FONT = FONTS[a.font]
@@ -184,7 +186,7 @@ def main():
     out.mkdir(exist_ok=True)
     made = []
     for i, f in enumerate(frames):
-        im = set_text(picture(f, focus[i] if i < len(focus) else focus[-1]), a.text, a.corner, a.accent, a.max_width)
+        im = set_text(picture(f, focus[i] if i < len(focus) else focus[-1]), a.text, a.corner, a.accent, a.max_width, a.pool)
         p = out / f"thumb_{i + 1}.jpg"
         save(im, p)
         made.append(p)

@@ -175,6 +175,13 @@ const PROPS = {
   shards: (g, p, lt) => { const t0 = p.t ?? 0, u = lt - t0; if (u < 0 || u > 2.4) return; const n = p.n ?? 46, R = p.r ?? 160;
     for (let i = 0; i < n; i++) { const a = i * 2.399 + (i % 5) * .3, sp = 220 + (i * 37 % 260), x = p.x + Math.cos(a) * (R * ((i * 13 % 10) / 10) + sp * u), y = p.y + Math.sin(a) * (R * 1.4 * ((i * 7 % 10) / 10) + sp * u * .8) + 120 * u * u, sz = 10 + (i * 11 % 18), f = clamp(1 - u / 2.2);
       g.save(); g.translate(x, y); g.rotate(a + u * (3 + i % 4)); g.globalAlpha = f; g.fillStyle = i % 6 === 0 ? `rgba(${VGLOW},.9)` : '#0b0810'; g.beginPath(); g.moveTo(-sz, -sz * .4); g.lineTo(sz * .8, -sz * .6); g.lineTo(sz * .3, sz * .7); g.closePath(); g.fill(); g.restore(); } },
+  // a phone held up so the viewer sees its screen, big enough to read at thumbnail size: x, y (centre), s, rot, time (on the screen), bar 0-1 (how much of the video has played)
+  bigphone: (g, p) => { const w = 78, h = 138; g.save(); g.translate(p.x, p.y); g.rotate(p.rot ?? .1); g.scale(p.s ?? 1, p.s ?? 1); glow(g, 0, 0, 150, '120,190,255', .55);
+    g.fillStyle = '#0c0d16'; g.beginPath(); g.roundRect(-w / 2 - 5, -h / 2 - 5, w + 10, h + 10, 15); g.fill(); g.strokeStyle = '#59617f'; g.lineWidth = 2; g.stroke();
+    const G = g.createLinearGradient(0, -h / 2, 0, h / 2); G.addColorStop(0, '#f4fbff'); G.addColorStop(1, '#8fd0ff'); g.fillStyle = G; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 10); g.fill();
+    if (p.time) { g.fillStyle = '#10142b'; g.textAlign = 'center'; g.font = '400 29px "Patrick Hand"'; g.fillText(p.time, 0, -h / 2 + 32); }
+    g.fillStyle = '#e8352c'; g.beginPath(); g.arc(0, 4, 25, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-8, -9); g.lineTo(16, 4); g.lineTo(-8, 17); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(16,20,43,.25)'; g.fillRect(-30, 46, 60, 6); g.fillStyle = '#e8352c'; g.fillRect(-30, 46, 60 * (p.bar ?? .85), 6); g.restore(); },
   clock: (g, p) => { g.fillStyle = '#0a0b12'; g.beginPath(); g.roundRect(p.x - 10, p.y - 8, 110 * (p.s || 1), 52 * (p.s || 1), 8); g.fill(); seg7(g, p.text || STORY.times.night, p.x, p.y, 14 * (p.s || 1), '#ff4a3a'); },
 };
 
