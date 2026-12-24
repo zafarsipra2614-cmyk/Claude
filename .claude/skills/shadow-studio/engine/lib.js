@@ -171,7 +171,7 @@ function face(g, V, E, o = {}) {
   if (mo > .05) {
     const open = mo * 19, top = mid - 2 - mo * 2;
     g.save(); g.beginPath(); g.moveTo(...L); g.quadraticCurveTo(0, top, ...R); g.quadraticCurveTo(0, mid + open, ...L); g.closePath();
-    g.fillStyle = SH ? '#3a0c0a' : '#3b1f2a'; g.fill(); g.clip();
+    g.fillStyle = SH ? (v('lit') > .5 ? VIL.eyes : '#3a0c0a') : '#3b1f2a'; g.fill(); g.clip();
     if (!SH) {
       if (v('teeth') > .05) { g.fillStyle = '#f4f2f8'; g.fillRect(-mw, top - 6, 2 * mw, 6 + 5 * v('teeth')); }
       if (mo > .3) { g.fillStyle = '#d9707e'; g.beginPath(); g.ellipse(0, mid + open * .62, mw * .55, open * .3, 0, 0, 7); g.fill(); }
@@ -506,7 +506,7 @@ function lerpJ(a, b, k) {
 }
 // Later: the same rig in plain black. st: { smile, lid, scared }
 function later(g, J, st, o = {}) {
-  const E = { lid: st.lid ?? .45, tilt: st.scared ? -.45 : .3, bi: st.scared ? -9 : 5, bo: st.scared ? 3 : -2, gx: st.gx ?? .5, gy: st.gy ?? .1, mc: (st.smile ?? .8) * .55, mo: st.mo ?? 0, eh: st.scared ? 1.25 : 1, bags: 0, tear: 0, sweat: 0, blush: 0 };
+  const E = { lid: st.lid ?? .45, tilt: st.scared ? -.45 : .3, bi: st.scared ? -9 : 5, bo: st.scared ? 3 : -2, gx: st.gx ?? .5, gy: st.gy ?? .1, mc: (st.smile ?? .8) * .55, mo: st.mo ?? 0, mw: 1 + (st.wide ?? 0), lit: st.lit ?? 0, eh: st.scared ? 1.25 : 1, bags: 0, tear: 0, sweat: 0, blush: 0 };
   return kit(g, SHADOW, E, J, o);
 }
 
@@ -599,6 +599,7 @@ function feelBody(name, t) {
 const VMOOD = {
   smug:   { smile: .8, lid: .45 },
   grin:   { smile: 1, lid: .38, mo: .25 },
+  evil:   { smile: 1.5, lid: .34, mo: .5, wide: 1, lit: 1 },   // the wide grin, lit red like his eyes: thumbnails and one big moment, never a resting face
   calm:   { smile: .5, lid: .42 },
   watch:  { smile: .2, lid: .3 },
   angry:  { smile: -.5, lid: .2, mo: .3 },

@@ -134,6 +134,13 @@ function resolveCam(sh, lt, floor) {
 // ---------- props ----------
 const PROPS = {
   note: (g, p, lt, T) => { const app = p.t ?? 0; if (lt < app) return; const s = (p.s || 1) * lerp(1.3, 1, eout((lt - app) / .2)); g.save(); g.translate(p.x, p.y); g.rotate(p.rot || 0); g.scale(s, s); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(-96, -66, 200, 140); g.fillStyle = p.color || '#f4d35e'; g.fillRect(-100, -70, 200, 140); g.fillStyle = '#26222e'; g.font = '700 34px Gaegu'; g.textAlign = 'center'; String(p.text).split('\n').forEach((l, i) => g.fillText(l, 0, -8 + i * 38)); if (p.strike !== undefined) { const k = ss(p.strike, p.strike + .6, lt); g.strokeStyle = '#d6382a'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(-80, 0); g.lineTo(-80 + 170 * k, -20 * k); g.stroke(); } g.restore(); },
+  // a phone held up so the viewer sees its screen, big enough to read at thumbnail size: x, y (centre), s, rot, time (on the screen), bar 0-1 (how much of the video has played)
+  bigphone: (g, p) => { const w = 78, h = 138; g.save(); g.translate(p.x, p.y); g.rotate(p.rot ?? .1); g.scale(p.s ?? 1, p.s ?? 1); glow(g, 0, 0, 150, '120,190,255', .55);
+    g.fillStyle = '#0c0d16'; g.beginPath(); g.roundRect(-w / 2 - 5, -h / 2 - 5, w + 10, h + 10, 15); g.fill(); g.strokeStyle = '#59617f'; g.lineWidth = 2; g.stroke();
+    const G = g.createLinearGradient(0, -h / 2, 0, h / 2); G.addColorStop(0, '#f4fbff'); G.addColorStop(1, '#8fd0ff'); g.fillStyle = G; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 10); g.fill();
+    if (p.time) { g.fillStyle = '#10142b'; g.textAlign = 'center'; g.font = '400 29px "Patrick Hand"'; g.fillText(p.time, 0, -h / 2 + 32); }
+    g.fillStyle = '#e8352c'; g.beginPath(); g.arc(0, 4, 25, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-8, -9); g.lineTo(16, 4); g.lineTo(-8, 17); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(16,20,43,.25)'; g.fillRect(-30, 46, 60, 6); g.fillStyle = '#e8352c'; g.fillRect(-30, 46, 60 * (p.bar ?? .85), 6); g.restore(); },
   sign: (g, p, lt) => { const a = ss(p.t ?? 0, (p.t ?? 0) + .4, lt); if (a <= 0) return; g.save(); g.globalAlpha = a; g.fillStyle = p.color || '#efeaf4'; g.font = `700 ${p.size || 48}px ${p.font || 'Gaegu'}`; g.textAlign = 'center'; if (p.glow) { g.shadowColor = p.color || '#fff'; g.shadowBlur = 16; } g.fillText(p.text, p.x, p.y); g.restore(); },
   phones: (g, p, lt, T) => {   // a ring of glowing phones orbiting a point; crack: time they all shatter and fall
     const cx = p.x ?? 640, cy = p.y ?? 420, R = p.r ?? 360, n = p.n ?? 16, crack = p.crack !== undefined ? ss(p.crack, p.crack + .3, lt) : 0, fall = p.crack !== undefined ? ss(p.crack + .5, p.crack + 2.2, lt) : 0;

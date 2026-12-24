@@ -35,7 +35,7 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 
 **Kit's faces** (the same names, face only, for close-ups or when a pose is set): see `references/kit-faces.png`. Faces blink on their own, and a change of face blinks through it.
 
-**Villain moods:** `smug`, `grin`, `calm`, `watch`, `angry`, `roar`, `scared`, `tense` (it's going wrong for him), `sneer` (enjoying a lie), `hurt` (stung by a refusal). Key them like faces and change them on story beats: Vil reacts to everything Kit does. His mouth moves on his own lines automatically (`talk: false` to stop it), and his eyes follow Kit (`watch: false`, or `look`, to override).
+**Villain moods:** `smug`, `grin`, `calm`, `watch`, `angry`, `roar`, `scared`, `tense` (it's going wrong for him), `sneer` (enjoying a lie), `hurt` (stung by a refusal), `evil` (a wide grin lit red like his eyes: thumbnails, or one big moment). Key them like faces and change them on story beats: Vil reacts to everything Kit does. His mouth moves on his own lines automatically (`talk: false` to stop it), and his eyes follow Kit (`watch: false`, or `look`, to override).
 
 ## Camera framings
 
@@ -52,6 +52,7 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `glow`, `beam` | light: x, y, r, color "r,g,b", a (keyed) / x, w, spread, floor |
 | `embers`, `motes`, `rain` | particles |
 | `hand` | big close-up hand + sleeve: x, y, s, ang, from [x, y], t (slides in) |
+| `bigphone` | a phone with its screen to the viewer, for thumbnails and inserts: x, y (centre), s, rot, time (text on the screen), bar 0-1 (how much of the video has played); use layer `mid` with gesture `offer` so Kit's hand holds it |
 | `clock` | red alarm-clock digits: x, y, text, s |
 | `paper` | a test paper with a grade (put it at Kit's hand with gesture `phone` so he holds it): x, y, s, rot, text, grade, gradeAt (time the grade stamps on), t |
 | `bag` | heavy punching bag hanging from above: x, top; it swings with `shadowbox` combinations (hits: false to keep it still) |
