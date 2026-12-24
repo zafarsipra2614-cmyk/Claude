@@ -78,7 +78,7 @@ function faceOf(a, lt) {
   return E;
 }
 // Vil speaks: his mouth moves while one of his lines plays (T is film time), unless "talk": false
-function talking(T) { if (typeof CUES === 'undefined' || !CUES || !CUES.vo) return 0; for (const v of CUES.vo) { const d = (CUES.voDur || {})[v.id] || 2; if (T >= v.t && T < v.t + d) { const u = T - v.t, env = Math.min(1, u / .08) * Math.min(1, (d - u) / .15); return env * clamp(.35 + .4 * Math.sin(u * 15.7) * Math.sin(u * 5.3 + 1) + .25 * Math.sin(u * 23)); } } return 0; }
+function talking(T) { if (typeof CUES === 'undefined' || !CUES || !CUES.vo) return 0; for (const v of CUES.vo) { const d = (CUES.voDur || {})[v.id] || 2; if (T >= v.t && T < v.t + d) { const u = T - v.t; if (((CUES.voQuiet || {})[v.id] || []).some(([a, b]) => u > a && u < b)) return 0; const env = Math.min(1, u / .08) * Math.min(1, (d - u) / .15); return env * clamp(.35 + .4 * Math.sin(u * 15.7) * Math.sin(u * 5.3 + 1) + .25 * Math.sin(u * 23)); } } return 0; }
 let STAGE_HERO = null;   // where Kit is in the current shot, so Vil's eyes can follow him
 function moodOf(a, lt, T) {
   const [m0, m1, mk] = kName(a.mood, lt, 'smug'), A = VMOOD[m0] || VMOOD.smug, B = VMOOD[m1] || VMOOD.smug, k = mk < 1 ? eio(mk) : 1;

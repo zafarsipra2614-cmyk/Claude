@@ -182,9 +182,22 @@ def cmd_check(ep_dir, quiet=False):
     if errs: sys.exit(1)
     return ep, cues
 
+def pauses(wav, floor=.02, least=.2):
+    """Silent stretches inside a voice line, [[start, end], ...] in seconds, so Vil's mouth rests while he pauses."""
+    if not wav.exists(): return []
+    import numpy as np, soundfile as sf
+    x, sr = sf.read(wav); w = sr // 50; loud = [np.sqrt(np.mean(x[i:i + w] ** 2)) >= floor for i in range(0, len(x), w)]; out, s = [], None
+    for i, v in enumerate(loud + [True]):
+        if not v and s is None: s = i
+        elif v and s is not None:
+            if (i - s) / 50 >= least: out.append([s / 50, i / 50])
+            s = None
+    return out
+
 def cmd_build(ep_dir):
     ep, cues = cmd_check(ep_dir, quiet=True); ep_dir, B = paths(ep_dir)
     story = merged_story(ep); vd = B / "audio/vo.json"
+    cues["voQuiet"] = {v["id"]: pauses(B / "audio" / f"{v['id']}.wav") for v in cues["vo"]}
     cues["voDur"] = load(vd) if vd.exists() else {v["id"]: 2.5 for v in cues["vo"]}
     json.dump(cues, open(B / "cues.json", "w"), indent=1); json.dump(story, open(B / "story.json", "w"), indent=1)
     (B / "film.html").write_text(player_html(cues, story)); print("built", B / "film.html")
