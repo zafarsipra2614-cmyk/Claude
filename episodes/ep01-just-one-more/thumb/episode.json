@@ -9,7 +9,7 @@
  "notes": "Thumbnail plates for Ep. 1, not a film. Each shot is one composed frame for scripts/thumbnail.py.",
  "shots": [
   {
-   "name": "scroll",
+   "name": "whisper",
    "scene": "stage",
    "dur": 3,
    "in": "cut",
@@ -26,8 +26,19 @@
    },
    "actors": [
     {
+     "who": "villain",
+     "layer": "back",
+     "x": 800,
+     "y": 654,
+     "s": 1.35,
+     "dir": -1,
+     "pose": "stand",
+     "mood": "evil",
+     "tilt": 0.1
+    },
+    {
      "who": "hero",
-     "x": 712,
+     "x": 680,
      "y": 600,
      "s": 1,
      "pose": "stand",
@@ -44,26 +55,26 @@
    "props": [
     {
      "kind": "glow",
-     "x": 712,
+     "x": 740,
      "y": 350,
-     "r": 260,
+     "r": 290,
      "color": "90,150,255",
      "a": 0.9,
      "layer": "back"
     },
     {
      "kind": "bigphone",
-     "x": 790,
-     "y": 425,
-     "s": 0.84,
+     "x": 770,
+     "y": 464,
+     "s": 0.74,
      "time": "1:50",
      "layer": "mid",
      "rot": 0.12
     },
     {
      "kind": "glow",
-     "x": 745,
-     "y": 400,
+     "x": 715,
+     "y": 420,
      "r": 110,
      "color": "150,205,255",
      "a": 0.35
@@ -72,16 +83,16 @@
    "camera": [
     [
      0,
-     650,
-     398,
-     2.6,
+     655,
+     400,
+     2.3,
      0
     ]
    ],
-   "notes": "Kit worn out at 1:50, one more video already waiting on the phone."
+   "notes": "Kit worn out at 1:50 with the phone; Vil grins over his shoulder."
   },
   {
-   "name": "zoned",
+   "name": "looming",
    "scene": "stage",
    "dur": 3,
    "in": "cut",
@@ -98,12 +109,23 @@
    },
    "actors": [
     {
+     "who": "villain",
+     "layer": "back",
+     "x": 795,
+     "y": 712,
+     "s": 1.6,
+     "dir": -1,
+     "pose": "stand",
+     "mood": "evil",
+     "tilt": 0.1
+    },
+    {
      "who": "hero",
-     "x": 712,
+     "x": 680,
      "y": 600,
      "s": 1,
      "pose": "stand",
-     "face": "zoned",
+     "face": "hollow",
      "gesture": "offer",
      "tilt": 0.06,
      "look": [
@@ -116,26 +138,26 @@
    "props": [
     {
      "kind": "glow",
-     "x": 712,
+     "x": 740,
      "y": 350,
-     "r": 260,
+     "r": 290,
      "color": "90,150,255",
      "a": 0.9,
      "layer": "back"
     },
     {
      "kind": "bigphone",
-     "x": 790,
-     "y": 425,
-     "s": 0.84,
+     "x": 770,
+     "y": 464,
+     "s": 0.74,
      "time": "1:50",
      "layer": "mid",
      "rot": 0.12
     },
     {
      "kind": "glow",
-     "x": 745,
-     "y": 400,
+     "x": 715,
+     "y": 420,
      "r": 110,
      "color": "150,205,255",
      "a": 0.35
@@ -144,20 +166,20 @@
    "camera": [
     [
      0,
-     650,
-     398,
-     2.6,
+     655,
+     400,
+     2.3,
      0
     ]
    ],
-   "notes": "Same plate, Kit switched off instead of sad."
+   "notes": "Same plate with a bigger Vil."
   }
  ],
  "lines": [],
  "thoughts": [],
  "music": [
   {
-   "at": "scroll",
+   "at": "whisper",
    "mood": "silence"
   }
  ],

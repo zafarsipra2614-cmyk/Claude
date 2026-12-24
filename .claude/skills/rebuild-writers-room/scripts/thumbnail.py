@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """thumbnail.py - make a YouTube thumbnail for The Rebuild from the film's own frames.
 
-    python3 scripts/thumbnail.py <episode folder> --text "JUST ONE MORE" --at overhead+3 --at mirror+6
-    python3 scripts/thumbnail.py <ep> --text "JUST ONE MORE" --at overhead+3 --focus .55 --corner bl --accent 3
+    python3 scripts/thumbnail.py <episode folder> --text "Just One More" --at overhead+3 --at mirror+6
+    python3 scripts/thumbnail.py <ep> --text "Just One More" --at overhead+3 --focus .55 --pool 150
 
 For every --at it renders that moment with shadow-studio (`studio.py frames`), cuts the letterbox and
 the captions away, crops the 2.35:1 picture to 16:9 around --focus (0 = left edge, 1 = right edge),
@@ -12,11 +12,11 @@ grades it for phone size, and sets the text. Output, in <ep>/thumbnails/:
     sheet.jpg           every option at full size and at phone-feed size (about 168 px wide)
 
 Times are "shotname+seconds" like the episode file, or plain seconds. --corner is where the text sits:
-bl, br, tl, tr, or ml, mr (left or right, centred top to bottom); bottom-left by default. --accent N paints the Nth word (1-based) in the channel's
-amber. The text is the film's own end-card font (Patrick Hand), thickened so it holds at feed size,
-white with a dark outline, to match the video style, broken over up to three lines to be as big as it can. --font hand uses the caption font (Gaegu) and
---font heavy a blocky Inter Display Black. --max-width sets how much of the
-width the text may take (default .46), so keep the subject in the other part with --focus. --pool 150 shades a busy frame behind the text.
+ml, mr (left or right, centred top to bottom; ml by default), bl, br, tl or tr. The text is set like the
+film's end card (Patrick Hand, as typed: use Title Case): the last word is big and amber, so end on the word
+that matters, with the amber line under it. --font hand uses the caption font (Gaegu) and --font heavy a
+blocky Inter Display Black. --max-width sets how much of the width the text may take (default .38), so keep
+the subject in the other part with --focus. --pool 150 shades a busy film frame behind the text.
 """
 import argparse, json, re, subprocess, sys
 from pathlib import Path
@@ -24,9 +24,9 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 STUDIO = HERE.parent.parent / "shadow-studio"
-FONTS = {"heavy": HERE.parent / "fonts" / "InterDisplay-Black.otf",   # default: reads at phone size
+FONTS = {"heavy": HERE.parent / "fonts" / "InterDisplay-Black.otf",   # blocky, only if asked for
          "hand": STUDIO / "fonts" / "Gaegu.woff2",                  # the film caption font
-         "title": STUDIO / "fonts" / "PatrickHand.woff2"}           # the film end-card font
+         "title": STUDIO / "fonts" / "PatrickHand.woff2"}           # default: the film end-card font
 FONT = FONTS["title"]
 W, H = 1280, 720
 OW, OH = 1920, 1080
@@ -82,57 +82,53 @@ def picture(frame, focus):
     return im
 
 
-def fit_lines(text, max_w, draw, max_h=H * 0.86):
-    """The biggest setting that fits: every way of breaking the words over one to three lines is tried."""
-    words = text.split()
-    breaks = [[]]
-    for i in range(1, len(words)):
-        breaks += [b + [i] for b in breaks]
-    layouts = [[words[a:b] for a, b in zip([0] + c, c + [len(words)])] for c in sorted(breaks, key=len)]
-    for size in range(230, 60, -5):
+def ink(text, font):
+    """Left edge, top, right edge and bottom of the drawn letters, without the font's empty space."""
+    return font.getbbox(text)
+
+
+def fit_line(text, max_w, max_size, max_h):
+    for size in range(max_size, 60, -2):
         font = ImageFont.truetype(str(FONT), size)
-        for lines in layouts:
-            if max(draw.textlength(" ".join(l), font=font) for l in lines) <= max_w and size * 0.92 * len(lines) <= max_h:
-                return font, lines
-    return ImageFont.truetype(str(FONT), 60), [words]
+        x0, y0, x1, y1 = ink(text, font)
+        if x1 - x0 <= max_w and y1 - y0 <= max_h:
+            return font
+    return ImageFont.truetype(str(FONT), 60)
 
 
-def set_text(im, text, corner, accent, max_width=.46, pool_a=150):
-    d = ImageDraw.Draw(im)
-    font, lines = fit_lines(text.upper(), W * max_width, d)
-    size = font.size
-    heavy = FONT == FONTS["heavy"]
-    lh = round(size * (1.0 if heavy else 0.92))
-    bold = 0 if heavy else max(2, size // 38)
-    stroke = max(5, size // (22 if heavy else 18))
-    block_h = lh * len(lines)
-    pad = 48
-    # centre on the ink, not the line boxes: the font leaves empty space above its capitals
-    top, bottom = font.getbbox("H")[1], lh * (len(lines) - 1) + font.getbbox("H")[3]
-    y0 = pad if corner[0] == "t" else (H - top - bottom) // 2 if corner[0] == "m" else H - pad - block_h - round(size * 0.12)
-    # soft dark pool behind the text so it holds on any frame
-    pool = Image.new("L", (W, H), 0)
-    pd = ImageDraw.Draw(pool)
-    bw = max(d.textlength(" ".join(l), font=font) for l in lines)
-    bx = pad if corner[1] == "l" else W - pad - bw
-    pd.rounded_rectangle((bx - 40, y0 - 30, bx + bw + 40, y0 + block_h + 40), 40, fill=pool_a)
-    pool = pool.filter(ImageFilter.GaussianBlur(40))
-    im.paste(Image.new("RGB", (W, H), INK), (0, 0), pool)
-    d = ImageDraw.Draw(im)
-    n = 0
-    for i, line in enumerate(lines):
-        lw = d.textlength(" ".join(line), font=font)
-        x = pad if corner[1] == "l" else W - pad - lw
-        y = y0 + i * lh
-        for w in line:
-            n += 1
-            col = AMBER if n == accent else WHITE
-            if heavy:
-                d.text((x, y), w, font=font, fill=col, stroke_width=stroke, stroke_fill=INK)
-            else:   # the film's handwriting is thin: thicken it with a same-colour stroke inside the outline
-                d.text((x, y), w, font=font, fill=col, stroke_width=stroke + bold, stroke_fill=INK)
-                d.text((x, y), w, font=font, fill=col, stroke_width=bold, stroke_fill=col)
-            x += d.textlength(w + " ", font=font)
+def set_text(im, text, corner, max_width=.38, pool_a=0):
+    """The film's end-card title, built for a thumbnail: the words before the last on one line, the last word
+    big and amber, and the amber line with its dot underneath. No outline; a soft shadow lifts it off the picture."""
+    words = text.split()
+    lines = [" ".join(words[:-1]), words[-1]] if len(words) > 1 else words
+    max_w, pad, gap = W * max_width, 54, 28
+    rows = []
+    for i, t in enumerate(lines):
+        last = i == len(lines) - 1
+        font = fit_line(t, max_w - 8, 300 if last else 156, 300 if last else 160)
+        rows.append((t, font, AMBER if last else WHITE, max(3, font.size // 52), ink(t, font)))
+    block_w = max(b[2] - b[0] for *_, b in rows)
+    block_h = sum(b[3] - b[1] for *_, b in rows) + gap * (len(rows) - 1) + 50
+    x0 = pad if corner[1] == "l" else W - pad - block_w
+    y = pad if corner[0] == "t" else (H - block_h) // 2 if corner[0] == "m" else H - pad - block_h
+    if pool_a:   # shade a busy film frame behind the text
+        pool = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(pool).rounded_rectangle((x0 - 40, y - 30, x0 + block_w + 40, y + block_h + 30), 40, fill=pool_a)
+        im.paste(INK, (0, 0, W, H), pool.filter(ImageFilter.GaussianBlur(40)))
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for t, font, col, weight, b in rows:   # the handwriting is thin: a same-colour stroke gives it weight at feed size
+        d.text((x0 - b[0], y - b[1]), t, font=font, fill=col, stroke_width=weight, stroke_fill=col)
+        y += b[3] - b[1] + gap
+    y += 12
+    d.line((x0 + 12, y, x0 + block_w, y), fill=AMBER, width=9)
+    d.ellipse((x0 - 1, y - 14, x0 + 27, y + 14), fill=AMBER)
+    alpha = layer.getchannel("A")
+    for blur, drop in ((22, 6), (5, 5)):
+        shade = Image.new("L", (W, H), 0)
+        shade.paste(alpha, (0, drop))
+        im.paste(INK, (0, 0, W, H), shade.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: v * 2 // 3))
+    im.paste(layer, (0, 0), layer)
     return im
 
 
@@ -168,10 +164,9 @@ def main():
     ap.add_argument("--text", required=True, help="three words at most")
     ap.add_argument("--at", action="append", required=True, help="shotname+seconds or seconds; repeat for options")
     ap.add_argument("--focus", type=float, action="append", help="horizontal crop centre 0-1, one per --at or one for all")
-    ap.add_argument("--corner", default="bl", choices=["bl", "br", "tl", "tr", "ml", "mr"])
-    ap.add_argument("--accent", type=int, default=0, help="1-based word to paint amber")
+    ap.add_argument("--corner", default="ml", choices=["bl", "br", "tl", "tr", "ml", "mr"])
     ap.add_argument("--font", default="title", choices=sorted(FONTS))
-    ap.add_argument("--max-width", type=float, default=.46)
+    ap.add_argument("--max-width", type=float, default=.38)
     ap.add_argument("--pool", type=int, default=0, help="0-255: dark shade behind the text, only for a busy film frame")
     a = ap.parse_args()
     global FONT
@@ -186,7 +181,7 @@ def main():
     out.mkdir(exist_ok=True)
     made = []
     for i, f in enumerate(frames):
-        im = set_text(picture(f, focus[i] if i < len(focus) else focus[-1]), a.text, a.corner, a.accent, a.max_width, a.pool)
+        im = set_text(picture(f, focus[i] if i < len(focus) else focus[-1]), a.text, a.corner, a.max_width, a.pool)
         p = out / f"thumb_{i + 1}.jpg"
         save(im, p)
         made.append(p)

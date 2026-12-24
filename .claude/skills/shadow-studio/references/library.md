@@ -35,7 +35,7 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 
 **Kit's faces** (the same names, face only, for close-ups or when a pose is set): see `references/kit-faces.png`. Faces blink on their own, and a change of face blinks through it.
 
-**Villain moods:** `smug`, `grin`, `calm`, `watch`, `angry`, `roar`, `scared`, `tense` (it's going wrong for him), `sneer` (enjoying a lie), `hurt` (stung by a refusal). Key them like faces and change them on story beats: Vil reacts to everything Kit does. His mouth moves on his own lines automatically (`talk: false` to stop it), and his eyes follow Kit (`watch: false`, or `look`, to override).
+**Villain moods:** `smug`, `grin`, `calm`, `watch`, `angry`, `roar`, `scared`, `tense` (it's going wrong for him), `sneer` (enjoying a lie), `hurt` (stung by a refusal), `evil` (a wide grin lit red like his eyes: thumbnails, or one big moment). Key them like faces and change them on story beats: Vil reacts to everything Kit does. His mouth moves on his own lines automatically (`talk: false` to stop it), and his eyes follow Kit (`watch: false`, or `look`, to override).
 
 ## Camera framings
 
