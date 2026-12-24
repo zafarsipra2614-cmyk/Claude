@@ -10,44 +10,34 @@
  "shots": [
   {
    "name": "hook",
-   "dur": 8.5,
+   "dur": 8,
    "in": "cut",
+   "d": 0,
    "scene": "stage",
-   "place": "bedroom",
-   "notes": "1:50 am, close: Kit lit by the phone at the window, Vil leaning over his shoulder. First frame is already the picture.",
+   "place": "darkroom",
    "opts": {
-    "clock": "1:50",
-    "rain": 0.8,
-    "curtains": 0.6,
-    "dawn": 0
+    "beamX": -3000,
+    "motes": false
    },
+   "notes": "One picture: Kit lit by his phone, Vil's face right above him in the dark.",
    "actors": [
     {
      "who": "villain",
      "layer": "back",
-     "x": [
-      [
-       0,
-       1085
-      ],
-      [
-       8.5,
-       1060
-      ]
-     ],
      "dir": -1,
+     "bust": true,
+     "pose": "stand",
+     "x": 655,
      "s": [
       [
        0,
-       1.55
+       2.05
       ],
       [
-       8.5,
-       1.8
+       8,
+       2.25
       ]
      ],
-     "pose": "stand",
-     "lean": 0.12,
      "mood": [
       [
        0,
@@ -57,14 +47,12 @@
        5.2,
        "grin"
       ]
-     ],
-     "alpha": 0.96
+     ]
     },
     {
      "who": "hero",
-     "x": 930,
-     "s": 1.15,
-     "dir": 1,
+     "x": 640,
+     "s": 1.2,
      "pose": "stand",
      "gesture": "phone",
      "face": "zoned"
@@ -73,46 +61,26 @@
    "props": [
     {
      "kind": "glow",
-     "x": 985,
-     "y": 400,
+     "x": 690,
+     "y": 370,
      "r": 230,
      "color": "150,205,255",
-     "a": 0.55
-    },
-    {
-     "kind": "sign",
-     "x": 985,
-     "y": -10,
-     "text": "1:50 AM",
-     "size": 112,
-     "color": "#ff6a58",
-     "font": "Patrick Hand",
-     "glow": 1,
-     "t": -1
-    },
-    {
-     "kind": "sign",
-     "x": 985,
-     "y": 52,
-     "text": "\"one more video\"",
-     "size": 50,
-     "color": "#efeaf4",
-     "t": -1
+     "a": 0.5
     }
    ],
    "camera": [
     [
      0,
-     985,
-     290,
-     1.45,
+     645,
+     155,
+     1.55,
      0
     ],
     [
-     8.5,
-     985,
-     242,
-     1.68,
+     8,
+     645,
+     140,
+     1.55,
      0
     ]
    ]
@@ -124,41 +92,39 @@
    "d": 0.5,
    "scene": "stage",
    "place": "bedroom",
-   "notes": "Vil grows on the wall over the bed.",
    "opts": {
+    "bare": 1,
     "inBed": 1,
-    "phoneGlow": 1,
-    "clock": "1:50",
-    "rain": 0.7,
-    "curtains": 0,
-    "dawn": 0
+    "phoneGlow": 1
    },
+   "notes": "Only the bed, the phone light and Vil behind it, growing.",
    "actors": [
     {
      "who": "villain",
      "layer": "back",
+     "dir": -1,
+     "bust": true,
+     "pose": "stand",
      "x": [
       [
        0,
-       470
+       400
       ],
       [
        7,
-       440
+       380
       ]
      ],
-     "dir": -1,
      "s": [
       [
        0,
-       1.7
+       1.6
       ],
       [
        7,
-       2.5
+       2.3
       ]
      ],
-     "pose": "stand",
      "look": [
       0.9,
       0.6
@@ -192,16 +158,16 @@
    "camera": [
     [
      0,
-     370,
-     330,
-     1.25,
+     340,
+     290,
+     1.15,
      0
     ],
     [
      7,
-     370,
-     250,
-     1.1,
+     340,
+     280,
+     1.15,
      0
     ]
    ]
@@ -213,36 +179,29 @@
    "d": 0.7,
    "scene": "stage",
    "place": "darkroom",
-   "notes": "Low point. Kit alone in the beam, Vil behind him. Silence after the line.",
    "opts": {
-    "beamX": 640
+    "beamX": 640,
+    "motes": false
    },
+   "notes": "Low point. Kit alone in the beam, then Vil's face above him. Silence after the line.",
    "actors": [
     {
      "who": "villain",
      "layer": "back",
-     "x": [
-      [
-       0,
-       800
-      ],
-      [
-       5,
-       760
-      ]
-     ],
      "dir": -1,
+     "bust": true,
+     "pose": "stand",
+     "x": 655,
      "s": [
       [
        0,
-       1.7
+       1.9
       ],
       [
        10,
-       2.0
+       2.2
       ]
      ],
-     "pose": "stand",
      "mood": [
       [
        0,
@@ -263,19 +222,19 @@
        0
       ],
       [
-       2.6,
+       2.8,
        0
       ],
       [
-       4.4,
+       4.6,
        1
       ]
      ]
     },
     {
      "who": "hero",
-     "x": 600,
-     "s": 1.05,
+     "x": 640,
+     "s": 1.1,
      "pose": "stand",
      "face": [
       [
@@ -297,15 +256,15 @@
     [
      0,
      640,
-     300,
-     1.05,
+     190,
+     1.2,
      0
     ],
     [
      10,
-     665,
-     330,
-     1.3,
+     645,
+     160,
+     1.5,
      0
     ]
    ]
@@ -317,9 +276,10 @@
    "d": 0.6,
    "scene": "stage",
    "place": "darkroom",
-   "notes": "The turn. The glow dies, Vil flinches and is gone, the beam turns gold. Not later. Now. A fist.",
+   "notes": "The turn. The glow dies, Vil is gone, the light turns gold. Not later. Now. A fist.",
    "opts": {
     "beamX": 640,
+    "motes": false,
     "warm": [
      [
       0,
@@ -339,28 +299,29 @@
     {
      "who": "villain",
      "layer": "back",
-     "x": 830,
      "dir": -1,
-     "s": 1.9,
+     "bust": true,
      "pose": "stand",
+     "x": 655,
+     "s": 2.2,
      "mood": [
       [
        0,
        "sneer"
       ],
       [
-       3.6,
+       3.4,
        "scared"
       ]
      ],
      "alpha": [
       [
        0,
-       0.7
+       1
       ],
       [
        3.9,
-       0.7
+       1
       ],
       [
        4.6,
@@ -371,7 +332,7 @@
     {
      "who": "hero",
      "x": 640,
-     "s": 1.1,
+     "s": 1.2,
      "pose": "stand",
      "gesture": [
       [
@@ -410,18 +371,18 @@
    "props": [
     {
      "kind": "glow",
-     "x": 700,
-     "y": 380,
-     "r": 260,
+     "x": 690,
+     "y": 370,
+     "r": 230,
      "color": "150,205,255",
      "a": [
       [
        0,
-       0.6
+       0.5
       ],
       [
        3.8,
-       0.6
+       0.5
       ],
       [
        4,
@@ -454,30 +415,23 @@
    "camera": [
     [
      0,
-     690,
-     330,
-     1.35,
-     0
-    ],
-    [
-     5,
-     650,
-     340,
-     1.7,
-     0
-    ],
-    [
-     7.4,
      645,
-     345,
-     1.8,
+     150,
+     1.55,
+     0
+    ],
+    [
+     4.4,
+     645,
+     150,
+     1.55,
      0
     ],
     [
      11,
      648,
-     372,
-     2.6,
+     265,
+     2.3,
      0
     ]
    ]
@@ -490,12 +444,13 @@
    "scene": "stage",
    "place": "road",
    "card": "DAY 1",
-   "notes": "He starts. No words.",
    "opts": {
     "speedlines": false,
-    "sunX": 165,
-    "sunY": 290
+    "skyline": false,
+    "sunX": 0,
+    "sunY": 640
    },
+   "notes": "He starts, straight across the sun. No words.",
    "actors": [
     {
      "who": "hero",
@@ -510,7 +465,6 @@
       ]
      ],
      "s": 1.15,
-     "outfit": "sport",
      "pose": "run",
      "face": "determined"
     }
@@ -521,15 +475,8 @@
     [
      0,
      0,
-     330,
-     1.45,
-     0
-    ],
-    [
-     5,
-     0,
-     320,
-     1.3,
+     300,
+     1.35,
      0
     ]
    ]
@@ -542,9 +489,7 @@
    "scene": "stage",
    "place": "blank",
    "actors": [],
-   "opts": {
-    "embers": 1
-   },
+   "opts": {},
    "camera": [
     [
      0,
@@ -560,7 +505,7 @@
  ],
  "lines": [
   {
-   "at": "hook+0.4",
+   "at": "hook+0.1",
    "text": "You lost 3 hours to 1 more video. Why can't you stop?"
   },
   {
@@ -568,7 +513,7 @@
    "text": "Just one more. You deserve it."
   },
   {
-   "at": "beam+4.7",
+   "at": "beam+4.8",
    "text": "Because it's easy.",
    "style": "soft"
   },

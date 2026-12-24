@@ -91,12 +91,22 @@ function moodOf(a, lt, T) {
   if (T !== undefined && a.talk !== false) { const m = talking(T); if (m > 0) st.mo = Math.max(st.mo ?? 0, .15) + m * .75; }
   return st;
 }
+// bust: only the head and shoulders come out of the dark; the body melts away below them (drawn on its own layer, then faded)
+let BUST = null;
+function bustOf(g, S, paint) {
+  const c = g.canvas; if (!BUST) BUST = document.createElement('canvas'); if (BUST.width !== c.width || BUST.height !== c.height) { BUST.width = c.width; BUST.height = c.height; }
+  const L = BUST.getContext('2d'); L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-over'; L.clearRect(0, 0, BUST.width, BUST.height); L.setTransform(g.getTransform());
+  const r = paint(L), y0 = S.y - 178 * S.s, y1 = S.y - 118 * S.s, f = L.createLinearGradient(0, y0, 0, y1); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,1)');
+  L.globalCompositeOperation = 'destination-out'; L.fillStyle = f; L.fillRect(S.x - 400 * S.s, y0, 800 * S.s, 500 * S.s);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(BUST, 0, 0); g.restore(); return r;
+}
 // draw one actor; returns its head position in world space (for glows and camera framing)
 function drawActor(g, a, lt, floor, T) {
   const S = actorState(a, lt, floor); if (S.alpha <= 0) return null;
   g.save(); g.globalAlpha = clamp(S.alpha);
   let r;
-  if (a.who === 'villain') r = at(g, S.x, S.y, S.s, S.dir, () => later(g, S.J, moodOf(a, lt, T)));
+  if (a.who === 'villain' && a.bust) r = bustOf(g, S, L => at(L, S.x, S.y, S.s, S.dir, () => later(L, S.J, moodOf(a, lt, T))));
+  else if (a.who === 'villain') r = at(g, S.x, S.y, S.s, S.dir, () => later(g, S.J, moodOf(a, lt, T)));
   else if (a.who === 'folk') { const V = FOLK[(a.look_id ?? a.n ?? 0) % FOLK.length]; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
   else if (a.who === 'dark') { const lau = a.laugh ? Math.abs(Math.sin(T * 7 + (a.n || 0))) * 6 : 0; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, DARKV, { ...EXPR.neutral, mc: .9, mo: a.laugh ? .6 : 0, lid: .5 }, { ...S.J, bob: -lau }));
     if (a.laugh) { const hx = S.x + r.head[0] * S.s * S.dir, hy = S.y + (r.head[1] - lau) * S.s; g.strokeStyle = 'rgba(255,70,55,.85)'; g.lineWidth = 4; g.beginPath(); g.arc(hx + 5 * S.dir, hy + 12, 11, .15 * Math.PI, .85 * Math.PI); g.stroke(); } }

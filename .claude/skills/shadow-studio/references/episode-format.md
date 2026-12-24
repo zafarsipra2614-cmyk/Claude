@@ -15,7 +15,7 @@
 Times inside the episode are written as **"shotname+seconds"** (e.g. `"pit+1.0"`), so editing one shot's length never breaks the lines after it. A plain number is an absolute time.
 
 ## Vertical episodes (Shorts)
-`"format": "vertical"` renders 1080x1920 with no letterbox (the default is `"wide"`). The same places and actors are seen through a window 720 wide and 1280 tall in world units at zoom 1, so restage shots instead of cropping them: stand Vil behind and above Kit, and use raw camera keys at zoom 1.1 to 2.6. Captions wrap, sit above the Shorts title and buttons, and the end card stacks. Keep a Short under 60 s, start on a `cut` so the first frame is a picture, and put its folder in `<episode>/shorts/<name>/`. Model: `episodes/ep01-just-one-more/shorts/not-later-now`.
+`"format": "vertical"` renders 1080x1920 with no letterbox (the default is `"wide"`). The same places and actors are seen through a window 720 wide and 1280 tall in world units at zoom 1, so restage shots instead of cropping them: stand Vil behind and above Kit, and use raw camera keys at zoom 1.1 to 2.6. **Keep it uncluttered (the user's rule):** a plain background, one light, Kit and Vil's face, nothing else. Leave out clocks, posters, windows, skylines and dust (`bedroom` with `bare: 1`, `darkroom` with `motes: false`, `road` with `skyline: false`), and give Vil `bust: true` so only his head and shoulders come out of the dark. Captions show one sentence at a time in the top quarter (screen y 230 to 450 of 1920): keep that space empty. The end card stacks. Keep a Short under 60 s, start on a `cut` so the first frame is a picture, and put its folder in `<episode>/shorts/<name>/`. Model: `episodes/ep01-just-one-more/shorts/not-later-now`.
 
 ## Shots
 

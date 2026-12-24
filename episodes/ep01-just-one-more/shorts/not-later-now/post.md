@@ -32,13 +32,12 @@ What was your "one more" last night? Tell me, then put the phone in another room
 ## Lines
 | time | who | words |
 |---|---|---|
-| 0:00 | on screen | 1:50 AM, "one more video" |
 | 0:00 | Vil | You lost 3 hours to 1 more video. Why can't you stop? (hook score 75, the highest of nine) |
-| 0:10 | Vil | Just one more. You deserve it. |
+| 0:09 | Vil | Just one more. You deserve it. |
 | 0:16 | Kit | Why do I keep doing this? |
 | 0:20 | Vil, soft | Because it's easy. |
-| 0:26 | Vil, soft | What are you doing? |
-| 0:31 | Kit | Not later. |
-| 0:34 | Kit | Now. |
-| 0:37 | card | DAY 1 |
+| 0:25 | Vil, soft | What are you doing? |
+| 0:30 | Kit | Not later. |
+| 0:33 | Kit | Now. |
+| 0:36 | card | DAY 1 |
 | 0:41 | end card | Just One More / Switch it off. Start now. / THE REBUILD |
