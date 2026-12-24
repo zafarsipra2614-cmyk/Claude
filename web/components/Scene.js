@@ -2,7 +2,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { MeshReflectorMaterial } from '@react-three/drei';
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import * as art from '../lib/textures';
 import { HALF, wallGeometry, trimGeometry, doorGeometry } from '../lib/arch';
@@ -70,9 +70,9 @@ function Gate({ world }) {
   const left = useRef(), right = useRef();
   const parts = useMemo(() => [-1, 1].map(s => ({ s, geo: doorGeometry(s), map: art.doorFace(s) })), []);
   useFrame((_, dt) => {
-    const to = world.open ? 1.85 : 0;
+    const to = world.open ? 1.85 : world.drag * 1.1;
     for (const [ref, s] of [[left, -1], [right, 1]])
-      ref.current.rotation.y = world.instant ? s * to : damp(ref.current.rotation.y, s * to, 1.3, dt);
+      ref.current.rotation.y = world.instant ? s * to : damp(ref.current.rotation.y, s * to, world.open ? 1.3 : 9, dt);
   });
   return parts.map(({ s, geo, map }) => (
     <group key={s} ref={s < 0 ? left : right} position={[HALF * s, 0, -0.25]}>
@@ -130,14 +130,21 @@ function Jasmine() {
   );
 }
 
-function Lantern({ position, drop, halo, phase }) {
-  const ref = useRef();
-  useFrame(({ clock }) => { ref.current.rotation.z = Math.sin(clock.elapsedTime * 0.9 + phase) * 0.07; });
+function Lantern({ position, drop, halo, phase, world }) {
+  const ref = useRef(), body = useRef(), push = useRef(0), id = `${position}`;
+  useEffect(() => {
+    world.lamps.set(id, { body, kick: () => { push.current = 1; } });
+    return () => world.lamps.delete(id);
+  }, [world, id]);
+  useFrame(({ clock }, dt) => {
+    push.current = damp(push.current, 0, 0.7, dt);
+    ref.current.rotation.z = Math.sin(clock.elapsedTime * 0.9 + phase) * 0.07 + Math.sin(clock.elapsedTime * 6) * 0.35 * push.current;
+  });
   const lathe = useMemo(() => [[0.02, -0.5], [0.2, -0.38], [0.3, 0], [0.22, 0.3], [0.06, 0.42]].map(p => new THREE.Vector2(...p)), []);
   return (
     <group ref={ref} position={position}>
       <mesh position={[0, -drop / 2, 0]}><cylinderGeometry args={[0.008, 0.008, drop]} /><meshBasicMaterial color="#6b512b" /></mesh>
-      <group position={[0, -drop - 0.4, 0]}>
+      <group ref={body} position={[0, -drop - 0.4, 0]}>
         <mesh><latheGeometry args={[lathe, 8]} /><meshBasicMaterial color={[2.6, 1.25, 0.4]} toneMapped={false} transparent opacity={0.9} /></mesh>
         <mesh><latheGeometry args={[lathe, 8]} /><meshBasicMaterial color="#3a2408" wireframe /></mesh>
         <mesh position={[0, 0.46, 0]}><coneGeometry args={[0.16, 0.22, 8]} /><meshStandardMaterial color="#c9963f" metalness={1} roughness={0.3} /></mesh>
@@ -275,6 +282,74 @@ function SkyLanterns({ world, halo }) {
   );
 }
 
+// A tap rings a lantern if one is under the finger, and always throws petals.
+function Burst({ world, onRing }) {
+  const ref = useRef(), N = 240, next = useRef(0);
+  const map = useMemo(art.petal, []);
+  const bits = useMemo(() => Array.from({ length: N }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3(), age: 9, s: 0.1, a: 0 })), []);
+  const tools = useMemo(() => ({ o: new THREE.Object3D(), ray: new THREE.Raycaster(), v: new THREE.Vector3(), c: new THREE.Color() }), []);
+  useLayoutEffect(() => {
+    for (let i = 0; i < N; i++) ref.current.setColorAt(i, tools.c.set(BLOOMS[i % BLOOMS.length]));
+  }, [tools]);
+  const throwAt = (at, count, power) => {
+    for (let k = 0; k < count; k++) {
+      const b = bits[next.current++ % N];
+      b.p.copy(at); b.age = 0; b.s = rnd(0.1, 0.24); b.a = rnd(0, 6.3);
+      b.v.set(rnd(-1, 1), rnd(-0.3, 1.3), rnd(-1, 1)).multiplyScalar(power);
+    }
+  };
+  useFrame(({ camera, size }, dt) => {
+    const { o, ray, v } = tools, step = Math.min(dt, 0.05);
+    if (world.instant) world.taps.length = 0;
+    while (world.taps.length) {
+      const t = world.taps.shift();
+      for (const lamp of world.lamps.values()) {
+        if (!lamp.body.current) continue;
+        lamp.body.current.getWorldPosition(v);
+        const far = camera.position.z - v.z;
+        v.project(camera);
+        if (far > 1 && far < 24 && Math.hypot((v.x - t.x) * size.width / 2, (v.y - t.y) * size.height / 2) < 55) { lamp.kick(); onRing?.(); break; }
+      }
+      ray.setFromCamera(t, camera);
+      ray.ray.at(7, v);
+      throwAt(v, t.big ? 120 : 26, t.big ? 4.5 : 2);
+    }
+    bits.forEach((b, i) => {
+      b.age += step;
+      const live = b.age < 3;
+      if (live) { b.v.multiplyScalar(1 - 1.6 * step); b.v.y -= 2.2 * step; b.p.addScaledVector(b.v, step); b.a += step * 4; }
+      o.position.copy(b.p); o.rotation.set(b.a, b.a * 0.7, b.a * 0.4); o.scale.setScalar(live ? b.s * Math.min(1, 3 - b.age) : 0);
+      o.updateMatrix();
+      ref.current.setMatrixAt(i, o.matrix);
+    });
+    ref.current.instanceMatrix.needsUpdate = true;
+  });
+  return (
+    <instancedMesh ref={ref} args={[null, null, N]} frustumCulled={false}>
+      <planeGeometry /><meshBasicMaterial map={map} alphaTest={0.5} side={THREE.DoubleSide} />
+    </instancedMesh>
+  );
+}
+
+// A lantern carrying a guest's words up into the sky.
+function Wish({ text, halo }) {
+  const ref = useRef(), age = useRef(0);
+  const map = useMemo(() => art.wishLabel(text), [text]);
+  useFrame(({ camera }, dt) => {
+    if (age.current === 0) ref.current.userData.z = camera.position.z - 8;
+    age.current += Math.min(dt, 0.1);
+    const t = age.current;
+    ref.current.position.set(Math.sin(t * 0.8) * 0.3, 1.2 + t * 0.55, ref.current.userData.z - t * 0.25);
+  });
+  return (
+    <group ref={ref}>
+      <mesh position={[0, 0.75, 0]}><cylinderGeometry args={[0.45, 0.3, 0.8, 16, 1, true]} /><meshBasicMaterial color={[2.6, 1.2, 0.4]} toneMapped={false} side={THREE.DoubleSide} /></mesh>
+      <sprite position={[0, 0.75, 0]} scale={3}><spriteMaterial map={halo} color="#ff8a30" transparent opacity={0.45} depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>
+      <sprite position={[0, -0.25, 0]} scale={[3.5, 1.31, 1]}><spriteMaterial map={map} transparent depthTest={false} fog={false} toneMapped={false} /></sprite>
+    </group>
+  );
+}
+
 const MOODS = {
   night: ['#2a1238', '#ffb469'], mehndi: ['#3a2305', '#ffc23d'],
   nikah: ['#3b0f22', '#ff8f8f'], walima: ['#0b2140', '#8fb4ff'],
@@ -291,9 +366,9 @@ function Rig({ world }) {
     fill.current.color.copy(light.current.color);
     const z = !world.open ? 13 : world.progress < 0.001 ? -3.5 : -3.5 - world.progress * 36;
     camera.position.z = world.instant ? z : damp(camera.position.z, z, world.progress < 0.001 ? 0.75 : 2.5, dt);
-    camera.position.x = Math.sin(clock.elapsedTime * 0.25) * 0.12;
+    camera.position.x = damp(camera.position.x, world.look * 1.1 + Math.sin(clock.elapsedTime * 0.25) * 0.12, 3, dt);
     camera.position.y = damp(camera.position.y, world.lanterns ? 3.9 : 3.5, 1, dt);
-    camera.lookAt(0, world.lanterns ? 6.2 : 3.9, camera.position.z - 12);
+    camera.lookAt(camera.position.x - world.look * 2.2, world.lanterns ? 6.2 : 3.9, camera.position.z - 12);
     light.current.position.set(0, 5, camera.position.z - 6);
     fill.current.position.set(0, 4, camera.position.z + 2);
   });
@@ -307,7 +382,7 @@ function Rig({ world }) {
   );
 }
 
-function World({ world }) {
+function World({ world, wishes, onRing }) {
   const halo = useMemo(art.glow, []);
   const shared = useMemo(() => ({
     wall: wallGeometry(), map: art.wallColor(), glowMap: art.wallGlow(),
@@ -323,12 +398,14 @@ function World({ world }) {
       <Flowers />
       <Jasmine />
       {ARCHES.flatMap((z, i) => [-1, 1].map(s => (
-        <Lantern key={`${z}${s}`} position={[s * 1.75, 7.4, z + 1.2]} drop={1.1 + ((i + (s > 0)) % 2) * 0.8} halo={halo} phase={i + s} />
+        <Lantern key={`${z}${s}`} position={[s * 1.75, 7.4, z + 1.2]} drop={1.1 + ((i + (s > 0)) % 2) * 0.8} halo={halo} phase={i + s} world={world} />
       )))}
       <Garden halo={halo} />
       <Pavilion halo={halo} />
       <Drift world={world} />
       <SkyLanterns world={world} halo={halo} />
+      <Burst world={world} onRing={onRing} />
+      {wishes.map(w => <Wish key={w.id} text={w.text} halo={halo} />)}
       <EffectComposer multisampling={4}>
         <Bloom mipmapBlur luminanceThreshold={0.85} intensity={0.85} radius={0.7} />
         <Vignette darkness={0.6} offset={0.25} />
@@ -337,11 +414,11 @@ function World({ world }) {
   );
 }
 
-export default function Scene({ world, onReady }) {
+export default function Scene({ world, wishes, onRing, onReady }) {
   return (
     <Canvas dpr={[1, 1.75]} camera={{ fov: 55, position: [0, 3.5, 13], near: 0.1, far: 220 }}
       onCreated={onReady} gl={{ antialias: false, powerPreference: 'high-performance' }}>
-      <World world={world} />
+      <World world={world} wishes={wishes} onRing={onRing} />
     </Canvas>
   );
 }

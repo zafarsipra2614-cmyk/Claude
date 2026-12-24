@@ -29,7 +29,21 @@ export function createMusic() {
     });
   };
   const timer = setInterval(pluck, 780);
+  // A small bell, for touches.
+  const chime = (step = 0, level = 0.12) => {
+    const t = ctx.currentTime, f = root * 4 * scale[((step % scale.length) + scale.length) % scale.length];
+    [1, 2.76].forEach((h, k) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f * h;
+      g.gain.setValueAtTime(level / (k * 4 + 1), t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+      o.connect(g); g.connect(out); g.connect(echo);
+      o.start(t); o.stop(t + 1.5);
+    });
+  };
   return {
+    chime,
+    flourish() { [0, 2, 4, 7].forEach((s, k) => setTimeout(() => ctx.state === 'running' && chime(s), k * 120)); },
     toggle(on) { on ? ctx.resume() : ctx.suspend(); },
     close() { clearInterval(timer); ctx.close(); },
   };

@@ -74,6 +74,23 @@ export const petal = () => canvas(128, 128, g => {
   g.beginPath(); g.moveTo(64, 118); g.bezierCurveTo(5, 80, 14, 8, 50, 14); g.lineTo(64, 28); g.lineTo(78, 14); g.bezierCurveTo(114, 8, 123, 80, 64, 118); g.fill();
 });
 
+// The wish on its own dark label, wrapped to two lines if needed.
+export const wishLabel = text => canvas(1024, 384, g => {
+  g.font = 'italic 600 96px Cormorant, Georgia, serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const lines = [''];
+  for (const word of text.split(/\s+/)) {
+    const next = `${lines.at(-1)} ${word}`.trim();
+    if (lines.length < 2 && lines.at(-1) && g.measureText(next).width > 880) lines.push(word);
+    else lines[lines.length - 1] = next;
+  }
+  const h = lines.length * 120 + 50;
+  g.fillStyle = 'rgba(14,6,30,.9)';
+  g.beginPath(); g.roundRect(20, (384 - h) / 2, 984, h, 70); g.fill();
+  g.fillStyle = '#fff3dc';
+  lines.forEach((line, i) => g.fillText(line, 512, 192 + (i - (lines.length - 1) / 2) * 120, 920));
+});
+
 export const moonFace = () => canvas(512, 512, (g, s) => {
   g.fillStyle = '#fff3d6'; g.fillRect(0, 0, s, s);
   for (let i = 0; i < 260; i++) {
