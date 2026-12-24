@@ -296,6 +296,14 @@ def S_(kind, t, x):
         for k in range(int(d / x.get("every", .5))): put(sfx, step(.35 * v), t + k * x.get("every", .5), 1, pan)
     elif kind == "laugh":
         for k in range(int(d / .55)): put(sfx, laugh(.5, .22 * v), t + k * .55 + rng.random() * .2, 1, rng.random() * 1.4 - .7)
+    elif kind == "tick":   # the kitchen timer: d seconds of soft clockwork, two ticks a second
+        for k in range(int(d * 2)): put(sfx, click(.3 * v, 3200 if k % 2 else 2300), t + k * .5, 1, pan)
+    elif kind == "ring":   # the timer's little bell, d seconds
+        b = tt(d); put(sfx, sum(np.sin(2 * np.pi * fr * b) * a for fr, a in ((2090, .5), (3140, .3), (5230, .15))) * (.35 + .65 * np.abs(np.sin(2 * np.pi * 11 * b))) * env(d, .005, .5) * .2 * v, t)
+    elif kind == "pen":    # pen strokes on paper for d seconds
+        k = 0.0
+        while k < d: L = .07 + rng.random() * .09; put(sfx, bq(noise(L), "band", [2200, 6500]) * np.sin(np.pi * np.linspace(0, 1, int(L * SR))) * .14 * v, t + k, 1, pan); k += L + .03 + rng.random() * .07
+    elif kind == "page": put(sfx, bq(noise(.5), "band", [900, 6000]) * env(.5, .12, .3) * .28 * v, t, 1, pan)
     elif kind == "ping": put(sfx, ping(.25 * v), t)
     elif kind == "tear": put(sfx, tear(.8 * v), t); put(music, boom(.6 * v), t)
 
@@ -434,6 +442,7 @@ AMBIENCE = {"street": lambda o, d, op: put(sfx, rainbed(d + .4, 1.0 * op.get("ra
             "hill": lambda o, d, op: (put(sfx, wind(d + .4, .6), o), put(sfx, birds(d, .3), o)),
             "stadium": lambda o, d, op: put(sfx, crowd(d + .4, .6 * op.get("cheer", 1)), o),
             "void": lambda o, d, op: put(sfx, bq(noise(d + .4), "low", 160) * .35, o),
+            "kitchen": lambda o, d, op: (put(sfx, buzz(d + .4, .6), o), put(sfx, rainbed(d + .4, .4 * op.get("rain", 0)), o) if op.get("rain") else None),
             "bathroom": lambda o, d, op: put(sfx, buzz(d + .4, 1), o)}
 def stage_audio(sh, prev):
     o, d = sh["t0"], sh["t1"] - sh["t0"]; op = {k: (knum(v, 0) if isinstance(v, list) else v) for k, v in sh.get("opts", {}).items()}

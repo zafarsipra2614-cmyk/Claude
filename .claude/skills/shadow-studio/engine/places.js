@@ -112,12 +112,12 @@ PLACES.road = {
 };
 
 PLACES.hill = {
-  floor: 472, desc: 'The hilltop at sunrise: a big sun low on the horizon, city far below, birds. The summit is at x 560 (floor 472); keep actors within 470-650. Options: sun 0-1 (how far it has risen).',
+  floor: 472, desc: 'The hilltop at sunrise: a big sun low on the horizon, city far below, birds. The summit is at x 560 (floor 472); keep actors within 470-650. Options: sun 0-1 (how far it has risen), warm: 1 (a softer orange sun glow).',
   look: { tint: '#ffb070', a: .1, vign: .6 },
   draw: (g, T, o) => {
     const sky = g.createLinearGradient(0, -400, 0, 560); sky.addColorStop(0, '#2a2a6a'); sky.addColorStop(.45, '#b05a7a'); sky.addColorStop(.8, '#ff9a5a'); sky.addColorStop(1, '#ffd27a'); g.fillStyle = sky; g.fillRect(-800, -700, 2900, 1400);
     const sy = lerp(560, 430, o.sun ?? .5), sx = 860;
-    glow(g, sx, sy, 520, '255,210,140', .7); g.fillStyle = '#fff1c8'; g.beginPath(); g.arc(sx, sy, 60, 0, 7); g.fill();
+    glow(g, sx, sy, 520, o.warm ? '255,95,60' : '255,210,140', o.warm ? .5 : .7); g.fillStyle = '#fff1c8'; g.beginPath(); g.arc(sx, sy, 60, 0, 7); g.fill();
     beam(g, [[sx - 20, sy], [sx + 20, sy], [sx - 700, -300], [sx - 900, -300]], '255,220,160', .08, 0, [sx, sy], [sx - 800, -300]);
     skyline(g, T, 600, 0, 40, 140, '#4a2a4a', .3, 23, -800, 2100);
     g.fillStyle = '#3a2440'; g.beginPath(); g.moveTo(-800, 640); g.quadraticCurveTo(200, 520, 1200, 610); g.lineTo(2100, 650); g.lineTo(2100, 900); g.lineTo(-800, 900); g.fill();
@@ -139,6 +139,49 @@ PLACES.stadium = {
     g.fillStyle = '#e8e4ec'; g.fillRect(fx - 6, 534, 12, 100);
     g.fillStyle = '#3a3a4a'; g.fillRect(fx - 160, 250, 16, 340); g.fillRect(fx + 144, 250, 16, 340); g.fillStyle = '#d6382a'; g.fillRect(fx - 170, 230, 340, 64); g.fillStyle = '#fff'; g.font = '700 46px Gaegu'; g.textAlign = 'center'; g.fillText(STORY.finish.arch, fx, 276);
   },
+};
+
+// clock hands from an hour number (19.5 = half past seven)
+function wallClock(g, x, y, R, hour, dawn) {
+  g.fillStyle = mix('#d8d3c6', '#fff4de', dawn); g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.strokeStyle = '#7c2a1b'; g.lineWidth = 7; g.stroke();
+  g.strokeStyle = '#2a2433'; g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832; g.lineWidth = i % 3 ? 2 : 4; g.beginPath(); g.moveTo(x + Math.cos(a) * (R - 13), y + Math.sin(a) * (R - 13)); g.lineTo(x + Math.cos(a) * (R - 7), y + Math.sin(a) * (R - 7)); g.stroke(); }
+  const ha = (hour % 12) / 12 * 6.2832 - 1.5708, ma = (hour % 1) * 6.2832 - 1.5708;
+  g.lineWidth = 6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ha) * R * .48, y + Math.sin(ha) * R * .48); g.stroke();
+  g.lineWidth = 3.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ma) * R * .74, y + Math.sin(ma) * R * .74); g.stroke(); g.fillStyle = '#d9583b'; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
+}
+PLACES.kitchen = {
+  floor: 600, desc: 'The night kitchen: fridge with the friends\' photo (x 150-330), wall clock (450, 205), one hanging lamp over the table (x 640-960, top y 492) with a stool at x 590, window and counter (x 1010-1330). Kit sits at x 590, scale 1.15, pose sit or write. Options: dawn 0-1, lamp 0-1, rain 0-1, hour (clock, e.g. 19.5; keyable), photo "gap" | "full" | "none", table (false hides it).',
+  look: { tint: '#4a4a8a', a: .08, vign: .85 },
+  draw: (g, T, o) => {
+    const d = o.dawn ?? 0, F = 600, lamp = o.lamp ?? 1;
+    const wl = g.createLinearGradient(0, -100, 0, F); wl.addColorStop(0, mix('#0f1322', '#5a4a4e', d)); wl.addColorStop(1, mix('#1a2033', '#8a6a5a', d)); g.fillStyle = wl; g.fillRect(-600, -500, 2600, F + 500);
+    g.strokeStyle = 'rgba(255,255,255,.03)'; g.lineWidth = 2; for (let y = 372; y < F; y += 38) { g.beginPath(); g.moveTo(-600, y); g.lineTo(2000, y); g.stroke(); } for (let x = -600; x < 2000; x += 76) { g.beginPath(); g.moveTo(x, 372); g.lineTo(x, F); g.stroke(); }
+    g.fillStyle = mix('#0b0d18', '#4a3834', d); g.fillRect(-600, F, 2600, 500); g.fillStyle = mix('#090b14', '#3a2c2a', d); g.fillRect(-600, F - 12, 2600, 12);
+    // window over the counter
+    const wx = 1070, wy = 170, ww = 220, wh = 190, sky = g.createLinearGradient(0, wy, 0, wy + wh); sky.addColorStop(0, mix('#0a0f2c', '#8a76b8', d)); sky.addColorStop(1, mix('#1c2458', '#ffb878', d)); g.fillStyle = sky; g.fillRect(wx, wy, ww, wh);
+    g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip(); skyline(g, T, wy + wh, 0, 30, 90, mix('#070a18', '#4a3450', d), .5 * (1 - d), 31, wx, wx + ww);
+    if (d > .05) { glow(g, wx + 150, wy + 140, 150, '255,140,80', .45 * d); g.fillStyle = `rgba(255,232,180,${d})`; g.beginPath(); g.arc(wx + 150, wy + 140, 20, 0, 7); g.fill(); }
+    if (o.rain) rain(g, T, wx, wy, ww, wh, 60, .4 * o.rain, .2, 520); g.restore();
+    g.strokeStyle = mix('#4a5070', '#d8b8a0', d); g.lineWidth = 9; g.strokeRect(wx, wy, ww, wh); g.lineWidth = 5; g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.stroke();
+    // counter, tap, two mugs
+    g.fillStyle = mix('#1d2238', '#6a5450', d); g.fillRect(1010, 470, 700, 130); g.fillStyle = mix('#3a405e', '#b0907c', d); g.fillRect(1000, 458, 720, 14);
+    g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 3; for (let x = 1016; x < 1700; x += 112) { g.strokeRect(x, 482, 104, 108); g.fillStyle = mix('#5a6080', '#d8b8a0', d); g.fillRect(x + 84, 520, 6, 26); }
+    g.strokeStyle = mix('#6a7090', '#d8c8c0', d); g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(1180, 458); g.lineTo(1180, 412); g.quadraticCurveTo(1180, 396, 1160, 396); g.quadraticCurveTo(1146, 396, 1146, 412); g.stroke();
+    for (const [mx, c] of [[1040, '#7a4a5a'], [1246, '#4f7a6a']]) { g.fillStyle = mix(c, '#e8b088', d * .3); g.beginPath(); g.roundRect(mx, 430, 26, 28, 5); g.fill(); g.strokeStyle = mix(c, '#e8b088', d * .3); g.lineWidth = 4; g.beginPath(); g.arc(mx + 28, 443, 7, -1.4, 1.4); g.stroke(); }
+    // fridge with the photo
+    const fr = g.createLinearGradient(150, 0, 330, 0); fr.addColorStop(0, mix('#2c3350', '#b89a8c', d)); fr.addColorStop(1, mix('#3c4568', '#d8bca8', d)); g.fillStyle = fr; g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 4; g.beginPath(); g.roundRect(150, 230, 180, 366, 14); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(150, 440); g.lineTo(330, 440); g.stroke(); g.fillStyle = mix('#8a90b0', '#f0dcc8', d); g.beginPath(); g.roundRect(310, 370, 8, 52, 4); g.roundRect(310, 456, 8, 52, 4); g.fill();
+    const ph = o.photo ?? 'none'; if (ph !== 'none') { friendsPhoto(g, 232, 330, .56, -.04, ph === 'full'); g.fillStyle = '#d9583b'; g.beginPath(); g.arc(232, 286, 6, 0, 7); g.fill(); }
+    wallClock(g, 450, 205, 46, o.hour ?? 19, d);
+    // the hanging lamp and its pool of light
+    g.strokeStyle = '#05060c'; g.lineWidth = 4; g.beginPath(); g.moveTo(790, -500); g.lineTo(790, 172); g.stroke();
+    if (lamp > 0) { beam(g, [[756, 214], [824, 214], [1040, F], [540, F]], '255,208,140', .3 * lamp, .05 * lamp, [790, 214], [790, F]); glow(g, 790, 218, 300, '255,196,120', .42 * lamp); }
+    g.fillStyle = mix('#7c2a1b', '#d9583b', .3 + .5 * lamp); g.beginPath(); g.moveTo(772, 170); g.lineTo(808, 170); g.lineTo(848, 216); g.lineTo(732, 216); g.closePath(); g.fill(); g.fillStyle = `rgba(255,236,190,${.25 + .75 * lamp})`; g.beginPath(); g.ellipse(790, 217, 26, 7, 0, 0, 7); g.fill();
+    if (d > .3) { beam(g, [[wx, wy + 60], [wx + ww, wy + 60], [wx - 160, F], [wx - 620, F]], '255,200,140', .16 * d, .04 * d, [wx + 100, wy + 60], [wx - 380, F]); motes(g, T, 560, 200, 600, 400, 40, '255,215,160', .45 * d); }
+    // stool
+    if (o.table !== false) { g.fillStyle = mix('#3a2a2c', '#7a5440', Math.max(d, lamp * .4)); g.beginPath(); g.roundRect(552, 552, 76, 12, 6); g.fill(); g.strokeStyle = g.fillStyle; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(564, 564); g.lineTo(556, 596); g.moveTo(616, 564); g.lineTo(624, 596); g.stroke(); }
+  },
+  front: (g, T, o) => { if (o.table === false) return; const k = Math.max(o.dawn ?? 0, (o.lamp ?? 1) * .75); g.fillStyle = mix('#3a2a2e', '#8a5c40', k); for (const x of [664, 924]) g.fillRect(x, 504, 14, 96); g.fillStyle = mix('#4e383a', '#b57a50', k); g.beginPath(); g.roundRect(640, 490, 320, 16, 5); g.fill(); g.fillStyle = 'rgba(255,235,200,.22)'; g.fillRect(646, 491, 308, 3); },
 };
 
 PLACES.blank = {

@@ -31,7 +31,7 @@ TRANSITIONS = {"cut", "fade", "flash", "whip", "zoom", "glitch"}
 MOODS = {"cold", "loop", "tension", "weight", "bottom", "turn", "build", "groove", "dread", "fight", "gather", "resolve",
          "triumph", "finale", "scene", "silence"}
 SOUNDS = {"boom", "crash", "braam", "riser", "whoosh", "thud", "heart", "glitch", "shatter", "thunder", "impact", "sting",
-          "click", "flick", "tape", "alarm", "bell", "crowd", "birds", "wind", "rain", "steps", "laugh", "ping", "tear"}
+          "click", "flick", "tape", "alarm", "bell", "crowd", "birds", "wind", "rain", "steps", "laugh", "ping", "tear", "tick", "ring", "pen", "page"}
 
 def die(msg): print("ERROR:", msg); sys.exit(1)
 def load(p): return json.load(open(p))

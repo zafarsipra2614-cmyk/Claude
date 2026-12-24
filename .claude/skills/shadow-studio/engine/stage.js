@@ -49,12 +49,21 @@ function poseOf(name, ph, v, lt, since = 1) {
   if (name in GAIT) return v > 1 ? travelPose(name, ph, v) : POSE.stand(lt);   // a walker who isn't moving stands
   return (POSE[name] || POSE.stand)(lt);
 }
+// stairs: { x, w, h, n } lets a walking actor climb: the body rides the slope and every planted foot rests flat on its own step
+function stairY(S, x, ramp) { return ramp ? clamp((x - S.x) / S.w + .5, 0, S.n) * S.h : (x < S.x ? 0 : Math.min(S.n, Math.floor((x - S.x) / S.w) + 1) * S.h); }
+function onStairs(S, J, x, s, dir, ph, duty) {
+  const body = stairY(S, x, true), feet = J.feet.map((f, i) => { const q = (((ph + i * .5) % 1) + 1) % 1, wx = x + f[0] * s * dir;
+    if (q < duty) return [f[0], f[1] - (stairY(S, wx) - body) / s];
+    const u = (q - duty) / (1 - duty); return [f[0], f[1] - (stairY(S, wx, true) - body) / s - Math.sin(Math.PI * u) * S.h / s * .75]; });
+  return { ...J, feet, hipY: (J.hipY ?? -62) + 5 };
+}
 function actorState(a, lt, floor) {
   const x = xAt(a, lt), y = kNum(a.y ?? floor, lt), s = kNum(a.s ?? 1, lt), alpha = kNum(a.alpha ?? 1, lt);
   const dir = kStep(a.dir ?? 1, lt, 1);
   const [p0, p1, pk, since] = kName(a.pose, lt, 'stand');
   const [ph, v] = gaitPhase(a, lt);
   let J = poseOf(p1, ph, v, lt, since); if (pk < 1 && p0 !== p1 && p1 !== 'punch') J = lerpJ(poseOf(p0, ph, v, lt), J, eio(pk));
+  let rise = 0; if (a.stairs) { rise = stairY(a.stairs, x, true); if (p1 in GAIT && v > 1) J = onStairs(a.stairs, J, x, s, dir, ph, GAIT[p1].duty); }
   if (a.feel && !a.pose) {   // a feel acts the emotion with the whole body (a pose or gesture on the shot wins)
     const [e0, e1, ek] = kName(a.feel, lt, 'neutral');
     J = ek < 1 && e0 !== e1 ? lerpJ(feelBody(e0, lt), feelBody(e1, lt), eback(ek)) : feelBody(e1, lt);
@@ -65,9 +74,10 @@ function actorState(a, lt, floor) {
   if (a.back) J = { ...J, back: kStep(a.back, lt, false) };
   if (a.tilt !== undefined) J = { ...J, tilt: kNum(a.tilt, lt) };
   if (a.lean !== undefined) J = { ...J, lean: kNum(a.lean, lt) };
+  if (a.soft !== undefined) J = { ...J, soft: a.soft };   // Vil's knee bend: 9 by default, lower stands straighter
   if (a.glow !== undefined) J = { ...J, glow: kNum(a.glow, lt) };
   if (a.phone) J = { ...J, phone: kNum(a.phone, lt) };
-  return { x, y, s, dir, alpha, J };
+  return { x, y: y - rise, s, dir, alpha, J };
 }
 function faceOf(a, lt) {
   const fsrc = a.face ?? (a.feel ? (Array.isArray(a.feel) ? a.feel.map(([t, n]) => [t, (FEEL[n] || FEEL.neutral).face]) : (FEEL[a.feel] || FEEL.neutral).face) : undefined);
@@ -175,6 +185,34 @@ const PROPS = {
   shards: (g, p, lt) => { const t0 = p.t ?? 0, u = lt - t0; if (u < 0 || u > 2.4) return; const n = p.n ?? 46, R = p.r ?? 160;
     for (let i = 0; i < n; i++) { const a = i * 2.399 + (i % 5) * .3, sp = 220 + (i * 37 % 260), x = p.x + Math.cos(a) * (R * ((i * 13 % 10) / 10) + sp * u), y = p.y + Math.sin(a) * (R * 1.4 * ((i * 7 % 10) / 10) + sp * u * .8) + 120 * u * u, sz = 10 + (i * 11 % 18), f = clamp(1 - u / 2.2);
       g.save(); g.translate(x, y); g.rotate(a + u * (3 + i % 4)); g.globalAlpha = f; g.fillStyle = i % 6 === 0 ? `rgba(${VGLOW},.9)` : '#0b0810'; g.beginPath(); g.moveTo(-sz, -sz * .4); g.lineTo(sz * .8, -sz * .6); g.lineTo(sz * .3, sz * .7); g.closePath(); g.fill(); g.restore(); } },
+  // a pile or tower of loose pages: x, y (its base), w, h (keyed: it grows or shrinks), seed, lit 0-1, warm 0-1 (gold), neat
+  tower: (g, p, lt) => paperPile(g, p.x ?? 900, p.y ?? 600, p.w ?? 150, kNum(p.h ?? 300, lt), { seed: p.seed, lit: kNum(p.lit ?? .5, lt), warm: kNum(p.warm ?? 0, lt), neat: p.neat, layer: p.thick }),
+  // a staircase of page piles for an actor's "stairs": x (left edge), y (floor), w, h (one step), n, top (landing width), lit: how many steps glow gold (keyed)
+  stairs: (g, p, lt) => { const lit = kNum(p.lit ?? 0, lt), show = kNum(p.show ?? p.n, lt);
+    for (let i = 0; i < p.n; i++) { const a = clamp(show - i); if (a <= 0) continue; const last = i === p.n - 1, w = last ? (p.top ?? p.w) : p.w, k = clamp(lit - i); g.save(); g.globalAlpha *= a; paperPile(g, p.x + i * p.w + w / 2, p.y + (1 - eout(a)) * 26, w * .985, (i + 1) * p.h, { seed: i + 2, lit: .5 + k * .3, warm: k, neat: true, layer: p.h / 3 }); g.restore();
+      if (k > 0) glow(g, p.x + i * p.w + w / 2, p.y - (i + 1) * p.h, 46, '255,200,110', .3 * k); } },
+  // one loose page fluttering down from [x, y] to [x, y] between t0 and t1, then gone (the actor holds it from there)
+  sheet: (g, p, lt) => { const k = (lt - p.t0) / (p.t1 - p.t0); if (k < 0 || k >= 1) return; const sw = Math.sin(k * 11) * (1 - k * .8), x = lerp(p.from[0], p.to[0], k) + sw * (p.sway ?? 70), y = lerp(p.from[1], p.to[1], k) - Math.abs(Math.cos(k * 11)) * 10 * (1 - k);
+    g.save(); g.translate(x, y); g.rotate(sw * .55 - .08); g.scale(p.s ?? 1, (p.s ?? 1) * lerp(.62, 1, k)); g.fillStyle = '#f4f1ea'; g.fillRect(-35, -46, 70, 92); g.strokeStyle = '#b9c4d8'; g.lineWidth = 1.6; for (let q = -16; q < 40; q += 10) { g.beginPath(); g.moveTo(-29, q); g.lineTo(29, q); g.stroke(); } g.restore(); if (p.glow !== false) glow(g, x, y, 90, '255,235,200', .22); },
+  // the kitchen timer (held: true drops its shadow when it is in a hand; use layer mid so the hand is in front): x, y, s, and left (seconds, keyed) or run: [t0, startSeconds, speed]; ring: [t0, t1]
+  timer: (g, p, lt, T) => { const L = p.run ? Math.max(0, p.run[1] - Math.max(0, lt - p.run[0]) * (p.run[2] ?? 1)) : kNum(p.left ?? 300, lt); kitchenTimer(g, p.x, p.y, p.s ?? 1, L, T, p.ring && lt > p.ring[0] && lt < p.ring[1], p.held); },
+  // a page lying on a table, filling the frame, written on by hand: x, y, s, title, lines [{text, t, d, strike}], hand (true draws Kit's writing hand)
+  page: (g, p, lt) => { g.save(); g.translate(p.x ?? 640, p.y ?? 360); g.rotate(p.rot ?? -.03); g.scale(p.s ?? 1, p.s ?? 1);
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(-292, -300, 600, 760); g.fillStyle = '#f7f2e6'; g.fillRect(-300, -310, 600, 760); g.strokeStyle = '#c3cde0'; g.lineWidth = 2; for (let y = -170; y < 440; y += 62) { g.beginPath(); g.moveTo(-280, y); g.lineTo(280, y); g.stroke(); } g.strokeStyle = 'rgba(217,88,59,.5)'; g.beginPath(); g.moveTo(-236, -310); g.lineTo(-236, 450); g.stroke();
+    g.fillStyle = '#4a4458'; g.textAlign = 'left'; g.font = '400 34px "Patrick Hand"'; g.fillText(p.title ?? 'page 1', -220, -238);
+    let tip = null; for (const [i, l] of (p.lines || []).entries()) { const k = clamp((lt - l.t) / (l.d ?? 2)), y = -180 + i * 62; g.font = '700 44px Gaegu'; const w = g.measureText(l.text).width; if (k > 0) { g.save(); g.beginPath(); g.rect(-222, y - 44, w * k + 2, 62); g.clip(); g.fillStyle = '#25304f'; g.fillText(l.text, -220, y); g.restore(); tip = [-220 + w * k, y - 8 + (k < 1 ? Math.sin(lt * 17) * 9 : 0)]; }
+      if (l.strike !== undefined && lt > l.strike) { const q = clamp((lt - l.strike) / .5); g.strokeStyle = '#25304f'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(-224, y - 12); g.lineTo(-224 + (w + 10) * q, y - 16); g.stroke(); tip = [-224 + (w + 10) * q, y - 16]; } }
+    if (p.hand) { const rest = [-160, -120], n = tip || rest, k = tip ? ss(0, .5, lt - (p.lines[0].t)) : 0, q = [lerp(rest[0], n[0], k), lerp(rest[1], n[1], k)]; hand2(g, q[0] + 62, q[1] + 74, 1.25, KIT.skin, KIT.hood, -2.25); g.strokeStyle = '#2b3a6b'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(q[0] + 6, q[1] + 7); g.lineTo(q[0] + 96, q[1] + 52); g.stroke(); g.strokeStyle = '#d8d3e4'; g.lineWidth = 5; g.beginPath(); g.moveTo(q[0], q[1] + 4); g.lineTo(q[0] + 10, q[1] + 9); g.stroke();
+      g.fillStyle = KIT.skin; g.strokeStyle = rgba(KIT.skin, .42); g.lineWidth = 3.5; g.beginPath(); g.ellipse(q[0] + 50, q[1] + 44, 17, 12, .5, 0, 7); g.fill(); g.stroke(); }
+    g.restore(); },
+  // the friends' photo: x, y, s, rot, full (true: Kit is in it), t (fades in)
+  photo: (g, p, lt) => { const a = ss(p.t ?? 0, (p.t ?? 0) + .8, lt); if (a <= 0) return; g.save(); g.globalAlpha *= a; friendsPhoto(g, p.x, p.y, p.s ?? 1, p.rot, p.full); g.restore(); },
+  // a lit window high on a wall with Kit looking out, and Vil's shape behind him: x, y, w, h, face (keyed), vil 0-1 (keyed), kit 0-1 (keyed), light 0-1 (keyed)
+  litwindow: (g, p, lt) => { const { x, y } = p, w = p.w ?? 190, h = p.h ?? 170, L = kNum(p.light ?? 1, lt); glow(g, x, y, w * 1.5, '255,200,120', .35 * L);
+    g.save(); g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); g.clip(); g.fillStyle = mix('#151626', '#d99a52', .15 + .75 * L); g.fillRect(x - w / 2, y - h / 2, w, h); const v = kNum(p.vil ?? 0, lt), k = kNum(p.kit ?? 1, lt), [f0, f1, fk] = kName(p.face, lt, 'sad');
+    if (v > 0) { g.globalAlpha = v; g.fillStyle = '#0b0810'; g.beginPath(); g.ellipse(x + 44, y + h * .56, 58, 62, 0, 0, 7); g.fill(); g.save(); g.translate(x + 40, y - 14); g.scale(-.74, .74); head(g, SHADOW, { lid: .32, tilt: .3, bi: 5, bo: -2, gx: .6, gy: .3, mc: .5, mo: .1, eh: 1 }, {}); g.restore(); glow(g, x + 40, y - 14, 60, VGLOW, .3 * v); g.globalAlpha = 1; }
+    if (k > 0) { g.globalAlpha = k; g.fillStyle = KIT.hood; g.beginPath(); g.ellipse(x - 22, y + h * .6, 46, 52, 0, 0, 7); g.fill(); g.save(); g.translate(x - 22, y + 10); g.scale(.72, .72); const E = fk < 1 && f0 !== f1 ? ex(f0, f1, eio(fk)) : { ...EXPR[f1] }; head(g, KIT, blinkLid(E, lt, 3.7), {}); g.restore(); g.globalAlpha = 1; }
+    g.restore(); g.strokeStyle = '#3a3444'; g.lineWidth = 9; g.strokeRect(x - w / 2, y - h / 2, w, h); g.fillStyle = '#4a4356'; g.fillRect(x - w / 2 - 12, y + h / 2, w + 24, 10); },
   clock: (g, p) => { g.fillStyle = '#0a0b12'; g.beginPath(); g.roundRect(p.x - 10, p.y - 8, 110 * (p.s || 1), 52 * (p.s || 1), 8); g.fill(); seg7(g, p.text || STORY.times.night, p.x, p.y, 14 * (p.s || 1), '#ff4a3a'); },
 };
 
