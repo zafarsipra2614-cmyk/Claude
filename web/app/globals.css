@@ -72,3 +72,4 @@ input{display:block;width:100%;margin-top:2px;padding:9px;font:17px Cormorant,se
 section[data-mood] .panel{gap:11px;padding-top:30px}
 .title{font-size:74px}
 .henna{width:210px;height:210px}
+@media (max-width:359px){.panel{padding-left:8px;padding-right:8px}.count{gap:5px}.count span{font-size:13px}}

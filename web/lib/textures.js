@@ -85,7 +85,7 @@ export const wishLabel = text => canvas(1024, 384, g => {
     else lines[lines.length - 1] = next;
   }
   const h = lines.length * 120 + 50;
-  g.fillStyle = 'rgba(14,6,30,.9)';
+  g.fillStyle = 'rgb(14,6,30)';
   g.beginPath(); g.roundRect(20, (384 - h) / 2, 984, h, 70); g.fill();
   g.fillStyle = '#fff3dc';
   lines.forEach((line, i) => g.fillText(line, 512, 192 + (i - (lines.length - 1) / 2) * 120, 920));
