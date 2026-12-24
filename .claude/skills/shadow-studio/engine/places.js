@@ -91,20 +91,20 @@ PLACES.darkroom = {
   floor: 562, desc: 'Rock bottom: pure black with one cold beam of light from above onto a pool on the floor at x 640. Good for lonely, quiet moments. Options: beamX (default 640), warm (0-1: the beam turns gold).',
   look: { tint: '#3a4a7a', a: .2, vign: .95 },
   draw: (g, T, o) => {
-    const bx = o.beamX ?? 640, col = o.warm ? '255,210,150' : '200,210,255';
+    const bx = o.beamX ?? 640, top = VERTICAL ? -620 : -200, col = o.warm ? '255,210,150' : '200,210,255';
     g.fillStyle = '#010103'; g.fillRect(-600, -400, 2500, 1500);
-    beam(g, [[bx - 40, -200], [bx + 40, -200], [bx + 220, 562], [bx - 220, 562]], col, .14, .05, [bx, -200], [bx, 562]);
+    beam(g, [[bx - 40, top], [bx + 40, top], [bx + 220, 562], [bx - 220, 562]], col, .14, .05, [bx, top], [bx, 562]);
     g.fillStyle = `rgba(${col},.1)`; g.beginPath(); g.ellipse(bx, 564, 230, 30, 0, 0, 7); g.fill();
     motes(g, T, bx - 190, 0, 380, 560, 40, col, .35, 3);
   },
 };
 
 PLACES.road = {
-  floor: 580, desc: 'Dawn road for running and training: pink-gold sky, rising sun, two parallax skylines, lane marks. Any x works; the set follows the camera. Options: speedlines (default true).',
+  floor: 580, desc: 'Dawn road for running and training: pink-gold sky, rising sun, two parallax skylines, lane marks. Any x works; the set follows the camera. Options: speedlines (default true), sunX (how far right of the camera the sun sits, default 380; about 170 for vertical), sunY (its height, default 470).',
   look: { tint: '#ffb070', a: .1, vign: .65 },
   draw: (g, T, o, cam) => {
-    const cx = cam[0], F = 580;
-    dawnSky(g, -400, 620); glow(g, cx + 380, 470, 300, '255,200,120', .5); g.fillStyle = '#ffe2a0'; g.beginPath(); g.arc(cx + 380, 470, 46, 0, 7); g.fill();
+    const cx = cam[0], F = 580, sx = cx + (o.sunX ?? 380), sy = o.sunY ?? 470;
+    dawnSky(g, -400, 620); glow(g, sx, sy, 300, '255,200,120', .5); g.fillStyle = '#ffe2a0'; g.beginPath(); g.arc(sx, sy, 46, 0, 7); g.fill();
     g.save(); g.translate(cx * .8, 0); skyline(g, T, 560, 0, 80, 240, '#5a4060', 0, 3, cx * .2 - 1600, cx * .2 + 1600); g.restore();
     g.save(); g.translate(cx * .5, 0); skyline(g, T, 590, 0, 60, 160, '#3a2a44', 0, 17, cx * .5 - 1600, cx * .5 + 1600); g.restore();
     g.fillStyle = '#2a2030'; g.fillRect(cx - 1600, F, 3200, 400); g.fillStyle = '#ffd08a'; for (let x = Math.floor((cx - 1000) / 120) * 120; x < cx + 1200; x += 120) g.fillRect(x, F + 40, 60, 6);

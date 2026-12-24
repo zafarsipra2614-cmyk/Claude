@@ -17,11 +17,12 @@ html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
 <script src="stage.js"></script>
 <script>
 // Engine: shot sequencing, transitions, liquid wave, grain, letterbox, crisp overlays.
-const OW = 1920, OH = 1080, SC = 1.5, BAR = Math.round((OH - OW / 2.35) / 2);
-const out = document.getElementById('c'), O = out.getContext('2d');
+// Vertical (Shorts): 1080x1920, no letterbox, words kept inside the area the Shorts buttons and title don't cover.
+const OW = VERTICAL ? 1080 : 1920, OH = VERTICAL ? 1920 : 1080, SC = 1.5, BAR = VERTICAL ? 0 : Math.round((OH - OW / 2.35) / 2);
+const out = document.getElementById('c'), O = out.getContext('2d'); out.width = OW; out.height = OH;
 const mk = () => { const c = document.createElement('canvas'); c.width = OW; c.height = OH; return [c, c.getContext('2d')]; };
 const [scene, S] = mk(), [bufA, A] = mk(), [bufB, B] = mk();
-const GR = [0, 1, 2, 3, 4, 5].map(i => { const c = document.createElement('canvas'); c.width = 480; c.height = 270; const x = c.getContext('2d'), im = x.createImageData(480, 270);
+const GR = [0, 1, 2, 3, 4, 5].map(i => { const c = document.createElement('canvas'); c.width = OW / 4; c.height = OH / 4; const x = c.getContext('2d'), im = x.createImageData(c.width, c.height);
   let s = 1 + i * 99; for (let k = 0; k < im.data.length; k += 4) { s = (s * 16807) % 2147483647; const v = s / 2147483647 * 255; im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; } x.putImageData(im, 0, 0); return c; });
 const shotAt = t => CUES.shots.findIndex(s => t >= s.t0 && t < s.t1);
 function draw(ctx, i, t) {
@@ -59,11 +60,23 @@ function composite(t) {
     S.save(); S.globalCompositeOperation = 'screen'; S.globalAlpha = .5 * amt; S.drawImage(src, 18 * amt, 0); S.fillStyle = 'rgba(255,0,0,.25)'; S.fillRect(0, 0, OW, OH); S.restore();
   } else { draw(S, tr.b, t); }
 }
+function wrap(text, max) {   // balanced lines no wider than max, in the current font
+  const words = text.split(' '), n = Math.ceil(O.measureText(text).width / max); if (n < 2) return [text];
+  const fit = lim => { const L = ['']; for (const w of words) { const s = L[L.length - 1], j = s ? s + ' ' + w : w; if (s && O.measureText(j).width > lim) L.push(w); else L[L.length - 1] = j; } return L; };
+  let lim = O.measureText(text).width / n; while (lim < max && fit(lim).length > n) lim += 10; return fit(Math.min(lim, max));
+}
 function captions(t) {
   O.textAlign = 'center'; O.textBaseline = 'alphabetic';
   const lines = [];
   for (const c of CUES.kit) if (t >= c.t - .2 && t < c.t + c.d + .4) lines.push({ text: c.text, col: '239,234,246', a: Math.min(1, (t - c.t + .2) / .3) * Math.min(1, (c.t + c.d + .4 - t) / .4) });
   for (const v of CUES.vo) { const d = CUES.voDur[v.id]; if (t >= v.t - .1 && t < v.t + d + .6) lines.push({ text: v.text, col: hx(STORY.villain.subtitle).join(','), a: Math.min(1, (t - v.t + .1) / .25) * Math.min(1, (v.t + d + .6 - t) / .4), red: 1 }); }
+  if (VERTICAL) {   // big, wrapped, centred on one height that stays clear of the Shorts interface
+    O.font = '700 88px Gaegu, "Patrick Hand", cursive'; O.lineJoin = 'round'; const LH = 88, rows = lines.flatMap(l => (O.measureText(l.text).width > 800 ? l.text.split(/(?<=[.?!]) /) : [l.text]).flatMap(s => wrap(s, 800)).map(text => ({ ...l, text })));
+    rows.forEach((l, i) => { const x = OW / 2 - 20, y = 1370 + (i - (rows.length - 1) / 2) * LH;
+      O.strokeStyle = `rgba(0,0,0,${.85 * clamp(l.a)})`; O.lineWidth = 16; O.strokeText(l.text, x, y); O.fillStyle = `rgba(${l.col},${clamp(l.a)})`;
+      if (l.red) { O.shadowColor = `rgba(${VGLOW},.55)`; O.shadowBlur = 18; } O.fillText(l.text, x, y); O.shadowBlur = 0; });
+    return;
+  }
   lines.forEach((l, i) => {   // two at once (Kit and Vil) stack instead of overlapping
     const y = OH - BAR / 2 + 20 + (lines.length > 1 ? (i - (lines.length - 1) / 2) * 52 : 0);
     O.font = '700 58px Gaegu, "Patrick Hand", cursive'; O.lineJoin = 'round';
@@ -87,8 +100,14 @@ function chapter(t) {
 function overlays(t) {
   const i = shotAt(t), sh = CUES.shots[i];
   if (sh && sh.card) { const u = t - sh.t0, a = Math.min(1, u / .25) * Math.min(1, (sh.t1 - t) / .2), s = lerp(1.25, 1, eout(u / .3));
-    O.save(); O.globalAlpha = clamp(a); O.translate(130, BAR + 110); O.scale(s, s); O.textAlign = 'left'; O.font = '400 92px "Patrick Hand"'; O.fillStyle = '#fff3dc'; O.shadowColor = 'rgba(0,0,0,.6)'; O.shadowBlur = 14; O.fillText(sh.card, 0, 0); O.shadowBlur = 0; O.fillStyle = '#ffb547'; O.fillRect(0, 16, 210, 5); O.restore(); }
-  if (sh && sh.titlecard) {
+    O.save(); O.globalAlpha = clamp(a); O.translate(VERTICAL ? 90 : 130, VERTICAL ? 380 : BAR + 110); O.scale(s, s); O.textAlign = 'left'; if (VERTICAL) O.scale(1.5, 1.5); O.font = '400 92px "Patrick Hand"'; O.fillStyle = '#fff3dc'; O.shadowColor = 'rgba(0,0,0,.6)'; O.shadowBlur = 14; O.fillText(sh.card, 0, 0); O.shadowBlur = 0; O.fillStyle = '#ffb547'; O.fillRect(0, 16, 210, 5); O.restore(); }
+  if (sh && sh.titlecard && VERTICAL) {   // the end card, stacked: title, amber line, motivating line, brand
+    const u = t - sh.t0, x = OW / 2; O.textAlign = 'center'; O.fillStyle = '#efeaf4'; O.font = '400 190px "Patrick Hand"';
+    const T = wrap(sh.titlecard.title ?? STORY.title, 860), y0 = 820 - (T.length - 1) * 95; O.globalAlpha = ss(.1, .6, u); T.forEach((l, i) => O.fillText(l, x, y0 + i * 190));
+    const y = y0 + (T.length - 1) * 190 + 70, ul = 620 * ss(.5, 1.1, u); O.strokeStyle = O.fillStyle = '#ffb547'; O.lineWidth = 10; O.lineCap = 'round'; O.beginPath(); O.moveTo(x - 310, y); O.lineTo(x - 310 + ul, y); O.stroke(); O.beginPath(); O.arc(x - 310, y, 16, 0, 7); O.fill();
+    O.globalAlpha = ss(.8, 1.3, u); O.font = '700 84px Gaegu'; O.fillStyle = '#d2cee0'; wrap(sh.titlecard.tagline ?? STORY.tagline ?? '', 860).forEach((l, i) => O.fillText(l, x, y + 130 + i * 90));
+    const brand = sh.titlecard.brand ?? STORY.brand ?? ''; O.globalAlpha = .9 * ss(1.2, 1.7, u); O.font = '400 52px "Patrick Hand"'; O.letterSpacing = '14px'; O.fillStyle = '#ffb547'; O.fillText(brand, x + 7, 1370); O.letterSpacing = '0px'; O.globalAlpha = 1;
+  } else if (sh && sh.titlecard) {
     const u = t - sh.t0; O.textAlign = 'center';
     O.globalAlpha = ss(.4, 1.4, u); O.font = '400 170px "Patrick Hand"'; O.fillStyle = '#efeaf4'; O.fillText(sh.titlecard.title ?? STORY.title, OW / 2, OH / 2 + 10);
     const ul = 700 * ss(1.0, 2.0, u), ux = OW / 2 - 350; O.strokeStyle = '#ffb547'; O.lineWidth = 9; O.lineCap = 'round'; O.beginPath(); O.moveTo(ux, OH / 2 + 62); O.lineTo(ux + ul, OH / 2 + 62); O.stroke(); O.fillStyle = '#ffb547'; O.beginPath(); O.arc(ux, OH / 2 + 62, 15, 0, 7); O.fill();
@@ -101,7 +120,7 @@ function seek(t) {
   // liquid waviness: thin strips nudged sideways by two slow waves
   O.setTransform(1, 0, 0, 1, 0, 0); O.fillStyle = '#000'; O.fillRect(0, 0, OW, OH);
   const step = 4, amp = 1.9;
-  for (let y = 0; y < OH; y += step) { const dx = amp * (Math.sin(y * .0088 + t * 1.5) + .5 * Math.sin(y * .025 - t * 2.2)); O.drawImage(scene, 0, y, OW, step, dx, y, OW, step); }
+  for (let y = 0; y < OH; y += step) { const dx = amp * (Math.sin(y * .0088 + t * 1.5) + .5 * Math.sin(y * .025 - t * 2.2)); if (VERTICAL) O.drawImage(scene, 0, y, OW, step, dx - 4, y, OW + 8, step); else O.drawImage(scene, 0, y, OW, step, dx, y, OW, step); }
   O.save(); O.globalCompositeOperation = 'overlay'; O.globalAlpha = .075; O.drawImage(GR[Math.floor(t * 24) % GR.length], 0, 0, OW, OH); O.restore();
   O.fillStyle = '#000'; O.fillRect(0, 0, OW, BAR); O.fillRect(0, OH - BAR, OW, BAR);
   chapter(t); overlays(t); captions(t);

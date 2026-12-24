@@ -9,7 +9,7 @@ const [html, total, OUT, W = 4, FPS = 30, SCALE = 1] = process.argv.slice(2), WO
     const f0 = w * per, f1 = Math.min(frames, f0 + per);
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: sc });
     page.on('pageerror', e => console.log('ERR', w, e.message));
-    await page.goto('file://' + path.resolve(html)); await page.evaluate(() => window.ready);
+    await page.goto('file://' + path.resolve(html)); await page.evaluate(() => window.ready); await page.setViewportSize(await page.evaluate(() => ({ width: OW, height: OH })));
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-preset', sc < 1 ? 'veryfast' : 'medium', '-crf', sc < 1 ? '23' : '17', '-pix_fmt', 'yuv420p', `${OUT}/seg${w}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise(r => ff.on('close', r));
     for (let f = f0; f < f1; f++) {

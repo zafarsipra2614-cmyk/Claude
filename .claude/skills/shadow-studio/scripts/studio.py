@@ -45,12 +45,13 @@ def merged_story(ep):
     story["hero"] = {**d["hero"], **ep.get("cast", {}).get("hero", {})}
     story["villain"] = {**d["villain"], **ep.get("cast", {}).get("villain", {})}
     story["voice"] = {**d["voice"], **ep.get("voice", {})}
-    story["title"] = ep.get("title", "Untitled"); story["tagline"] = ep.get("tagline", ""); story["brand"] = ep.get("brand", d.get("brand", ""))
+    story["title"] = ep.get("title", "Untitled"); story["tagline"] = ep.get("tagline", ""); story["brand"] = ep.get("brand", d.get("brand", "")); story["format"] = ep.get("format", "wide")
     return story
 
 def timeline(ep, lib=None, voice_durations=None):
     errs, warns = [], []
     shots, names, t = [], {}, 0.0
+    if ep.get("format", "wide") not in ("wide", "vertical"): errs.append("format must be wide (1920x1080) or vertical (1080x1920, for Shorts)")
     for i, s in enumerate(ep.get("shots", [])):
         name = s.get("name") or f"s{i + 1}"
         if name in names: errs.append(f"shot name '{name}' is used twice")
@@ -211,18 +212,20 @@ def cmd_stills(ep_dir, only=None):
         d = s["t1"] - s["t0"]
         for k, f in enumerate((.12, .5, .88)): times.append(round(s["t0"] + d * f, 2)); labels.append(f"{i + 1:02d} {s['name']} ({s['scene']}) {s['t0'] + d * f:.1f}s")
     node("stills.js", B / "film.html", out / "raw", *times)
-    tile(sorted((out / "raw").glob("*.jpg")), labels, out / "sheet", 6)
+    if load(B / "story.json")["format"] == "vertical": tile(sorted((out / "raw").glob("*.jpg")), labels, out / "sheet", 2, 6, (360, 640))
+    else: tile(sorted((out / "raw").glob("*.jpg")), labels, out / "sheet", 6)
     shutil.rmtree(out / "raw"); print("contact sheets:", *sorted(out.glob("*.jpg")), sep="\n  ")
 
-def tile(frames, labels, prefix, rows, cols=3):
-    """Lay frames out 3 to a row (640x360 each) with a label on each; `rows` rows per sheet."""
+def tile(frames, labels, prefix, rows, cols=3, size=(640, 360)):
+    """Lay frames out `cols` to a row (`size` each) with a label on each; `rows` rows per sheet."""
+    w, h = size
     per = rows * cols
     for n in range(0, len(frames), per):
         chunk = frames[n:n + per]; inputs, filt = [], []
         for i, f in enumerate(chunk):
             inputs += ["-i", str(f)]; lab = labels[n + i].replace("\\", "").replace(":", "\\:").replace("'", "").replace(",", "\\,")
-            filt.append(f"[{i}:v]scale=640:360,drawtext={FONT}text='{lab}':x=10:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6[v{i}]")
-        layout = "|".join(f"{(i % cols) * 640}_{(i // cols) * 360}" for i in range(len(chunk)))
+            filt.append(f"[{i}:v]scale={w}:{h},drawtext={FONT}text='{lab}':x=10:y=8:fontsize={22 if w > 400 else 15}:fontcolor=white:box=1:boxcolor=black@0.6[v{i}]")
+        layout = "|".join(f"{(i % cols) * w}_{(i // cols) * h}" for i in range(len(chunk)))
         if len(chunk) == 1: filt.append("[v0]null[o]")
         else: filt.append("".join(f"[v{i}]" for i in range(len(chunk))) + f"xstack=inputs={len(chunk)}:layout={layout}:fill=black[o]")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filt), "-map", "[o]", "-q:v", "3", f"{prefix}{n // per + 1:02d}.jpg"], check=True)

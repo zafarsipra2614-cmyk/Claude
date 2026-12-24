@@ -118,7 +118,7 @@ function resolveCam(sh, lt, floor) {
     const act = (who) => { const list = sh.actors || []; const i = typeof who === 'number' ? who : list.findIndex(a => (a.who === 'villain' ? 'villain' : a.who === 'folk' || a.who === 'dark' ? a.who : 'hero') === (who || 'hero')); return list[Math.max(0, i)]; };
     if (o.shot === 'two') {
       const A = actorState(act(o.on?.[0] ?? 'hero'), t, floor), B = actorState(act(o.on?.[1] ?? 'villain'), t, floor);
-      const w = Math.abs(A.x - B.x) + 420 * Math.max(A.s, B.s), z = clamp(1280 / w, .6, 3);
+      const w = Math.abs(A.x - B.x) + 420 * Math.max(A.s, B.s), z = clamp(W / w, .6, 3);
       const hmax = Math.max(A.s, B.s) * 230;
       return [t, (A.x + B.x) / 2 + (o.dx || 0), Math.max(A.y, B.y) - hmax * .5 + (o.dy || 0), o.z ?? z, o.rot ?? 0];
     }

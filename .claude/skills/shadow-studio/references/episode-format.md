@@ -14,6 +14,9 @@
 
 Times inside the episode are written as **"shotname+seconds"** (e.g. `"pit+1.0"`), so editing one shot's length never breaks the lines after it. A plain number is an absolute time.
 
+## Vertical episodes (Shorts)
+`"format": "vertical"` renders 1080x1920 with no letterbox (the default is `"wide"`). The same places and actors are seen through a window 720 wide and 1280 tall in world units at zoom 1, so restage shots instead of cropping them: stand Vil behind and above Kit, and use raw camera keys at zoom 1.1 to 2.6. Captions wrap, sit above the Shorts title and buttons, and the end card stacks. Keep a Short under 60 s, start on a `cut` so the first frame is a picture, and put its folder in `<episode>/shorts/<name>/`. Model: `episodes/ep01-just-one-more/shorts/not-later-now`.
+
 ## Shots
 
 Every shot has `name` (unique), `scene`, `dur` (seconds), `in` (the transition into it: cut, fade, flash, whip, zoom, glitch) and optional `d` (the transition length), `card` (a "DAY 7" style card, top left), `titlecard: {}` (the end title), `off` (shifts a signature scene's internal clock) and `notes` (your intent; it is ignored by the renderer but read in reviews).
