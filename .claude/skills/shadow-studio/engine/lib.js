@@ -1,6 +1,8 @@
 // Shared drawing library for the film: helpers, camera, Kit and Later.
-// World space is a 1280x720 stage; the engine scales it to 1920x1080.
-const W = 1280, H = 720;
+// World space is a 1280x720 stage; the engine scales it to 1920x1080. A vertical episode ("format": "vertical", for Shorts)
+// looks at the same world through a 720x1280 window, scaled to 1080x1920.
+const VERTICAL = typeof STORY !== 'undefined' && !!STORY && STORY.format === 'vertical';
+const W = VERTICAL ? 720 : 1280, H = VERTICAL ? 1280 : 720;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, k) => a + (b - a) * k;
 const ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
@@ -62,9 +64,9 @@ function shadowArm(g, S, E, Hd, fill) {
     }
     const a = Math.atan2(Hd[1] - E[1], Hd[0] - E[0]), hr = 12.5 + w / 2, a0 = Math.atan2(E[1] - S[1], E[0] - S[0]);
     g.beginPath(); g.moveTo(...L[0]); g.lineTo(...L[1]); g.lineTo(...L[2]);
-    g.ellipse(Hd[0] + Math.cos(a) * 3, Hd[1] + Math.sin(a) * 3, hr, hr * .84, a, -Math.PI / 2, Math.PI / 2);   // the mitten hand
+    g.ellipse(Hd[0] + Math.cos(a) * 3, Hd[1] + Math.sin(a) * 3, hr, hr * .84, a, Math.PI / 2, -Math.PI / 2, true);   // the mitten hand
     g.lineTo(...R[2]); g.lineTo(...R[1]); g.lineTo(...R[0]);
-    g.arc(S[0], S[1], wd[0], a0 - Math.PI * 1.5, a0 - Math.PI / 2, true);   // rounded shoulder
+    g.arc(S[0], S[1], wd[0], a0 - Math.PI / 2, a0 - Math.PI * 1.5, true);   // rounded shoulder
     g.closePath(); g.fill('nonzero');
   };
   g.fillStyle = 'rgba(160,165,235,.34)'; outline(3.5);

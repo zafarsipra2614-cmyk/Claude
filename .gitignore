@@ -5,3 +5,5 @@ procrastination-test/render/
 episodes/*/.build/
 episodes/*/*/.build/
 episodes/*/*.mp4
+episodes/*/shorts/*/.build/
+episodes/*/shorts/*/*.mp4

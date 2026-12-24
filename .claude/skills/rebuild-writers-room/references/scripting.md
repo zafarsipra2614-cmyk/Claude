@@ -78,7 +78,7 @@ You direct through shadow-studio's library. **Build every beat as a free `stage`
    - Pacing: 16 story shots or fewer, story shots of 8 s or more, three wordless moments, and no walk warnings from `studio.py check`?
    - Is the last caption under eight words, present tense, and not a lecture?
    - Is the total 5:00 or under?
-6. **Shorts.** Mark 2 or 3 moments that work with no context: one exchange between Kit and the shadow with a turn in it, 20 to 50 seconds, ending on a line that lands alone. Give each its start and end beat and its own first line. shadow-studio renders 16:9, so note that Shorts need a 9:16 reframe.
+6. **Shorts.** Mark 2 or 3 moments that work with no context: one exchange between Kit and the shadow with a turn in it, 20 to 50 seconds, ending on a line that lands alone. Give each its start and end beat and its own first line. shadow-studio renders Shorts as their own vertical episode (`"format": "vertical"`).
 7. **Originality pass.** Reread against `channel.md`. Any line that sounds like a famous speech or another channel's catchphrase gets rewritten.
 
 ## script.md

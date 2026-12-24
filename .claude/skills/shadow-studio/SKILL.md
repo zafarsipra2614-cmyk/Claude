@@ -23,7 +23,7 @@ For a change after approval, edit `episode.json`, then run `stills <ep> <shot na
 
 ## Hard rules (the user's standing direction)
 
-- Long videos are 5:00 or under. Shorts are under 60 seconds.
+- Long videos are 5:00 or under. Shorts are under 60 seconds and use `"format": "vertical"` (see `references/episode-format.md`).
 - Kit never kneels. At his lowest he sits on the floor or doubles over on his feet.
 - The villain is Vil in every episode; the excuse he wears changes.
 - Every film ends on the end card: the episode title, its motivating line as the tagline, and THE REBUILD small in amber underneath (drawn from `brand` in defaults.json).

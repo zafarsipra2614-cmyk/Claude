@@ -78,7 +78,7 @@ function faceOf(a, lt) {
   return E;
 }
 // Vil speaks: his mouth moves while one of his lines plays (T is film time), unless "talk": false
-function talking(T) { if (typeof CUES === 'undefined' || !CUES || !CUES.vo) return 0; for (const v of CUES.vo) { const d = (CUES.voDur || {})[v.id] || 2; if (T >= v.t && T < v.t + d) { const u = T - v.t, env = Math.min(1, u / .08) * Math.min(1, (d - u) / .15); return env * clamp(.35 + .4 * Math.sin(u * 15.7) * Math.sin(u * 5.3 + 1) + .25 * Math.sin(u * 23)); } } return 0; }
+function talking(T) { if (typeof CUES === 'undefined' || !CUES || !CUES.vo) return 0; for (const v of CUES.vo) { const d = (CUES.voDur || {})[v.id] || 2; if (T >= v.t && T < v.t + d) { const u = T - v.t; if (((CUES.voQuiet || {})[v.id] || []).some(([a, b]) => u > a && u < b)) return 0; const env = Math.min(1, u / .08) * Math.min(1, (d - u) / .15); return env * clamp(.35 + .4 * Math.sin(u * 15.7) * Math.sin(u * 5.3 + 1) + .25 * Math.sin(u * 23)); } } return 0; }
 let STAGE_HERO = null;   // where Kit is in the current shot, so Vil's eyes can follow him
 function moodOf(a, lt, T) {
   const [m0, m1, mk] = kName(a.mood, lt, 'smug'), A = VMOOD[m0] || VMOOD.smug, B = VMOOD[m1] || VMOOD.smug, k = mk < 1 ? eio(mk) : 1;
@@ -91,12 +91,22 @@ function moodOf(a, lt, T) {
   if (T !== undefined && a.talk !== false) { const m = talking(T); if (m > 0) st.mo = Math.max(st.mo ?? 0, .15) + m * .75; }
   return st;
 }
+// bust: only the head and shoulders come out of the dark; the body melts away below them (drawn on its own layer, then faded)
+let BUST = null;
+function bustOf(g, S, paint) {
+  const c = g.canvas; if (!BUST) BUST = document.createElement('canvas'); if (BUST.width !== c.width || BUST.height !== c.height) { BUST.width = c.width; BUST.height = c.height; }
+  const L = BUST.getContext('2d'); L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-over'; L.clearRect(0, 0, BUST.width, BUST.height); L.setTransform(g.getTransform());
+  const r = paint(L), y0 = S.y - 178 * S.s, y1 = S.y - 118 * S.s, f = L.createLinearGradient(0, y0, 0, y1); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,1)');
+  L.globalCompositeOperation = 'destination-out'; L.fillStyle = f; L.fillRect(S.x - 400 * S.s, y0, 800 * S.s, 500 * S.s);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(BUST, 0, 0); g.restore(); return r;
+}
 // draw one actor; returns its head position in world space (for glows and camera framing)
 function drawActor(g, a, lt, floor, T) {
   const S = actorState(a, lt, floor); if (S.alpha <= 0) return null;
   g.save(); g.globalAlpha = clamp(S.alpha);
   let r;
-  if (a.who === 'villain') r = at(g, S.x, S.y, S.s, S.dir, () => later(g, S.J, moodOf(a, lt, T)));
+  if (a.who === 'villain' && a.bust) r = bustOf(g, S, L => at(L, S.x, S.y, S.s, S.dir, () => later(L, S.J, moodOf(a, lt, T))));
+  else if (a.who === 'villain') r = at(g, S.x, S.y, S.s, S.dir, () => later(g, S.J, moodOf(a, lt, T)));
   else if (a.who === 'folk') { const V = FOLK[(a.look_id ?? a.n ?? 0) % FOLK.length]; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
   else if (a.who === 'dark') { const lau = a.laugh ? Math.abs(Math.sin(T * 7 + (a.n || 0))) * 6 : 0; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, DARKV, { ...EXPR.neutral, mc: .9, mo: a.laugh ? .6 : 0, lid: .5 }, { ...S.J, bob: -lau }));
     if (a.laugh) { const hx = S.x + r.head[0] * S.s * S.dir, hy = S.y + (r.head[1] - lau) * S.s; g.strokeStyle = 'rgba(255,70,55,.85)'; g.lineWidth = 4; g.beginPath(); g.arc(hx + 5 * S.dir, hy + 12, 11, .15 * Math.PI, .85 * Math.PI); g.stroke(); } }
@@ -118,7 +128,7 @@ function resolveCam(sh, lt, floor) {
     const act = (who) => { const list = sh.actors || []; const i = typeof who === 'number' ? who : list.findIndex(a => (a.who === 'villain' ? 'villain' : a.who === 'folk' || a.who === 'dark' ? a.who : 'hero') === (who || 'hero')); return list[Math.max(0, i)]; };
     if (o.shot === 'two') {
       const A = actorState(act(o.on?.[0] ?? 'hero'), t, floor), B = actorState(act(o.on?.[1] ?? 'villain'), t, floor);
-      const w = Math.abs(A.x - B.x) + 420 * Math.max(A.s, B.s), z = clamp(1280 / w, .6, 3);
+      const w = Math.abs(A.x - B.x) + 420 * Math.max(A.s, B.s), z = clamp(W / w, .6, 3);
       const hmax = Math.max(A.s, B.s) * 230;
       return [t, (A.x + B.x) / 2 + (o.dx || 0), Math.max(A.y, B.y) - hmax * .5 + (o.dy || 0), o.z ?? z, o.rot ?? 0];
     }
