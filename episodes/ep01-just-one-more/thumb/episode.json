@@ -9,195 +9,105 @@
  "notes": "Thumbnail plates for Ep. 1, not a film. Each shot is one composed frame for scripts/thumbnail.py.",
  "shots": [
   {
-   "name": "dark",
+   "name": "beam",
    "scene": "stage",
    "dur": 3,
    "in": "cut",
-   "place": "blank",
+   "notes": "Kit alone in the beam, face lit by the phone.",
+   "place": "darkroom",
    "opts": {
-    "top": "#0c1546",
-    "bottom": "#050820",
-    "floorColor": "#050820",
-    "motes": 0
-   },
-   "look": {
-    "a": 0,
-    "vign": 0.55
+    "beamX": 930
    },
    "actors": [
     {
-     "who": "villain",
-     "layer": "back",
-     "x": 800,
-     "y": 654,
-     "s": 1.35,
-     "dir": -1,
-     "pose": "stand",
-     "mood": "evil",
-     "tilt": 0.1
-    },
-    {
      "who": "hero",
-     "x": 680,
-     "y": 600,
-     "s": 1,
+     "x": 880,
+     "s": 1.1,
      "pose": "stand",
-     "face": "hollow",
-     "gesture": "offer",
-     "tilt": 0.06,
-     "look": [
-      0.9,
-      0.5
-     ],
-     "outfit": "hoodie"
+     "gesture": "phone",
+     "face": "tired"
     }
    ],
    "props": [
     {
      "kind": "glow",
-     "x": 800,
-     "y": 330,
-     "r": 150,
-     "color": "60,105,220",
-     "a": 0.48,
-     "layer": "back"
-    },
-    {
-     "kind": "glow",
-     "x": 740,
-     "y": 350,
-     "r": 290,
-     "color": "60,105,220",
-     "a": 0.6,
-     "layer": "back"
-    },
-    {
-     "kind": "bigphone",
-     "x": 770,
-     "y": 464,
-     "s": 0.74,
-     "time": "1:50",
-     "layer": "mid",
-     "rot": 0.12
-    },
-    {
-     "kind": "glow",
-     "x": 715,
-     "y": 420,
-     "r": 110,
+     "x": 930,
+     "y": 390,
+     "r": 230,
      "color": "150,205,255",
-     "a": 0.3
+     "a": 0.7
     }
    ],
    "camera": [
     [
      0,
-     655,
-     400,
-     2.3,
+     700,
+     372,
+     1.5,
      0
     ]
-   ],
-   "notes": "Kit worn out at 1:50 with the phone; Vil grins over his shoulder."
+   ]
   },
   {
-   "name": "darker",
+   "name": "bedroom",
    "scene": "stage",
    "dur": 3,
    "in": "cut",
-   "place": "blank",
+   "notes": "1:50 am in the bedroom. Kit stands by the bed staring at the phone; Vil's shape fills the wall behind him.",
+   "place": "bedroom",
    "opts": {
-    "top": "#070b26",
-    "bottom": "#03040f",
-    "floorColor": "#03040f",
-    "motes": 0
-   },
-   "look": {
-    "a": 0,
-    "vign": 0.7
+    "phoneGlow": 1,
+    "clock": "1:50",
+    "dawn": 0
    },
    "actors": [
     {
      "who": "villain",
      "layer": "back",
-     "x": 800,
-     "y": 654,
-     "s": 1.35,
+     "x": 990,
      "dir": -1,
+     "s": 1.55,
      "pose": "stand",
-     "mood": "evil",
-     "tilt": 0.1
+     "mood": "grin",
+     "alpha": 0.9
     },
     {
      "who": "hero",
-     "x": 680,
-     "y": 600,
-     "s": 1,
+     "x": 900,
+     "s": 1.15,
+     "outfit": "pajamas",
      "pose": "stand",
-     "face": "hollow",
-     "gesture": "offer",
-     "tilt": 0.06,
-     "look": [
-      0.9,
-      0.5
-     ],
-     "outfit": "hoodie"
+     "gesture": "phone",
+     "face": "tired",
+     "dir": -1
     }
    ],
    "props": [
     {
      "kind": "glow",
-     "x": 800,
-     "y": 330,
-     "r": 150,
-     "color": "45,80,185",
-     "a": 0.4,
-     "layer": "back"
-    },
-    {
-     "kind": "glow",
-     "x": 740,
-     "y": 350,
-     "r": 290,
-     "color": "45,80,185",
-     "a": 0.5,
-     "layer": "back"
-    },
-    {
-     "kind": "bigphone",
-     "x": 770,
-     "y": 464,
-     "s": 0.74,
-     "time": "1:50",
-     "layer": "mid",
-     "rot": 0.12
-    },
-    {
-     "kind": "glow",
-     "x": 715,
-     "y": 420,
-     "r": 110,
+     "x": 860,
+     "y": 400,
+     "r": 220,
      "color": "150,205,255",
-     "a": 0.25
+     "a": 0.65
     }
    ],
    "camera": [
     [
      0,
-     655,
-     400,
-     2.3,
+     700,
+     372,
+     1.5,
      0
     ]
-   ],
-   "notes": "Kit worn out at 1:50 with the phone; Vil grins over his shoulder."
+   ]
   }
  ],
  "lines": [],
  "thoughts": [],
  "music": [
   {
-   "at": "dark",
+   "at": "beam",
    "mood": "silence"
   }
  ],

@@ -13,17 +13,14 @@ Packaging decides whether anyone sees the film; search matters most for this cha
 
 You make it, from the film's own frames, once shadow-studio has built the episode.
 
-1. **Text.** At most three words, different from the title, same promise. Usually the excuse Vil whispers ("Just One More"), ending on the word that matters, because the last word is set big and amber.
-2. **The picture: one face, one object, one colour.**
-   - **Kit's head is about 45 % of the frame's height**, cut at the waist, never full body. His feeling is strong and readable from the brows and mouth alone (`hollow`, `scared`, `shocked`, `determined`). Kit stands or sits upright: **never crouched, hunched or kneeling**.
-   - **One object tells the story**, drawn as big as Kit's head or bigger, and nameable at a glance (a phone with a play button, a pile of pages). If you have to explain it, change it.
-   - **A dark background in one deep colour, with light only behind the characters.** The user asked for dark thumbnails, like the film. Near-black at the edges, and a clear coloured glow behind Kit and Vil so his black shape still reads. Kit, the object and the lettering stay bright. Never plain black all over. Change the colour every episode so videos look different side by side (Ep. 1 deep blue, Ep. 2 deep red).
-   - **Vil is behind Kit's shoulder with his evil smile** (`mood: evil`, `layer: back`, scale about 1.35), as if he is saying the words. Both his eyes and his whole grin must be clear of the props. The user asked for this look.
-   - Keep the bottom right corner free of anything that matters: YouTube puts the video length there.
-3. **Compose a plate.** Film frames are dark and framed for the film, not for a phone feed. Write `thumb/episode.json` in the episode folder: one `stage` shot per option, `place` `blank` with `top`, `bottom` and `floorColor` set to the colour, a `glow` in `layer: back` behind Kit, `look` `{"a": 0, "vign": 0.55}`, and a raw camera near `[0, 655, 400, 2.3, 0]` with Kit at x 680, scale 1. Copy `episodes/ep01-just-one-more/thumb/`. Check it with `studio.py check`.
-4. **Make them.** `python3 scripts/thumbnail.py <ep>/thumb --text "Just One More" --at dark --at darker`. The lettering is the film's own end card: Patrick Hand in Title Case, the last word big and amber, the amber line with its dot underneath, a soft shadow and **no black outline, no all-caps**. The user found the outlined capitals out of step with the film. If you use a film frame, add `--pool 150` to shade it behind the text.
-5. **Pick.** Open `thumbnails/sheet.jpg` and judge only the small size: can you read the words, see Vil's grin, name Kit's feeling and name the object in under a second? Text must never cover a face. Put it next to the last episode's thumbnail too; they should look like one channel but not the same video. Choose the winner yourself and say why in one line.
-6. **Judge it later on real numbers.** YouTube says videos under a week old or under 100 views swing widely, and that half of all channels sit between 2 % and 10 % click-through. Don't call a thumbnail a failure before then, and change one thing at a time (thumbnail or title) so you know what helped.
+1. **Text.** At most three words, different from the title, same promise. Often the excuse Vil whispers ("JUST ONE MORE") or the turn ("NOT LATER").
+2. **The picture: every episode uses Ep. 1's design.** The user chose it over brighter and closer versions, so keep it. `episodes/ep01-just-one-more/thumbnails/thumbnail.jpg` is the reference; put the new one next to it before you deliver.
+   - A near-black panel on the left for the text, with the beam's slanted edge between it and Kit.
+   - Kit alone on the right in the beam, standing, seen from the shins up, on a dark night scene. **Never crouched, hunched or kneeling.** No Vil unless the user asks for him.
+   - One soft cold-blue glow, coming from the one object in his hand that tells the story (Ep. 1 the phone, Ep. 2 page 1 with the pile behind it). Everything else stays dark.
+3. **Compose a plate.** Write `thumb/episode.json` in the episode folder: one `stage` shot per option, copied from `episodes/ep01-just-one-more/thumb/` (shot `beam`): `darkroom` with `beamX` 930, Kit at x 880 and scale 1.1, camera `[0, 700, 372, 1.5, 0]`, and a `glow` of `150,205,255` on the object. If the glow washes the object out, put it in `layer: mid`, behind Kit. Check it with `studio.py check`.
+4. **Make them.** `python3 scripts/thumbnail.py <ep>/thumb --text "JUST ONE MORE" --at beam --focus 1 --corner ml --accent 3`. The text is in capitals in the film's own end-card font (Patrick Hand), centred top to bottom on the left, white with the last word in amber. Keep it; `--font heavy` exists only if the user asks for a blocky look.
+5. **Pick.** Open `thumbnails/sheet.jpg`. Judge at the small size: can you read the words and see Kit's face and the object in under a second? Text must never cover a face. Choose the winner yourself and say why in one line.
 
 Write the choice into `seo.json` under `thumbnail` (text, the moment, and one line on why).
 
