@@ -1,4 +1,5 @@
 {
+ "clean": true,
  "title": "THE REBUILD",
  "tagline": "One day, one brick.",
  "cast": {
@@ -9,67 +10,18 @@
  "notes": "Thumbnail plates for Ep. 2, not a film. Each shot is one composed frame for scripts/thumbnail.py.",
  "shots": [
   {
-   "name": "lookup",
+   "name": "peek",
    "scene": "stage",
    "dur": 3,
    "in": "cut",
-   "notes": "Ep. 1's design: Kit alone in the beam. He holds page 1, lit cold blue, and looks up at the pile.",
    "place": "darkroom",
    "opts": {
-    "beamX": 930
+    "beamX": 930,
+    "motes": true
    },
-   "actors": [
-    {
-     "who": "hero",
-     "pose": "stand",
-     "x": 880,
-     "s": 1.1,
-     "gesture": "holdPage",
-     "face": "scared",
-     "tilt": -0.14,
-     "look": [
-      1,
-      -0.8
-     ]
-    }
-   ],
-   "props": [
-    {
-     "kind": "tower",
-     "x": 1075,
-     "y": 562,
-     "w": 150,
-     "h": 1300,
-     "seed": 5,
-     "lit": 0.55,
-     "layer": "mid"
-    },
-    {
-     "kind": "glow",
-     "x": 965,
-     "y": 385,
-     "r": 240,
-     "color": "150,205,255",
-     "a": 0.85,
-     "layer": "mid"
-    },
-    {
-     "kind": "glow",
-     "x": 965,
-     "y": 370,
-     "r": 150,
-     "color": "170,212,255",
-     "a": 0.3
-    },
-    {
-     "kind": "glow",
-     "x": 890,
-     "y": 330,
-     "r": 150,
-     "color": "255,240,205",
-     "a": 0.3
-    }
-   ],
+   "look": {
+    "vign": 0.45
+   },
    "camera": [
     [
      0,
@@ -78,66 +30,83 @@
      1.5,
      0
     ]
+   ],
+   "actors": [
+    {
+     "who": "hero",
+     "pose": "stand",
+     "x": 925,
+     "s": 1.95,
+     "y": 795,
+     "face": "scared",
+     "look": [
+      0.5,
+      -0.9
+     ],
+     "tilt": -0.07
+    }
+   ],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 925,
+     "y": 330,
+     "r": 300,
+     "color": "150,205,255",
+     "a": 0.8,
+     "layer": "back"
+    },
+    {
+     "kind": "tower",
+     "x": 1135,
+     "y": 620,
+     "w": 170,
+     "h": 1300,
+     "seed": 8,
+     "lit": 0.4,
+     "layer": "mid",
+     "thick": 16,
+     "neat": true
+    },
+    {
+     "kind": "tower",
+     "x": 1015,
+     "y": 592,
+     "w": 270,
+     "h": 150,
+     "seed": 9,
+     "lit": 0.55,
+     "layer": "front",
+     "thick": 16,
+     "neat": true
+    },
+    {
+     "kind": "tower",
+     "x": 975,
+     "y": 600,
+     "w": 350,
+     "h": 184,
+     "seed": 5,
+     "lit": 0.55,
+     "layer": "front",
+     "thick": 16,
+     "neat": true
+    }
    ]
   },
   {
-   "name": "hollow",
+   "name": "half",
    "scene": "stage",
    "dur": 3,
    "in": "cut",
-   "notes": "Same plate with Kit worn out, like Ep. 1.",
    "place": "darkroom",
    "opts": {
-    "beamX": 930
+    "beamX": 930,
+    "motes": true
    },
-   "actors": [
-    {
-     "who": "hero",
-     "pose": "stand",
-     "x": 880,
-     "s": 1.1,
-     "gesture": "holdPage",
-     "face": "hollow",
-     "tilt": 0.12
-    }
-   ],
-   "props": [
-    {
-     "kind": "tower",
-     "x": 1075,
-     "y": 562,
-     "w": 150,
-     "h": 1300,
-     "seed": 5,
-     "lit": 0.55,
-     "layer": "mid"
-    },
-    {
-     "kind": "glow",
-     "x": 965,
-     "y": 385,
-     "r": 240,
-     "color": "150,205,255",
-     "a": 0.85,
-     "layer": "mid"
-    },
-    {
-     "kind": "glow",
-     "x": 965,
-     "y": 370,
-     "r": 150,
-     "color": "170,212,255",
-     "a": 0.3
-    },
-    {
-     "kind": "glow",
-     "x": 890,
-     "y": 330,
-     "r": 150,
-     "color": "255,240,205",
-     "a": 0.3
-    }
-   ],
+   "look": {
+    "vign": 0.45
+   },
    "camera": [
     [
      0,
@@ -146,6 +115,68 @@
      1.5,
      0
     ]
+   ],
+   "actors": [
+    {
+     "who": "hero",
+     "pose": "stand",
+     "x": 925,
+     "s": 1.95,
+     "y": 815,
+     "face": "shocked",
+     "look": [
+      0.5,
+      -0.9
+     ],
+     "tilt": -0.07
+    }
+   ],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 925,
+     "y": 330,
+     "r": 300,
+     "color": "150,205,255",
+     "a": 0.8,
+     "layer": "back"
+    },
+    {
+     "kind": "tower",
+     "x": 1135,
+     "y": 620,
+     "w": 170,
+     "h": 1300,
+     "seed": 8,
+     "lit": 0.4,
+     "layer": "mid",
+     "thick": 16,
+     "neat": true
+    },
+    {
+     "kind": "tower",
+     "x": 1015,
+     "y": 592,
+     "w": 270,
+     "h": 182,
+     "seed": 9,
+     "lit": 0.55,
+     "layer": "front",
+     "thick": 16,
+     "neat": true
+    },
+    {
+     "kind": "tower",
+     "x": 975,
+     "y": 600,
+     "w": 350,
+     "h": 216,
+     "seed": 5,
+     "lit": 0.55,
+     "layer": "front",
+     "thick": 16,
+     "neat": true
+    }
    ]
   }
  ],
@@ -154,7 +185,7 @@
  "sfx": [],
  "music": [
   {
-   "at": "lookup",
+   "at": "peek",
    "mood": "silence"
   }
  ]
