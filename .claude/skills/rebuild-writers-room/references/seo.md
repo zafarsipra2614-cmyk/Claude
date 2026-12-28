@@ -14,10 +14,13 @@ Packaging decides whether anyone sees the film; search matters most for this cha
 You make it, from the film's own frames, once shadow-studio has built the episode.
 
 1. **Text.** At most three words, different from the title, same promise. Often the excuse Vil whispers ("JUST ONE MORE") or the turn ("NOT LATER").
-2. **The picture.** Kit's face with a clear feel, Vil's red eyes in frame, one strong light (the phone, the beam, the dawn), and the characters big: together they fill the right 55 to 65 % of the frame, with the dark left side kept for the text. Kit stands or sits upright: **never crouched, hunched or kneeling** in a thumbnail.
-3. **Compose a plate (usually best).** Film frames are framed for the film, not for a phone feed. Write `thumb/episode.json` in the episode folder: one `stage` shot per option, with the actors placed right of centre, close camera (zoom about 1.5), a `glow` prop on the phone, and the place that matches the film (see `examples/ep01-procrastination/thumb/`). Check it with `studio.py check`. A strong film frame is fine too.
-4. **Make them.** `python3 scripts/thumbnail.py <ep>/thumb --text "JUST ONE MORE" --at beam --at bedroom --focus 1 --accent 3`. `--focus` slides the 16:9 crop across the wide frame (0 = left, 1 = right); `--corner` moves the text; `--accent` paints one word amber. The text is the film's own end-card font (Patrick Hand), thickened so it holds at feed size, to match the video style. Keep it; `--font heavy` exists only if the user asks for a blocky look.
-5. **Pick.** Open `thumbnails/sheet.jpg`. Judge at the small size: can you read the words and find both faces in under a second? Text must never cover a face. Choose the winner yourself and say why in one line.
+2. **The picture: every episode uses Ep. 1's design.** The user chose it over brighter and closer versions, so keep it. `episodes/ep01-just-one-more/thumbnails/thumbnail.jpg` is the reference; put the new one next to it before you deliver.
+   - A near-black panel on the left for the text, with the beam's slanted edge between it and Kit.
+   - Kit alone on the right in the beam, standing, seen from the shins up, on a dark night scene. **Never crouched, hunched or kneeling.** No Vil unless the user asks for him.
+   - One soft cold-blue glow, coming from the one object in his hand that tells the story (Ep. 1 the phone, Ep. 2 page 1 with the pile behind it). Everything else stays dark.
+3. **Compose a plate.** Write `thumb/episode.json` in the episode folder: one `stage` shot per option, copied from `episodes/ep01-just-one-more/thumb/` (shot `beam`): `darkroom` with `beamX` 930, Kit at x 880 and scale 1.1, camera `[0, 700, 372, 1.5, 0]`, and a `glow` of `150,205,255` on the object. If the glow washes the object out, put it in `layer: mid`, behind Kit. Check it with `studio.py check`.
+4. **Make them.** `python3 scripts/thumbnail.py <ep>/thumb --text "JUST ONE MORE" --at beam --focus 1 --corner ml --accent 3`. The text is in capitals in the film's own end-card font (Patrick Hand), centred top to bottom on the left, white with the last word in amber. Keep it; `--font heavy` exists only if the user asks for a blocky look.
+5. **Pick.** Open `thumbnails/sheet.jpg`. Judge at the small size: can you read the words and see Kit's face and the object in under a second? Text must never cover a face. Choose the winner yourself and say why in one line.
 
 Write the choice into `seo.json` under `thumbnail` (text, the moment, and one line on why).
 
