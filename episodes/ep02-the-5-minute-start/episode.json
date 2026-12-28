@@ -3809,7 +3809,11 @@
    "mood": "build"
   },
   {
-   "at": "d12",
+   "at": "d8",
+   "mood": "weight"
+  },
+  {
+   "at": "d8+7.4",
    "mood": "groove"
   },
   {
