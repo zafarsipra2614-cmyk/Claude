@@ -217,12 +217,24 @@ const PROPS = {
     g.restore(); },
   // the friends' photo: x, y, s, rot, full (true: Kit is in it), t (fades in)
   photo: (g, p, lt) => { const a = ss(p.t ?? 0, (p.t ?? 0) + .8, lt); if (a <= 0) return; g.save(); g.globalAlpha *= a; friendsPhoto(g, p.x, p.y, p.s ?? 1, p.rot, p.full); g.restore(); },
-  // a lit window high on a wall with Kit looking out, and Vil's shape behind him: x, y, w, h, face (keyed), vil 0-1 (keyed), kit 0-1 (keyed), light 0-1 (keyed)
-  litwindow: (g, p, lt) => { const { x, y } = p, w = p.w ?? 190, h = p.h ?? 170, L = kNum(p.light ?? 1, lt); glow(g, x, y, w * 1.5, '255,200,120', .35 * L);
-    g.save(); g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); g.clip(); g.fillStyle = mix('#151626', '#d99a52', .15 + .75 * L); g.fillRect(x - w / 2, y - h / 2, w, h); const v = kNum(p.vil ?? 0, lt), k = kNum(p.kit ?? 1, lt), [f0, f1, fk] = kName(p.face, lt, 'sad');
-    if (v > 0) { g.globalAlpha = v; g.fillStyle = '#0b0810'; g.beginPath(); g.ellipse(x + 44, y + h * .56, 58, 62, 0, 0, 7); g.fill(); g.save(); g.translate(x + 40, y - 14); g.scale(-.74, .74); head(g, SHADOW, { lid: .32, tilt: .3, bi: 5, bo: -2, gx: .6, gy: .3, mc: .5, mo: .1, eh: 1 }, {}); g.restore(); glow(g, x + 40, y - 14, 60, VGLOW, .3 * v); g.globalAlpha = 1; }
-    if (k > 0) { g.globalAlpha = k; g.fillStyle = KIT.hood; g.beginPath(); g.ellipse(x - 22, y + h * .6, 46, 52, 0, 0, 7); g.fill(); g.save(); g.translate(x - 22, y + 10); g.scale(.72, .72); const E = fk < 1 && f0 !== f1 ? ex(f0, f1, eio(fk)) : { ...EXPR[f1] }; head(g, KIT, blinkLid(E, lt, 3.7), {}); g.restore(); g.globalAlpha = 1; }
+  // a lit window high on a wall, seen from the street: x, y (centre), w, h, light 0-1 (keyed), actors: the real Kit and Vil, cropped by the frame (world x and floor y)
+  litwindow: (g, p, lt, T) => { const { x, y } = p, w = p.w ?? 190, h = p.h ?? 170, L = kNum(p.light ?? 1, lt); glow(g, x, y, w * 1.5, '255,200,120', .35 * L);
+    g.save(); g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); g.clip(); g.fillStyle = '#171520'; g.fillRect(x - w / 2, y - h / 2, w, h); g.globalAlpha = clamp(L); g.fillStyle = '#c98f4a'; g.fillRect(x - w / 2, y - h / 2, w, h); g.globalAlpha = 1;
+    for (const a of p.actors || []) drawActor(g, a, lt, a.y ?? y + h, T);
     g.restore(); g.strokeStyle = '#3a3444'; g.lineWidth = 9; g.strokeRect(x - w / 2, y - h / 2, w, h); g.fillStyle = '#4a4356'; g.fillRect(x - w / 2 - 12, y + h / 2, w + 24, 10); },
+  // a window seen from inside the room: x, y (centre), w, h, open 0-1 (how far the curtains are drawn back, keyed), dawn 0-1 (night to sunrise outside, keyed)
+  window: (g, p, lt) => { const { x, y } = p, w = p.w ?? 170, h = p.h ?? 210, o = kNum(p.open ?? 1, lt), d = kNum(p.dawn ?? 0, lt), L = x - w / 2, U = y - h / 2;
+    const s = g.createLinearGradient(0, U, 0, U + h); s.addColorStop(0, mix('#141a44', '#e08a78', d)); s.addColorStop(1, mix('#2c3672', '#ffd58a', d)); g.fillStyle = s; g.fillRect(L, U, w, h);
+    if (d > .4) { g.fillStyle = `rgba(255,243,206,${ss(.4, 1, d)})`; g.beginPath(); g.arc(x + 14, U + h - 52, 26, 0, 7); g.fill(); }
+    const pw = lerp(w / 2 + 4, 26, o); for (const k of [-1, 1]) { const cx = k < 0 ? L - 12 : L + w + 12 - pw; g.fillStyle = mix('#4a2c3c', '#8a4a4c', d); g.fillRect(cx, U - 12, pw, h + 34); g.strokeStyle = 'rgba(0,0,0,.16)'; g.lineWidth = 3; for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(cx + pw * i / 4, U - 8); g.lineTo(cx + pw * i / 4, U + h + 20); g.stroke(); } }
+    g.fillStyle = '#6a4a40'; g.fillRect(L - 22, U - 18, w + 44, 9); glow(g, x, y, w * 1.6, d > .3 ? '255,205,140' : '150,170,255', (.12 + .4 * d) * o); },
+  // sunlight reaching across the room from a window: from [x, y], reach (keyed 0-1), a
+  sunbeam: (g, p, lt) => { const k = kNum(p.reach ?? 1, lt); if (k <= 0) return; const [x, y] = p.from, F = p.floor ?? 600, X = lerp(x + 60, p.to ?? 1200, k); beam(g, [[x, y - 90], [x, y + 90], [lerp(x, X, .55), F], [X, F]], '255,214,140', .3 * (p.a ?? 1), .1 * (p.a ?? 1), [x, y], [X, F]); },
+  // a low brick wall: x (left), y (floor), cols, rows (full rows), then one brick carried from [x, y] and laid on the next row between t0 and t1
+  bricks: (g, p, lt) => { const bw = 62, bh = 30, one = (x, y, r = 0) => { g.save(); g.translate(x + bw / 2, y + bh / 2); g.rotate(r); g.fillStyle = '#b5533c'; g.strokeStyle = '#6e2c20'; g.lineWidth = 3; g.beginPath(); g.roundRect(-bw / 2, -bh / 2, bw - 3, bh - 3, 4); g.fill(); g.stroke(); g.restore(); };
+    for (let r = 0; r < p.rows; r++) for (let c = 0; c < p.cols; c++) one(p.x + c * bw + (r % 2) * bw / 2, p.y - (r + 1) * bh);
+    for (let c = 1; c < p.cols; c++) one(p.x + c * bw + (p.rows % 2) * bw / 2, p.y - (p.rows + 1) * bh);
+    const k = eio(clamp((lt - p.t0) / (p.t1 - p.t0))); one(lerp(p.from[0], p.x + (p.rows % 2) * bw / 2, k), lerp(p.from[1], p.y - (p.rows + 1) * bh, k) - Math.sin(Math.PI * k) * 14, (1 - k) * -.06); },
   clock: (g, p) => { g.fillStyle = '#0a0b12'; g.beginPath(); g.roundRect(p.x - 10, p.y - 8, 110 * (p.s || 1), 52 * (p.s || 1), 8); g.fill(); seg7(g, p.text || STORY.times.night, p.x, p.y, 14 * (p.s || 1), '#ff4a3a'); },
 };
 

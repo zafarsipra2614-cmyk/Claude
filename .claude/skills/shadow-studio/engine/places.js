@@ -161,7 +161,7 @@ PLACES.kitchen = {
   look: { tint: '#4a4a8a', a: .08, vign: .85 },
   draw: (g, T, o) => {
     const d = o.dawn ?? 0, F = 600, lamp = o.lamp ?? 1;
-    const wl = g.createLinearGradient(0, -100, 0, F); const wm = d > 0 ? 0 : o.warm ?? 0; wl.addColorStop(0, wm ? mix('#0f1322', '#2c1c1a', wm) : mix('#0f1322', '#5a4a4e', d)); wl.addColorStop(1, wm ? mix('#1a2033', '#5a3a2a', wm) : mix('#1a2033', '#8a6a5a', d)); g.fillStyle = wl; g.fillRect(-600, -500, 2600, F + 500);
+    const wl = g.createLinearGradient(0, -100, 0, F); const wm = o.warm ?? 0, m3 = (a, b, c) => { const A = hx(a), B = hx(b), C = hx(c); return `rgb(${[0, 1, 2].map(i => lerp(lerp(A[i], B[i], wm), C[i], d) | 0).join(',')})`; }; wl.addColorStop(0, m3('#0f1322', '#2c1c1a', '#5a4a4e')); wl.addColorStop(1, m3('#1a2033', '#5a3a2a', '#8a6a5a')); g.fillStyle = wl; g.fillRect(-600, -500, 2600, F + 500);
     if (!o.bare) { g.strokeStyle = 'rgba(255,255,255,.03)'; g.lineWidth = 2; for (let y = 372; y < F; y += 38) { g.beginPath(); g.moveTo(-600, y); g.lineTo(2000, y); g.stroke(); } for (let x = -600; x < 2000; x += 76) { g.beginPath(); g.moveTo(x, 372); g.lineTo(x, F); g.stroke(); } }
     g.fillStyle = mix('#0b0d18', '#4a3834', d); g.fillRect(-600, F, 2600, 500); g.fillStyle = mix('#090b14', '#3a2c2a', d); g.fillRect(-600, F - 12, 2600, 12);
     const wx = 1070, wy = 170, ww = 220, wh = 190;

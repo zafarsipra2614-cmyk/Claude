@@ -172,14 +172,15 @@ const FOLK = [{ skin: '#dfc6b0', hood: '#5a6a8a', pants: '#2a2e3c' }, { skin: '#
 function paperPile(g, x, y, w, h, o = {}) {
   const T = o.layer ?? 9, n = Math.floor(h / T), seed = o.seed ?? 1, lit = o.lit ?? .5, warm = o.warm ?? 0;
   const m3 = (a, b, c) => { const A = hx(a), B = hx(b), D = hx(c); return `rgb(${[0, 1, 2].map(i => lerp(lerp(A[i], B[i], lit), D[i], warm * .75) | 0).join(',')})`; };   // shade, then gold
-  const top = m3('#5c5a66', '#efe9da', '#ffdf9e'), low = m3('#3a3944', '#b9b2a4', '#d79a4e');
+  const plain = STORY.clean;   // clean episodes: plain white paper, no shading laid over it
+  const top = plain ? m3('#c9c5bd', '#f7f3ea', '#ffe3ab') : m3('#5c5a66', '#efe9da', '#ffdf9e'), low = plain ? m3('#bbb7b0', '#e6e1d6', '#f3cd8c') : m3('#3a3944', '#b9b2a4', '#d79a4e');
   for (let i = 0; i < n; i++) {
     const r = hash(seed * 7.3 + i), dx = (hash(seed + i * 3.1) - .5) * w * .1 + Math.sin(i * .21 + seed) * w * .035, ww = w * (.93 + r * .1), yy = y - (i + 1) * T;
     g.fillStyle = r > .45 ? top : low; g.fillRect(x - ww / 2 + dx, yy, ww, T - .8);
-    g.fillStyle = 'rgba(10,8,24,.32)'; g.fillRect(x - ww / 2 + dx, yy + T - 2.2, ww, 2.2);
+    g.fillStyle = plain ? 'rgba(60,54,70,.2)' : 'rgba(10,8,24,.32)'; g.fillRect(x - ww / 2 + dx, yy + T - 2.2, ww, 2.2);
     if (hash(seed * 3 + i * 5.7) > .9 && !o.neat) { const sd = hash(i * 9.1 + seed) > .5 ? 1 : -1; g.save(); g.translate(x + sd * ww * .48 + dx, yy + 3); g.rotate(sd * (.12 + r * .3)); g.fillStyle = top; g.fillRect(-w * .12, 0, w * .24, 3); g.restore(); }   // a loose corner sticking out
   }
-  if (n > 0) { const sh = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); sh.addColorStop(0, 'rgba(8,6,22,.42)'); sh.addColorStop(.45, 'rgba(8,6,22,0)'); sh.addColorStop(1, 'rgba(8,6,22,.3)'); g.fillStyle = sh; g.fillRect(x - w * .5, y - n * T, w, n * T); }
+  if (n > 0 && !plain) { const sh = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); sh.addColorStop(0, 'rgba(8,6,22,.42)'); sh.addColorStop(.45, 'rgba(8,6,22,0)'); sh.addColorStop(1, 'rgba(8,6,22,.3)'); g.fillStyle = sh; g.fillRect(x - w * .5, y - n * T, w, n * T); }
 }
 // a kitchen timer: a coloured wedge shows the minutes left and the digits spell them out. left: seconds; ringing shakes it
 function kitchenTimer(g, x, y, s, left, T, ringing, held) {

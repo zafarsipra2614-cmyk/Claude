@@ -63,7 +63,10 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `timer` | the red kitchen timer: x, y, s, left (seconds, keyed) or run [t0, start seconds, speed], ring [t0, t1], held: true (no shadow; use layer `mid` so Kit's `receive` hand sits in front) |
 | `page` | a page filling the frame, written on by hand: x, y, s, rot, title, lines [{text, t, d, strike}], hand: true (Kit's writing hand) |
 | `photo` | the friends' photo close up, x, y, s, rot, full (true: Kit is in it; false: a gap where he should be), t (fades in) |
-| `litwindow` | a lit window high on a wall with Kit in it and Vil behind him: x, y, w, h, face, vil, kit, light (all keyable) |
+| `litwindow` | a lit window or doorway seen from outside, with real actors in it: x, y, w, h, light, `actors: [...]` (same fields as shot actors, clipped by the frame). Always use the real Kit and Vil here |
+| `window` | a window seen from inside: x, y, w, h, open (curtains 0-1, keyed), dawn 0-1 (keyed) |
+| `sunbeam` | light sweeping across a room: from [x, y], to (x), reach 0-1 (keyed), floor, a |
+| `bricks` | a low wall with one brick being laid: x, y, cols, rows, from [x, y] (the hand), t0, t1 |
 | `shards` | Vil breaking apart into dark shards and red light: x, y, t, n, r (set his alpha to 0 at the same moment) |
 
 Props draw in front of actors unless `layer` is `back` (behind everything) or `mid` (behind actors, in front of the place).
