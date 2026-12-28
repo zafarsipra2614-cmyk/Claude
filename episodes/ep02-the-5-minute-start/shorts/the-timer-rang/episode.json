@@ -44,11 +44,11 @@
        0
       ],
       [
-       2.6,
+       2.4,
        0
       ],
       [
-       3.8,
+       3.6,
        1
       ]
      ]
@@ -108,14 +108,14 @@
      0
     ],
     [
-     2.6,
+     2.3,
      285,
      322,
      1.78,
      0
     ],
     [
-     4.6,
+     3.7,
      500,
      120,
      1,
@@ -1031,7 +1031,7 @@
    "text": "Look at it. It's too big."
   },
   {
-   "at": "dial+4.4",
+   "at": "dial+4.0",
    "text": "Five minutes? That's nothing."
   },
   {
@@ -1057,7 +1057,7 @@
    "text": "It's only one page."
   },
   {
-   "at": "dial+1.2",
+   "at": "dial+0.9",
    "d": 2.8,
    "text": "Five minutes. Then I can stop."
   },
@@ -1067,8 +1067,8 @@
    "text": "The timer stopped. I didn't."
   },
   {
-   "at": "last+2.4",
-   "d": 2.6,
+   "at": "last+2.2",
+   "d": 2.5,
    "text": "It was never too big."
   }
  ],
@@ -1155,7 +1155,7 @@
    "at": "dial+3",
    "kind": "tick",
    "d": 5,
-   "v": 0.9
+   "v": 0.5
   },
   {
    "at": "lines",
@@ -1200,14 +1200,14 @@
   {
    "at": "work",
    "kind": "pen",
-   "d": 4.2,
+   "d": 3.8,
    "v": 0.8
   },
   {
-   "at": "last",
+   "at": "last+2",
    "kind": "pen",
-   "d": 3.2,
-   "v": 0.8
+   "d": 1.4,
+   "v": 0.7
   },
   {
    "at": "title+1",

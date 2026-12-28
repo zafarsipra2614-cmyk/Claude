@@ -1,7 +1,7 @@
 # Short from Ep. 2: "The timer rang. He didn't stop." (0:57, 1080x1920)
 
-Status: plan and storyboard only. Not rendered.
-**Voice:** nothing new to record. All seven of Vil's lines are already voiced for the film.
+Status: approved and rendered (the-timer-rang-final.mp4).
+**Voice:** Vil's seven lines are the ones voiced for the film.
 
 ## Story
 Vil makes one page look like a tower, and Kit believes him. Kit takes one page out and sets a timer for five minutes. It rings, he is allowed to stop, and he keeps writing. The work makes Vil smaller than the finished pages.
