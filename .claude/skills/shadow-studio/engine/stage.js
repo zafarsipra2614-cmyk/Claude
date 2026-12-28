@@ -74,7 +74,7 @@ function actorState(a, lt, floor) {
   if (a.back) J = { ...J, back: kStep(a.back, lt, false) };
   if (a.tilt !== undefined) J = { ...J, tilt: kNum(a.tilt, lt) };
   if (a.lean !== undefined) J = { ...J, lean: kNum(a.lean, lt) };
-  if (a.soft !== undefined) J = { ...J, soft: a.soft };   // Vil's knee bend: 9 by default, lower stands straighter
+  if (a.soft !== undefined) J = { ...J, soft: a.soft };   // Vil's knee bend: 0 by default, straight legs
   if (a.glow !== undefined) J = { ...J, glow: kNum(a.glow, lt) };
   if (a.phone) J = { ...J, phone: kNum(a.phone, lt) };
   return { x, y: y - rise, s, dir, alpha, J };
@@ -88,7 +88,7 @@ function faceOf(a, lt) {
   return E;
 }
 // Vil speaks: his mouth moves while one of his lines plays (T is film time), unless "talk": false
-function talking(T) { if (typeof CUES === 'undefined' || !CUES || !CUES.vo) return 0; for (const v of CUES.vo) { const d = (CUES.voDur || {})[v.id] || 2; if (T >= v.t && T < v.t + d) { const u = T - v.t, env = Math.min(1, u / .08) * Math.min(1, (d - u) / .15); return env * clamp(.35 + .4 * Math.sin(u * 15.7) * Math.sin(u * 5.3 + 1) + .25 * Math.sin(u * 23)); } } return 0; }
+function talking(T) { if (typeof CUES === 'undefined' || !CUES || !CUES.vo) return 0; for (const v of CUES.vo) { const d = (CUES.voDur || {})[v.id] || 2; if (T >= v.t && T < v.t + d) { const u = T - v.t; if (((CUES.voQuiet || {})[v.id] || []).some(([a, b]) => u > a && u < b)) return 0; const env = Math.min(1, u / .08) * Math.min(1, (d - u) / .15); return env * clamp(.35 + .4 * Math.sin(u * 15.7) * Math.sin(u * 5.3 + 1) + .25 * Math.sin(u * 23)); } } return 0; }
 let STAGE_HERO = null;   // where Kit is in the current shot, so Vil's eyes can follow him
 function moodOf(a, lt, T) {
   const [m0, m1, mk] = kName(a.mood, lt, 'smug'), A = VMOOD[m0] || VMOOD.smug, B = VMOOD[m1] || VMOOD.smug, k = mk < 1 ? eio(mk) : 1;
@@ -101,12 +101,22 @@ function moodOf(a, lt, T) {
   if (T !== undefined && a.talk !== false) { const m = talking(T); if (m > 0) st.mo = Math.max(st.mo ?? 0, .15) + m * .75; }
   return st;
 }
+// bust: only the head and shoulders come out of the dark; the body melts away below them (drawn on its own layer, then faded)
+let BUST = null;
+function bustOf(g, S, paint) {
+  const c = g.canvas; if (!BUST) BUST = document.createElement('canvas'); if (BUST.width !== c.width || BUST.height !== c.height) { BUST.width = c.width; BUST.height = c.height; }
+  const L = BUST.getContext('2d'); L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-over'; L.clearRect(0, 0, BUST.width, BUST.height); L.setTransform(g.getTransform());
+  const r = paint(L), y0 = S.y - 178 * S.s, y1 = S.y - 118 * S.s, f = L.createLinearGradient(0, y0, 0, y1); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,1)');
+  L.globalCompositeOperation = 'destination-out'; L.fillStyle = f; L.fillRect(S.x - 400 * S.s, y0, 800 * S.s, 500 * S.s);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(BUST, 0, 0); g.restore(); return r;
+}
 // draw one actor; returns its head position in world space (for glows and camera framing)
 function drawActor(g, a, lt, floor, T) {
   const S = actorState(a, lt, floor); if (S.alpha <= 0) return null;
   g.save(); g.globalAlpha = clamp(S.alpha);
   let r;
-  if (a.who === 'villain') r = at(g, S.x, S.y, S.s, S.dir, () => later(g, S.J, moodOf(a, lt, T)));
+  if (a.who === 'villain' && a.bust) r = bustOf(g, S, L => at(L, S.x, S.y, S.s, S.dir, () => later(L, S.J, moodOf(a, lt, T))));
+  else if (a.who === 'villain') r = at(g, S.x, S.y, S.s, S.dir, () => later(g, S.J, moodOf(a, lt, T)));
   else if (a.who === 'folk') { const V = FOLK[(a.look_id ?? a.n ?? 0) % FOLK.length]; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
   else if (a.who === 'dark') { const lau = a.laugh ? Math.abs(Math.sin(T * 7 + (a.n || 0))) * 6 : 0; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, DARKV, { ...EXPR.neutral, mc: .9, mo: a.laugh ? .6 : 0, lid: .5 }, { ...S.J, bob: -lau }));
     if (a.laugh) { const hx = S.x + r.head[0] * S.s * S.dir, hy = S.y + (r.head[1] - lau) * S.s; g.strokeStyle = 'rgba(255,70,55,.85)'; g.lineWidth = 4; g.beginPath(); g.arc(hx + 5 * S.dir, hy + 12, 11, .15 * Math.PI, .85 * Math.PI); g.stroke(); } }
@@ -128,7 +138,7 @@ function resolveCam(sh, lt, floor) {
     const act = (who) => { const list = sh.actors || []; const i = typeof who === 'number' ? who : list.findIndex(a => (a.who === 'villain' ? 'villain' : a.who === 'folk' || a.who === 'dark' ? a.who : 'hero') === (who || 'hero')); return list[Math.max(0, i)]; };
     if (o.shot === 'two') {
       const A = actorState(act(o.on?.[0] ?? 'hero'), t, floor), B = actorState(act(o.on?.[1] ?? 'villain'), t, floor);
-      const w = Math.abs(A.x - B.x) + 420 * Math.max(A.s, B.s), z = clamp(1280 / w, .6, 3);
+      const w = Math.abs(A.x - B.x) + 420 * Math.max(A.s, B.s), z = clamp(W / w, .6, 3);
       const hmax = Math.max(A.s, B.s) * 230;
       return [t, (A.x + B.x) / 2 + (o.dx || 0), Math.max(A.y, B.y) - hmax * .5 + (o.dy || 0), o.z ?? z, o.rot ?? 0];
     }
@@ -189,7 +199,7 @@ const PROPS = {
   tower: (g, p, lt) => paperPile(g, p.x ?? 900, p.y ?? 600, p.w ?? 150, kNum(p.h ?? 300, lt), { seed: p.seed, lit: kNum(p.lit ?? .5, lt), warm: kNum(p.warm ?? 0, lt), neat: p.neat, layer: p.thick }),
   // a staircase of page piles for an actor's "stairs": x (left edge), y (floor), w, h (one step), n, top (landing width), lit: how many steps glow gold (keyed)
   stairs: (g, p, lt) => { const lit = kNum(p.lit ?? 0, lt), show = kNum(p.show ?? p.n, lt);
-    for (let i = 0; i < p.n; i++) { const a = clamp(show - i); if (a <= 0) continue; const last = i === p.n - 1, w = last ? (p.top ?? p.w) : p.w, k = clamp(lit - i); g.save(); g.globalAlpha *= a; paperPile(g, p.x + i * p.w + w / 2, p.y + (1 - eout(a)) * 26, w * .985, (i + 1) * p.h, { seed: i + 2, lit: .5 + k * .3, warm: k, neat: true, layer: p.h / 3 }); g.restore();
+    for (let i = 0; i < p.n; i++) { const a = clamp(show - i); if (a <= 0) continue; const last = i === p.n - 1, w = last ? (p.top ?? p.w) : p.w, k = clamp(lit - i); g.save(); g.globalAlpha *= a; paperPile(g, p.x + i * p.w + w / 2, p.y + (1 - eout(a)) * 26, w * .985, (i + 1) * p.h, { seed: i + 2, lit: .5 + k * .3, warm: k, neat: true, layer: p.thick ?? p.h / 3 }); g.restore();
       if (k > 0) glow(g, p.x + i * p.w + w / 2, p.y - (i + 1) * p.h, 46, '255,200,110', .3 * k); } },
   // one loose page fluttering down from [x, y] to [x, y] between t0 and t1, then gone (the actor holds it from there)
   sheet: (g, p, lt) => { const k = (lt - p.t0) / (p.t1 - p.t0); if (k < 0 || k >= 1) return; const sw = Math.sin(k * 11) * (1 - k * .8), x = lerp(p.from[0], p.to[0], k) + sw * (p.sway ?? 70), y = lerp(p.from[1], p.to[1], k) - Math.abs(Math.cos(k * 11)) * 10 * (1 - k);
@@ -219,6 +229,7 @@ const PROPS = {
 SHOTS.stage = (g, lt, T, sh) => {
   const P = PLACES[sh.place] || PLACES.blank, o = sh.opts || {}, floor = sh.floor ?? P.floor;
   const oo = {}; for (const k in o) oo[k] = kNum(o[k], lt);   // place options may be keyed too
+  if (STORY.clean) { oo.bare ??= 1; oo.motes ??= false; oo.skyline ??= false; }   // "clean": true strips every place in the episode to its essentials
   const cam = resolveCam(sh, lt, floor);
   const shake = (sh.shake || []).reduce((s, [h, amp, d]) => s + (lt > h ? (amp ?? 14) * Math.exp(-(lt - h) * (d ?? 6)) : 0), 0);
   g.save(); applyCam(g, cam, shake, T);

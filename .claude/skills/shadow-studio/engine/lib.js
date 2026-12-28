@@ -1,6 +1,8 @@
 // Shared drawing library for the film: helpers, camera, Kit and Later.
-// World space is a 1280x720 stage; the engine scales it to 1920x1080.
-const W = 1280, H = 720;
+// World space is a 1280x720 stage; the engine scales it to 1920x1080. A vertical episode ("format": "vertical", for Shorts)
+// looks at the same world through a 720x1280 window, scaled to 1080x1920.
+const VERTICAL = typeof STORY !== 'undefined' && !!STORY && STORY.format === 'vertical';
+const W = VERTICAL ? 720 : 1280, H = VERTICAL ? 1280 : 720;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, k) => a + (b - a) * k;
 const ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
@@ -304,7 +306,7 @@ function kit(g, V, E, J, o = {}) {
   const reach = (A, P, L) => { const dx = P[0] - A[0], dy = P[1] - A[1], d = Math.hypot(dx, dy); return d > L - .5 ? [A[0] + dx / d * (L - .5), A[1] + dy / d * (L - .5)] : P; };   // limbs never stretch past their length
   // Legs are 70 long. Upright poses (hip near -62) lift the whole body by up to 14 so the legs stand straight;
   // sitting and low crouches (hip at -40 or lower) and desk sitting (hip above -90) get no lift.
-  const lift = (hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14) - (SH && hipY > -90 ? (J.soft ?? 9) : 0);   // Vil stands with soft, bent knees: never stiff sticks
+  const lift = (hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14) - (SH && hipY > -90 ? (J.soft ?? 0) : 0);   // Vil stands straight on his legs, like Kit; `soft` bends his knees
   feet = feet.map(f => [f[0], f[1] + lift]);
   // heel-toe roll: a positive footRot lifts the heel around the toe, a negative one lifts the toe around the heel; the ankle follows
   const fr = J.footRot || [0, 0];

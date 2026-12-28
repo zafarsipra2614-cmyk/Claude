@@ -1,4 +1,5 @@
 {
+ "clean": true,
  "title": "The 5-Minute Start",
  "tagline": "Set five minutes. Begin.",
  "cast": {
@@ -21,12 +22,12 @@
    "actors": [
     {
      "who": "villain",
-     "x": 1040,
+     "x": 1050,
      "dir": -1,
      "s": 2.2,
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
+     "bust": true,
      "mood": [
       [
        0,
@@ -96,6 +97,8 @@
      "w": 230,
      "h": 1300,
      "seed": 5,
+     "neat": true,
+     "thick": 16,
      "lit": [
       [
        0,
@@ -151,7 +154,6 @@
    "in": "fade",
    "place": "kitchen",
    "opts": {
-    "hour": 19,
     "lamp": 1
    },
    "d": 1.0,
@@ -159,12 +161,12 @@
    "actors": [
     {
      "who": "villain",
-     "x": 1010,
+     "x": 1000,
      "dir": -1,
-     "s": 1.35,
+     "s": 1.5,
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
+     "bust": true,
      "mood": [
       [
        0,
@@ -244,10 +246,10 @@
      "x": 686,
      "y": 490,
      "w": 58,
-     "h": 6,
-     "seed": 2,
+     "h": 8,
+     "seed": 3,
      "lit": 0.95,
-     "thick": 5,
+     "thick": 8,
      "neat": true,
      "layer": "mid"
     },
@@ -272,15 +274,9 @@
      ],
      "seed": 3,
      "lit": 0.75,
-     "thick": 6,
+     "thick": 9,
+     "neat": true,
      "layer": "mid"
-    },
-    {
-     "kind": "timer",
-     "x": 738,
-     "y": 470,
-     "s": 0.3,
-     "left": 0
     }
    ],
    "camera": [
@@ -308,7 +304,8 @@
    "place": "street",
    "opts": {
     "rain": 0,
-    "lamps": 1
+    "lamps": 1,
+    "lampX": 916
    },
    "d": 1.0,
    "notes": "His friends wait under the lamp. Kit watches from the lit window, Vil at his shoulder. They go without him.",
@@ -544,6 +541,7 @@
    "in": "fade",
    "place": "kitchen",
    "opts": {
+    "clock": 1,
     "hour": [
      [
       1.2,
@@ -570,21 +568,30 @@
    "actors": [
     {
      "who": "villain",
-     "x": 1030,
+     "x": [
+      [
+       0,
+       1010
+      ],
+      [
+       11,
+       1040
+      ]
+     ],
      "dir": -1,
      "s": [
       [
        0,
-       1.35
+       1.4
       ],
       [
        11,
-       1.85
+       1.72
       ]
      ],
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
+     "bust": true,
      "mood": [
       [
        0,
@@ -637,10 +644,10 @@
      "x": 686,
      "y": 490,
      "w": 58,
-     "h": 6,
-     "seed": 2,
+     "h": 8,
+     "seed": 3,
      "lit": 0.95,
-     "thick": 5,
+     "thick": 8,
      "neat": true,
      "layer": "mid"
     },
@@ -665,15 +672,9 @@
      ],
      "seed": 3,
      "lit": 0.75,
-     "thick": 6,
+     "thick": 9,
+     "neat": true,
      "layer": "mid"
-    },
-    {
-     "kind": "timer",
-     "x": 738,
-     "y": 470,
-     "s": 0.3,
-     "left": 0
     }
    ],
    "camera": [
@@ -776,16 +777,16 @@
      "s": [
       [
        0,
-       1.4
+       1.35
       ],
       [
        9,
-       1.55
+       1.5
       ]
      ],
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
+     "bust": true,
      "y": 562,
      "mood": [
       [
@@ -859,6 +860,8 @@
      "w": 190,
      "h": 1300,
      "seed": 5,
+     "neat": true,
+     "thick": 16,
      "lit": 0.28,
      "layer": "mid"
     }
@@ -968,6 +971,8 @@
      "w": 190,
      "h": 1300,
      "seed": 5,
+     "neat": true,
+     "thick": 16,
      "lit": 0.28,
      "layer": "mid"
     },
@@ -1112,20 +1117,19 @@
    "in": "fade",
    "place": "kitchen",
    "opts": {
-    "hour": 21.2,
-    "photo": "gap"
+    "lamp": 1
    },
    "d": 0.8,
    "notes": "Vil laughs at it. Kit picks up the pen anyway.",
    "actors": [
     {
      "who": "villain",
-     "x": 1015,
+     "x": 1035,
      "dir": -1,
-     "s": 1.6,
+     "s": 1.55,
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
+     "bust": true,
      "mood": [
       [
        0,
@@ -1173,10 +1177,10 @@
      "x": 686,
      "y": 490,
      "w": 58,
-     "h": 6,
-     "seed": 2,
+     "h": 8,
+     "seed": 3,
      "lit": 0.95,
-     "thick": 5,
+     "thick": 8,
      "neat": true,
      "layer": "mid"
     },
@@ -1188,7 +1192,8 @@
      "h": 300,
      "seed": 3,
      "lit": 0.75,
-     "thick": 6,
+     "thick": 9,
+     "neat": true,
      "layer": "mid"
     },
     {
@@ -1256,17 +1261,6 @@
      ]
     },
     {
-     "kind": "timer",
-     "x": 1040,
-     "y": 230,
-     "s": 1.05,
-     "run": [
-      0,
-      221,
-      1
-     ]
-    },
-    {
      "kind": "glow",
      "x": 700,
      "y": 250,
@@ -1299,8 +1293,7 @@
    "in": "fade",
    "place": "kitchen",
    "opts": {
-    "hour": 21.28,
-    "photo": "gap"
+    "lamp": 1
    },
    "d": 0.8,
    "notes": "The timer rings. Silence. He is allowed to stop. He looks at the pen and keeps going.",
@@ -1310,18 +1303,18 @@
      "x": [
       [
        0,
-       1090
+       1070
       ],
       [
        8,
-       1035
+       1030
       ]
      ],
      "dir": -1,
      "s": 1.5,
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
+     "bust": true,
      "mood": [
       [
        0,
@@ -1425,10 +1418,10 @@
      "x": 686,
      "y": 490,
      "w": 58,
-     "h": 6,
-     "seed": 2,
+     "h": 8,
+     "seed": 3,
      "lit": 0.95,
-     "thick": 5,
+     "thick": 8,
      "neat": true,
      "layer": "mid"
     },
@@ -1440,7 +1433,8 @@
      "h": 294,
      "seed": 3,
      "lit": 0.75,
-     "thick": 6,
+     "thick": 9,
+     "neat": true,
      "layer": "mid"
     },
     {
@@ -1497,7 +1491,9 @@
    "in": "fade",
    "place": "road",
    "opts": {
-    "speedlines": false
+    "speedlines": false,
+    "sunX": 40,
+    "sunY": 520
    },
    "follow": 0,
    "followOffset": 40,
@@ -1576,22 +1572,19 @@
    "in": "cut",
    "place": "kitchen",
    "opts": {
-    "hour": 22.6,
-    "rain": 1,
-    "lamp": 0.8,
-    "photo": "gap"
+    "lamp": 0.55
    },
    "card": "DAY 8",
-   "notes": "The bad night. Rain, no will at all. Vil offers the way out. He winds the timer anyway.",
+   "notes": "The bad night. No will at all. Vil offers the way out. He winds the timer anyway.",
    "actors": [
     {
      "who": "villain",
-     "x": 1005,
+     "x": 1025,
      "dir": -1,
-     "s": 1.3,
+     "s": 1.45,
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
+     "bust": true,
      "mood": [
       [
        0,
@@ -1658,10 +1651,10 @@
      "x": 686,
      "y": 490,
      "w": 58,
-     "h": 6,
-     "seed": 2,
+     "h": 8,
+     "seed": 3,
      "lit": 0.95,
-     "thick": 5,
+     "thick": 8,
      "neat": true,
      "layer": "mid"
     },
@@ -1673,19 +1666,7 @@
      "h": 236,
      "seed": 3,
      "lit": 0.75,
-     "thick": 6,
-     "layer": "mid"
-    },
-    {
-     "kind": "tower",
-     "x": 794,
-     "y": 490,
-     "w": 62,
-     "h": 20,
-     "seed": 8,
-     "lit": 0.8,
-     "warm": 0.6,
-     "thick": 5,
+     "thick": 9,
      "neat": true,
      "layer": "mid"
     },
@@ -1823,31 +1804,29 @@
    "in": "cut",
    "place": "kitchen",
    "opts": {
-    "hour": 6.6,
-    "dawn": 0.8,
-    "lamp": 0.3,
-    "photo": "gap"
+    "dawn": 0.75,
+    "lamp": 0.3
    },
    "card": "DAY 20",
    "notes": "Morning light. The big pile goes down, the finished pile goes up, and Vil shrinks.",
    "actors": [
     {
      "who": "villain",
-     "x": 1030,
+     "x": 1000,
      "dir": -1,
      "s": [
       [
        0,
-       1.05
+       1.2
       ],
       [
        9,
-       0.8
+       0.95
       ]
      ],
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
+     "bust": true,
      "mood": [
       [
        0,
@@ -1884,10 +1863,10 @@
      "x": 686,
      "y": 490,
      "w": 58,
-     "h": 6,
-     "seed": 2,
+     "h": 8,
+     "seed": 3,
      "lit": 0.95,
-     "thick": 5,
+     "thick": 8,
      "neat": true,
      "layer": "mid"
     },
@@ -1908,7 +1887,8 @@
      ],
      "seed": 3,
      "lit": 0.75,
-     "thick": 6,
+     "thick": 9,
+     "neat": true,
      "layer": "mid"
     },
     {
@@ -1929,7 +1909,7 @@
      "seed": 8,
      "lit": 0.8,
      "warm": 0.7,
-     "thick": 5,
+     "thick": 8,
      "neat": true,
      "layer": "mid"
     }
@@ -1976,8 +1956,8 @@
      "dir": -1,
      "s": 2.2,
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
+     "bust": true,
      "mood": [
       [
        0,
@@ -2059,11 +2039,14 @@
       ]
      ],
      "seed": 5,
+     "neat": true,
+     "thick": 16,
      "lit": 0.4,
      "layer": "mid"
     },
     {
      "kind": "stairs",
+     "thick": 12,
      "x": 430,
      "y": 600,
      "w": 31.4292,
@@ -2152,7 +2135,6 @@
       ]
      ],
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
      "y": [
       [
@@ -2236,6 +2218,7 @@
    "props": [
     {
      "kind": "stairs",
+     "thick": 12,
      "x": 430,
      "y": 600,
      "w": 31.4292,
@@ -2413,7 +2396,6 @@
      "dir": -1,
      "s": 0.8,
      "pose": "stand",
-     "soft": 3,
      "layer": "back",
      "y": 336,
      "mood": [
@@ -2485,6 +2467,7 @@
    "props": [
     {
      "kind": "stairs",
+     "thick": 12,
      "x": 430,
      "y": 600,
      "w": 31.4292,
@@ -2576,10 +2559,8 @@
    "in": "fade",
    "place": "kitchen",
    "opts": {
-    "hour": 7.2,
     "dawn": 1,
-    "lamp": 0,
-    "photo": "gap"
+    "lamp": 0
    },
    "card": "DAY 30",
    "d": 1.0,
@@ -2612,16 +2593,9 @@
      "seed": 8,
      "lit": 0.8,
      "warm": 0.55,
-     "thick": 5,
+     "thick": 8,
      "neat": true,
      "layer": "front"
-    },
-    {
-     "kind": "timer",
-     "x": 738,
-     "y": 470,
-     "s": 0.3,
-     "left": 0
     }
    ],
    "camera": [
@@ -2649,7 +2623,8 @@
    "place": "street",
    "opts": {
     "rain": 0,
-    "lamps": 1
+    "lamps": 1,
+    "lampX": 916
    },
    "d": 1.0,
    "notes": "The same street. The window is dark, because this time he came down. No words.",
@@ -3050,9 +3025,6 @@
    "dur": 6,
    "in": "fade",
    "place": "blank",
-   "opts": {
-    "embers": 1
-   },
    "d": 1.2,
    "titlecard": {},
    "notes": "End card.",

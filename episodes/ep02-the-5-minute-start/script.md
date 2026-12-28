@@ -3,6 +3,9 @@ Shadow: **Vil**, wearing the excuse "it's too big"   Small action: set a timer f
 
 Shot list: `episodes/ep02-the-5-minute-start/episode.json`. Every shot is a new free `stage` shot. It passes `studio.py check` with no warnings. Render it exactly as written.
 
+## The look: simple
+The episode is set to `"clean": true`: a plain wall, one light, and only the things the story needs. Vil comes out of the dark as a head and shoulders. When his whole body shows, he stands straight.
+
 ## The film in one line
 Vil makes one page look like a tower, until Kit sets a kitchen timer for five minutes, and keeps going after it rings.
 
@@ -17,8 +20,8 @@ Low point at 1:15 (26 %), the decision at 1:51 (39 %), the timer rings at 2:28 (
 | time | shot | picture and direction | Vil says | Kit's caption | secs |
 |---|---|---|---|---|---|
 | 0:00 | hook | Black room, one beam. Kit holds one page. A slow pull back reveals a tower of pages with no top, and Vil behind it. | "You lost 5 hours to 1 page." / "And you never asked why." / "Nobody told you how small it was." | | 14 |
-| 0:14 | seven | Night kitchen, one lamp, clock at 7. He sits upright with one page. The pile jumps from one page to thirty. | "One page? There are thirty." | 7 pm. Just write page one. | 15 |
-| 0:29 | friends | Street. Three friends wave up at his lit window. Vil appears at his shoulder. They wait, then leave. | "Stay in. You have work to do." | I can't. I have to work. | 17 |
+| 0:14 | seven | Night kitchen: a table in one pool of light. He sits upright with one page. The pile jumps from one page to thirty. | "One page? There are thirty." | 7 pm. Just write page one. | 15 |
+| 0:29 | friends | Street. One lamp. A friend waves up at his lit window; two more wait. Vil appears at his shoulder. They wait, then leave. | "Stay in. You have work to do." | I can't. I have to work. | 17 |
 | 0:46 | hours | Locked frame. The clock spins from 7 to midnight. Kit doesn't move; the pile and Vil grow. | "Look at it. It's too big." | I didn't go. I didn't work either. | 16 |
 | 1:02 | photo | The friends' hilltop photo on the fridge, with a gap in the middle. Slow pull back to Kit. | | They left a space for me. | 13 |
 | 1:15 | low | The foot of the tower. Vil speaks gently. **Then silence.** | "It's too big for you, Kit." | What's wrong with me? | 21 |
@@ -28,7 +31,7 @@ Low point at 1:15 (26 %), the decision at 1:51 (39 %), the timer rings at 2:28 (
 | 2:10 | lines | Close on the page: "This is a bad first line." Struck out. "But it's a first line." **No captions.** | | | 14 |
 | 2:24 | ring | The timer rings. **Silence.** He may stop. He looks at the page and writes on. | "There. You can stop now." | The timer stopped. I didn't. | 18 |
 | 2:42 | DAY 3 | Runs until he's empty, hands on hips, a small smile. | | | 8.5 |
-| 2:50 | DAY 8 | Rain, hood up, no will at all. He winds the timer anyway. | "Skip today. Nobody would know." | | 11 |
+| 2:50 | DAY 8 | Hood up, no will at all. He winds the timer anyway. | "Skip today. Nobody would know." | | 11 |
 | 3:01 | DAY 12 | Jumping jacks before sunrise beside the timer. He stops, wipes his brow, goes again. | | | 9 |
 | 3:10 | DAY 20 | Morning. The big pile falls, the finished pile rises, Vil shrinks. | | | 9 |
 | 3:19 | void | Vil's world. Kit holds up one page, and the tower comes down into steps. | "It's still too big." | | 9.5 |

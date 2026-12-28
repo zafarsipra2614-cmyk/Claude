@@ -61,6 +61,20 @@ function hand2(g, x, y, s, skin = KIT.skin, sleeve = KIT.hood, ang = 0) {   // a
 // ---------- the bedroom (wide set, x 0..2200, floor y 600) ----------
 // o: { dawn 0..1, curtains 0..1 open, lamp, dust 0..1, wilt 0..1, rainA, kitInBed (lump), phoneGlow, clock '1:50' }
 const BR = { floor: 600, win: [1040, 250, 112], desk: [1360, 1880], shelfY: 236, stand: [650, 770] };
+function bedSet(g, F, o) {
+  g.fillStyle = '#1a1d30'; g.strokeStyle = '#4e5375'; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(60, F - 230, 28, 230, 9); g.fill(); g.stroke();
+  g.fillStyle = '#23274a'; g.beginPath(); g.roundRect(60, F - 110, 560, 66, 14); g.fill(); g.stroke();
+  g.fillStyle = '#323860'; g.beginPath(); g.roundRect(78, F - 132, 532, 30, 12); g.fill(); g.stroke();
+  g.fillStyle = '#b4b1c8'; g.strokeStyle = '#86849f'; g.beginPath(); g.roundRect(96, F - 162, 140, 40, 18); g.fill(); g.stroke();
+  g.fillStyle = '#1a1d30'; g.fillRect(70, F - 44, 16, 44); g.fillRect(596, F - 44, 16, 44);
+  const lump = o.kitInBed ? 1 : 0, top = lump ? [[150, F - 120], [200, F - 176], [300, F - 186], [420, F - 168], [520, F - 150], [612, F - 138]] : [[180, F - 120], [200, F - 142], [400, F - 146], [612, F - 136]];
+  const bg2 = g.createLinearGradient(0, F - 200, 0, F - 70); bg2.addColorStop(0, '#4b5394'); bg2.addColorStop(1, '#2a305c');
+  g.fillStyle = bg2; g.beginPath(); g.moveTo(top[0][0], F - 70); g.lineTo(...top[0]); for (let i = 1; i < top.length - 1; i++) g.quadraticCurveTo(...top[i], (top[i][0] + top[i + 1][0]) / 2, (top[i][1] + top[i + 1][1]) / 2); g.lineTo(...top[top.length - 1]); g.lineTo(616, F - 70); g.closePath(); g.fill();
+  g.strokeStyle = '#6a70a2'; g.lineWidth = 3; g.stroke();
+  if (lump) { g.save(); g.translate(168, F - 150); head(g, KIT, EXPR.zoned, { back: true }); g.restore(); }
+  if (o.phoneGlow) glow(g, 230, F - 190, 160, '150,205,255', .5 * o.phoneGlow);
+}
 function bedroom(g, t, o = {}) {
   const dawn = o.dawn || 0, F = BR.floor;
   const wallTop = mix('#0e1020', '#3a2c34', dawn), wallBot = mix('#171a2e', '#4a3a3e', dawn);
@@ -103,19 +117,7 @@ function bedroom(g, t, o = {}) {
   const [hh, mm] = (o.clock || STORY.times.night).split(':').map(Number), ma = mm / 60 * 6.2832 - 1.5708, ha = ((hh % 12) + mm / 60) / 12 * 6.2832 - 1.5708;
   g.strokeStyle = '#e4e1ee'; g.lineWidth = 4.6; g.beginPath(); g.moveTo(...ck); g.lineTo(ck[0] + Math.cos(ha) * 16, ck[1] + Math.sin(ha) * 16); g.stroke();
   g.lineWidth = 2.8; g.beginPath(); g.moveTo(...ck); g.lineTo(ck[0] + Math.cos(ma) * 26, ck[1] + Math.sin(ma) * 26); g.stroke(); g.fillStyle = '#ffb547'; g.beginPath(); g.arc(...ck, 3.6, 0, 7); g.fill();
-  // bed
-  g.fillStyle = '#1a1d30'; g.strokeStyle = '#4e5375'; g.lineWidth = 3;
-  g.beginPath(); g.roundRect(60, F - 230, 28, 230, 9); g.fill(); g.stroke();
-  g.fillStyle = '#23274a'; g.beginPath(); g.roundRect(60, F - 110, 560, 66, 14); g.fill(); g.stroke();
-  g.fillStyle = '#323860'; g.beginPath(); g.roundRect(78, F - 132, 532, 30, 12); g.fill(); g.stroke();
-  g.fillStyle = '#b4b1c8'; g.strokeStyle = '#86849f'; g.beginPath(); g.roundRect(96, F - 162, 140, 40, 18); g.fill(); g.stroke();
-  g.fillStyle = '#1a1d30'; g.fillRect(70, F - 44, 16, 44); g.fillRect(596, F - 44, 16, 44);
-  const lump = o.kitInBed ? 1 : 0, top = lump ? [[150, F - 120], [200, F - 176], [300, F - 186], [420, F - 168], [520, F - 150], [612, F - 138]] : [[180, F - 120], [200, F - 142], [400, F - 146], [612, F - 136]];
-  const bg2 = g.createLinearGradient(0, F - 200, 0, F - 70); bg2.addColorStop(0, '#4b5394'); bg2.addColorStop(1, '#2a305c');
-  g.fillStyle = bg2; g.beginPath(); g.moveTo(top[0][0], F - 70); g.lineTo(...top[0]); for (let i = 1; i < top.length - 1; i++) g.quadraticCurveTo(...top[i], (top[i][0] + top[i + 1][0]) / 2, (top[i][1] + top[i + 1][1]) / 2); g.lineTo(...top[top.length - 1]); g.lineTo(616, F - 70); g.closePath(); g.fill();
-  g.strokeStyle = '#6a70a2'; g.lineWidth = 3; g.stroke();
-  if (lump) { g.save(); g.translate(168, F - 150); head(g, KIT, EXPR.zoned, { back: true }); g.restore(); }
-  if (o.phoneGlow) glow(g, 230, F - 190, 160, '150,205,255', .5 * o.phoneGlow);
+  bedSet(g, F, o);
   // nightstand + alarm clock
   const [s0, s1] = BR.stand; g.fillStyle = '#1a1d30'; g.strokeStyle = '#4e5375'; g.beginPath(); g.roundRect(s0, F - 120, s1 - s0, 120, 6); g.fill(); g.stroke();
   g.strokeStyle = '#2e3250'; g.beginPath(); g.moveTo(s0 + 8, F - 60); g.lineTo(s1 - 8, F - 60); g.stroke(); g.fillStyle = '#6a6f92'; g.fillRect((s0 + s1) / 2 - 8, F - 92, 16, 5); g.fillRect((s0 + s1) / 2 - 8, F - 34, 16, 5);
