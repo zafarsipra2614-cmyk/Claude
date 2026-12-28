@@ -11,7 +11,7 @@
   {
    "name": "hook",
    "scene": "stage",
-   "dur": 14,
+   "dur": 10,
    "in": "fade",
    "place": "darkroom",
    "opts": {
@@ -34,11 +34,11 @@
        "watch"
       ],
       [
-       5.4,
+       3.6,
        "sneer"
       ],
       [
-       8.8,
+       6.4,
        "grin"
       ]
      ],
@@ -48,11 +48,11 @@
        0
       ],
       [
-       6,
+       3.4,
        0
       ],
       [
-       7.8,
+       4.8,
        1
       ]
      ]
@@ -69,7 +69,7 @@
        "hollow"
       ],
       [
-       6.6,
+       4.4,
        "doubt"
       ]
      ],
@@ -79,11 +79,11 @@
        0.2
       ],
       [
-       6,
+       3.8,
        0.2
       ],
       [
-       7.2,
+       5,
        -0.2
       ]
      ]
@@ -105,11 +105,11 @@
        0.12
       ],
       [
-       4,
+       2,
        0.12
       ],
       [
-       9,
+       5.8,
        0.42
       ]
      ],
@@ -125,21 +125,21 @@
      0
     ],
     [
-     3.6,
-     540,
-     350,
-     1.5,
+     1.8,
+     530,
+     360,
+     1.6,
      0
     ],
     [
-     8.6,
+     5.8,
      690,
      215,
      0.7,
      0
     ],
     [
-     14,
+     10,
      690,
      215,
      0.72,
@@ -1124,9 +1124,9 @@
    "actors": [
     {
      "who": "villain",
-     "x": 1035,
+     "x": 768,
      "dir": -1,
-     "s": 1.55,
+     "s": 1.12,
      "pose": "stand",
      "layer": "back",
      "bust": true,
@@ -1185,18 +1185,6 @@
      "layer": "mid"
     },
     {
-     "kind": "tower",
-     "x": 885,
-     "y": 490,
-     "w": 100,
-     "h": 300,
-     "seed": 3,
-     "lit": 0.75,
-     "thick": 9,
-     "neat": true,
-     "layer": "mid"
-    },
-    {
      "kind": "timer",
      "x": 738,
      "y": 470,
@@ -1211,16 +1199,16 @@
    "camera": [
     [
      0,
-     770,
-     360,
-     1.08,
+     672,
+     384,
+     2.1,
      0
     ],
     [
      9,
-     750,
-     366,
-     1.18,
+     664,
+     386,
+     2.35,
      0
     ]
    ]
@@ -1579,26 +1567,22 @@
    "actors": [
     {
      "who": "villain",
-     "x": 1025,
-     "dir": -1,
-     "s": 1.45,
-     "pose": "stand",
-     "layer": "back",
-     "bust": true,
-     "mood": [
+     "x": [
       [
        0,
-       "calm"
+       1085
       ],
       [
-       2,
-       "sneer"
-      ],
-      [
-       7,
-       "angry"
+       11,
+       1070
       ]
-     ]
+     ],
+     "dir": -1,
+     "s": 3.1,
+     "pose": "stand",
+     "y": 1075,
+     "back": true,
+     "eyeglow": false
     },
     {
      "who": "hero",
@@ -1659,18 +1643,6 @@
      "layer": "mid"
     },
     {
-     "kind": "tower",
-     "x": 885,
-     "y": 490,
-     "w": 100,
-     "h": 236,
-     "seed": 3,
-     "lit": 0.75,
-     "thick": 9,
-     "neat": true,
-     "layer": "mid"
-    },
-    {
      "kind": "timer",
      "x": 738,
      "y": 470,
@@ -1694,16 +1666,16 @@
    "camera": [
     [
      0,
-     700,
-     360,
-     1.08,
+     760,
+     372,
+     1.2,
      0
     ],
     [
      11,
-     690,
-     366,
-     1.16,
+     745,
+     376,
+     1.3,
      0
     ]
    ]
@@ -2349,7 +2321,7 @@
   {
    "name": "top",
    "scene": "stage",
-   "dur": 9,
+   "dur": 13,
    "in": "cut",
    "place": "void",
    "opts": {
@@ -2359,7 +2331,7 @@
       0.35
      ],
      [
-      4,
+      5.8,
       0
      ]
     ],
@@ -2369,26 +2341,26 @@
       0
      ],
      [
-      4,
+      5.8,
       0
      ],
      [
-      6.8,
+      9.4,
       1
      ]
     ]
    },
    "flash": [
-    4.0
+    5.8
    ],
    "shake": [
     [
-     4.0,
+     5.8,
      9,
      4
     ]
    ],
-   "notes": "Eye to eye, and Vil is the small one now. Kit puts down the last page. Vil breaks.",
+   "notes": "Eye to eye, and Vil is the small one now. A long look: his face falls. Kit puts down the last page. Vil breaks, and the red slowly turns to gold.",
    "actors": [
     {
      "who": "villain",
@@ -2401,10 +2373,14 @@
      "mood": [
       [
        0,
+       "angry"
+      ],
+      [
+       2.2,
        "hurt"
       ],
       [
-       2.4,
+       4,
        "scared"
       ]
      ],
@@ -2414,11 +2390,11 @@
        1
       ],
       [
-       3.95,
+       5.75,
        1
       ],
       [
-       4.05,
+       5.85,
        0
       ]
      ]
@@ -2440,11 +2416,11 @@
        "holdLast"
       ],
       [
-       3.2,
+       5,
        "offer"
       ],
       [
-       5,
+       7,
        null
       ]
      ],
@@ -2454,11 +2430,11 @@
        "calm"
       ],
       [
-       3.2,
+       4.8,
        "determined"
       ],
       [
-       5.4,
+       7.4,
        "relief"
       ]
      ]
@@ -2481,7 +2457,7 @@
      "kind": "shards",
      "x": 950,
      "y": 250,
-     "t": 4.0,
+     "t": 5.8,
      "n": 44,
      "r": 60,
      "layer": "mid"
@@ -2496,8 +2472,8 @@
       868,
       326
      ],
-     "t0": 3.6,
-     "t1": 4.0,
+     "t0": 5.4,
+     "t1": 5.8,
      "sway": 0,
      "s": 0.8,
      "glow": false
@@ -2514,15 +2490,15 @@
        0
       ],
       [
-       3.9,
+       5.7,
        0
       ],
       [
-       4.4,
+       6.2,
        0.5
       ],
       [
-       9,
+       13,
        0.3
       ]
      ]
@@ -2537,17 +2513,17 @@
      0
     ],
     [
-     3.6,
-     860,
-     235,
-     1.62,
+     5.4,
+     870,
+     232,
+     1.75,
      0
     ],
     [
-     9,
+     13,
      830,
      240,
-     1.25,
+     1.2,
      0
     ]
    ]
@@ -3043,15 +3019,15 @@
  ],
  "lines": [
   {
-   "at": "hook+2.2",
+   "at": "hook+.8",
    "text": "You lost 5 hours to 1 page."
   },
   {
-   "at": "hook+5.5",
+   "at": "hook+3.7",
    "text": "And you never asked why."
   },
   {
-   "at": "hook+9",
+   "at": "hook+6.4",
    "text": "Nobody told you how small it was."
   },
   {
@@ -3095,7 +3071,7 @@
    "text": "Stop. You'll fall."
   },
   {
-   "at": "top+4.15",
+   "at": "top+5.95",
    "text": "too big...",
    "style": "dying"
   }
@@ -3203,7 +3179,11 @@
    "mood": "gather"
   },
   {
-   "at": "top+4.1",
+   "at": "top",
+   "mood": "silence"
+  },
+  {
+   "at": "top+5.9",
    "mood": "resolve"
   },
   {
@@ -3390,12 +3370,12 @@
    "d": 8.5
   },
   {
-   "at": "top+4",
+   "at": "top+5.8",
    "kind": "impact",
    "v": 0.8
   },
   {
-   "at": "top+4.05",
+   "at": "top+5.85",
    "kind": "shatter",
    "v": 0.8
   },
