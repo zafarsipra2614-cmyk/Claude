@@ -16,7 +16,7 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `road` | 580 | Dawn road for running and training: pink-gold sky, rising sun, two parallax skylines, lane marks. Any x works; the set follows the camera. Options: speedlines (default true). |
 | `hill` | 472 | The hilltop at sunrise: a big sun low on the horizon, city far below, birds. The summit is at x 560 (floor 472); keep actors within 470-650. Options: sun 0-1 (how far it has risen), warm: 1 (a softer orange sun). |
 | `stadium` | 590 | A race finish: daytime sky, packed cheering stands, banner (props.finish.banner), orange track, a finish arch (props.finish.arch) at x = archX (default 2260). Options: archX, cheer 0-2 (crowd energy). |
-| `kitchen` | 600 | Kit's kitchen table at night or dawn: window, wall clock, fridge with the friends' photo, one lamp, a chair. Seat Kit at x 590, scale 1.15, with pose `sit` or `write`. Options: dawn 0-1, lamp 0-1, rain 0-1, hour (wall clock, keyed: it can spin), photo "gap" / "full" / "none", table (false removes it). |
+| `kitchen` | 600 | Kit's kitchen table at night or dawn: window, wall clock, fridge with the friends' photo, one lamp, a chair. Seat Kit at x 590, scale 1.15, with pose `sit` or `write`. Options: dawn 0-1, lamp 0-1, rain 0-1, hour (wall clock, keyed: it can spin), photo "gap" / "full" / "none", warm 0-1 (clean look: cold light turns amber), table (false removes it). |
 | `blank` | 600 | An empty graded backdrop for title cards, inserts or symbolic moments. Options: top, bottom (hex colours), floorColor, motes (0-1), embers (0-1). |
 
 ## Actors
@@ -52,7 +52,7 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `papers` | storm of failed tests: x, y, n, text, burn (time they catch fire) |
 | `glow`, `beam` | light: x, y, r, color "r,g,b", a (keyed) / x, w, spread, floor |
 | `embers`, `motes`, `rain` | particles |
-| `hand` | big close-up hand + sleeve: x, y, s, ang, from [x, y], t (slides in) |
+| `hand` | big close-up hand + sleeve: x, y, s, ang, from [x, y], t (slides in), bareArm: true (no sleeve, for the sport kit) |
 | `clock` | red alarm-clock digits: x, y, text, s |
 | `paper` | a test paper with a grade (put it at Kit's hand with gesture `phone` so he holds it): x, y, s, rot, text, grade, gradeAt (time the grade stamps on), t |
 | `bag` | heavy punching bag hanging from above: x, top; it swings with `shadowbox` combinations (hits: false to keep it still) |

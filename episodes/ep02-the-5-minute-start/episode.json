@@ -1277,24 +1277,94 @@
   {
    "name": "ring",
    "scene": "stage",
-   "dur": 18,
+   "dur": 5,
    "in": "fade",
+   "place": "blank",
+   "opts": {
+    "top": "#1a1214",
+    "bottom": "#5a3a28",
+    "floorColor": "#7a4e34"
+   },
+   "floor": 560,
+   "d": 0.6,
+   "notes": "Close on the timer. The last three seconds, and it rings.",
+   "actors": [],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 660,
+     "y": 430,
+     "r": 560,
+     "color": "255,196,120",
+     "a": 0.26
+    },
+    {
+     "kind": "timer",
+     "x": 640,
+     "y": 455,
+     "s": 2.2,
+     "run": [
+      0,
+      2.6,
+      1
+     ],
+     "ring": [
+      2.6,
+      4.8
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     440,
+     1.15,
+     0
+    ],
+    [
+     5,
+     640,
+     440,
+     1.3,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "choice",
+   "scene": "stage",
+   "dur": 8.5,
+   "in": "cut",
    "place": "kitchen",
    "opts": {
-    "lamp": 1
+    "lamp": 1,
+    "warm": [
+     [
+      0,
+      0
+     ],
+     [
+      5.8,
+      0
+     ],
+     [
+      8.3,
+      0.4
+     ]
+    ]
    },
-   "d": 0.8,
-   "notes": "The timer rings. Silence. He is allowed to stop. He looks at the pen and keeps going.",
+   "notes": "Silence. He is allowed to stop, and Vil says so. He looks back at the page, and the light begins to warm.",
    "actors": [
     {
      "who": "villain",
      "x": [
       [
        0,
-       1070
+       1050
       ],
       [
-       8,
+       3,
        1030
       ]
      ],
@@ -1309,16 +1379,12 @@
        "watch"
       ],
       [
-       7.2,
+       1,
        "smug"
       ],
       [
-       13,
+       5.8,
        "tense"
-      ],
-      [
-       15,
-       "hurt"
       ]
      ],
      "alpha": [
@@ -1327,11 +1393,11 @@
        0
       ],
       [
-       6.4,
+       0.5,
        0
       ],
       [
-       7.8,
+       1.6,
        1
       ]
      ]
@@ -1343,58 +1409,38 @@
      "pose": [
       [
        0,
-       "write"
-      ],
-      [
-       4.9,
        "sit"
       ],
       [
-       12.4,
+       7,
        "write"
       ]
      ],
      "face": [
       [
        0,
-       "determined"
-      ],
-      [
-       4.9,
        "wonder"
       ],
       [
-       9.6,
+       3.6,
        "doubt"
       ],
       [
-       12.2,
+       6,
        "determined"
-      ],
-      [
-       15.4,
-       "calm"
       ]
      ],
      "tilt": [
       [
        0,
-       0.2
-      ],
-      [
-       4.8,
-       0.2
+       0.02
       ],
       [
        5.4,
        0.02
       ],
       [
-       11.8,
-       0.02
-      ],
-      [
-       12.6,
+       6.4,
        0.2
       ]
      ]
@@ -1430,44 +1476,163 @@
      "x": 738,
      "y": 470,
      "s": 0.3,
-     "run": [
-      0,
-      4.6,
-      1
-     ],
-     "ring": [
-      4.6,
-      6.6
-     ]
+     "left": 0
     }
    ],
    "camera": [
     [
      0,
-     690,
-     400,
-     1.5,
-     0
-    ],
-    [
-     6.6,
-     700,
-     392,
-     1.45,
-     0
-    ],
-    [
-     10,
      770,
-     360,
-     1.1,
+     362,
+     1.12,
      0
     ],
     [
-     18,
-     730,
-     372,
+     8.5,
+     735,
+     370,
      1.24,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "pen",
+   "scene": "stage",
+   "dur": 4.5,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#6a4630",
+    "bottom": "#7e5438"
+   },
+   "notes": "The pen is still moving.",
+   "actors": [],
+   "props": [
+    {
+     "kind": "page",
+     "x": 610,
+     "y": 420,
+     "s": 1.0,
+     "rot": -0.04,
+     "hand": true,
+     "lines": [
+      {
+       "text": "This is a bad first line.",
+       "t": -20,
+       "d": 1,
+       "strike": -10
+      },
+      {
+       "text": "But it's a first line.",
+       "t": -8,
+       "d": 1
+      },
+      {
+       "text": "And here is another.",
+       "t": 0.3,
+       "d": 3.4
+      }
+     ]
+    },
+    {
+     "kind": "glow",
+     "x": 700,
+     "y": 250,
+     "r": 600,
+     "color": "255,200,130",
+     "a": 0.04
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     340,
+     1.3,
+     0
+    ],
+    [
+     4.5,
+     640,
+     352,
+     1.4,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "start3",
+   "scene": "stage",
+   "dur": 2.5,
+   "in": "fade",
+   "place": "blank",
+   "opts": {
+    "top": "#7a4458",
+    "bottom": "#f0a068",
+    "floorColor": "#33242e"
+   },
+   "floor": 560,
+   "card": "DAY 3",
+   "d": 0.6,
+   "notes": "Before the run, the same red timer. Five minutes works for anything.",
+   "actors": [],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 700,
+     "y": 420,
+     "r": 600,
+     "color": "255,190,120",
+     "a": 0.3
+    },
+    {
+     "kind": "timer",
+     "x": 660,
+     "y": 455,
+     "s": 2.2,
+     "left": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       1.7,
+       300
+      ]
+     ]
+    },
+    {
+     "kind": "hand",
+     "x": 520,
+     "y": 505,
+     "from": [
+      250,
+      640
+     ],
+     "t": 0,
+     "s": 1.25,
+     "ang": -0.32,
+     "bareArm": true
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     440,
+     1.15,
+     0
+    ],
+    [
+     2.5,
+     640,
+     440,
+     1.2,
      0
     ]
    ]
@@ -1475,8 +1640,8 @@
   {
    "name": "d3",
    "scene": "stage",
-   "dur": 8.5,
-   "in": "fade",
+   "dur": 7,
+   "in": "cut",
    "place": "road",
    "opts": {
     "speedlines": false,
@@ -1485,8 +1650,6 @@
    },
    "follow": 0,
    "followOffset": 40,
-   "card": "DAY 3",
-   "d": 0.6,
    "notes": "Five minutes of running. It empties him, and he smiles.",
    "actors": [
     {
@@ -1497,8 +1660,8 @@
        500
       ],
       [
-       5,
-       1520
+       4,
+       1316
       ]
      ],
      "s": 1.0,
@@ -1508,7 +1671,7 @@
        "run"
       ],
       [
-       5,
+       4,
        "stand"
       ]
      ],
@@ -1519,7 +1682,7 @@
        null
       ],
       [
-       5.1,
+       4.1,
        "breathe"
       ]
      ],
@@ -1529,7 +1692,7 @@
        "strain"
       ],
       [
-       6.6,
+       5.3,
        "relief"
       ]
      ]
@@ -1545,7 +1708,7 @@
      0
     ],
     [
-     8.5,
+     7,
      0,
      402,
      1.18,
@@ -1560,7 +1723,8 @@
    "in": "cut",
    "place": "kitchen",
    "opts": {
-    "lamp": 0.55
+    "lamp": 0.8,
+    "warm": 0.7
    },
    "card": "DAY 8",
    "notes": "The bad night. No will at all. Vil offers the way out. He winds the timer anyway.",
@@ -2325,48 +2489,52 @@
    "in": "cut",
    "place": "void",
    "opts": {
-    "heat": [
-     [
-      0,
-      0.35
-     ],
-     [
-      5.8,
-      0
-     ]
-    ],
+    "heat": 0.3,
     "peace": [
      [
       0,
       0
      ],
      [
-      5.8,
+      7.2,
       0
      ],
      [
-      9.4,
+      10.4,
       1
      ]
     ]
    },
    "flash": [
-    5.8
+    7.2
    ],
    "shake": [
     [
-     5.8,
-     9,
+     7.2,
+     6,
      4
     ]
    ],
-   "notes": "Eye to eye, and Vil is the small one now. A long look: his face falls. Kit puts down the last page. Vil breaks, and the red slowly turns to gold.",
+   "notes": "Eye to eye, then Vil shrinks and shrinks until he is smaller than the page. His last words come from something tiny. Kit puts down page 30. Vil breaks, and the red slowly turns to gold.",
    "actors": [
     {
      "who": "villain",
-     "x": 962,
+     "x": 945,
      "dir": -1,
-     "s": 0.8,
+     "s": [
+      [
+       0,
+       0.8
+      ],
+      [
+       1.4,
+       0.8
+      ],
+      [
+       4.8,
+       0.2
+      ]
+     ],
      "pose": "stand",
      "layer": "back",
      "y": 336,
@@ -2376,11 +2544,11 @@
        "angry"
       ],
       [
-       2.2,
+       1.6,
        "hurt"
       ],
       [
-       4,
+       3,
        "scared"
       ]
      ],
@@ -2390,11 +2558,11 @@
        1
       ],
       [
-       5.75,
+       7.15,
        1
       ],
       [
-       5.85,
+       7.25,
        0
       ]
      ]
@@ -2416,11 +2584,11 @@
        "holdLast"
       ],
       [
-       5,
+       6.4,
        "offer"
       ],
       [
-       7,
+       8.4,
        null
       ]
      ],
@@ -2430,12 +2598,34 @@
        "calm"
       ],
       [
-       4.8,
+       6.2,
        "determined"
       ],
       [
-       7.4,
+       8.8,
        "relief"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0
+      ],
+      [
+       1.6,
+       0
+      ],
+      [
+       4.6,
+       0.24
+      ],
+      [
+       7.6,
+       0.24
+      ],
+      [
+       9,
+       0
       ]
      ]
     }
@@ -2455,11 +2645,11 @@
     },
     {
      "kind": "shards",
-     "x": 950,
-     "y": 250,
-     "t": 5.8,
-     "n": 44,
-     "r": 60,
+     "x": 945,
+     "y": 312,
+     "t": 7.2,
+     "n": 30,
+     "r": 26,
      "layer": "mid"
     },
     {
@@ -2472,8 +2662,8 @@
       868,
       326
      ],
-     "t0": 5.4,
-     "t1": 5.8,
+     "t0": 6.8,
+     "t1": 7.2,
      "sway": 0,
      "s": 0.8,
      "glow": false
@@ -2490,11 +2680,11 @@
        0
       ],
       [
-       5.7,
+       7.1,
        0
       ],
       [
-       6.2,
+       7.6,
        0.5
       ],
       [
@@ -2513,10 +2703,17 @@
      0
     ],
     [
-     5.4,
-     870,
-     232,
-     1.75,
+     5,
+     882,
+     243,
+     1.62,
+     0
+    ],
+    [
+     7,
+     882,
+     243,
+     1.66,
      0
     ],
     [
@@ -2594,7 +2791,7 @@
   {
    "name": "street2",
    "scene": "stage",
-   "dur": 16,
+   "dur": 15,
    "in": "fade",
    "place": "street",
    "opts": {
@@ -3003,9 +3200,22 @@
    "place": "blank",
    "d": 1.2,
    "titlecard": {},
-   "notes": "End card.",
+   "notes": "End card. The timer sits at 5:00, then starts ticking. Now it's the viewer's turn.",
    "actors": [],
-   "props": [],
+   "props": [
+    {
+     "kind": "timer",
+     "x": 640,
+     "y": 196,
+     "s": 0.82,
+     "run": [
+      2.4,
+      300,
+      1
+     ],
+     "held": true
+    }
+   ],
    "camera": [
     [
      0,
@@ -3053,7 +3263,7 @@
    "text": "Five minutes? That's nothing."
   },
   {
-   "at": "ring+8.4",
+   "at": "choice+2",
    "text": "There. You can stop now.",
    "style": "soft"
   },
@@ -3071,7 +3281,7 @@
    "text": "Stop. You'll fall."
   },
   {
-   "at": "top+5.95",
+   "at": "top+5",
    "text": "too big...",
    "style": "dying"
   }
@@ -3113,7 +3323,7 @@
    "text": "Five minutes. Then I can stop."
   },
   {
-   "at": "ring+14",
+   "at": "pen+.7",
    "d": 3.2,
    "text": "The timer stopped. I didn't."
   },
@@ -3159,11 +3369,11 @@
    "mood": "turn"
   },
   {
-   "at": "ring+4.6",
+   "at": "ring+2.6",
    "mood": "silence"
   },
   {
-   "at": "ring+12.4",
+   "at": "pen",
    "mood": "build"
   },
   {
@@ -3183,7 +3393,7 @@
    "mood": "silence"
   },
   {
-   "at": "top+5.9",
+   "at": "top+7.3",
    "mood": "resolve"
   },
   {
@@ -3321,24 +3531,55 @@
   {
    "at": "ring",
    "kind": "tick",
-   "d": 4.5,
-   "v": 0.8
+   "d": 2.5,
+   "v": 1
   },
   {
    "at": "ring",
    "kind": "pen",
-   "d": 4.6
+   "d": 2.6,
+   "v": 0.7
   },
   {
-   "at": "ring+4.6",
+   "at": "ring+2.6",
    "kind": "ring",
    "d": 2.2
   },
   {
-   "at": "ring+12.6",
+   "at": "choice+7.1",
    "kind": "pen",
-   "d": 5.4,
-   "v": 1.2
+   "d": 1.4
+  },
+  {
+   "at": "pen+.3",
+   "kind": "pen",
+   "d": 3.6,
+   "v": 1.4
+  },
+  {
+   "at": "start3+0.60",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "start3+0.83",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "start3+1.06",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "start3+1.29",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "start3+1.52",
+   "kind": "click",
+   "v": 0.7
   },
   {
    "at": "d8+6.6",
@@ -3370,14 +3611,20 @@
    "d": 8.5
   },
   {
-   "at": "top+5.8",
+   "at": "top+7.2",
    "kind": "impact",
    "v": 0.8
   },
   {
-   "at": "top+5.85",
+   "at": "top+7.25",
    "kind": "shatter",
    "v": 0.8
+  },
+  {
+   "at": "title+2.4",
+   "kind": "tick",
+   "d": 3.5,
+   "v": 0.9
   },
   {
    "at": "photo2+0.1",

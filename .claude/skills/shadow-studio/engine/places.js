@@ -157,11 +157,11 @@ function wallClock(g, x, y, R, hour, dawn) {
   g.lineWidth = 3.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ma) * R * .74, y + Math.sin(ma) * R * .74); g.stroke(); g.fillStyle = '#d9583b'; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
 }
 PLACES.kitchen = {
-  floor: 600, desc: 'The night kitchen: fridge with the friends\' photo (x 150-330), wall clock (450, 205), one hanging lamp over the table (x 640-960, top y 492) with a stool at x 590, window and counter (x 1010-1330). Kit sits at x 590, scale 1.15, pose sit or write. Options: dawn 0-1, lamp 0-1, rain 0-1, hour (clock, e.g. 19.5; keyable), photo "gap" | "full" | "none", table (false hides it), bare: 1 (a plain wall, the table and one light from above; the fridge shows only with a photo, the clock only with clock: 1).',
+  floor: 600, desc: 'The night kitchen: fridge with the friends\' photo (x 150-330), wall clock (450, 205), one hanging lamp over the table (x 640-960, top y 492) with a stool at x 590, window and counter (x 1010-1330). Kit sits at x 590, scale 1.15, pose sit or write. Options: dawn 0-1, lamp 0-1, rain 0-1, hour (clock, e.g. 19.5; keyable), photo "gap" | "full" | "none", table (false hides it), bare: 1 (a plain wall, the table and one light from above; the fridge shows only with a photo, the clock only with clock: 1), warm 0-1 (the night light turns from cold to amber, keyable).',
   look: { tint: '#4a4a8a', a: .08, vign: .85 },
   draw: (g, T, o) => {
     const d = o.dawn ?? 0, F = 600, lamp = o.lamp ?? 1;
-    const wl = g.createLinearGradient(0, -100, 0, F); wl.addColorStop(0, mix('#0f1322', '#5a4a4e', d)); wl.addColorStop(1, mix('#1a2033', '#8a6a5a', d)); g.fillStyle = wl; g.fillRect(-600, -500, 2600, F + 500);
+    const wl = g.createLinearGradient(0, -100, 0, F); const wm = d > 0 ? 0 : o.warm ?? 0; wl.addColorStop(0, wm ? mix('#0f1322', '#2c1c1a', wm) : mix('#0f1322', '#5a4a4e', d)); wl.addColorStop(1, wm ? mix('#1a2033', '#5a3a2a', wm) : mix('#1a2033', '#8a6a5a', d)); g.fillStyle = wl; g.fillRect(-600, -500, 2600, F + 500);
     if (!o.bare) { g.strokeStyle = 'rgba(255,255,255,.03)'; g.lineWidth = 2; for (let y = 372; y < F; y += 38) { g.beginPath(); g.moveTo(-600, y); g.lineTo(2000, y); g.stroke(); } for (let x = -600; x < 2000; x += 76) { g.beginPath(); g.moveTo(x, 372); g.lineTo(x, F); g.stroke(); } }
     g.fillStyle = mix('#0b0d18', '#4a3834', d); g.fillRect(-600, F, 2600, 500); g.fillStyle = mix('#090b14', '#3a2c2a', d); g.fillRect(-600, F - 12, 2600, 12);
     const wx = 1070, wy = 170, ww = 220, wh = 190;
@@ -187,7 +187,7 @@ PLACES.kitchen = {
     }
     if (!o.bare || o.clock) wallClock(g, 450, 205, 46, o.hour ?? 19, d);
     // the hanging lamp and its pool of light
-    if (o.bare) { if (lamp > 0) { beam(g, [[750, -200], [830, -200], [1070, F], [510, F]], '255,214,150', .2 * lamp, .07 * lamp, [790, -200], [790, F]); g.fillStyle = `rgba(255,208,140,${.07 * lamp})`; g.beginPath(); g.ellipse(790, F + 2, 300, 24, 0, 0, 7); g.fill(); } }
+    if (o.bare) { if (lamp > 0) { beam(g, [[750, -200], [830, -200], [1070, F], [510, F]], `255,${Math.round(214 - 24 * wm)},${Math.round(150 - 60 * wm)}`, (.2 + .1 * wm) * lamp, .07 * lamp, [790, -200], [790, F]); g.fillStyle = `rgba(255,208,140,${.07 * lamp})`; g.beginPath(); g.ellipse(790, F + 2, 300, 24, 0, 0, 7); g.fill(); } }
     else {
     g.strokeStyle = '#05060c'; g.lineWidth = 4; g.beginPath(); g.moveTo(790, -500); g.lineTo(790, 172); g.stroke();
     if (lamp > 0) { beam(g, [[756, 214], [824, 214], [1040, F], [540, F]], '255,208,140', .3 * lamp, .05 * lamp, [790, 214], [790, F]); glow(g, 790, 218, 300, '255,196,120', .42 * lamp); }

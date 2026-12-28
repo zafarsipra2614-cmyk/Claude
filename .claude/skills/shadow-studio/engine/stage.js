@@ -173,7 +173,7 @@ const PROPS = {
   embers: (g, p, lt, T) => embers(g, T, p.x ?? 640, p.y ?? 600, p.spread ?? 1400, p.n ?? 60, kNum(p.a ?? .8, lt), p.up ?? 40),
   motes: (g, p, lt, T) => motes(g, T, p.x ?? -200, p.y ?? 0, p.w ?? 1700, p.h ?? 720, p.n ?? 50, p.color || '210,215,255', kNum(p.a ?? .3, lt), p.rise ?? 4),
   rain: (g, p, lt, T, cam) => rain(g, T, cam[0] - 1000, -200, 2000, 1000, p.n ?? 380, kNum(p.a ?? .3, lt), .2, 1100),
-  hand: (g, p, lt) => { const k = p.t !== undefined ? eout(ss(p.t, p.t + .3, lt)) : 1; hand2(g, lerp(p.from?.[0] ?? p.x, p.x, k), lerp(p.from?.[1] ?? p.y, p.y, k), p.s ?? .9, KIT.skin, KIT.hood, p.ang ?? 0); },
+  hand: (g, p, lt) => { const k = p.t !== undefined ? eout(ss(p.t, p.t + .3, lt)) : 1; hand2(g, lerp(p.from?.[0] ?? p.x, p.x, k), lerp(p.from?.[1] ?? p.y, p.y, k), p.s ?? .9, KIT.skin, p.bareArm ? KIT.skin : KIT.hood, p.ang ?? 0); },   // bareArm: true when he wears the sport kit
   // a heavy punching bag hanging from above at x; it swings with Kit's shadowbox combinations (hits: false keeps it still)
   bag: (g, p, lt) => { const x = p.x ?? 760, top = p.top ?? 200, c = (lt * .8) % 1, hit = p.hits === false ? 0 : (c > .1 && c < .5 ? Math.sin((c - .1) / .4 * Math.PI) : 0) + (c > .3 && c < .75 ? Math.sin((c - .3) / .45 * Math.PI) * .8 : 0), ang = hit * .07 + Math.sin(lt * 1.7) * .015;
     g.save(); g.translate(x, -400); g.rotate(-ang); g.strokeStyle = '#3a3846'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, top + 400); g.stroke(); g.translate(0, top + 400);
