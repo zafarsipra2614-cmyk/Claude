@@ -1,6 +1,6 @@
 # Short from Ep. 2: "The timer rang. He didn't stop." (0:57, 1080x1920)
 
-Status: approved and rendered (the-timer-rang-final.mp4).
+Status: approved and rendered (the-timer-rang-black-final.mp4, black backgrounds).
 **Voice:** Vil's seven lines are the ones voiced for the film.
 
 ## Story
@@ -53,7 +53,7 @@ the rebuild, how to start when you feel overwhelmed, too overwhelmed to start, t
 What feels too big right now? Set a timer for five minutes and start it badly. When it rings, you can stop. Tell me what you started.
 ```
 
-**Thumbnail:** thumbnail.jpg (2160x3840). In YouTube Studio on a computer: Content, Shorts, this Short, Thumbnail, Upload file, Save. The account must be verified.
+**Thumbnail:** thumbnail-just-start.jpg (2160x3840). In YouTube Studio on a computer: Content, Shorts, this Short, Thumbnail, Upload file, Save. The account must be verified.
 
 **Related video:** The 5-Minute Start (Ep. 2). In YouTube Studio: Content, this Short, Related video, Save. Ep. 2 must be public or unlisted first.
 

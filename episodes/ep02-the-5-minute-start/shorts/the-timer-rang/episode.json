@@ -3,6 +3,7 @@
  "tagline": "Set five minutes. Begin.",
  "format": "vertical",
  "clean": true,
+ "black": true,
  "cast": {
   "villain": {
    "name": "Vil"
@@ -385,7 +386,7 @@
      "y": 430,
      "r": 560,
      "color": "255,196,120",
-     "a": 0.26
+     "a": 0.13
     },
     {
      "kind": "timer",
@@ -437,9 +438,9 @@
     ]
    ],
    "opts": {
-    "top": "#1a1214",
-    "bottom": "#5a3a28",
-    "floorColor": "#7a4e34"
+    "top": "#010101",
+    "bottom": "#070504",
+    "floorColor": "#120c09"
    },
    "floor": 560
   },
@@ -491,8 +492,8 @@
     ]
    ],
    "opts": {
-    "top": "#8a6244",
-    "bottom": "#9a7050"
+    "top": "#030303",
+    "bottom": "#0b0908"
    },
    "look": {
     "vign": 0.12
@@ -513,7 +514,7 @@
      "y": 430,
      "r": 560,
      "color": "255,196,120",
-     "a": 0.26
+     "a": 0.13
     },
     {
      "kind": "timer",
@@ -548,9 +549,9 @@
     ]
    ],
    "opts": {
-    "top": "#1a1214",
-    "bottom": "#5a3a28",
-    "floorColor": "#7a4e34"
+    "top": "#010101",
+    "bottom": "#070504",
+    "floorColor": "#120c09"
    },
    "floor": 560
   },
@@ -744,8 +745,8 @@
     ]
    ],
    "opts": {
-    "top": "#8a6244",
-    "bottom": "#9a7050"
+    "top": "#030303",
+    "bottom": "#0b0908"
    },
    "look": {
     "vign": 0.12
@@ -1010,7 +1011,11 @@
     ]
    ],
    "d": 0.4,
-   "titlecard": {}
+   "titlecard": {},
+   "opts": {
+    "top": "#000000",
+    "bottom": "#030303"
+   }
   }
  ],
  "lines": [

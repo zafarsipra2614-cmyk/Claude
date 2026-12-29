@@ -95,12 +95,12 @@ PLACES.rooftop = {
 };
 
 PLACES.darkroom = {
-  floor: 562, desc: 'Rock bottom: pure black with one cold beam of light from above onto a pool on the floor at x 640. Good for lonely, quiet moments. Options: beamX (default 640), warm (0-1: the beam turns gold), motes: false (no dust).',
+  floor: 562, desc: 'Rock bottom: pure black with one cold beam of light from above onto a pool on the floor at x 640. Good for lonely, quiet moments. Options: beamX (default 640), warm (0-1: the beam turns gold), motes: false (no dust), black: 1 (a neutral beam instead of a blue one).',
   look: { tint: '#3a4a7a', a: .2, vign: .95 },
   draw: (g, T, o) => {
-    const bx = o.beamX ?? 640, top = VERTICAL ? -620 : -200, col = o.warm ? '255,210,150' : '200,210,255';
-    g.fillStyle = '#010103'; g.fillRect(-600, -400, 2500, 1500);
-    beam(g, [[bx - 40, top], [bx + 40, top], [bx + 220, 562], [bx - 220, 562]], col, .14, .05, [bx, top], [bx, 562]);
+    const bx = o.beamX ?? 640, top = VERTICAL ? -620 : -200, col = o.warm ? '255,210,150' : o.black ? '225,222,216' : '200,210,255', q = o.black ? .7 : 1;
+    g.fillStyle = o.black ? '#010101' : '#010103'; g.fillRect(-600, -400, 2500, 1500);
+    beam(g, [[bx - 40, top], [bx + 40, top], [bx + 220, 562], [bx - 220, 562]], col, .14 * q, .05 * q, [bx, top], [bx, 562]);
     g.fillStyle = `rgba(${col},.1)`; g.beginPath(); g.ellipse(bx, 564, 230, 30, 0, 0, 7); g.fill();
     if (o.motes !== false) motes(g, T, bx - 190, 0, 380, 560, 40, col, .35, 3);
   },
@@ -157,13 +157,13 @@ function wallClock(g, x, y, R, hour, dawn) {
   g.lineWidth = 3.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ma) * R * .74, y + Math.sin(ma) * R * .74); g.stroke(); g.fillStyle = '#d9583b'; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
 }
 PLACES.kitchen = {
-  floor: 600, desc: 'The night kitchen: fridge with the friends\' photo (x 150-330), wall clock (450, 205), one hanging lamp over the table (x 640-960, top y 492) with a stool at x 590, window and counter (x 1010-1330). Kit sits at x 590, scale 1.15, pose sit or write. Options: dawn 0-1, lamp 0-1, rain 0-1, hour (clock, e.g. 19.5; keyable), photo "gap" | "full" | "none", table (false hides it), bare: 1 (a plain wall, the table and one light from above; the fridge shows only with a photo, the clock only with clock: 1), warm 0-1 (the night light turns from cold to amber, keyable).',
+  floor: 600, desc: 'The night kitchen: fridge with the friends\' photo (x 150-330), wall clock (450, 205), one hanging lamp over the table (x 640-960, top y 492) with a stool at x 590, window and counter (x 1010-1330). Kit sits at x 590, scale 1.15, pose sit or write. Options: dawn 0-1, lamp 0-1, rain 0-1, hour (clock, e.g. 19.5; keyable), photo "gap" | "full" | "none", table (false hides it), bare: 1 (a plain wall, the table and one light from above; the fridge shows only with a photo, the clock only with clock: 1), warm 0-1 (the night light turns from cold to amber, keyable), black: 1 (black walls instead of blue).',
   look: { tint: '#4a4a8a', a: .08, vign: .85 },
   draw: (g, T, o) => {
     const d = o.dawn ?? 0, F = 600, lamp = o.lamp ?? 1;
-    const wl = g.createLinearGradient(0, -100, 0, F); const wm = o.warm ?? 0, m3 = (a, b, c) => { const A = hx(a), B = hx(b), C = hx(c); return `rgb(${[0, 1, 2].map(i => lerp(lerp(A[i], B[i], wm), C[i], d) | 0).join(',')})`; }; wl.addColorStop(0, m3('#0f1322', '#2c1c1a', '#5a4a4e')); wl.addColorStop(1, m3('#1a2033', '#5a3a2a', '#8a6a5a')); g.fillStyle = wl; g.fillRect(-600, -500, 2600, F + 500);
+    const wl = g.createLinearGradient(0, -100, 0, F); const wm = o.warm ?? 0, m3 = (a, b, c) => { const A = hx(a), B = hx(b), C = hx(c); return `rgb(${[0, 1, 2].map(i => lerp(lerp(A[i], B[i], wm), C[i], d) | 0).join(',')})`; }; wl.addColorStop(0, o.black ? m3('#010101', '#040302', '#5a4a4e') : m3('#0f1322', '#2c1c1a', '#5a4a4e')); wl.addColorStop(1, o.black ? m3('#060606', '#100b08', '#8a6a5a') : m3('#1a2033', '#5a3a2a', '#8a6a5a')); g.fillStyle = wl; g.fillRect(-600, -500, 2600, F + 500);
     if (!o.bare) { g.strokeStyle = 'rgba(255,255,255,.03)'; g.lineWidth = 2; for (let y = 372; y < F; y += 38) { g.beginPath(); g.moveTo(-600, y); g.lineTo(2000, y); g.stroke(); } for (let x = -600; x < 2000; x += 76) { g.beginPath(); g.moveTo(x, 372); g.lineTo(x, F); g.stroke(); } }
-    g.fillStyle = mix('#0b0d18', '#4a3834', d); g.fillRect(-600, F, 2600, 500); g.fillStyle = mix('#090b14', '#3a2c2a', d); g.fillRect(-600, F - 12, 2600, 12);
+    g.fillStyle = mix(o.black ? '#020202' : '#0b0d18', '#4a3834', d); g.fillRect(-600, F, 2600, 500); g.fillStyle = mix(o.black ? '#010101' : '#090b14', '#3a2c2a', d); g.fillRect(-600, F - 12, 2600, 12);
     const wx = 1070, wy = 170, ww = 220, wh = 190;
     if (!o.bare) {
     // window over the counter
@@ -187,7 +187,7 @@ PLACES.kitchen = {
     }
     if (!o.bare || o.clock) wallClock(g, 450, 205, 46, o.hour ?? 19, d);
     // the hanging lamp and its pool of light
-    if (o.bare) { if (lamp > 0) { beam(g, [[750, -200], [830, -200], [1070, F], [510, F]], `255,${Math.round(214 - 24 * wm)},${Math.round(150 - 60 * wm)}`, (.2 + .1 * wm) * lamp, .07 * lamp, [790, -200], [790, F]); g.fillStyle = `rgba(255,208,140,${.07 * lamp})`; g.beginPath(); g.ellipse(790, F + 2, 300, 24, 0, 0, 7); g.fill(); } }
+    if (o.bare) { if (lamp > 0) { beam(g, [[750, -200], [830, -200], [1070, F], [510, F]], o.black ? `255,${Math.round(226 - 16 * wm)},${Math.round(200 - 40 * wm)}` : `255,${Math.round(214 - 24 * wm)},${Math.round(150 - 60 * wm)}`, (.2 + .1 * wm) * lamp * (o.black ? .6 : 1), .07 * lamp * (o.black ? .6 : 1), [790, -200], [790, F]); g.fillStyle = `rgba(255,208,140,${.07 * lamp})`; g.beginPath(); g.ellipse(790, F + 2, 300, 24, 0, 0, 7); g.fill(); } }
     else {
     g.strokeStyle = '#05060c'; g.lineWidth = 4; g.beginPath(); g.moveTo(790, -500); g.lineTo(790, 172); g.stroke();
     if (lamp > 0) { beam(g, [[756, 214], [824, 214], [1040, F], [540, F]], '255,208,140', .3 * lamp, .05 * lamp, [790, 214], [790, F]); glow(g, 790, 218, 300, '255,196,120', .42 * lamp); }

@@ -241,7 +241,8 @@ const PROPS = {
 SHOTS.stage = (g, lt, T, sh) => {
   const P = PLACES[sh.place] || PLACES.blank, o = sh.opts || {}, floor = sh.floor ?? P.floor;
   const oo = {}; for (const k in o) oo[k] = kNum(o[k], lt);   // place options may be keyed too
-  if (STORY.clean) { oo.bare ??= 1; oo.motes ??= false; oo.skyline ??= false; }   // "clean": true strips every place in the episode to its essentials
+  if (STORY.clean) { oo.bare ??= 1; oo.motes ??= false; oo.skyline ??= false; }
+  if (STORY.black) oo.black ??= 1;   // "black": true gives the kitchen and darkroom black backgrounds with no blue in them   // "clean": true strips every place in the episode to its essentials
   const cam = resolveCam(sh, lt, floor);
   const shake = (sh.shake || []).reduce((s, [h, amp, d]) => s + (lt > h ? (amp ?? 14) * Math.exp(-(lt - h) * (d ?? 6)) : 0), 0);
   g.save(); applyCam(g, cam, shake, T);
@@ -257,7 +258,7 @@ SHOTS.stage = (g, lt, T, sh) => {
   for (const p of props) if ((!p.layer || p.layer === 'front') && PROPS[p.kind]) PROPS[p.kind](g, p, lt, T, cam);
   if (P.weather) P.weather(g, T, oo, cam);
   g.restore();
-  const L = { ...P.look, ...(sh.look || {}) };
+  const L = { ...P.look, ...(oo.black ? { a: 0 } : {}), ...(sh.look || {}) };
   if (L.a > 0) tint(g, L.tint, L.a, 'soft-light');
   for (const f of sh.flash || []) { const k = Math.max(0, 1 - Math.abs(lt - f) * 6); if (k > 0) { g.fillStyle = `rgba(255,250,240,${.8 * k})`; g.fillRect(0, 0, W, H); } }
   vign(g, L.vign ?? .8);

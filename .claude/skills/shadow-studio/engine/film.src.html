@@ -69,7 +69,8 @@ function captions(t) {
   O.textAlign = 'center'; O.textBaseline = 'alphabetic';
   const lines = [];
   for (const c of CUES.kit) if (t >= c.t - .2 && t < c.t + c.d + .4) lines.push({ t: c.t, d: c.d, text: c.text, col: '239,234,246', a: Math.min(1, (t - c.t + .2) / .3) * Math.min(1, (c.t + c.d + .4 - t) / .4) });
-  for (const v of CUES.vo) { const d = CUES.voDur[v.id]; if (t >= v.t - .1 && t < v.t + d + .6) lines.push({ t: v.t, d, text: v.text, col: hx(STORY.villain.subtitle).join(','), a: Math.min(1, (t - v.t + .1) / .25) * Math.min(1, (v.t + d + .6 - t) / .4), red: 1 }); }
+  for (const v of CUES.vo) { const d = CUES.voDur[v.id], end = Math.min(v.t + d + .6, ...CUES.vo.filter(n => n.t > v.t).map(n => Math.max(v.t + d, n.t - .1)));   // a subtitle is gone before the next one fades in
+    if (t >= v.t - .1 && t < end) lines.push({ t: v.t, d, text: v.text, col: hx(STORY.villain.subtitle).join(','), a: Math.min(1, (t - v.t + .1) / .25) * Math.min(1, (end - t) / Math.min(.4, end - v.t - d + .1)), red: 1 }); }
   if (VERTICAL) {   // one sentence at a time, two rows at most, always in the clear space at the top: never over a character
     O.font = '700 100px Gaegu, "Patrick Hand", cursive'; O.lineJoin = 'round';
     for (const l of lines) {
