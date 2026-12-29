@@ -23,17 +23,19 @@ For a change after approval, edit `episode.json`, then run `stills <ep> <shot na
 
 ## Hard rules (the user's standing direction)
 
-- Long videos are 5:00 or under. Shorts are under 60 seconds.
+- Long videos are 5:00 or under. Shorts are under 60 seconds and use `"format": "vertical"` (see `references/episode-format.md`).
 - Kit never kneels. At his lowest he sits on the floor or doubles over on his feet.
 - The villain is Vil in every episode; the excuse he wears changes.
 - Every film ends on the end card: the episode title, its motivating line as the tagline, and THE REBUILD small in amber underneath (drawn from `brand` in defaults.json).
 
 - Kit and the villain look the same in every frame and every episode: the rig is shared, so never draw them by hand inside a scene.
+- Keep frames uncluttered: start new episodes with `"clean": true` (see `references/episode-format.md`). Vil's legs are straight, never bent.
 - No baseless movement: every camera move and every motion has a story reason. Hold still when nothing needs to move.
 - Hands look natural: arms never stretch (the rig caps them), gestures read clearly, and hands don't cover the face unless the beat is grief or shock.
 - Text must be legible: captions are at most 46 characters, one subtitle on screen at a time, and on-screen props are big enough to read at phone size.
 - No section-title dividers. The episode flows as one film; places, light and music mark the chapters.
 - Walks are real walks. The stage moves a walking, trudging or running actor at one steady speed through each `x` segment and drives the legs from that movement, so planted feet never slide, at any speed or scale. Give walks a natural speed (walk about 70 to 110 px/s at scale 1, run 200 to 330) and face the way they travel. `studio.py check` warns when a walk would shuffle, scurry or go backwards: fix every one of those warnings before the render.
+- Let the film flow. Cut inside a scene, `dissolve` when time or place changes, and `fade` through black only two or three times, where the story goes dark. Constant black fades make a film feel jerky (MJZ, Ep. 3).
 - Pace is cinematic: about 12 to 16 story shots for a 4-minute film (montage and fight count as one each), story shots of 8 to 15 s, a beat of picture before and after every line, and silences. When over time, cut a beat; never speed one up.
 - Music follows the emotion: low and sparse while Kit is down, building at the decision, full at the win.
 

@@ -28,6 +28,37 @@ The film is a short documentary-style story the viewer can follow without effort
 - **Walks are real walks.** A walk crosses a natural distance for its time (about 70 to 110 px/s at scale 1, about 1.5 to 2 steps a second). Don't push Kit across the frame to save time: give the walk the time or cut it. `studio.py check` warns when a walk would shuffle, scurry or go backwards; fix every walk warning.
 - **The story reads with the sound off.** Light, place and Kit's body carry the story; words only deepen it.
 
+## Heart: a person before a habit (the user's rule)
+
+The user asked for more heartfelt storytelling. Settle these before writing any beat.
+
+1. **Open on what Kit wants, or who he wants it for.** The habit only matters because it stands in the way of that.
+2. **One object carries the film.** Something Kit can hold, seen at least four times. It means something different each time, so the viewer reads the story from it.
+3. **Failure repeats in the same frame, shorter each time.** Repetition shows the time slipping away without a caption saying so.
+4. **Vil is at his kindest when Kit is at his lowest.** Comfort is why Kit stays. An insult is easy to refuse.
+5. **Show the hurt; never name it.** If a caption says what Kit feels, replace it with something he does or can't do ("She'd hear it in my voice.", not "I was ashamed.").
+6. **The turn makes the plan smaller.** Kit doesn't become stronger. He asks less of himself and starts now. Vil comes along at first.
+7. **Let him fail once more after the turn.** What changed is how he comes back.
+8. **Picture first, then Vil (the user's rule).** Show the moment, then let Vil speak over it. He never tells the viewer something they haven't just seen, and never narrates backstory. This includes the hook: open on 4 to 6 s of wordless picture that tells the story by itself, then his first line. Put the second he comes in beside each hook line.
+9. **Fewer words.** Aim for 12 or fewer lines from Vil. If the picture says it, cut the line.
+
+## The buildup every episode shares (the user's rule)
+
+Every video tells the same kind of story, in this order:
+
+1. **Vil tries to stop Kit.**
+2. **Kit follows his lead.** Show him doing what Vil says, and what it costs.
+3. **Kit looks around at the world and realizes.** He sees something true out there with his own eyes. Nobody explains it to him.
+4. **He takes action.** One small step.
+5. **He puts in effort,** and the viewer sees how hard it is.
+6. **That effort makes him so strong that Vil is defeated.** The win comes from the work, not from a trick or a lucky blow.
+
+**Never repeat the final confrontation.** Each episode gets its own place, its own way for Vil to push back and its own way for him to lose, grown from that episode's excuse. Before staging it, read the endings of the earlier episodes and choose something none of them did. Used so far:
+- Ep. 1: a fight in Vil's red world.
+- Ep. 2: at Kit's own table. Vil pushes with his whole weight, can't move him, and shrinks until the morning light takes him.
+
+A strong way to show the strength: stage one moment twice. Early on, Vil stops Kit with one hand. Near the end he tries the same thing, and Kit doesn't move.
+
 ## How to make it motivating
 
 Motivation is an emotional curve, not a speech. Build it in this order.
@@ -35,10 +66,10 @@ Motivation is an emotional curve, not a speech. Build it in this order.
 1. **Recognition in 10 seconds.** Open on a moment the viewer has lived, with a time, an object or a number in it ("1:50 am. Just one more video."). Specific beats general every time.
 2. **The cost has to hurt.** At least one struggle beat costs Kit something he loves (a person, a dream, a chance), not just time. Time lost is a fact; a dream lost is a feeling.
 3. **Let the low point breathe.** Rock bottom gets 3 to 5 seconds of near silence with no words over it, one light source, the camera still. Viewers need room to feel it themselves. This is where they decide whether to keep watching.
-4. **The turn is a choice, and it is Kit's.** No mentor, no lucky break, no speech. Something small reminds him who he wanted to be (the old notebook, a photo, a sunrise), and he decides. His caption is two or three words.
+4. **The turn is a choice, and it is Kit's.** No mentor, no lucky break, no speech. He looks at the world around him, sees something small and true (someone laying one brick, a runner, a photo), and he decides. His caption is two or three words.
 5. **The action is small and shown up close.** A finger on the switch, laces pulled tight, a pen touching paper. Slow the cut down here: the smallest act gets the biggest framing.
 6. **Show the work, and show it being hard.** Between the turn and the win, give 4 to 6 short beats of Kit actually doing the work (running, jump rope, curls, the heavy bag, studying with the phone face down), each 6 to 9 s with a DAY card. At least two of them show him struggling: he stops, doubts, wipes his brow or catches his breath, then starts again. At least one shows the old pull (the phone lights up, Vil whispers) and Kit ignoring it. The viewer must feel the bricks stacking and believe the change was earned.
-7. **The shadow fights back right before the win, short and crisp.** One lure, one refusal, one blow: about 30 to 40 seconds in total, with no long brawl and no melodrama. Kit refuses and the win costs him effort. An easy win motivates no one, and an overlong one bores.
+7. **The shadow fights back right before the win, short and crisp, and differently in every episode.** One lure, one refusal, one defeat: about 30 to 40 seconds in total, with no long brawl and no melodrama. It doesn't need a punch or a red world (see the buildup above). Kit wins because of the effort we have watched. An easy win motivates no one, and an overlong one bores.
 8. **Pay off on the person, not the trophy.** End the win on Kit's face and breath at the finish or the hilltop, light fully warm.
 9. **The last caption is something the viewer can say to themselves.** Present tense, under eight words ("Later never comes." / "So I started now."). Then two seconds of silence and the end card, whose motivating line turns Kit's lesson into one command for the viewer ("Switch it off. Start now."). Never repeat the last caption word for word.
 
@@ -56,29 +87,34 @@ You direct through shadow-studio's library. **Build every beat as a free `stage`
 - **Kit's pose.** Standing, walking, running or sitting upright. Never kneeling, crouching or hunched over (no `pushup`, `crouch`, `crouchTie`, `cower`, `sitFloor`, and avoid `sitDesk`, which leans forward). At his lowest he stands still in the light.
 - **Kit's feel.** Name the feel for each beat (tired, guilty, hollow, crying, determined, fierce, relief, proud). It should change at the turn, never before.
 - **The shadow's face acts.** Key Vil's mood on every story beat, never one mood for a whole shot: he sneers while he lies, grins when Kit gives in, tenses when Kit looks at his dreams, flinches into anger when Kit resists, looks hurt when refused, and is scared at the end. Keep his head in frame whenever he is in the shot.
-- **The shadow.** It grows while Kit waits and shrinks as he acts. Soft voice throughout; at most one raised line per film, and usually none. It breaks apart whispering the excuse it wore.
+- **Vil's body.** Show him whole, head to feet, on straight legs. Only a close-up on Kit's face or a shot over Vil's shoulder may crop him.
+- **The shadow.** It grows while Kit waits and shrinks as he acts. Soft voice throughout; at most one raised line per film, and usually none. At the end it whispers the excuse it wore.
 - **Sound.** Name the music mood per movement, and mark the one silence.
 
 ## Steps
 
-1. **Hooks.** Write five cold-open lines that work over the opening picture, put them in `hooks.txt`, and run `python3 ../yt-script/hookscore.py hooks.txt`. **The highest score wins. This is the user's rule.** Only if two lines tie does fit with the picture break the tie. Do not overrule the scorer on taste. If the winner runs long, make sure the cold open gives it time (a line of up to about 4 s fits the 9 s `cold` scene).
+1. **Hooks.** Design the wordless opening picture first. Then write five cold-open lines that land on what it has just shown, put them in `hooks.txt`, and run `python3 ../yt-script/hookscore.py hooks.txt`. **The highest score wins. This is the user's rule.** Only if two lines tie does fit with the picture break the tie. Do not overrule the scorer on taste. If the winner runs long, make sure the cold open gives it time (a line of up to about 4 s fits the 9 s `cold` scene).
 2. **Energy curve and beats.** Fit the runtime budget. One line per beat: where Kit is, what he is doing, what it costs him. If a place or prop isn't in the library, mark it `[NEW: ...]` and either use the nearest honest alternative or tell the user it needs building.
 3. **Words.** The shadow's lines (2 to 8 words, second person), Kit's captions (first person, at most 46 characters, about one a minute), and the closing caption.
 4. **Direction.** Fill the direction column for every beat using the section above.
 5. **Motivation check.** Answer each with yes or no. Any "no" is rewritten before moving on.
+   - Does the film open on a want or a person, and does one object carry it?
+   - Is the hurt shown, with no caption naming the feeling?
+   - Has the picture shown it before each of Vil's lines, and does the story make sense with his voice off?
    - Would the viewer recognise their own night in the first 10 seconds?
    - Does at least one struggle beat cost Kit something he loves?
    - Is there a silent low point of 3 seconds or more?
    - Is the turn Kit's own choice, with no rescuer?
    - Is the action small enough to do tonight, and shown close?
    - Does the proof visibly escalate, with the music building?
-   - Does Vil fight back just before the win, in under 40 seconds?
+   - Does the story follow the shared buildup, with Kit following Vil first and realizing by looking at the world?
+   - Does Vil fight back just before the win, in under 40 seconds, in a way no earlier episode used?
    - Does Kit visibly work for the change, struggling at least twice, before the win?
    - Does Vil's expression change on every beat, with his head in frame?
    - Pacing: 16 story shots or fewer, story shots of 8 s or more, three wordless moments, and no walk warnings from `studio.py check`?
    - Is the last caption under eight words, present tense, and not a lecture?
    - Is the total 5:00 or under?
-6. **Shorts.** Mark 2 or 3 moments that work with no context: one exchange between Kit and the shadow with a turn in it, 20 to 50 seconds, ending on a line that lands alone. Give each its start and end beat and its own first line. shadow-studio renders 16:9, so note that Shorts need a 9:16 reframe.
+6. **Shorts.** Mark 2 or 3 moments that work with no context: one exchange between Kit and the shadow with a turn in it, 20 to 50 seconds, ending on a line that lands alone. Give each its start and end beat and its own first line. shadow-studio renders Shorts as their own vertical episode (`"format": "vertical"`).
 7. **Originality pass.** Reread against `channel.md`. Any line that sounds like a famous speech or another channel's catchphrase gets rewritten.
 
 ## script.md

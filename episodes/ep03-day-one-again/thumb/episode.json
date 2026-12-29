@@ -1,0 +1,91 @@
+{
+ "title": "THE REBUILD",
+ "tagline": "One day, one brick.",
+ "cast": {
+  "villain": {
+   "name": "Vil"
+  }
+ },
+ "notes": "Thumbnail plates for Ep. 3, not a film.",
+ "shots": [
+  {
+   "name": "newyear",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "place": "darkroom",
+   "opts": {
+    "beamX": 930
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "x": 860,
+     "s": 1.1,
+     "pose": "stand",
+     "face": "hollow",
+     "tilt": 0.1
+    }
+   ],
+   "props": [
+    {
+     "kind": "firework",
+     "layer": "back",
+     "x": 985,
+     "y": 228,
+     "r": 112,
+     "color": "255,181,71",
+     "n": 13,
+     "w": 4.6
+    },
+    {
+     "kind": "firework",
+     "layer": "back",
+     "x": 985,
+     "y": 228,
+     "r": 60,
+     "color": "255,225,160",
+     "n": 9,
+     "w": 3.4
+    },
+    {
+     "kind": "partyhat",
+     "x": 851,
+     "y": 254,
+     "s": 0.95,
+     "rot": -0.16
+    },
+    {
+     "kind": "glow",
+     "x": 870,
+     "y": 300,
+     "r": 170,
+     "color": "255,240,205",
+     "a": 0.22
+    }
+   ],
+   "camera": [
+    [
+     0,
+     706,
+     315,
+     1.72,
+     0
+    ]
+   ],
+   "notes": "Kit in a crooked party hat, worn out, with everyone else's fireworks behind him.",
+   "look": {
+    "vign": 0.45
+   }
+  }
+ ],
+ "lines": [],
+ "thoughts": [],
+ "sfx": [],
+ "music": [
+  {
+   "at": "newyear",
+   "mood": "silence"
+  }
+ ]
+}

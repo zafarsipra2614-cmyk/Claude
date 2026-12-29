@@ -1,6 +1,8 @@
 // Shared drawing library for the film: helpers, camera, Kit and Later.
-// World space is a 1280x720 stage; the engine scales it to 1920x1080.
-const W = 1280, H = 720;
+// World space is a 1280x720 stage; the engine scales it to 1920x1080. A vertical episode ("format": "vertical", for Shorts)
+// looks at the same world through a 720x1280 window, scaled to 1080x1920.
+const VERTICAL = typeof STORY !== 'undefined' && !!STORY && STORY.format === 'vertical';
+const W = VERTICAL ? 720 : 1280, H = VERTICAL ? 1280 : 720;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, k) => a + (b - a) * k;
 const ss = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
@@ -62,9 +64,9 @@ function shadowArm(g, S, E, Hd, fill) {
     }
     const a = Math.atan2(Hd[1] - E[1], Hd[0] - E[0]), hr = 12.5 + w / 2, a0 = Math.atan2(E[1] - S[1], E[0] - S[0]);
     g.beginPath(); g.moveTo(...L[0]); g.lineTo(...L[1]); g.lineTo(...L[2]);
-    g.ellipse(Hd[0] + Math.cos(a) * 3, Hd[1] + Math.sin(a) * 3, hr, hr * .84, a, -Math.PI / 2, Math.PI / 2);   // the mitten hand
+    g.ellipse(Hd[0] + Math.cos(a) * 3, Hd[1] + Math.sin(a) * 3, hr, hr * .84, a, Math.PI / 2, -Math.PI / 2, true);   // the mitten hand
     g.lineTo(...R[2]); g.lineTo(...R[1]); g.lineTo(...R[0]);
-    g.arc(S[0], S[1], wd[0], a0 - Math.PI * 1.5, a0 - Math.PI / 2, true);   // rounded shoulder
+    g.arc(S[0], S[1], wd[0], a0 - Math.PI / 2, a0 - Math.PI * 1.5, true);   // rounded shoulder
     g.closePath(); g.fill('nonzero');
   };
   g.fillStyle = 'rgba(160,165,235,.34)'; outline(3.5);
@@ -122,6 +124,8 @@ const ex = (a, b, k) => { const A = typeof a === 'string' ? EXPR[a] : a, B = typ
 // the cast and prop text come from the episode merged over defaults.json (STORY is injected by studio.py build)
 const HERO = STORY.hero, VIL = STORY.villain, VGLOW = VIL.glow;
 const KIT = { skin: HERO.skin, hood: HERO.hoodie, pants: HERO.pants, shoes: HERO.shoes, hair: HERO.hair, hairCol: HERO.hair_color, glasses: HERO.glasses, outfit: HERO.outfit || 'hoodie' };
+// Kit's mum: her own colours, her hair in a bun, a long knitted cardigan and a scarf. Never a hoodie (the user's rule).
+const MUM = { skin: '#f3e4d6', hood: '#8d4a63', pants: '#3c3a52', shoes: '#2f8f8a', hair: 'bun', hairCol: '#6f5a56', glasses: true, outfit: 'cardigan' };
 const SHADOW = { skin: '#06050a', hood: '#06050a', pants: '#06050a', shadow: true };
 
 // Face parameters (all optional, 0 when missing):
@@ -211,6 +215,7 @@ function hair(g, V) {
   if (V.hair === 'curl') { g.lineWidth = 5; g.beginPath(); g.moveTo(-2, -49); g.bezierCurveTo(-8, -70, 14, -76, 12, -62); g.bezierCurveTo(10, -54, 0, -58, 4, -64); g.stroke(); }
   if (V.hair === 'bob') { g.beginPath(); g.moveTo(-54, 10); g.bezierCurveTo(-62, -44, -20, -60, 6, -56); g.bezierCurveTo(40, -54, 60, -30, 54, 8); g.quadraticCurveTo(40, -24, 6, -30); g.quadraticCurveTo(-30, -30, -54, 10); g.fill(); }
   if (V.hair === 'curly') { for (let i = 0; i < 9; i++) { const a = Math.PI * (1.08 + i * .105); g.beginPath(); g.arc(Math.cos(a) * 46, Math.sin(a) * 44 - 4, 15, 0, 7); g.fill(); } }
+  if (V.hair === 'bun') { g.beginPath(); g.arc(-26, -56, 21, 0, 7); g.fill(); g.strokeStyle = rgba(V.hairCol, .7); g.lineWidth = 2.5; g.beginPath(); g.arc(-26, -56, 12, .4, 4.4); g.stroke(); g.fillStyle = V.hairCol; g.beginPath(); g.moveTo(-53, 6); g.bezierCurveTo(-60, -42, -26, -60, 4, -56); g.bezierCurveTo(36, -54, 54, -34, 52, -10); g.quadraticCurveTo(30, -18, 14, -36); g.quadraticCurveTo(-12, -22, -40, -18); g.quadraticCurveTo(-48, -8, -53, 6); g.fill(); }
   if (V.hair === 'beanie') {
     g.beginPath(); g.moveTo(-52, -12); g.bezierCurveTo(-54, -64, 54, -64, 52, -12); g.closePath(); g.fill();
     g.fillStyle = rgba(V.hairCol, .75); g.beginPath(); g.roundRect(-54, -22, 108, 16, 7); g.fill();
@@ -230,6 +235,7 @@ const OUTFIT = {
   pajamas: { style: 'pajamas', top: '#9fbbe3', pants: '#9fbbe3', shoes: '#dfe6f2', sleeves: 'long', legs: 'long', accent: '#7f9fd1', desc: 'striped pajamas and slippers: bedroom, late nights, mornings' },
   shirt:   { style: 'shirt',  top: '#c9d8ee', pants: '#4a4f63', shoes: '#2c2a35', sleeves: 'long', legs: 'long', accent: '#2b3a6b', desc: 'white shirt and tie: school, interview, office' },
   sport:   { style: 'sport',  top: '#d4493c', pants: '#22232e', shoes: null, sleeves: 'short', legs: 'shorts', accent: '#f4f2f8', desc: 'running tee, shorts and race bib: training, the race' },
+  cardigan: { style: 'cardigan', top: null,   pants: null,      shoes: null, sleeves: 'long', legs: 'long', inner: '#f1e6d8', accent: '#2f8f8a', desc: 'a long knitted cardigan and a scarf: Mum' },
   coat:    { style: 'coat',   top: '#3d3a4c', pants: '#2b3147', shoes: '#2c2a35', sleeves: 'long', legs: 'long', accent: '#c23b30', desc: 'long winter coat and red scarf: cold streets, walking alone' },
 };
 function outfitOf(V) {
@@ -281,6 +287,14 @@ function topDetails(g, style, OF, V, by, body, J) {
       g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-50, -70 + by); g.lineTo(50, -70 + by); g.stroke();
     }
   }
+  if (style === 'cardigan') {   // open knit over a cream top, ribbed edges, two pockets, then the scarf
+    g.save(); smooth(g, body); g.clip(); g.fillStyle = OF.inner; g.beginPath(); g.moveTo(0, -174 + by); g.lineTo(22, -174 + by); g.lineTo(30, -30 + by); g.lineTo(-4, -30 + by); g.closePath(); g.fill();
+    g.strokeStyle = rgba(V.hood, .8); g.lineWidth = 1.6; for (let x = -44; x < 50; x += 9) { if (x > -10 && x < 32) continue; g.beginPath(); g.moveTo(x, -170 + by); g.lineTo(x, -30 + by); g.stroke(); }
+    g.strokeStyle = rgba(V.hood, 1.25); g.lineWidth = 7; g.beginPath(); g.moveTo(-2, -172 + by); g.lineTo(-6, -36 + by); g.moveTo(24, -172 + by); g.lineTo(33, -36 + by); g.stroke(); g.restore();
+    g.fillStyle = rgba(V.hood, .82); g.beginPath(); g.roundRect(-40, -92 + by, 24, 22, 3); g.fill();
+    g.fillStyle = ac; g.strokeStyle = rgba(ac, .6); g.lineWidth = 2; g.beginPath(); g.ellipse(6, -168 + by, 40, 15, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.roundRect(-14, -164 + by, 17, 62, 5); g.fill(); g.stroke();
+    g.strokeStyle = rgba(ac, 1.35); g.lineWidth = 3; for (const y of [-120, -112]) { g.beginPath(); g.moveTo(-13, y + by); g.lineTo(2, y + by); g.stroke(); }
+  }
   if (style === 'coat') {   // lapels, double row of buttons, then the scarf
     g.strokeStyle = rgba(V.hood, .6); g.lineWidth = 2.4; g.beginPath(); g.moveTo(10, -170 + by); g.lineTo(-4, -130 + by); g.lineTo(10, -40 + by); g.stroke();
     g.fillStyle = rgba(V.hood, 1.5); for (let y = -120; y <= -60; y += 20) for (const x of [16, 32]) { g.beginPath(); g.arc(x, y + by, 2.6, 0, 7); g.fill(); }
@@ -304,7 +318,7 @@ function kit(g, V, E, J, o = {}) {
   const reach = (A, P, L) => { const dx = P[0] - A[0], dy = P[1] - A[1], d = Math.hypot(dx, dy); return d > L - .5 ? [A[0] + dx / d * (L - .5), A[1] + dy / d * (L - .5)] : P; };   // limbs never stretch past their length
   // Legs are 70 long. Upright poses (hip near -62) lift the whole body by up to 14 so the legs stand straight;
   // sitting and low crouches (hip at -40 or lower) and desk sitting (hip above -90) get no lift.
-  const lift = (hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14) - (SH && hipY > -90 ? 9 : 0);   // Vil stands with soft, bent knees: never stiff sticks
+  const lift = (hipY < -90 ? 0 : clamp((-hipY - 40) / 22) * 14) - (SH && hipY > -90 ? (J.soft ?? 0) : 0);   // Vil stands straight on his legs, like Kit; `soft` bends his knees
   feet = feet.map(f => [f[0], f[1] + lift]);
   // heel-toe roll: a positive footRot lifts the heel around the toe, a negative one lifts the toe around the heel; the ankle follows
   const fr = J.footRot || [0, 0];
@@ -327,14 +341,15 @@ function kit(g, V, E, J, o = {}) {
   };
   const shoeAt = (f, k) => {
     if (SH) { g.fillStyle = V.pants; g.beginPath(); g.ellipse(f[0] + 4, f[1] + 2, 13, 7, 0, 0, 7); g.fill(); return; }
-    const x = f[0], y = f[1], up = rgba(V.shoes || '#f2f0f5', k < 1 ? .9 : 1);
+    const x = f[0], y = f[1], red = V.kicks === 'red' || V.kicks === 'muddy', up = rgba(red ? '#e8503a' : V.shoes || '#f2f0f5', k < 1 ? .9 : 1);
+    if (V.kicks === 'socks') { g.fillStyle = rgba('#d9d5e2', k < 1 ? .85 : 1); g.strokeStyle = '#8e8aa0'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 10, y + 8); g.lineTo(x - 9, y - 5); g.lineTo(x + 5, y - 5); g.quadraticCurveTo(x + 19, y, x + 18, y + 8); g.closePath(); g.fill(); g.stroke(); return; }
     g.fillStyle = up; g.strokeStyle = '#8e8aa0'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(x - 10, y + 6); g.lineTo(x - 10, y - 3); g.quadraticCurveTo(x - 9, y - 6, x - 3, y - 6); g.lineTo(x + 4, y - 5);
     g.quadraticCurveTo(x + 19, y - 2, x + 20, y + 6); g.closePath(); g.fill(); g.stroke();          // upper with a rounded toe
     if (OF && OF.style !== 'hoodie' && OF.style !== 'tee' && OF.style !== 'jacket' && OF.style !== 'sport') {   // slippers and dress shoes: a plain sole, no laces
       g.fillStyle = OF.style === 'pajamas' ? '#b9c3d6' : '#16141f'; g.beginPath(); g.roundRect(x - 11, y + 5, 31, 4, 2); g.fill(); return;
     }
-    g.fillStyle = '#c94f3a'; g.beginPath(); g.roundRect(x - 12, y + 4, 33, 5, 2.5); g.fill();         // red sole
+    g.fillStyle = red ? '#f6f2fa' : V.kicks === 'plain' || OF && OF.style === 'cardigan' ? '#f0e9e0' : '#c94f3a'; g.beginPath(); g.roundRect(x - 12, y + 4, 33, 5, 2.5); g.fill();         // red sole (white on the running shoes Mum gave him)
     g.strokeStyle = '#a8a3b8'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x + 1, y - 4); g.lineTo(x + 4, y); g.moveTo(x + 5, y - 4); g.lineTo(x + 8, y); g.stroke();   // laces
     g.strokeStyle = '#8e8aa0'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + 11, y + 4); g.quadraticCurveTo(x + 14, y - 1, x + 19, y + 3); g.stroke();                    // toe cap
     g.fillStyle = '#c94f3a'; g.fillRect(x - 11, y - 4, 3, 7);                                          // heel tab
@@ -366,7 +381,7 @@ function kit(g, V, E, J, o = {}) {
   shoe(feet[0], 1, 0);
   // torso (rotated about the hip)
   g.save(); g.translate(0, hipY); g.rotate(lean); g.translate(0, -hipY);
-  const by = hipY + 62, long = OF && OF.style === 'coat' ? 20 : 0;
+  const by = hipY + 62, long = OF && OF.style === 'coat' ? 20 : OF && OF.style === 'cardigan' ? 26 : 0;
   const body = [[-34, -172 + by], [34, -172 + by], [45, -150 + by], [50, -96 + by], [48 + long * .1, -62 + by + long], [0, -56 + by + long], [-48 - long * .1, -62 + by + long], [-50, -96 + by], [-45, -150 + by]];
   const style = OF ? OF.style : 'hoodie';
   if (!SH && style === 'hoodie' && OF.hood !== 'up') { g.fillStyle = rgba(V.hood, .8); g.beginPath(); g.ellipse(J.back ? 0 : -6, -172 + by, 46, 20, 0, 0, 7); g.fill(); }
@@ -421,11 +436,13 @@ function kit(g, V, E, J, o = {}) {
       const p = hands[0]; g.save(); g.translate(p[0] - 6, p[1] + 6); g.rotate(-.08);
       g.fillStyle = '#f4f1ea'; g.strokeStyle = 'rgba(40,30,50,.35)'; g.lineWidth = 2; g.beginPath(); g.rect(0, -92, 70, 92); g.fill(); g.stroke();
       g.strokeStyle = '#b9c4d8'; g.lineWidth = 1.6; for (let y = -62; y < -6; y += 10) { g.beginPath(); g.moveTo(6, y); g.lineTo(64, y); g.stroke(); }
-      g.fillStyle = '#3a3448'; g.font = '700 11px Gaegu'; g.textAlign = 'left'; g.fillText('MATHS TEST', 6, -78);
+      g.fillStyle = '#3a3448'; g.font = '700 11px Gaegu'; g.textAlign = 'left'; g.fillText(J.paperText ?? 'MATHS TEST', 6, -78);
       const k = J.paperGrade ?? 1; if (k > 0) { g.save(); g.translate(44, -40); g.scale(lerp(1.8, 1, k), lerp(1.8, 1, k)); g.globalAlpha *= k; g.fillStyle = '#e2342b'; g.font = '700 40px "Patrick Hand"'; g.textAlign = 'center'; g.fillText('F', 0, 14); g.strokeStyle = '#e2342b'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.stroke(); g.restore(); }
       g.restore();
       g.fillStyle = V.skin; g.beginPath(); g.arc(p[0] + 2, p[1] - 4, 6.5, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2; g.stroke();
     }
+    if (J.pen) { const p = hands[0]; g.strokeStyle = '#2b3a6b'; g.lineWidth = 4.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(p[0] + 9, p[1] + 10); g.lineTo(p[0] - 5, p[1] - 22); g.stroke();
+      g.fillStyle = V.skin; g.beginPath(); g.arc(p[0] + 4, p[1] + 1, 6, 0, 7); g.fill(); g.strokeStyle = skinLine; g.lineWidth = 2; g.stroke(); }
     if (J.phone > 0) {
       const p = hands[0]; g.save(); g.translate(p[0] + 6, p[1] - 10); g.rotate(J.phoneRot ?? .25);
       g.fillStyle = '#16182a'; g.beginPath(); g.roundRect(-10, -16, 20, 32, 4); g.fill();
@@ -525,6 +542,12 @@ POSE.curl = (t) => { const c = k => .5 - .5 * Math.cos(k), a = c(t * 2.2), b = c
 // shadowbox: guard up, quick jab-cross combinations with a breath between
 POSE.shadowbox = (t) => { const c = (t * .8) % 1, j = c < .24 ? Math.sin(c / .24 * Math.PI) : 0, x = c > .3 && c < .56 ? Math.sin((c - .3) / .26 * Math.PI) : 0, b = Math.sin(t * 6) * 2;
   return { hipY: -58, lean: .1 + x * .12, bob: b * .5, feet: [[26, -6], [-22, -6]], hands: [[46 + j * 50, -150 - j * 4 + b], [24 + x * 70, -142 - x * 6 - b]], elbow: [1, 1], armLock: j > .7 || x > .7 }; };
+// jacks: jumping jacks, arms sweeping out and up as the feet jump apart
+POSE.jacks = (t) => { const ph = t * 1.05, k = .5 - .5 * Math.cos(2 * Math.PI * ph), a = lerp(1.35, -.72, k), h = Math.abs(Math.sin(2 * Math.PI * ph)), c = Math.cos(a) * 68, s = Math.sin(a) * 68;
+  return { bob: -h * 13, feet: [[lerp(9, 34, k), -6], [lerp(-9, -34, k), -6]], footRot: [h * .22, h * .22], hands: [[32 + c, -158 + s], [-28 - c, -160 + s]], elbow: [-1, 1], knee: [-1, 1] }; };
+// ---- sitting upright at a table (seat about 40 up, tabletop about 94 up, both times the actor's scale) ----
+POSE.sit = (t) => { const b = Math.sin(t * 1.1) * .8; return { hipY: -40, lean: .03, tilt: .1, bob: b * .4, feet: [[46, -6], [34, -6]], hands: [[70, -106], [54, -106]], knee: [-1, -1], elbow: [1, 1] }; };
+POSE.write = (t) => { const w = Math.sin(t * 8.5), d = Math.sin(t * .9); return { ...POSE.sit(t), lean: .07, tilt: .2, hands: [[70 + w * 2.4 + d * 5, -108 + Math.abs(w) * 1.6], [50, -106]], pen: 1 }; };
 // stretch: arms overhead, a slow reach and breathe
 POSE.stretch = (t) => { const k = .5 + .5 * Math.sin(t * 1.1); return { lean: -.04 - k * .05, tilt: -.1 * k, feet: [[16, -6], [-16, -6]], hands: [[58 + k * 4, -196 - k * 8], [-52 - k * 4, -200 - k * 8]], elbow: [-1, 1] }; };   // arms wide and high, breathing in
 POSE.cower = (t) => ({ hipY: -48, lean: .35, tilt: .5, feet: [[20, -6], [-18, -6]], hands: [[22, -196], [6, -190]], knee: [-1, -1], elbow: [1, 1] });
@@ -546,7 +569,15 @@ const GESTURE = {
   breathe: (t) => { const b = Math.sin(t * 3) * 3; return { hands: [[44, -98 + b], [-48, -98 + b]], elbow: [-1, 1], akimbo: 1, tilt: .1 + Math.sin(t * 3) * .03, bob: b * .5 }; },   // hands on hips, catching his breath
   phone:   (t) => ({ hands: [[46, -150]], elbow: [1], phone: 1, phoneRot: .35, tilt: .18 }),
   // holds his marked test up by its corner, looking down at it; the red F stamps on at 2.5 s into the shot
+  holdUp:  (t) => ({ hands: [[70, -168]], elbow: [1], tilt: .1 }),   // holds something up in front of him by its string or laces (put the prop at his hand)
   holdTest: (t) => ({ hands: [[58, -112]], elbow: [1], paper: 1, paperGrade: ss(2.5, 2.75, t), tilt: .22 }),
+  // holds a clean page up by its corner and looks down at it
+  holdPage: (t) => ({ hands: [[58, -112]], elbow: [1], paper: 1, paperGrade: 0, paperText: 'page 1', tilt: .2 }),
+  holdLast: (t) => ({ ...GESTURE.holdPage(t), paperText: 'page 30' }),
+  // a clear hello: the arm out and up, well away from the face
+  hello:   (t) => ({ hands: [[80 + Math.sin(t * 6) * 7, -204 + Math.cos(t * 6) * 2]], elbow: [-1] }),
+  // an open hand held out low in front, waiting for something to land on it
+  receive: (t) => ({ hands: [[62, -118 + Math.sin(t * 1.5) * 1.5]], elbow: [1], tilt: -.12 }),
   // grabs the curtain's edge high up and pulls it open, then lets go at 3.4 s (pair with curtains keyed by pullOpenK)
   pullOpen: (t) => { const k = pullOpenK(t); return { hands: [[lerp(92, 40, k), lerp(-176, -142, k)]], elbow: [-1] }; },
 };
