@@ -7,6 +7,7 @@
 - `components/Scene.js`: the 3D garden. `lib/textures.js` and `lib/arch.js` paint and shape it.
 - `lib/music.js`: the music, generated in the browser.
 - `/birthday`: the pop-up birthday card (`components/birthday/`, `lib/birthday.js`, `lib/synth.js`). Original artwork in code.
+  `atmosphere.js` (lighting), `water.js`, `nature.js` (cloth banner, grass, trees, ducks, boats), `wind.js`.
 - `public/fonts/`: typefaces with their OFL licences.
 
 The guest reply is not sent anywhere yet; it needs the website's backend.

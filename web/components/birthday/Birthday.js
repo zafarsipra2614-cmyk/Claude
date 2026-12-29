@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { gsap } from 'gsap';
 import { birthday as defaults } from '../../lib/birthday';
 import { createSynth } from '../../lib/synth';
+import { wind } from './wind';
 
 const Book = dynamic(() => import('./Book'), { ssr: false });
 const CANDLES = 5;
@@ -21,7 +22,7 @@ export default function Birthday() {
   const [unwrapped, setUnwrapped] = useState(false);
   const [burst, setBurst] = useState(0);
   const book = useRef({ open: 0, drag: 0, look: 0, blow: 0, still: false }).current;
-  const synth = useRef(null), sheet = useRef(null), press = useRef(null), breath = useRef(null);
+  const synth = useRef(null), sheet = useRef(null), press = useRef(null), last = useRef(0), breath = useRef(null);
 
   useEffect(() => {
     book.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -89,8 +90,14 @@ export default function Birthday() {
 
   // slide sideways to peek around the paper layers
   const peek = {
-    onPointerDown: e => { press.current = e.clientX; },
-    onPointerMove: e => { if (press.current !== null) book.drag = Math.max(-1, Math.min(1, (press.current - e.clientX) / 220)); },
+    onPointerDown: e => { press.current = e.clientX; last.current = e.clientX; },
+    onPointerMove: e => {
+      if (press.current === null) return;
+      // a swipe both peeks round the layers and stirs up a gust that way
+      wind.push = Math.max(-1.6, Math.min(1.6, wind.push + (e.clientX - last.current) / 110));
+      last.current = e.clientX;
+      book.drag = Math.max(-1, Math.min(1, (press.current - e.clientX) / 220));
+    },
     onPointerUp: () => { press.current = null; book.drag = 0; },
     onPointerCancel: () => { press.current = null; book.drag = 0; },
   };
@@ -118,7 +125,7 @@ export default function Birthday() {
     <main className="party">
       <div className="table" {...peek}>
         {fonts && <Book book={book} data={data} spread={spread} lit={lit} out={out} popped={popped} unwrapped={unwrapped} burst={burst}
-          onLight={light} onPop={pop} onUnwrap={unwrap} onReady={() => setReady(true)} />}
+          onLight={light} onPop={pop} onUnwrap={unwrap} onSplash={() => synth.current?.blip(2)} onReady={() => setReady(true)} />}
       </div>
 
       {stage === 'closed' ? (
@@ -132,6 +139,7 @@ export default function Birthday() {
           <header className="slip top" aria-live="polite">
             <h1>{title}</h1>
             <p>{help}</p>
+            {spread === 0 && !out && lit === 0 && <p className="hint">Swipe to make wind. Tap the water.</p>}
             {spread === 2 && unwrapped && <p className="from">With love, {data.from}</p>}
           </header>
           <footer className="actions">
