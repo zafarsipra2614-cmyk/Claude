@@ -13,10 +13,11 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `bathroom` | 820 | Bathroom mirror wall: tiles, a lit mirror (410-870 x, 110-490 y) and sink. Kit is usually drawn from behind in the foreground (x ~470, y 820, scale 1.65, back: true). Options: flicker (the bulb stutters), reflection "hero" | "villain" | blend 0-1 via reflect. |
 | `rooftop` | 600 | Night city from a rooftop: moon, drifting clouds, two skyline layers with lit windows, a roof ledge to stand on. Options: rain 0-1, moon (default true). |
 | `darkroom` | 562 | Rock bottom: pure black with one cold beam of light from above onto a pool on the floor at x 640. Good for lonely, quiet moments. Options: beamX (default 640), warm (0-1: the beam turns gold). |
-| `road` | 580 | Dawn road for running and training: pink-gold sky, rising sun, two parallax skylines, lane marks. Any x works; the set follows the camera. Options: speedlines (default true). |
+| `road` | 580 | Dawn road for running and training: pink-gold sky, rising sun, two parallax skylines, lane marks. Any x works; the set follows the camera. Options: speedlines (default true), cold: 1 (a grey-blue winter road; pair with the `snow` prop). |
 | `hill` | 472 | The hilltop at sunrise: a big sun low on the horizon, city far below, birds. The summit is at x 560 (floor 472); keep actors within 470-650. Options: sun 0-1 (how far it has risen), warm: 1 (a softer orange sun). |
 | `stadium` | 590 | A race finish: daytime sky, packed cheering stands, banner (props.finish.banner), orange track, a finish arch (props.finish.arch) at x = archX (default 2260). Options: archX, cheer 0-2 (crowd energy). |
 | `kitchen` | 600 | Kit's kitchen table at night or dawn: window, wall clock, fridge with the friends' photo, one lamp, a chair. Seat Kit at x 590, scale 1.15, with pose `sit` or `write`. Options: dawn 0-1, lamp 0-1, rain 0-1, hour (wall clock, keyed: it can spin), photo "gap" / "full" / "none", warm 0-1 (clean look: cold light turns amber), table (false removes it). |
+| `hallway` | 600 | Kit's home by the front door: window (centre 300, 330), small table (470-650, top y 478), mat (740-900), front door (940-1100). Options: day 0-1, grey 0-1 (rainy day), season winter / spring / summer / autumn / none, rain 0-1, lamp 0-1, door 0-1 (how far open), dawn 0-1 (light outside the door), table (false removes it). |
 | `blank` | 600 | An empty graded backdrop for title cards, inserts or symbolic moments. Options: top, bottom (hex colours), floorColor, motes (0-1), embers (0-1). |
 
 ## Actors
@@ -29,6 +30,10 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 **Poses:** `stand`, `slump`, `scroll`, `walk`, `trudge`, `run`, `sitFloor`, `sitDesk`, `crouchTie`, `ready`, `punch`, `victory`, `pushup`, `crouch`, `fight`, `cower`, `jump`, and the work (all upright): `jumprope` (hops with a skipping rope), `curl` (alternating dumbbell curls), `shadowbox` (jab-cross combinations; pair with the `bag` prop), `stretch` (arms wide and high), `jacks` (jumping jacks). At a table: `sit` (upright, hands down) and `write` (sitting, pen moving). Travelling poses (walk, trudge, run) take their steps from the actor's real `x` movement: steady speed through a segment, planted feet that never slide, cadence and step length that grow naturally with speed, and a real step back if he moves against the way he faces. Natural speeds at scale 1: trudge 25 to 45 px/s, walk 70 to 110, run 200 to 330.
 
 **Gestures** (override the hands of any pose): `holdUp` (holds something up by its laces or string), `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`, `armsUp` (both fists up and out in a wide V, clear of the head: the win), `wipe` (wipes his brow), `breathe` (hands on hips, catching his breath). `holdTest` (holds a marked test up by its corner; the red F stamps on 2.5 s into the shot). `pullOpen` (grabs the bedroom curtain and pulls it open; key the bedroom `curtains` option so its edge follows his hand, as Ep. 1's dawn shot does). `head` is head in hands. `holdPage` (holds up a page headed "page 1") and `holdLast` ("page 30"), `receive` (open palm held out, for something falling into it or resting on it), `hello` (a relaxed greeting wave).
+
+**Mum:** an actor with `who: "mum"`. Bun, glasses, long plum cardigan, teal scarf and shoes. Never a hoodie.
+
+**Shoes:** `kicks` on Kit: `red`, `socks`, `plain`, `muddy`.
 
 **Outfits** (`outfit` on the hero, or the cast default): `hoodie`, `hoodup`, `tee`, `jacket`, `pajamas`, `shirt`, `sport`, `coat`. See `references/kit-wardrobe.png`.
 
@@ -70,6 +75,14 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `shards` | Vil breaking apart into dark shards and red light: x, y, t, n, r (set his alpha to 0 at the same moment) |
 | `firework` | a firework open in the sky: x, y, r, n, w, color "r,g,b", a, t (when it bursts; left out: already open). Usually `layer: back` |
 | `partyhat` | a paper party hat: x, y (middle of the brim), s, rot, color, stripe |
+| `mobile` | a phone filling the frame: x, y, s, app `chat` (msgs [{text, me, t, photo}], typing [[t0, t1]], draft {text, t, send}, thumb: true), `run` (title, big, small, t2) or `call` (end) |
+| `shoebox` | Mum's shoe box: x, y, s, lid 0-1 (keyed), shoes 0-1 (keyed) |
+| `lidnote` | the note inside the lid, close up: x, y, s, rot, lit (keyed), flashes [{t}] |
+| `pair` | a pair of shoes on the floor: x, y, s, dust, alpha (keyed) |
+| `lacing` | close-up of Kit's hands tying both shoes: ties [[t0, t1], [t0, t1]] |
+| `rocket` | a firework on the ground that fizzles, then flies: x, y, tries [t], go (lift-off), top |
+| `gate` | a white garden gate and fence: x, y, len, col |
+| `snow` | falling snow: n, a (keyed) |
 | `shoes` | running shoes hanging by their laces (put it at Kit's hand with gesture `holdUp`): x, y, s, dust 0-1 |
 
 Props draw in front of actors unless `layer` is `back` (behind everything) or `mid` (behind actors, in front of the place).

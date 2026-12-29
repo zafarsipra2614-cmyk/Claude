@@ -2,7 +2,10 @@
 Shadow: **Vil**, wearing the excuse "you broke it, why bother"   Small action: run to the end of your own street
 For upload on Friday, January 1, 2027.
 
-Script draft. The shot list, storyboard and voice come after it is approved.
+**The film as built** (shot list in `build.py`, 45 shots, 4:58) follows this script with two changes:
+1. **The turn.** At midnight Kit watches a neighbour's firework die twice and fly on the third try. That is what makes him open the box and read the note again.
+2. **The lost months.** Kit picks up the shoes, then only reaches for them, then only looks, then walks past.
+The times below are the script's, not the film's.
 
 ## The film in one line
 Kit's New Year's resolution died on January 12, and he let his mum believe it didn't. This year January 12 beats him again, and he comes back on January 13.
