@@ -33,6 +33,8 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 
 **Mum:** an actor with `who: "mum"`. Bun, glasses, long plum cardigan, teal scarf and shoes. Never a hoodie.
 
+**Party hat:** `hat: true` (or `{color, stripe, s, y, rot}`) on Kit, Mum or folk puts a paper hat on the head, and it moves with the head.
+
 **Shoes:** `kicks` on Kit: `red`, `socks`, `plain`, `muddy`.
 
 **Outfits** (`outfit` on the hero, or the cast default): `hoodie`, `hoodup`, `tee`, `jacket`, `pajamas`, `shirt`, `sport`, `coat`. See `references/kit-wardrobe.png`.
