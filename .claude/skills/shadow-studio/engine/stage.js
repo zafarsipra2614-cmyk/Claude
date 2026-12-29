@@ -185,6 +185,28 @@ const PROPS = {
   shards: (g, p, lt) => { const t0 = p.t ?? 0, u = lt - t0; if (u < 0 || u > 2.4) return; const n = p.n ?? 46, R = p.r ?? 160;
     for (let i = 0; i < n; i++) { const a = i * 2.399 + (i % 5) * .3, sp = 220 + (i * 37 % 260), x = p.x + Math.cos(a) * (R * ((i * 13 % 10) / 10) + sp * u), y = p.y + Math.sin(a) * (R * 1.4 * ((i * 7 % 10) / 10) + sp * u * .8) + 120 * u * u, sz = 10 + (i * 11 % 18), f = clamp(1 - u / 2.2);
       g.save(); g.translate(x, y); g.rotate(a + u * (3 + i % 4)); g.globalAlpha = f; g.fillStyle = i % 6 === 0 ? `rgba(${VGLOW},.9)` : '#0b0810'; g.beginPath(); g.moveTo(-sz, -sz * .4); g.lineTo(sz * .8, -sz * .6); g.lineTo(sz * .3, sz * .7); g.closePath(); g.fill(); g.restore(); } },
+  // a New Year firework, open in the sky; t: when it bursts (left out: already open)
+  firework: (g, p, lt) => { const u = p.t === undefined ? 1 : clamp((lt - p.t) / .9); if (u <= 0) return; const R = (p.r ?? 120) * eout(u), n = p.n ?? 18, c = p.color || '255,181,71', fade = kNum(p.a ?? 1, lt) * (p.t === undefined ? 1 : 1 - ss(p.t + 1.2, p.t + 2.6, lt)); if (fade <= 0) return;
+    glow(g, p.x, p.y, R * 1.5, c, .35 * fade); g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    for (let ring = 0; ring < 2; ring++) for (let i = 0; i < n; i++) { const a = (i + ring * .5) / n * 6.2832, r1 = R * (ring ? .6 : 1) * (.92 + .16 * hash(i * 3.7 + ring)), r0 = r1 * .45, dx = Math.cos(a), dy = Math.sin(a), sag = r1 * .1;
+      const gr = g.createLinearGradient(p.x + dx * r0, p.y + dy * r0, p.x + dx * r1, p.y + dy * r1 + sag); gr.addColorStop(0, `rgba(${c},0)`); gr.addColorStop(1, `rgba(${c},${.95 * fade})`);
+      g.strokeStyle = gr; g.lineWidth = (p.w ?? 3.2); g.beginPath(); g.moveTo(p.x + dx * r0, p.y + dy * r0); g.quadraticCurveTo(p.x + dx * r1 * .8, p.y + dy * r1 * .8, p.x + dx * r1, p.y + dy * r1 + sag); g.stroke();
+      g.fillStyle = `rgba(255,250,235,${.9 * fade})`; g.beginPath(); g.arc(p.x + dx * r1, p.y + dy * r1 + sag, (p.w ?? 3.2) * .75, 0, 7); g.fill(); }
+    g.restore(); },
+  // a paper party hat; x, y is the middle of its brim
+  partyhat: (g, p) => { const s = p.s ?? 1; g.save(); g.translate(p.x, p.y); g.rotate(p.rot || 0); g.scale(s, s); g.lineJoin = 'round';
+    const cone = () => { g.beginPath(); g.moveTo(-30, 0); g.lineTo(0, -78); g.lineTo(30, 0); g.quadraticCurveTo(0, 12, -30, 0); g.closePath(); };
+    g.fillStyle = p.color || '#3f7fd6'; cone(); g.fill(); g.save(); cone(); g.clip(); g.strokeStyle = p.stripe || '#f4f0fa'; g.lineWidth = 9; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-40, -4 - i * 26); g.lineTo(40, -26 - i * 26); g.stroke(); } g.restore();
+    g.strokeStyle = '#1b2440'; g.lineWidth = 4; cone(); g.stroke(); g.fillStyle = '#ffb547'; g.beginPath(); g.arc(0, -80, 11, 0, 7); g.fill(); g.lineWidth = 3; g.stroke(); g.restore(); },
+  // a pair of running shoes hanging by their tied laces from x, y; dust 0-1 greys them
+  shoes: (g, p) => { const s = p.s ?? 1, k = p.dust ?? 0; g.save(); g.translate(p.x, p.y); g.scale(s, s); g.lineJoin = 'round'; g.lineCap = 'round';
+    for (const [dx, len, rot, sh] of [[20, 34, .5, .82], [-12, 56, .75, 1]]) { g.strokeStyle = mix('#f4f0fa', '#8d8a99', k); g.lineWidth = 2.6; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(dx * .3, len * .6, dx, len); g.stroke();
+      g.save(); g.translate(dx, len); g.rotate(rot); g.translate(-14, 2); const up = mix(sh < 1 ? '#c9402f' : '#e8503a', '#77707c', k), ink = '#1c1826';
+      g.fillStyle = up; g.strokeStyle = ink; g.lineWidth = 3; g.beginPath(); g.moveTo(-18, -4); g.quadraticCurveTo(-8, 4, 6, -4); g.quadraticCurveTo(20, 10, 40, 13); g.quadraticCurveTo(52, 17, 52, 28); g.lineTo(-20, 28); g.quadraticCurveTo(-26, 12, -18, -4); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = mix('#f4f0fa', '#9b98a6', k); g.beginPath(); g.roundRect(-24, 26, 79, 10, 5); g.fill(); g.stroke();
+      g.strokeStyle = mix('#f4f0fa', '#a5a2b0', k); g.lineWidth = 3; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(8 + i * 9, 0 + i * 4); g.lineTo(3 + i * 9, 9 + i * 4); g.stroke(); }
+      g.restore(); }
+    g.restore(); },
   clock: (g, p) => { g.fillStyle = '#0a0b12'; g.beginPath(); g.roundRect(p.x - 10, p.y - 8, 110 * (p.s || 1), 52 * (p.s || 1), 8); g.fill(); seg7(g, p.text || STORY.times.night, p.x, p.y, 14 * (p.s || 1), '#ff4a3a'); },
 };
 

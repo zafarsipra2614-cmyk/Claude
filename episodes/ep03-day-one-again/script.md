@@ -47,7 +47,7 @@ Low point at 1:34 (34 %), decision at 1:52 (40 %), the truth at 2:31 (55 %), Vil
 | 3:24 | twelve | JANUARY 12. Rain. He's ill, and the shoes stay on the mat. It is the same frame as last year. Vil is back at full height, and speaks only after Kit has put the shoe down. | "Same day. Same you." |  | 12 |
 | 3:36 | thirteen | Black. Then the card: JANUARY 13. The one day he never reached. Kit stands over the shoes for a long moment. He ties both. |  | Last year ended here. | 12 |
 | 3:48 | go | He opens the door. Vil stands in it, trying to look tall. Kit doesn't fight him. He walks on through, and the morning goes through Vil too. He comes apart in the light, and whispers as he goes. | "Why bother... why bother..." |  | 13 |
-| 4:01 | gate | Dawn, a long road. Mum waits at her gate in new shoes. They set off. He could run ahead. He slows down until their steps match. Music at its fullest. **No words.** |  |  | 18 |
+| 4:01 | gate | Dawn, a long road. Mum waits at her gate in her long cardigan, scarf and new shoes. They set off. He could run ahead. He slows down until their steps match. Music at its fullest. **No words.** |  |  | 18 |
 | 4:19 | mats | The hallway. Two pairs of muddy shoes side by side on the mat. The box lid leans on the wall, the note facing us. **Silence.** |  | Day one. Again. | 9 |
 | 4:28 | end card | Day One, Again / Miss a day. Come back the next. / THE REBUILD |  |  | 6 |
 
@@ -59,8 +59,8 @@ Morning gold for the gift. Grey rain for January 12, both times. Phone glow for 
 ## YouTube title
 The Day Your New Year's Resolution Dies
 
-## Thumbnail idea (for later)
-Kit in the open doorway with one shoe on, looking back. Vil behind him, smiling, hiding the other shoe behind his back. Morning light from the door. Words: STILL RUNNING?
+## Thumbnail
+`thumbnail.jpg`. Kit worn out in a crooked party hat, holding the running shoes, with everyone else's gold firework behind him. Words: NEW YEAR, AGAIN. In the film he wears no hat.
 
 ## Shorts
 | short | shots | first line | length |
@@ -72,4 +72,4 @@ Kit in the open doorway with one shoe on, looking back. Vil behind him, smiling,
 - [NEW: hallway] a front door, a mat, a shelf, one lamp, and a window that shows the seasons, rain and fireworks
 - [NEW: shoe box] with the note inside its lid, and the running shoes, clean, dusty and muddy
 - [NEW: phone messages] Mum's texts, the three dots, the running app and the incoming call
-- [NEW: Mum] drawn from the same character rig as Kit's friends in Ep. 2
+- [NEW: Mum] a long knitted cardigan and a scarf, hair in a bun. **Never a hoodie.** She has her own shape, so nobody mistakes her for Kit

@@ -27,7 +27,7 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 
 **Poses:** `stand`, `slump`, `scroll`, `walk`, `trudge`, `run`, `sitFloor`, `sitDesk`, `crouchTie`, `ready`, `punch`, `victory`, `pushup`, `crouch`, `fight`, `cower`, `jump`, and the work (all upright): `jumprope` (hops with a skipping rope), `curl` (alternating dumbbell curls), `shadowbox` (jab-cross combinations; pair with the `bag` prop), `stretch` (arms wide and high). Travelling poses (walk, trudge, run) take their steps from the actor's real `x` movement: steady speed through a segment, planted feet that never slide, cadence and step length that grow naturally with speed, and a real step back if he moves against the way he faces. Natural speeds at scale 1: trudge 25 to 45 px/s, walk 70 to 110, run 200 to 330.
 
-**Gestures** (override the hands of any pose): `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`, `armsUp` (both fists up and out in a wide V, clear of the head: the win), `wipe` (wipes his brow), `breathe` (hands on hips, catching his breath). `holdTest` (holds a marked test up by its corner; the red F stamps on 2.5 s into the shot). `pullOpen` (grabs the bedroom curtain and pulls it open; key the bedroom `curtains` option so its edge follows his hand, as Ep. 1's dawn shot does). `head` is head in hands.
+**Gestures** (override the hands of any pose): `holdUp` (holds something up by its laces or string), `point`, `beckon`, `offer`, `reach`, `wave`, `fist`, `cross`, `think`, `head`, `shrug`, `victory`, `phone`, `armsUp` (both fists up and out in a wide V, clear of the head: the win), `wipe` (wipes his brow), `breathe` (hands on hips, catching his breath). `holdTest` (holds a marked test up by its corner; the red F stamps on 2.5 s into the shot). `pullOpen` (grabs the bedroom curtain and pulls it open; key the bedroom `curtains` option so its edge follows his hand, as Ep. 1's dawn shot does). `head` is head in hands.
 
 **Outfits** (`outfit` on the hero, or the cast default): `hoodie`, `hoodup`, `tee`, `jacket`, `pajamas`, `shirt`, `sport`, `coat`. See `references/kit-wardrobe.png`.
 
@@ -57,6 +57,9 @@ Picture sheets of everything below: `references/catalog/catalog*.jpg` (redraw wi
 | `bag` | heavy punching bag hanging from above: x, top; it swings with `shadowbox` combinations (hits: false to keep it still) |
 | `tape` | finish-line tape across the arch: x, y, w, t (time the runner breaks it) |
 | `shards` | Vil breaking apart into dark shards and red light: x, y, t, n, r (set his alpha to 0 at the same moment) |
+| `firework` | a firework open in the sky: x, y, r, n, w, color "r,g,b", a, t (when it bursts; left out: already open). Usually `layer: back` |
+| `partyhat` | a paper party hat: x, y (middle of the brim), s, rot, color, stripe |
+| `shoes` | running shoes hanging by their laces (put it at Kit's hand with gesture `holdUp`): x, y, s, dust 0-1 |
 
 Props draw in front of actors unless `layer` is `back` (behind everything) or `mid` (behind actors, in front of the place).
 

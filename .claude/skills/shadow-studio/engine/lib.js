@@ -548,6 +548,7 @@ const GESTURE = {
   breathe: (t) => { const b = Math.sin(t * 3) * 3; return { hands: [[44, -98 + b], [-48, -98 + b]], elbow: [-1, 1], akimbo: 1, tilt: .1 + Math.sin(t * 3) * .03, bob: b * .5 }; },   // hands on hips, catching his breath
   phone:   (t) => ({ hands: [[46, -150]], elbow: [1], phone: 1, phoneRot: .35, tilt: .18 }),
   // holds his marked test up by its corner, looking down at it; the red F stamps on at 2.5 s into the shot
+  holdUp:  (t) => ({ hands: [[70, -168]], elbow: [1], tilt: .1 }),   // holds something up in front of him by its string or laces (put the prop at his hand)
   holdTest: (t) => ({ hands: [[58, -112]], elbow: [1], paper: 1, paperGrade: ss(2.5, 2.75, t), tilt: .22 }),
   // grabs the curtain's edge high up and pulls it open, then lets go at 3.4 s (pair with curtains keyed by pullOpenK)
   pullOpen: (t) => { const k = pullOpenK(t); return { hands: [[lerp(92, 40, k), lerp(-176, -142, k)]], elbow: [-1] }; },
