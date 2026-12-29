@@ -39,7 +39,8 @@ The user asked for more heartfelt storytelling. Settle these before writing any 
 5. **Show the hurt; never name it.** If a caption says what Kit feels, replace it with something he does or can't do ("She'd hear it in my voice.", not "I was ashamed.").
 6. **The turn makes the plan smaller.** Kit doesn't become stronger. He asks less of himself and starts now. Vil comes along at first.
 7. **Let him fail once more after the turn.** What changed is how he comes back.
-8. **Fewer words.** Aim for 12 or fewer lines from Vil. If the picture says it, cut the line.
+8. **Picture first, then Vil (the user's rule).** Show the moment, then let Vil speak over it. He never tells the viewer something they haven't just seen, and never narrates backstory. This includes the hook: open on 4 to 6 s of wordless picture that tells the story by itself, then his first line. Put the second he comes in beside each hook line.
+9. **Fewer words.** Aim for 12 or fewer lines from Vil. If the picture says it, cut the line.
 
 ## How to make it motivating
 
@@ -74,13 +75,14 @@ You direct through shadow-studio's library. **Build every beat as a free `stage`
 
 ## Steps
 
-1. **Hooks.** Write five cold-open lines that work over the opening picture, put them in `hooks.txt`, and run `python3 ../yt-script/hookscore.py hooks.txt`. **The highest score wins. This is the user's rule.** Only if two lines tie does fit with the picture break the tie. Do not overrule the scorer on taste. If the winner runs long, make sure the cold open gives it time (a line of up to about 4 s fits the 9 s `cold` scene).
+1. **Hooks.** Design the wordless opening picture first. Then write five cold-open lines that land on what it has just shown, put them in `hooks.txt`, and run `python3 ../yt-script/hookscore.py hooks.txt`. **The highest score wins. This is the user's rule.** Only if two lines tie does fit with the picture break the tie. Do not overrule the scorer on taste. If the winner runs long, make sure the cold open gives it time (a line of up to about 4 s fits the 9 s `cold` scene).
 2. **Energy curve and beats.** Fit the runtime budget. One line per beat: where Kit is, what he is doing, what it costs him. If a place or prop isn't in the library, mark it `[NEW: ...]` and either use the nearest honest alternative or tell the user it needs building.
 3. **Words.** The shadow's lines (2 to 8 words, second person), Kit's captions (first person, at most 46 characters, about one a minute), and the closing caption.
 4. **Direction.** Fill the direction column for every beat using the section above.
 5. **Motivation check.** Answer each with yes or no. Any "no" is rewritten before moving on.
    - Does the film open on a want or a person, and does one object carry it?
    - Is the hurt shown, with no caption naming the feeling?
+   - Has the picture shown it before each of Vil's lines, and does the story make sense with his voice off?
    - Would the viewer recognise their own night in the first 10 seconds?
    - Does at least one struggle beat cost Kit something he loves?
    - Is there a silent low point of 3 seconds or more?

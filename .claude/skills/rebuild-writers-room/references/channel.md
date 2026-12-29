@@ -22,7 +22,7 @@ They do not need to be told they are lazy. They need to feel seen, then be hande
 
 ## The format (every long video)
 
-1. **Hook** (0 to 10 s). The shadow speaks first, or a cost lands as a number. The viewer recognises their own night in it.
+1. **Hook** (0 to 10 s). The picture shows the moment first, then the shadow speaks over it. The viewer recognises their own night in it.
 2. **Struggle** (most of the film). The habit costing Kit something real, again and again. The shadow voices the excuse each time. It ends at the low point.
 3. **Realisation.** One quiet moment where Kit sees it. Short caption, no speech from us.
 4. **One small action.** A concrete act Kit takes (phone off, laces tied, one page written), then proof it added up. The fight with the shadow lives here when there is one.
