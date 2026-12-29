@@ -28,6 +28,19 @@ The film is a short documentary-style story the viewer can follow without effort
 - **Walks are real walks.** A walk crosses a natural distance for its time (about 70 to 110 px/s at scale 1, about 1.5 to 2 steps a second). Don't push Kit across the frame to save time: give the walk the time or cut it. `studio.py check` warns when a walk would shuffle, scurry or go backwards; fix every walk warning.
 - **The story reads with the sound off.** Light, place and Kit's body carry the story; words only deepen it.
 
+## Heart: a person before a habit (the user's rule)
+
+The user asked for more heartfelt storytelling. Settle these before writing any beat.
+
+1. **Open on what Kit wants, or who he wants it for.** The habit only matters because it stands in the way of that.
+2. **One object carries the film.** Something Kit can hold, seen at least four times. It means something different each time, so the viewer reads the story from it.
+3. **Failure repeats in the same frame, shorter each time.** Repetition shows the time slipping away without a caption saying so.
+4. **Vil is at his kindest when Kit is at his lowest.** Comfort is why Kit stays. An insult is easy to refuse.
+5. **Show the hurt; never name it.** If a caption says what Kit feels, replace it with something he does or can't do ("She'd hear it in my voice.", not "I was ashamed.").
+6. **The turn makes the plan smaller.** Kit doesn't become stronger. He asks less of himself and starts now. Vil comes along at first.
+7. **Let him fail once more after the turn.** What changed is how he comes back.
+8. **Fewer words.** Aim for 12 or fewer lines from Vil. If the picture says it, cut the line.
+
 ## How to make it motivating
 
 Motivation is an emotional curve, not a speech. Build it in this order.
@@ -66,6 +79,8 @@ You direct through shadow-studio's library. **Build every beat as a free `stage`
 3. **Words.** The shadow's lines (2 to 8 words, second person), Kit's captions (first person, at most 46 characters, about one a minute), and the closing caption.
 4. **Direction.** Fill the direction column for every beat using the section above.
 5. **Motivation check.** Answer each with yes or no. Any "no" is rewritten before moving on.
+   - Does the film open on a want or a person, and does one object carry it?
+   - Is the hurt shown, with no caption naming the feeling?
    - Would the viewer recognise their own night in the first 10 seconds?
    - Does at least one struggle beat cost Kit something he loves?
    - Is there a silent low point of 3 seconds or more?
