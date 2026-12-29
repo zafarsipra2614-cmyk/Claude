@@ -2,9 +2,10 @@
 Shadow: **Vil**, wearing the excuse "you broke it, why bother"   Small action: run to the end of your own street
 For upload on Friday, January 1, 2027.
 
-**The film as built** (shot list in `build.py`, 45 shots, 4:58) follows this script with two changes:
+**The film as built** (shot list in `build.py`, 45 shots, 4:59) follows this script with three changes:
 1. **The turn.** At midnight Kit watches a neighbour's firework die twice and fly on the third try. That is what makes him open the box and read the note again.
 2. **The lost months.** Kit picks up the shoes, then only reaches for them, then only looks, then walks past.
+3. **The ending is the next New Year's Eve.** After Mum's gate it is DECEMBER 31 again. Mum sends the same question that opened the film, and this time the answer is true: "Missed 41 days. Came back 41 times." "Me too. Open the door!" She is on the step in a party hat, and they run into the new year together under the fireworks. Caption: "Day one. Again." This replaces the walk, the two pairs of shoes on the mat, and January 3.
 The times below are the script's, not the film's.
 
 ## The film in one line
@@ -63,7 +64,7 @@ Morning gold for the gift. Grey rain for January 12, both times. Phone glow for 
 The Day Your New Year's Resolution Dies
 
 ## Thumbnail
-`thumbnail.jpg`. Kit worn out in a crooked party hat, with everyone else's gold firework behind him. Words: NEW YEAR, AGAIN. In the film he wears no hat.
+`thumbnail.jpg`. Kit worn out in a crooked party hat, with everyone else's gold firework behind him. Words: NEW YEAR, AGAIN. Kit wears the same hat in the last minute of the film, happy this time.
 
 ## Shorts
 | short | shots | first line | length |
