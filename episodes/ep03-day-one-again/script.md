@@ -60,7 +60,7 @@ Morning gold for the gift. Grey rain for January 12, both times. Phone glow for 
 The Day Your New Year's Resolution Dies
 
 ## Thumbnail
-`thumbnail.jpg`. Kit worn out in a crooked party hat, holding the running shoes, with everyone else's gold firework behind him. Words: NEW YEAR, AGAIN. In the film he wears no hat.
+`thumbnail.jpg`. Kit worn out in a crooked party hat, with everyone else's gold firework behind him. Words: NEW YEAR, AGAIN. In the film he wears no hat.
 
 ## Shorts
 | short | shots | first line | length |
