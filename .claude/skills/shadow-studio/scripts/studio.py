@@ -31,7 +31,7 @@ TRANSITIONS = {"cut", "fade", "flash", "whip", "zoom", "glitch"}
 MOODS = {"cold", "loop", "tension", "weight", "bottom", "turn", "build", "groove", "dread", "fight", "gather", "resolve",
          "triumph", "finale", "scene", "silence"}
 SOUNDS = {"boom", "crash", "braam", "riser", "whoosh", "thud", "heart", "glitch", "shatter", "thunder", "impact", "sting",
-          "click", "flick", "tape", "alarm", "bell", "crowd", "birds", "wind", "rain", "steps", "laugh", "ping", "tear"}
+          "click", "flick", "tape", "alarm", "bell", "crowd", "birds", "wind", "rain", "steps", "laugh", "ping", "tear", "tick", "ring", "pen", "page"}
 
 def die(msg): print("ERROR:", msg); sys.exit(1)
 def load(p): return json.load(open(p))
@@ -45,7 +45,7 @@ def merged_story(ep):
     story["hero"] = {**d["hero"], **ep.get("cast", {}).get("hero", {})}
     story["villain"] = {**d["villain"], **ep.get("cast", {}).get("villain", {})}
     story["voice"] = {**d["voice"], **ep.get("voice", {})}
-    story["title"] = ep.get("title", "Untitled"); story["tagline"] = ep.get("tagline", ""); story["brand"] = ep.get("brand", d.get("brand", "")); story["format"] = ep.get("format", "wide")
+    story["title"] = ep.get("title", "Untitled"); story["tagline"] = ep.get("tagline", ""); story["brand"] = ep.get("brand", d.get("brand", "")); story["format"] = ep.get("format", "wide"); story["clean"] = bool(ep.get("clean"))
     return story
 
 def timeline(ep, lib=None, voice_durations=None):

@@ -1,0 +1,4077 @@
+{
+ "clean": true,
+ "title": "The 5-Minute Start",
+ "tagline": "Set five minutes. Begin.",
+ "cast": {
+  "villain": {
+   "name": "Vil"
+  }
+ },
+ "shots": [
+  {
+   "name": "hook",
+   "scene": "stage",
+   "dur": 10,
+   "in": "fade",
+   "place": "darkroom",
+   "opts": {
+    "beamX": 500
+   },
+   "look": {
+    "vign": 0.35
+   },
+   "d": 1.0,
+   "notes": "Hook. Kit holds one page. The slow pull back shows what he sees: a tower of pages that never ends, and Vil behind it.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 1050,
+     "dir": -1,
+     "s": 2.2,
+     "pose": "stand",
+     "layer": "back",
+     "mood": [
+      [
+       0,
+       "watch"
+      ],
+      [
+       3.6,
+       "sneer"
+      ],
+      [
+       6.4,
+       "grin"
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       3.4,
+       0
+      ],
+      [
+       4.8,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 500,
+     "s": 1.0,
+     "pose": "stand",
+     "gesture": "holdPage",
+     "face": [
+      [
+       0,
+       "hollow"
+      ],
+      [
+       4.4,
+       "doubt"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0.2
+      ],
+      [
+       3.8,
+       0.2
+      ],
+      [
+       5,
+       -0.2
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 800,
+     "y": 562,
+     "w": 230,
+     "h": 1300,
+     "seed": 5,
+     "neat": true,
+     "thick": 16,
+     "lit": [
+      [
+       0,
+       0.6
+      ],
+      [
+       2,
+       0.6
+      ],
+      [
+       5.8,
+       0.75
+      ]
+     ],
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     520,
+     372,
+     1.75,
+     0
+    ],
+    [
+     1.8,
+     530,
+     360,
+     1.6,
+     0
+    ],
+    [
+     5.8,
+     690,
+     215,
+     0.7,
+     0
+    ],
+    [
+     10,
+     690,
+     215,
+     0.72,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "seven",
+   "scene": "stage",
+   "dur": 15,
+   "in": "fade",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 1
+   },
+   "d": 1.0,
+   "notes": "7 pm at the kitchen table. One page. Vil arrives and the one page becomes thirty.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 1075,
+     "dir": -1,
+     "s": 1.45,
+     "pose": "stand",
+     "layer": "back",
+     "mood": [
+      [
+       0,
+       "watch"
+      ],
+      [
+       6.8,
+       "sneer"
+      ],
+      [
+       10.4,
+       "grin"
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       6.6,
+       0.95
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 590,
+     "s": 1.15,
+     "pose": [
+      [
+       0,
+       "sit"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "neutral"
+      ],
+      [
+       2.6,
+       "determined"
+      ],
+      [
+       8.8,
+       "shocked"
+      ],
+      [
+       11.6,
+       "doubt"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0.12
+      ],
+      [
+       8.4,
+       0.12
+      ],
+      [
+       9.2,
+       -0.06
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "tower",
+     "x": 885,
+     "y": 490,
+     "w": 100,
+     "h": [
+      [
+       0,
+       8
+      ],
+      [
+       8.4,
+       8
+      ],
+      [
+       11,
+       150
+      ]
+     ],
+     "seed": 3,
+     "lit": 0.75,
+     "thick": 9,
+     "neat": true,
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     800,
+     362,
+     1.0,
+     0
+    ],
+    [
+     15,
+     800,
+     366,
+     1.08,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "friends",
+   "scene": "stage",
+   "dur": 9,
+   "in": "fade",
+   "place": "street",
+   "opts": {
+    "rain": 0,
+    "lamps": 1,
+    "lampX": 960
+   },
+   "d": 1.0,
+   "notes": "His friends come to the door for him. Kit waves back. Vil appears beside him.",
+   "actors": [
+    {
+     "who": "folk",
+     "n": 1,
+     "x": 905,
+     "s": 0.92,
+     "pose": "stand",
+     "face": [
+      [
+       0,
+       "joy"
+      ],
+      [
+       5,
+       "hopeful"
+      ]
+     ],
+     "dir": -1,
+     "gesture": [
+      [
+       0,
+       "hello"
+      ],
+      [
+       4.6,
+       null
+      ]
+     ]
+    },
+    {
+     "who": "folk",
+     "n": 2,
+     "x": 1005,
+     "s": 0.92,
+     "pose": "stand",
+     "face": "calm",
+     "dir": -1,
+     "phase": 0.3
+    },
+    {
+     "who": "folk",
+     "n": 3,
+     "x": 1105,
+     "s": 0.92,
+     "pose": "stand",
+     "face": "neutral",
+     "dir": -1,
+     "phase": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "litwindow",
+     "x": 600,
+     "y": 436,
+     "w": 300,
+     "h": 300,
+     "layer": "back",
+     "actors": [
+      {
+       "who": "villain",
+       "x": 520,
+       "dir": 1,
+       "s": 1.0,
+       "pose": "stand",
+       "y": 586,
+       "mood": [
+        [
+         0,
+         "watch"
+        ],
+        [
+         4,
+         "sneer"
+        ]
+       ],
+       "alpha": [
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         4.6,
+         1
+        ]
+       ]
+      },
+      {
+       "who": "hero",
+       "x": 630,
+       "s": 0.92,
+       "pose": "stand",
+       "y": 586,
+       "face": [
+        [
+         0,
+         "joy"
+        ],
+        [
+         4.8,
+         "doubt"
+        ]
+       ],
+       "gesture": [
+        [
+         0,
+         null
+        ],
+        [
+         1.2,
+         "hello"
+        ],
+        [
+         4,
+         null
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     880,
+     372,
+     1.05,
+     0
+    ],
+    [
+     9,
+     830,
+     372,
+     1.08,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "stay",
+   "scene": "stage",
+   "dur": 10,
+   "in": "fade",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 1
+   },
+   "d": 0.6,
+   "notes": "Kit is about to go. Vil stands between him and the window, puts one hand on his shoulder, and Kit sits back down. It takes no effort at all.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": [
+      [
+       0,
+       330
+      ],
+      [
+       3.8,
+       330
+      ],
+      [
+       5.4,
+       425
+      ]
+     ],
+     "dir": 1,
+     "s": 1.45,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       3.8,
+       "walk"
+      ],
+      [
+       5.4,
+       "stand"
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       4,
+       "smug"
+      ],
+      [
+       8.4,
+       "grin"
+      ]
+     ],
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       2.4,
+       "offer"
+      ],
+      [
+       8.4,
+       null
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       470
+      ],
+      [
+       3.8,
+       470
+      ],
+      [
+       5.8,
+       590
+      ]
+     ],
+     "s": 1.15,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       3.8,
+       "walk"
+      ],
+      [
+       5.8,
+       "sit"
+      ]
+     ],
+     "dir": [
+      [
+       0,
+       -1
+      ],
+      [
+       3.7,
+       1
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "hopeful"
+      ],
+      [
+       3,
+       "doubt"
+      ],
+      [
+       7,
+       "guilty"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "window",
+     "x": 150,
+     "y": 330,
+     "w": 170,
+     "h": 230,
+     "layer": "back",
+     "open": 1,
+     "dawn": 0
+    },
+    {
+     "kind": "tower",
+     "x": 885,
+     "y": 490,
+     "w": 100,
+     "h": 150,
+     "seed": 3,
+     "lit": 0.75,
+     "thick": 9,
+     "neat": true,
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     520,
+     362,
+     1.05,
+     0
+    ],
+    [
+     10,
+     600,
+     364,
+     1.1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "leave",
+   "scene": "stage",
+   "dur": 7,
+   "in": "fade",
+   "place": "street",
+   "opts": {
+    "rain": 0,
+    "lamps": 1,
+    "lampX": 960
+   },
+   "d": 0.8,
+   "notes": "Now only Vil stands in the doorway, watching them go without Kit. No words.",
+   "actors": [
+    {
+     "who": "folk",
+     "n": 1,
+     "x": [
+      [
+       0,
+       905
+      ],
+      [
+       2.6,
+       905
+      ],
+      [
+       8,
+       1330
+      ]
+     ],
+     "s": 0.92,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       2.6,
+       "walk"
+      ]
+     ],
+     "face": "doubt",
+     "dir": [
+      [
+       0,
+       -1
+      ],
+      [
+       2.6,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "folk",
+     "n": 2,
+     "x": [
+      [
+       0,
+       1005
+      ],
+      [
+       2,
+       1005
+      ],
+      [
+       8,
+       1480
+      ]
+     ],
+     "s": 0.92,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       2,
+       "walk"
+      ]
+     ],
+     "face": "tired",
+     "dir": [
+      [
+       0,
+       -1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "phase": 0.3
+    },
+    {
+     "who": "folk",
+     "n": 3,
+     "x": [
+      [
+       0,
+       1105
+      ],
+      [
+       1.5,
+       1105
+      ],
+      [
+       8,
+       1620
+      ]
+     ],
+     "s": 0.92,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       1.5,
+       "walk"
+      ]
+     ],
+     "face": "neutral",
+     "dir": [
+      [
+       0,
+       -1
+      ],
+      [
+       1.5,
+       1
+      ]
+     ],
+     "phase": 0.6
+    }
+   ],
+   "props": [
+    {
+     "kind": "litwindow",
+     "x": 600,
+     "y": 436,
+     "w": 300,
+     "h": 300,
+     "layer": "back",
+     "actors": [
+      {
+       "who": "villain",
+       "x": 600,
+       "dir": 1,
+       "s": 0.98,
+       "pose": "stand",
+       "y": 586,
+       "mood": [
+        [
+         0,
+         "calm"
+        ],
+        [
+         3.6,
+         "smug"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     850,
+     372,
+     1.06,
+     0
+    ],
+    [
+     8,
+     740,
+     376,
+     1.12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "hours",
+   "scene": "stage",
+   "dur": 14,
+   "in": "fade",
+   "place": "kitchen",
+   "opts": {
+    "clock": 1,
+    "hour": [
+     [
+      1,
+      20
+     ],
+     [
+      9.6,
+      24
+     ]
+    ],
+    "lamp": [
+     [
+      0,
+      1
+     ],
+     [
+      11,
+      0.72
+     ]
+    ]
+   },
+   "d": 0.8,
+   "notes": "Locked frame. The hours spin by on the clock. Only the pile and Vil move.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": [
+      [
+       0,
+       1075
+      ],
+      [
+       10,
+       1110
+      ]
+     ],
+     "dir": -1,
+     "s": [
+      [
+       0,
+       1.35
+      ],
+      [
+       10,
+       1.72
+      ]
+     ],
+     "pose": "stand",
+     "layer": "back",
+     "mood": [
+      [
+       0,
+       "smug"
+      ],
+      [
+       5,
+       "sneer"
+      ],
+      [
+       9.5,
+       "grin"
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 590,
+     "s": 1.15,
+     "pose": "sit",
+     "face": [
+      [
+       0,
+       "zoned"
+      ],
+      [
+       6,
+       "tired"
+      ],
+      [
+       11.4,
+       "guilty"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0.14
+      ],
+      [
+       11,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "tower",
+     "x": 885,
+     "y": 490,
+     "w": 100,
+     "h": [
+      [
+       0,
+       150
+      ],
+      [
+       1,
+       150
+      ],
+      [
+       9.6,
+       342
+      ]
+     ],
+     "seed": 3,
+     "lit": 0.75,
+     "thick": 9,
+     "neat": true,
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     800,
+     350,
+     0.98,
+     0
+    ],
+    [
+     14,
+     800,
+     350,
+     0.98,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "photo",
+   "scene": "stage",
+   "dur": 9.5,
+   "in": "fade",
+   "place": "kitchen",
+   "opts": {
+    "hour": 8.1,
+    "lamp": 0,
+    "dawn": 0.42,
+    "photo": "gap"
+   },
+   "d": 1.2,
+   "notes": "The friends' photo on the fridge. There is a space in the middle.",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 505,
+     "s": 1.15,
+     "pose": "stand",
+     "dir": -1,
+     "face": [
+      [
+       0,
+       "sad"
+      ]
+     ],
+     "tilt": 0.1
+    }
+   ],
+   "props": [],
+   "camera": [
+    [
+     0,
+     232,
+     336,
+     3.7,
+     0
+    ],
+    [
+     4.4,
+     232,
+     336,
+     3.4,
+     0
+    ],
+    [
+     10,
+     370,
+     370,
+     1.08,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "low",
+   "scene": "stage",
+   "dur": 16,
+   "in": "fade",
+   "place": "darkroom",
+   "opts": {
+    "beamX": 500
+   },
+   "look": {
+    "vign": 0.4
+   },
+   "d": 1.6,
+   "notes": "The low point, at the foot of the tower. Vil speaks gently. Then six seconds with no words.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 990,
+     "dir": -1,
+     "s": 1.55,
+     "pose": "stand",
+     "layer": "back",
+     "y": 562,
+     "mood": [
+      [
+       0,
+       "watch"
+      ],
+      [
+       7,
+       "calm"
+      ],
+      [
+       11,
+       "smug"
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       7.2,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 500,
+     "s": 1.0,
+     "pose": "stand",
+     "face": [
+      [
+       0,
+       "hollow"
+      ],
+      [
+       3,
+       "sad"
+      ],
+      [
+       12.4,
+       "crying"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       -0.16
+      ],
+      [
+       7,
+       0.12
+      ],
+      [
+       12,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 760,
+     "y": 562,
+     "w": 190,
+     "h": 1300,
+     "seed": 5,
+     "neat": true,
+     "thick": 16,
+     "lit": 0.7,
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     730,
+     250,
+     0.82,
+     0
+    ],
+    [
+     10,
+     730,
+     290,
+     0.92,
+     0
+    ],
+    [
+     16,
+     730,
+     318,
+     1.02,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "look",
+   "scene": "stage",
+   "dur": 8,
+   "in": "fade",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 0,
+    "table": false
+   },
+   "d": 1.0,
+   "notes": "Before dawn. Kit walks to the window, draws the curtains back himself and looks out. Vil doesn't like it.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 770,
+     "dir": -1,
+     "s": 1.4,
+     "pose": "stand",
+     "mood": [
+      [
+       0,
+       "smug"
+      ],
+      [
+       4.6,
+       "tense"
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       500
+      ],
+      [
+       1,
+       500
+      ],
+      [
+       3.6,
+       292
+      ]
+     ],
+     "s": 1.15,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       1,
+       "walk"
+      ],
+      [
+       3.6,
+       "stand"
+      ]
+     ],
+     "dir": -1,
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       3.8,
+       "reach"
+      ],
+      [
+       5.6,
+       null
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "sad"
+      ],
+      [
+       1,
+       "doubt"
+      ],
+      [
+       5.4,
+       "wonder"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "window",
+     "x": 150,
+     "y": 330,
+     "w": 170,
+     "h": 230,
+     "layer": "back",
+     "open": [
+      [
+       0,
+       0
+      ],
+      [
+       4.2,
+       0
+      ],
+      [
+       5.6,
+       1
+      ]
+     ],
+     "dawn": 0.18
+    }
+   ],
+   "camera": [
+    [
+     0,
+     440,
+     362,
+     1.05,
+     0
+    ],
+    [
+     8,
+     400,
+     360,
+     1.1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "brick",
+   "scene": "stage",
+   "dur": 6.5,
+   "in": "fade",
+   "place": "street",
+   "opts": {
+    "rain": 0,
+    "lamps": 1,
+    "lampX": 640
+   },
+   "d": 0.8,
+   "notes": "Across the street, someone is building a wall. They lay one brick.",
+   "actors": [
+    {
+     "who": "folk",
+     "n": 4,
+     "x": 565,
+     "s": 1.0,
+     "pose": "stand",
+     "face": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       4.4,
+       "joy"
+      ]
+     ],
+     "gesture": [
+      [
+       0,
+       "receive"
+      ],
+      [
+       4,
+       null
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "bricks",
+     "x": 655,
+     "y": 590,
+     "cols": 5,
+     "rows": 2,
+     "t0": 1.6,
+     "t1": 3.4,
+     "from": [
+      604,
+      440
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     700,
+     392,
+     1.2,
+     0
+    ],
+    [
+     7,
+     700,
+     392,
+     1.28,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "jump",
+   "scene": "stage",
+   "dur": 6.5,
+   "in": "fade",
+   "place": "rooftop",
+   "opts": {
+    "rain": 0
+   },
+   "d": 0.6,
+   "notes": "On a roof, a child skips, misses, and starts again.",
+   "actors": [
+    {
+     "who": "folk",
+     "n": 0,
+     "x": 640,
+     "s": 0.8,
+     "pose": [
+      [
+       0,
+       "jumprope"
+      ],
+      [
+       2,
+       "stand"
+      ],
+      [
+       3.6,
+       "jumprope"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "strain"
+      ],
+      [
+       2,
+       "tired"
+      ],
+      [
+       3.2,
+       "determined"
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "camera": [
+    [
+     0,
+     640,
+     400,
+     1.15,
+     0
+    ],
+    [
+     7,
+     640,
+     400,
+     1.22,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "step",
+   "scene": "stage",
+   "dur": 6.5,
+   "in": "fade",
+   "place": "road",
+   "opts": {
+    "speedlines": false,
+    "sunX": 0,
+    "sunY": 520
+   },
+   "d": 0.6,
+   "notes": "As the sun comes up, a runner goes by. Slowly, but going.",
+   "actors": [
+    {
+     "who": "folk",
+     "n": 2,
+     "x": [
+      [
+       0,
+       150
+      ],
+      [
+       7,
+       1100
+      ]
+     ],
+     "s": 1.0,
+     "pose": "run",
+     "face": "strain"
+    }
+   ],
+   "props": [],
+   "camera": [
+    [
+     0,
+     640,
+     372,
+     1.0,
+     0
+    ],
+    [
+     7,
+     640,
+     372,
+     1.0,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "take",
+   "scene": "stage",
+   "dur": 12,
+   "in": "fade",
+   "place": "darkroom",
+   "opts": {
+    "beamX": [
+     [
+      0,
+      470
+     ],
+     [
+      1.2,
+      470
+     ],
+     [
+      3,
+      560
+     ]
+    ]
+   },
+   "look": {
+    "vign": 0.4
+   },
+   "d": 0.8,
+   "notes": "He walks up to the tower himself and takes one page out of it. Now he sees its real size.",
+   "actors": [
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       470
+      ],
+      [
+       1.2,
+       470
+      ],
+      [
+       3,
+       582
+      ]
+     ],
+     "s": 1.0,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       1.2,
+       "walk"
+      ],
+      [
+       3,
+       "stand"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "wonder"
+      ],
+      [
+       3.2,
+       "determined"
+      ],
+      [
+       6,
+       "wonder"
+      ],
+      [
+       8,
+       "hopeful"
+      ]
+     ],
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       3.2,
+       "offer"
+      ],
+      [
+       4.8,
+       "holdPage"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       -0.16
+      ],
+      [
+       4.4,
+       -0.05
+      ],
+      [
+       5.4,
+       0.16
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 760,
+     "y": 562,
+     "w": 190,
+     "h": 1300,
+     "seed": 5,
+     "neat": true,
+     "thick": 16,
+     "lit": 0.7,
+     "layer": "mid"
+    },
+    {
+     "kind": "glow",
+     "x": 670,
+     "y": 398,
+     "r": 230,
+     "color": "255,214,150",
+     "a": [
+      [
+       0,
+       0
+      ],
+      [
+       4.8,
+       0
+      ],
+      [
+       7,
+       0.2
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     620,
+     330,
+     1.08,
+     0
+    ],
+    [
+     12,
+     600,
+     340,
+     1.3,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "dial",
+   "scene": "stage",
+   "dur": 9,
+   "in": "fade",
+   "place": "blank",
+   "opts": {
+    "top": "#1a1214",
+    "bottom": "#5a3a28",
+    "floorColor": "#7a4e34"
+   },
+   "floor": 560,
+   "d": 1.0,
+   "notes": "The small action, close: his hand winds the kitchen timer to five minutes.",
+   "actors": [],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 660,
+     "y": 430,
+     "r": 560,
+     "color": "255,196,120",
+     "a": 0.26
+    },
+    {
+     "kind": "timer",
+     "x": 660,
+     "y": 455,
+     "s": 2.2,
+     "left": [
+      [
+       0,
+       0
+      ],
+      [
+       2.6,
+       0
+      ],
+      [
+       5.2,
+       300
+      ]
+     ]
+    },
+    {
+     "kind": "hand",
+     "x": 520,
+     "y": 505,
+     "from": [
+      250,
+      640
+     ],
+     "t": 1.4,
+     "s": 1.25,
+     "ang": -0.32
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     440,
+     1.0,
+     0
+    ],
+    [
+     10,
+     640,
+     440,
+     1.12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "five",
+   "scene": "stage",
+   "dur": 9,
+   "in": "fade",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 1
+   },
+   "d": 0.8,
+   "notes": "Vil laughs at it. Kit picks up the pen anyway.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 768,
+     "dir": -1,
+     "s": 1.12,
+     "pose": "stand",
+     "layer": "back",
+     "mood": [
+      [
+       0,
+       "smug"
+      ],
+      [
+       2,
+       "sneer"
+      ],
+      [
+       6,
+       "tense"
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 590,
+     "s": 1.15,
+     "pose": [
+      [
+       0,
+       "sit"
+      ],
+      [
+       5.4,
+       "write"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "doubt"
+      ],
+      [
+       5.2,
+       "determined"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "timer",
+     "x": 738,
+     "y": 470,
+     "s": 0.3,
+     "run": [
+      0,
+      294,
+      1
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     672,
+     384,
+     2.1,
+     0
+    ],
+    [
+     9,
+     664,
+     386,
+     2.35,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "lines",
+   "scene": "stage",
+   "dur": 12.5,
+   "in": "fade",
+   "place": "blank",
+   "opts": {
+    "top": "#8a6244",
+    "bottom": "#9a7050"
+   },
+   "look": {
+    "vign": 0.12
+   },
+   "d": 0.8,
+   "notes": "Close on the page. A bad line, struck out, then a true one.",
+   "actors": [],
+   "props": [
+    {
+     "kind": "page",
+     "x": 610,
+     "y": 420,
+     "s": 1.0,
+     "rot": -0.04,
+     "hand": true,
+     "lines": [
+      {
+       "text": "This is a bad first line.",
+       "t": 1.4,
+       "d": 3.4,
+       "strike": 6.2
+      },
+      {
+       "text": "But it's a first line.",
+       "t": 8.2,
+       "d": 3
+      }
+     ]
+    },
+    {
+     "kind": "glow",
+     "x": 700,
+     "y": 250,
+     "r": 600,
+     "color": "255,200,130",
+     "a": 0.04
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     300,
+     1.12,
+     0
+    ],
+    [
+     14,
+     640,
+     318,
+     1.2,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "ring",
+   "scene": "stage",
+   "dur": 5,
+   "in": "fade",
+   "place": "blank",
+   "opts": {
+    "top": "#1a1214",
+    "bottom": "#5a3a28",
+    "floorColor": "#7a4e34"
+   },
+   "floor": 560,
+   "d": 0.6,
+   "notes": "Close on the timer. The last three seconds, and it rings.",
+   "actors": [],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 660,
+     "y": 430,
+     "r": 560,
+     "color": "255,196,120",
+     "a": 0.26
+    },
+    {
+     "kind": "timer",
+     "x": 640,
+     "y": 455,
+     "s": 2.2,
+     "run": [
+      0,
+      2.6,
+      1
+     ],
+     "ring": [
+      2.6,
+      4.8
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     440,
+     1.15,
+     0
+    ],
+    [
+     5,
+     640,
+     440,
+     1.3,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "choice",
+   "scene": "stage",
+   "dur": 8.5,
+   "in": "cut",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 1,
+    "warm": [
+     [
+      0,
+      0
+     ],
+     [
+      5.8,
+      0
+     ],
+     [
+      8.3,
+      0.4
+     ]
+    ]
+   },
+   "notes": "Silence. He is allowed to stop, and Vil says so. He looks back at the page, and the light begins to warm.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 1075,
+     "dir": -1,
+     "s": 1.5,
+     "pose": "stand",
+     "layer": "back",
+     "mood": [
+      [
+       0,
+       "watch"
+      ],
+      [
+       1,
+       "smug"
+      ],
+      [
+       5.8,
+       "tense"
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       1.6,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 590,
+     "s": 1.15,
+     "pose": [
+      [
+       0,
+       "sit"
+      ],
+      [
+       7,
+       "write"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "wonder"
+      ],
+      [
+       3.6,
+       "doubt"
+      ],
+      [
+       6,
+       "determined"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0.02
+      ],
+      [
+       5.4,
+       0.02
+      ],
+      [
+       6.4,
+       0.2
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "tower",
+     "x": 885,
+     "y": 490,
+     "w": 100,
+     "h": 294,
+     "seed": 3,
+     "lit": 0.75,
+     "thick": 9,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "timer",
+     "x": 738,
+     "y": 470,
+     "s": 0.3,
+     "left": 0
+    }
+   ],
+   "camera": [
+    [
+     0,
+     800,
+     364,
+     1.02,
+     0
+    ],
+    [
+     8.5,
+     800,
+     366,
+     1.1,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "pen",
+   "scene": "stage",
+   "dur": 4.5,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#8a6244",
+    "bottom": "#9a7050"
+   },
+   "look": {
+    "vign": 0.12
+   },
+   "notes": "The pen is still moving.",
+   "actors": [],
+   "props": [
+    {
+     "kind": "page",
+     "x": 610,
+     "y": 420,
+     "s": 1.0,
+     "rot": -0.04,
+     "hand": true,
+     "lines": [
+      {
+       "text": "This is a bad first line.",
+       "t": -20,
+       "d": 1,
+       "strike": -10
+      },
+      {
+       "text": "But it's a first line.",
+       "t": -8,
+       "d": 1
+      },
+      {
+       "text": "And here is another.",
+       "t": 0.3,
+       "d": 3.4
+      }
+     ]
+    },
+    {
+     "kind": "glow",
+     "x": 700,
+     "y": 250,
+     "r": 600,
+     "color": "255,200,130",
+     "a": 0.04
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     340,
+     1.3,
+     0
+    ],
+    [
+     4.5,
+     640,
+     352,
+     1.4,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "start3",
+   "scene": "stage",
+   "dur": 2.5,
+   "in": "fade",
+   "place": "blank",
+   "opts": {
+    "top": "#7a4458",
+    "bottom": "#f0a068",
+    "floorColor": "#33242e"
+   },
+   "floor": 560,
+   "card": "DAY 3",
+   "d": 0.6,
+   "notes": "Before the run, the same red timer. Five minutes works for anything.",
+   "actors": [],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 700,
+     "y": 420,
+     "r": 600,
+     "color": "255,190,120",
+     "a": 0.3
+    },
+    {
+     "kind": "timer",
+     "x": 660,
+     "y": 455,
+     "s": 2.2,
+     "left": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       1.7,
+       300
+      ]
+     ]
+    },
+    {
+     "kind": "hand",
+     "x": 520,
+     "y": 505,
+     "from": [
+      250,
+      640
+     ],
+     "t": 0,
+     "s": 1.25,
+     "ang": -0.32,
+     "bareArm": true
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     440,
+     1.15,
+     0
+    ],
+    [
+     2.5,
+     640,
+     440,
+     1.2,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "d3",
+   "scene": "stage",
+   "dur": 7,
+   "in": "cut",
+   "place": "road",
+   "opts": {
+    "speedlines": false,
+    "sunX": 40,
+    "sunY": 520
+   },
+   "follow": 0,
+   "followOffset": 40,
+   "notes": "Five minutes of running. It empties him, and he smiles.",
+   "actors": [
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       500
+      ],
+      [
+       4,
+       1316
+      ]
+     ],
+     "s": 1.0,
+     "pose": [
+      [
+       0,
+       "run"
+      ],
+      [
+       4,
+       "stand"
+      ]
+     ],
+     "outfit": "sport",
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       4.1,
+       "breathe"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "strain"
+      ],
+      [
+       5.3,
+       "relief"
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "camera": [
+    [
+     0,
+     0,
+     408,
+     1.1,
+     0
+    ],
+    [
+     7,
+     0,
+     402,
+     1.18,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "d8",
+   "scene": "stage",
+   "dur": 11,
+   "in": "cut",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 0.8,
+    "warm": 0.7
+   },
+   "card": "DAY 8",
+   "notes": "The bad night. No will at all. Vil offers the way out. He winds the timer anyway.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": [
+      [
+       0,
+       1085
+      ],
+      [
+       11,
+       1070
+      ]
+     ],
+     "dir": -1,
+     "s": 3.1,
+     "pose": "stand",
+     "y": 1075,
+     "back": true,
+     "eyeglow": false
+    },
+    {
+     "who": "hero",
+     "x": 590,
+     "s": 1.15,
+     "pose": [
+      [
+       0,
+       "sit"
+      ],
+      [
+       7.8,
+       "write"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "tired"
+      ],
+      [
+       5.4,
+       "doubt"
+      ],
+      [
+       7.2,
+       "determined"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0.32
+      ],
+      [
+       6,
+       0.32
+      ],
+      [
+       7,
+       0.1
+      ]
+     ],
+     "outfit": "hoodup"
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "timer",
+     "x": 738,
+     "y": 470,
+     "s": 0.3,
+     "left": [
+      [
+       0,
+       0
+      ],
+      [
+       6.4,
+       0
+      ],
+      [
+       7.4,
+       300
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     760,
+     372,
+     1.2,
+     0
+    ],
+    [
+     11,
+     745,
+     376,
+     1.3,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "d12",
+   "scene": "stage",
+   "dur": 8,
+   "in": "cut",
+   "place": "rooftop",
+   "opts": {
+    "rain": 0
+   },
+   "card": "DAY 12",
+   "notes": "Jumping jacks before sunrise, the timer beside him. He stops, wipes his brow, goes again.",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 620,
+     "s": 1.05,
+     "pose": [
+      [
+       0,
+       "jacks"
+      ],
+      [
+       3.7,
+       "stand"
+      ],
+      [
+       6,
+       "jacks"
+      ]
+     ],
+     "outfit": "sport",
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       3.8,
+       "wipe"
+      ],
+      [
+       5.5,
+       null
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "strain"
+      ],
+      [
+       3.7,
+       "tired"
+      ],
+      [
+       5.3,
+       "determined"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "timer",
+     "x": 850,
+     "y": 566,
+     "s": 0.42,
+     "run": [
+      0,
+      171,
+      1
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "t": 0,
+     "shot": "full",
+     "on": "hero",
+     "z": 1.12
+    },
+    {
+     "t": 9,
+     "shot": "full",
+     "on": "hero",
+     "z": 1.26
+    }
+   ]
+  },
+  {
+   "name": "d20",
+   "scene": "stage",
+   "dur": 8.5,
+   "in": "cut",
+   "place": "kitchen",
+   "opts": {
+    "dawn": 0.75,
+    "lamp": 0.3
+   },
+   "card": "DAY 20",
+   "notes": "Morning light. The big pile goes down, the finished pile goes up, and Vil shrinks.",
+   "actors": [
+    {
+     "who": "villain",
+     "x": 1075,
+     "dir": -1,
+     "s": [
+      [
+       0,
+       1.35
+      ],
+      [
+       9,
+       1.2
+      ]
+     ],
+     "pose": "stand",
+     "layer": "back",
+     "mood": [
+      [
+       0,
+       "tense"
+      ],
+      [
+       4,
+       "scared"
+      ]
+     ],
+     "alpha": 0.8
+    },
+    {
+     "who": "hero",
+     "x": 590,
+     "s": 1.15,
+     "pose": "write",
+     "face": [
+      [
+       0,
+       "determined"
+      ],
+      [
+       5,
+       "calm"
+      ]
+     ],
+     "outfit": "tee"
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "tower",
+     "x": 885,
+     "y": 490,
+     "w": 100,
+     "h": [
+      [
+       0,
+       170
+      ],
+      [
+       8,
+       66
+      ]
+     ],
+     "seed": 3,
+     "lit": 0.75,
+     "thick": 9,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "tower",
+     "x": 786,
+     "y": 490,
+     "w": 66,
+     "h": [
+      [
+       0,
+       60
+      ],
+      [
+       8,
+       112
+      ]
+     ],
+     "seed": 8,
+     "lit": 0.8,
+     "warm": 0.7,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     790,
+     364,
+     1.02,
+     0
+    ],
+    [
+     9,
+     790,
+     364,
+     1.08,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "push",
+   "scene": "stage",
+   "dur": 15,
+   "in": "fade",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 1,
+    "warm": 1
+   },
+   "card": "DAY 29",
+   "d": 0.8,
+   "notes": "The same hand on the same shoulder. This time Kit doesn't move. Vil leans in with everything he has, and the harder he pushes, the smaller he gets. Kit just keeps writing.",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 590,
+     "s": 1.15,
+     "pose": "write",
+     "outfit": "tee",
+     "face": [
+      [
+       0,
+       "determined"
+      ],
+      [
+       8,
+       "calm"
+      ]
+     ],
+     "tilt": 0.12
+    },
+    {
+     "who": "villain",
+     "x": [
+      [
+       0,
+       437.9
+      ],
+      [
+       4.4,
+       437.9
+      ],
+      [
+       13.4,
+       508.9
+      ]
+     ],
+     "dir": 1,
+     "s": [
+      [
+       0,
+       1.38
+      ],
+      [
+       4.4,
+       1.38
+      ],
+      [
+       13.4,
+       0.42
+      ]
+     ],
+     "pose": "stand",
+     "lean": [
+      [
+       0,
+       0
+      ],
+      [
+       3.4,
+       0
+      ],
+      [
+       5,
+       0.1
+      ],
+      [
+       13.4,
+       0.2
+      ]
+     ],
+     "gesture": [
+      [
+       0,
+       "offer"
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "smug"
+      ],
+      [
+       3,
+       "tense"
+      ],
+      [
+       5,
+       "angry"
+      ],
+      [
+       8.4,
+       "hurt"
+      ],
+      [
+       10.6,
+       "scared"
+      ]
+     ],
+     "ease": "eased"
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "tower",
+     "x": 885,
+     "y": 490,
+     "w": 100,
+     "h": 145,
+     "seed": 8,
+     "lit": 0.8,
+     "warm": 0.7,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     362,
+     1.04,
+     0
+    ],
+    [
+     15,
+     620,
+     384,
+     1.24,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "last",
+   "scene": "stage",
+   "dur": 9,
+   "in": "cut",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 1,
+    "warm": 1
+   },
+   "d": 0,
+   "notes": "On the table, beside the pages, Vil is now smaller than one of them. He looks up. Kit writes the last line.",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 590,
+     "s": 1.15,
+     "pose": [
+      [
+       0,
+       "write"
+      ],
+      [
+       5,
+       "sit"
+      ]
+     ],
+     "outfit": "tee",
+     "face": "calm"
+    },
+    {
+     "who": "villain",
+     "x": 800,
+     "dir": -1,
+     "s": 0.21,
+     "pose": "stand",
+     "y": 490,
+     "mood": "scared",
+     "gesture": "shrug"
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "tower",
+     "x": 885,
+     "y": 490,
+     "w": 100,
+     "h": 145,
+     "seed": 8,
+     "lit": 0.8,
+     "warm": 0.7,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     740,
+     424,
+     2.02,
+     0
+    ],
+    [
+     9,
+     745,
+     426,
+     2.12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "open",
+   "scene": "stage",
+   "dur": 10,
+   "in": "fade",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 0,
+    "warm": [
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      7,
+      0.4
+     ]
+    ],
+    "dawn": [
+     [
+      0,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      7.6,
+      1
+     ]
+    ]
+   },
+   "card": "DAY 30",
+   "d": 0.8,
+   "notes": "Kit gets up and opens the curtains on the morning. The light crosses the room and reaches the tiny shadow on the table. There's nothing left of him to fight.",
+   "actors": [
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       480
+      ],
+      [
+       2.8,
+       292
+      ]
+     ],
+     "s": 1.15,
+     "pose": [
+      [
+       0,
+       "walk"
+      ],
+      [
+       2.8,
+       "stand"
+      ]
+     ],
+     "outfit": "tee",
+     "dir": -1,
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       3,
+       "reach"
+      ],
+      [
+       5,
+       null
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       5,
+       "relief"
+      ]
+     ]
+    },
+    {
+     "who": "villain",
+     "x": 800,
+     "dir": -1,
+     "s": 0.21,
+     "pose": "stand",
+     "y": 490,
+     "mood": "scared",
+     "alpha": [
+      [
+       0,
+       1
+      ],
+      [
+       6.6,
+       1
+      ],
+      [
+       8.4,
+       0
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "window",
+     "x": 150,
+     "y": 330,
+     "w": 170,
+     "h": 230,
+     "layer": "back",
+     "open": [
+      [
+       0,
+       0
+      ],
+      [
+       3.4,
+       0
+      ],
+      [
+       5.2,
+       1
+      ]
+     ],
+     "dawn": [
+      [
+       0,
+       0.7
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    {
+     "kind": "sunbeam",
+     "from": [
+      238,
+      335
+     ],
+     "to": 1300,
+     "layer": "mid",
+     "reach": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       7.4,
+       1
+      ]
+     ]
+    },
+    {
+     "kind": "tower",
+     "x": 885,
+     "y": 490,
+     "w": 100,
+     "h": 150,
+     "seed": 8,
+     "lit": 0.8,
+     "warm": 0.7,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     480,
+     362,
+     1.02,
+     0
+    ],
+    [
+     10,
+     490,
+     362,
+     1.04,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "d30",
+   "scene": "stage",
+   "dur": 8,
+   "in": "fade",
+   "place": "kitchen",
+   "opts": {
+    "dawn": 1,
+    "lamp": 0
+   },
+   "d": 0.8,
+   "notes": "Thirty finished pages in the morning sun, and nobody beside him.",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 545,
+     "s": 1.15,
+     "pose": "stand",
+     "outfit": "tee",
+     "face": [
+      [
+       0,
+       "relief"
+      ],
+      [
+       4,
+       "joy"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tower",
+     "x": 885,
+     "y": 490,
+     "w": 100,
+     "h": 150,
+     "seed": 8,
+     "lit": 0.8,
+     "warm": 0.55,
+     "thick": 8,
+     "neat": true,
+     "layer": "front"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     720,
+     412,
+     1.42,
+     0
+    ],
+    [
+     8,
+     720,
+     400,
+     1.28,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "street2",
+   "scene": "stage",
+   "dur": 13,
+   "in": "fade",
+   "place": "street",
+   "opts": {
+    "rain": 0,
+    "lamps": 1,
+    "lampX": 916
+   },
+   "d": 1.0,
+   "notes": "The same street. Kit is in the doorway. He switches the light off and goes out to them. No words.",
+   "actors": [
+    {
+     "who": "folk",
+     "n": 3,
+     "x": [
+      [
+       0,
+       1115
+      ],
+      [
+       10.4,
+       1115
+      ],
+      [
+       16,
+       1590
+      ]
+     ],
+     "s": 0.92,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       10.4,
+       "walk"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       4,
+       "joy"
+      ]
+     ],
+     "dir": [
+      [
+       0,
+       -1
+      ],
+      [
+       10.4,
+       1
+      ]
+     ],
+     "phase": 0.6
+    },
+    {
+     "who": "folk",
+     "n": 2,
+     "x": [
+      [
+       0,
+       1015
+      ],
+      [
+       10.8,
+       1015
+      ],
+      [
+       16,
+       1460
+      ]
+     ],
+     "s": 0.92,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       10.8,
+       "walk"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       4,
+       "joy"
+      ]
+     ],
+     "dir": [
+      [
+       0,
+       -1
+      ],
+      [
+       10.8,
+       1
+      ]
+     ],
+     "phase": 0.3
+    },
+    {
+     "who": "folk",
+     "n": 1,
+     "x": [
+      [
+       0,
+       915
+      ],
+      [
+       11.2,
+       915
+      ],
+      [
+       16,
+       1325
+      ]
+     ],
+     "s": 0.92,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       11.2,
+       "walk"
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       3.4,
+       "joy"
+      ]
+     ],
+     "dir": [
+      [
+       0,
+       -1
+      ],
+      [
+       11.2,
+       1
+      ]
+     ],
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       3.6,
+       "hello"
+      ],
+      [
+       7.4,
+       null
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       610
+      ],
+      [
+       4.6,
+       610
+      ],
+      [
+       6.4,
+       758
+      ],
+      [
+       11.4,
+       758
+      ],
+      [
+       16,
+       1151
+      ]
+     ],
+     "s": 1.0,
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       4.6,
+       "walk"
+      ],
+      [
+       6.4,
+       "stand"
+      ],
+      [
+       11.4,
+       "walk"
+      ]
+     ],
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       7.3,
+       "hello"
+      ],
+      [
+       9.8,
+       null
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "hopeful"
+      ],
+      [
+       7,
+       "joy"
+      ],
+      [
+       11.4,
+       "calm"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "litwindow",
+     "x": 600,
+     "y": 436,
+     "w": 300,
+     "h": 300,
+     "layer": "back",
+     "actors": [],
+     "light": [
+      [
+       0,
+       1
+      ],
+      [
+       2.6,
+       1
+      ],
+      [
+       3,
+       0.08
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     760,
+     385,
+     1.12,
+     0
+    ],
+    [
+     7,
+     840,
+     385,
+     1.18,
+     0
+    ],
+    [
+     16,
+     1000,
+     370,
+     1.0,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "hill",
+   "scene": "stage",
+   "dur": 14,
+   "in": "fade",
+   "place": "hill",
+   "opts": {
+    "sun": [
+     [
+      0,
+      0.35
+     ],
+     [
+      15,
+      0.9
+     ]
+    ],
+    "warm": 1
+   },
+   "look": {
+    "vign": 0.3
+   },
+   "d": 1.0,
+   "notes": "Sunrise, and he is in the space they left.",
+   "actors": [
+    {
+     "who": "folk",
+     "n": 1,
+     "x": 462,
+     "s": 0.5,
+     "pose": "stand",
+     "face": "joy",
+     "phase": 0.2
+    },
+    {
+     "who": "folk",
+     "n": 2,
+     "x": 520,
+     "s": 0.5,
+     "pose": "stand",
+     "face": "calm"
+    },
+    {
+     "who": "hero",
+     "x": 578,
+     "s": 0.5,
+     "pose": "stand",
+     "face": [
+      [
+       0,
+       "relief"
+      ],
+      [
+       8.4,
+       "joy"
+      ]
+     ]
+    },
+    {
+     "who": "folk",
+     "n": 3,
+     "x": 640,
+     "s": 0.5,
+     "pose": "stand",
+     "face": "joy",
+     "dir": -1
+    }
+   ],
+   "props": [],
+   "camera": [
+    [
+     0,
+     560,
+     378,
+     2.1,
+     0
+    ],
+    [
+     5,
+     560,
+     374,
+     1.9,
+     0
+    ],
+    [
+     14,
+     640,
+     330,
+     1.0,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "photo2",
+   "scene": "stage",
+   "dur": 6,
+   "in": "flash",
+   "place": "kitchen",
+   "opts": {
+    "hour": 9,
+    "lamp": 0,
+    "dawn": 1,
+    "photo": "full"
+   },
+   "d": 1.0,
+   "notes": "The photo again. No space in it. No words.",
+   "actors": [],
+   "props": [],
+   "camera": [
+    [
+     0,
+     232,
+     336,
+     3.3,
+     0
+    ],
+    [
+     6,
+     232,
+     336,
+     3.7,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "title",
+   "scene": "stage",
+   "dur": 6,
+   "in": "fade",
+   "place": "blank",
+   "d": 1.2,
+   "titlecard": {},
+   "notes": "End card. The timer sits at 5:00, then starts ticking. Now it's the viewer's turn.",
+   "actors": [],
+   "props": [
+    {
+     "kind": "timer",
+     "x": 640,
+     "y": 196,
+     "s": 0.82,
+     "run": [
+      2.4,
+      300,
+      1
+     ],
+     "held": true
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     360,
+     1,
+     0
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "at": "hook+.8",
+   "text": "You lost 5 hours to 1 page."
+  },
+  {
+   "at": "hook+4.0",
+   "text": "And you never asked why."
+  },
+  {
+   "at": "hook+6.6",
+   "text": "Nobody told you how small it was."
+  },
+  {
+   "at": "seven+7.4",
+   "text": "One page? There are thirty."
+  },
+  {
+   "at": "stay+3",
+   "text": "Stay in. You have work to do.",
+   "style": "soft"
+  },
+  {
+   "at": "hours+3.6",
+   "text": "Look at it. It's too big."
+  },
+  {
+   "at": "low+8",
+   "text": "It's too big for you, Kit.",
+   "style": "soft"
+  },
+  {
+   "at": "five+1.8",
+   "text": "Five minutes? That's nothing."
+  },
+  {
+   "at": "choice+2",
+   "text": "There. You can stop now.",
+   "style": "soft"
+  },
+  {
+   "at": "d8+2",
+   "text": "Skip today. Nobody would know.",
+   "style": "soft"
+  },
+  {
+   "at": "push+1.8",
+   "text": "Stop. You've done enough."
+  },
+  {
+   "at": "push+8.6",
+   "text": "Why won't you move?"
+  },
+  {
+   "at": "last+2.4",
+   "text": "too big...",
+   "style": "dying"
+  }
+ ],
+ "thoughts": [
+  {
+   "at": "seven+2.4",
+   "d": 3.2,
+   "text": "7 pm. Just write page one."
+  },
+  {
+   "at": "stay+7.2",
+   "d": 2.8,
+   "text": "He's right. I should work."
+  },
+  {
+   "at": "hours+9.8",
+   "d": 3.4,
+   "text": "I didn't go. I didn't work either."
+  },
+  {
+   "at": "photo+2.6",
+   "d": 3.4,
+   "text": "They left a space for me."
+  },
+  {
+   "at": "low+3",
+   "d": 3.8,
+   "text": "What's wrong with me?"
+  },
+  {
+   "at": "brick+3.8",
+   "d": 2.2,
+   "text": "One brick."
+  },
+  {
+   "at": "jump+3.8",
+   "d": 2.2,
+   "text": "One jump."
+  },
+  {
+   "at": "step+3",
+   "d": 2.2,
+   "text": "One step."
+  },
+  {
+   "at": "take+7",
+   "d": 3.2,
+   "text": "It's only one page."
+  },
+  {
+   "at": "dial+5.9",
+   "d": 3.4,
+   "text": "Five minutes. Then I can stop."
+  },
+  {
+   "at": "pen+.7",
+   "d": 3.2,
+   "text": "The timer stopped. I didn't."
+  },
+  {
+   "at": "d30+2.4",
+   "d": 3.4,
+   "text": "Thirty pages. One at a time."
+  },
+  {
+   "at": "hill+2.4",
+   "d": 3.4,
+   "text": "It was never too big."
+  },
+  {
+   "at": "hill+8.4",
+   "d": 3.8,
+   "text": "I just had to start."
+  }
+ ],
+ "music": [
+  {
+   "at": "hook",
+   "mood": "cold"
+  },
+  {
+   "at": "seven",
+   "mood": "loop"
+  },
+  {
+   "at": "stay+5",
+   "mood": "weight"
+  },
+  {
+   "at": "low",
+   "mood": "bottom"
+  },
+  {
+   "at": "low+11",
+   "mood": "silence"
+  },
+  {
+   "at": "look",
+   "mood": "turn"
+  },
+  {
+   "at": "ring+2.6",
+   "mood": "silence"
+  },
+  {
+   "at": "pen",
+   "mood": "build"
+  },
+  {
+   "at": "d8",
+   "mood": "weight"
+  },
+  {
+   "at": "d8+7.4",
+   "mood": "groove"
+  },
+  {
+   "at": "push",
+   "mood": "weight"
+  },
+  {
+   "at": "push+8",
+   "mood": "gather"
+  },
+  {
+   "at": "last",
+   "mood": "silence"
+  },
+  {
+   "at": "open+3.6",
+   "mood": "resolve"
+  },
+  {
+   "at": "street2",
+   "mood": "resolve"
+  },
+  {
+   "at": "hill",
+   "mood": "triumph"
+  },
+  {
+   "at": "photo2",
+   "mood": "silence"
+  },
+  {
+   "at": "title+0.1",
+   "mood": "finale"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "seven+9",
+   "kind": "page"
+  },
+  {
+   "at": "seven+9.7",
+   "kind": "page"
+  },
+  {
+   "at": "hours+1",
+   "kind": "tick",
+   "d": 8.6,
+   "v": 0.8
+  },
+  {
+   "at": "low+11.5",
+   "kind": "heart",
+   "v": 0.4
+  },
+  {
+   "at": "brick+3.35",
+   "kind": "thud",
+   "v": 0.35
+  },
+  {
+   "at": "take+4.6",
+   "kind": "page"
+  },
+  {
+   "at": "dial+2.80",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "dial+3.07",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "dial+3.34",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "dial+3.61",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "dial+3.88",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "dial+4.15",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "dial+4.42",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "dial+4.69",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "dial+4.96",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "dial+5.4",
+   "kind": "tick",
+   "d": 4.6,
+   "v": 1
+  },
+  {
+   "at": "five",
+   "kind": "tick",
+   "d": 9,
+   "v": 0.6
+  },
+  {
+   "at": "five+5.6",
+   "kind": "pen",
+   "d": 3.2
+  },
+  {
+   "at": "lines",
+   "kind": "tick",
+   "d": 14,
+   "v": 0.6
+  },
+  {
+   "at": "lines+1.4",
+   "kind": "pen",
+   "d": 3.4,
+   "v": 1.3
+  },
+  {
+   "at": "lines+6.2",
+   "kind": "pen",
+   "d": 0.5,
+   "v": 1.5
+  },
+  {
+   "at": "lines+8.2",
+   "kind": "pen",
+   "d": 3,
+   "v": 1.3
+  },
+  {
+   "at": "ring",
+   "kind": "tick",
+   "d": 2.5,
+   "v": 1
+  },
+  {
+   "at": "ring",
+   "kind": "pen",
+   "d": 2.6,
+   "v": 0.7
+  },
+  {
+   "at": "ring+2.6",
+   "kind": "ring",
+   "d": 2.2
+  },
+  {
+   "at": "choice+7.1",
+   "kind": "pen",
+   "d": 1.4
+  },
+  {
+   "at": "pen+.3",
+   "kind": "pen",
+   "d": 3.6,
+   "v": 1.4
+  },
+  {
+   "at": "start3+0.60",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "start3+0.83",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "start3+1.06",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "start3+1.29",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "start3+1.52",
+   "kind": "click",
+   "v": 0.7
+  },
+  {
+   "at": "d8+6.6",
+   "kind": "click"
+  },
+  {
+   "at": "d8+7",
+   "kind": "click"
+  },
+  {
+   "at": "d8+7.4",
+   "kind": "tick",
+   "d": 3.4
+  },
+  {
+   "at": "d8+8",
+   "kind": "pen",
+   "d": 2.8
+  },
+  {
+   "at": "d12",
+   "kind": "tick",
+   "d": 8,
+   "v": 0.7
+  },
+  {
+   "at": "d20",
+   "kind": "pen",
+   "d": 8.5
+  },
+  {
+   "at": "push",
+   "kind": "pen",
+   "d": 14,
+   "v": 0.9
+  },
+  {
+   "at": "last",
+   "kind": "pen",
+   "d": 4.6
+  },
+  {
+   "at": "street2+2.6",
+   "kind": "click",
+   "v": 0.8
+  },
+  {
+   "at": "title+2.4",
+   "kind": "tick",
+   "d": 3.5,
+   "v": 0.9
+  },
+  {
+   "at": "photo2+0.1",
+   "kind": "click",
+   "v": 0.8
+  }
+ ]
+}

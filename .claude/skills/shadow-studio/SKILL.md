@@ -29,6 +29,7 @@ For a change after approval, edit `episode.json`, then run `stills <ep> <shot na
 - Every film ends on the end card: the episode title, its motivating line as the tagline, and THE REBUILD small in amber underneath (drawn from `brand` in defaults.json).
 
 - Kit and the villain look the same in every frame and every episode: the rig is shared, so never draw them by hand inside a scene.
+- Keep frames uncluttered: start new episodes with `"clean": true` (see `references/episode-format.md`). Vil's legs are straight, never bent.
 - No baseless movement: every camera move and every motion has a story reason. Hold still when nothing needs to move.
 - Hands look natural: arms never stretch (the rig caps them), gestures read clearly, and hands don't cover the face unless the beat is grief or shock.
 - Text must be legible: captions are at most 46 characters, one subtitle on screen at a time, and on-screen props are big enough to read at phone size.
