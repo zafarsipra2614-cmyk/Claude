@@ -32,11 +32,11 @@ Tuesday, December 29, 8:00 PM Pakistan time, after Ep. 2 is public.
 The timer rang. He didn't stop.
 ```
 
-**Description** (replace the bracket with the Ep. 2 link)
+**Description**
 
 ```
 One page felt like a tower. So he set a timer for five minutes.
-Full film, "The 5-Minute Start": [link to Ep. 2]
+Full film, "The 5-Minute Start": https://youtu.be/rmbxFO_Ojxo
 
 #TheRebuild #Shorts #Mindset
 ```
@@ -53,6 +53,8 @@ the rebuild, how to start when you feel overwhelmed, too overwhelmed to start, t
 What feels too big right now? Set a timer for five minutes and start it badly. When it rings, you can stop. Tell me what you started.
 ```
 
+**Thumbnail:** thumbnail.jpg (2160x3840). In YouTube Studio on a computer: Content, Shorts, this Short, Thumbnail, Upload file, Save. The account must be verified.
+
 **Related video:** The 5-Minute Start (Ep. 2). In YouTube Studio: Content, this Short, Related video, Save. Ep. 2 must be public or unlisted first.
 
-Sources: [Buffer, best time to post on YouTube](https://buffer.com/resources/best-time-to-post-on-youtube/), [YouTube Help, add a related video](https://support.google.com/youtube/answer/14075157?hl=en)
+Sources: [YouTube Help, custom thumbnails](https://support.google.com/youtube/answer/72431?hl=en), [Buffer, best time to post on YouTube](https://buffer.com/resources/best-time-to-post-on-youtube/), [YouTube Help, add a related video](https://support.google.com/youtube/answer/14075157?hl=en)
