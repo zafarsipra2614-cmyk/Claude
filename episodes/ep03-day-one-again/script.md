@@ -57,7 +57,7 @@ Total: 4:34
 Morning gold for the gift. Grey rain for January 12, both times. Phone glow for the lie. One beam at the low point. A firework on the lid. Full dawn for the road.
 
 ## YouTube title
-Your New Year's Resolution Will Break. Then What?
+The Day Your New Year's Resolution Dies
 
 ## Thumbnail idea (for later)
 Kit in the open doorway with one shoe on, looking back. Vil behind him, smiling, hiding the other shoe behind his back. Morning light from the door. Words: STILL RUNNING?
