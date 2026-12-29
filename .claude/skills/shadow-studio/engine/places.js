@@ -107,10 +107,11 @@ PLACES.darkroom = {
 };
 
 PLACES.road = {
-  floor: 580, desc: 'Dawn road for running and training: pink-gold sky, rising sun, two parallax skylines, lane marks. Any x works; the set follows the camera. Options: speedlines (default true), sunX (how far right of the camera the sun sits, default 380; about 170 for vertical), sunY (its height, default 470), skyline: false (only sky, sun and road).',
+  floor: 580, desc: 'Dawn road for running and training: pink-gold sky, rising sun, two parallax skylines, lane marks. Any x works; the set follows the camera. Options: speedlines (default true), sunX (how far right of the camera the sun sits, default 380; about 170 for vertical), sunY (its height, default 470), skyline: false (only sky, sun and road), cold: 1 (a grey-blue winter morning with snow on the road).',
   look: { tint: '#ffb070', a: .1, vign: .65 },
   draw: (g, T, o, cam) => {
     const cx = cam[0], F = 580, sx = cx + (o.sunX ?? 380), sy = o.sunY ?? 470;
+    if (o.cold) { const s = g.createLinearGradient(0, -200, 0, 600); s.addColorStop(0, '#2b3a66'); s.addColorStop(1, '#8fa3c4'); g.fillStyle = s; g.fillRect(cx - 1600, -900, 3200, 1600); g.fillStyle = '#c9d3e6'; g.fillRect(cx - 1600, F, 3200, 400); g.fillStyle = '#7f8dac'; for (let x = Math.floor((cx - 1000) / 120) * 120; x < cx + 1200; x += 120) g.fillRect(x, F + 40, 60, 5); return; }
     dawnSky(g, -400, 620); glow(g, sx, sy, 300, '255,200,120', .5); g.fillStyle = '#ffe2a0'; g.beginPath(); g.arc(sx, sy, 46, 0, 7); g.fill();
     if (o.skyline !== false) { g.save(); g.translate(cx * .8, 0); skyline(g, T, 560, 0, 80, 240, '#5a4060', 0, 3, cx * .2 - 1600, cx * .2 + 1600); g.restore();
     g.save(); g.translate(cx * .5, 0); skyline(g, T, 590, 0, 60, 160, '#3a2a44', 0, 17, cx * .5 - 1600, cx * .5 + 1600); g.restore(); }

@@ -124,6 +124,8 @@ const ex = (a, b, k) => { const A = typeof a === 'string' ? EXPR[a] : a, B = typ
 // the cast and prop text come from the episode merged over defaults.json (STORY is injected by studio.py build)
 const HERO = STORY.hero, VIL = STORY.villain, VGLOW = VIL.glow;
 const KIT = { skin: HERO.skin, hood: HERO.hoodie, pants: HERO.pants, shoes: HERO.shoes, hair: HERO.hair, hairCol: HERO.hair_color, glasses: HERO.glasses, outfit: HERO.outfit || 'hoodie' };
+// Kit's mum: her own colours, her hair in a bun, a long knitted cardigan and a scarf. Never a hoodie (the user's rule).
+const MUM = { skin: '#f3e4d6', hood: '#8d4a63', pants: '#3c3a52', shoes: '#2f8f8a', hair: 'bun', hairCol: '#6f5a56', glasses: true, outfit: 'cardigan' };
 const SHADOW = { skin: '#06050a', hood: '#06050a', pants: '#06050a', shadow: true };
 
 // Face parameters (all optional, 0 when missing):
@@ -213,6 +215,7 @@ function hair(g, V) {
   if (V.hair === 'curl') { g.lineWidth = 5; g.beginPath(); g.moveTo(-2, -49); g.bezierCurveTo(-8, -70, 14, -76, 12, -62); g.bezierCurveTo(10, -54, 0, -58, 4, -64); g.stroke(); }
   if (V.hair === 'bob') { g.beginPath(); g.moveTo(-54, 10); g.bezierCurveTo(-62, -44, -20, -60, 6, -56); g.bezierCurveTo(40, -54, 60, -30, 54, 8); g.quadraticCurveTo(40, -24, 6, -30); g.quadraticCurveTo(-30, -30, -54, 10); g.fill(); }
   if (V.hair === 'curly') { for (let i = 0; i < 9; i++) { const a = Math.PI * (1.08 + i * .105); g.beginPath(); g.arc(Math.cos(a) * 46, Math.sin(a) * 44 - 4, 15, 0, 7); g.fill(); } }
+  if (V.hair === 'bun') { g.beginPath(); g.arc(-26, -56, 21, 0, 7); g.fill(); g.strokeStyle = rgba(V.hairCol, .7); g.lineWidth = 2.5; g.beginPath(); g.arc(-26, -56, 12, .4, 4.4); g.stroke(); g.fillStyle = V.hairCol; g.beginPath(); g.moveTo(-53, 6); g.bezierCurveTo(-60, -42, -26, -60, 4, -56); g.bezierCurveTo(36, -54, 54, -34, 52, -10); g.quadraticCurveTo(30, -18, 14, -36); g.quadraticCurveTo(-12, -22, -40, -18); g.quadraticCurveTo(-48, -8, -53, 6); g.fill(); }
   if (V.hair === 'beanie') {
     g.beginPath(); g.moveTo(-52, -12); g.bezierCurveTo(-54, -64, 54, -64, 52, -12); g.closePath(); g.fill();
     g.fillStyle = rgba(V.hairCol, .75); g.beginPath(); g.roundRect(-54, -22, 108, 16, 7); g.fill();
@@ -232,6 +235,7 @@ const OUTFIT = {
   pajamas: { style: 'pajamas', top: '#9fbbe3', pants: '#9fbbe3', shoes: '#dfe6f2', sleeves: 'long', legs: 'long', accent: '#7f9fd1', desc: 'striped pajamas and slippers: bedroom, late nights, mornings' },
   shirt:   { style: 'shirt',  top: '#c9d8ee', pants: '#4a4f63', shoes: '#2c2a35', sleeves: 'long', legs: 'long', accent: '#2b3a6b', desc: 'white shirt and tie: school, interview, office' },
   sport:   { style: 'sport',  top: '#d4493c', pants: '#22232e', shoes: null, sleeves: 'short', legs: 'shorts', accent: '#f4f2f8', desc: 'running tee, shorts and race bib: training, the race' },
+  cardigan: { style: 'cardigan', top: null,   pants: null,      shoes: null, sleeves: 'long', legs: 'long', inner: '#f1e6d8', accent: '#2f8f8a', desc: 'a long knitted cardigan and a scarf: Mum' },
   coat:    { style: 'coat',   top: '#3d3a4c', pants: '#2b3147', shoes: '#2c2a35', sleeves: 'long', legs: 'long', accent: '#c23b30', desc: 'long winter coat and red scarf: cold streets, walking alone' },
 };
 function outfitOf(V) {
@@ -283,6 +287,14 @@ function topDetails(g, style, OF, V, by, body, J) {
       g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-50, -70 + by); g.lineTo(50, -70 + by); g.stroke();
     }
   }
+  if (style === 'cardigan') {   // open knit over a cream top, ribbed edges, two pockets, then the scarf
+    g.save(); smooth(g, body); g.clip(); g.fillStyle = OF.inner; g.beginPath(); g.moveTo(0, -174 + by); g.lineTo(22, -174 + by); g.lineTo(30, -30 + by); g.lineTo(-4, -30 + by); g.closePath(); g.fill();
+    g.strokeStyle = rgba(V.hood, .8); g.lineWidth = 1.6; for (let x = -44; x < 50; x += 9) { if (x > -10 && x < 32) continue; g.beginPath(); g.moveTo(x, -170 + by); g.lineTo(x, -30 + by); g.stroke(); }
+    g.strokeStyle = rgba(V.hood, 1.25); g.lineWidth = 7; g.beginPath(); g.moveTo(-2, -172 + by); g.lineTo(-6, -36 + by); g.moveTo(24, -172 + by); g.lineTo(33, -36 + by); g.stroke(); g.restore();
+    g.fillStyle = rgba(V.hood, .82); g.beginPath(); g.roundRect(-40, -92 + by, 24, 22, 3); g.fill();
+    g.fillStyle = ac; g.strokeStyle = rgba(ac, .6); g.lineWidth = 2; g.beginPath(); g.ellipse(6, -168 + by, 40, 15, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.roundRect(-14, -164 + by, 17, 62, 5); g.fill(); g.stroke();
+    g.strokeStyle = rgba(ac, 1.35); g.lineWidth = 3; for (const y of [-120, -112]) { g.beginPath(); g.moveTo(-13, y + by); g.lineTo(2, y + by); g.stroke(); }
+  }
   if (style === 'coat') {   // lapels, double row of buttons, then the scarf
     g.strokeStyle = rgba(V.hood, .6); g.lineWidth = 2.4; g.beginPath(); g.moveTo(10, -170 + by); g.lineTo(-4, -130 + by); g.lineTo(10, -40 + by); g.stroke();
     g.fillStyle = rgba(V.hood, 1.5); for (let y = -120; y <= -60; y += 20) for (const x of [16, 32]) { g.beginPath(); g.arc(x, y + by, 2.6, 0, 7); g.fill(); }
@@ -329,14 +341,15 @@ function kit(g, V, E, J, o = {}) {
   };
   const shoeAt = (f, k) => {
     if (SH) { g.fillStyle = V.pants; g.beginPath(); g.ellipse(f[0] + 4, f[1] + 2, 13, 7, 0, 0, 7); g.fill(); return; }
-    const x = f[0], y = f[1], up = rgba(V.shoes || '#f2f0f5', k < 1 ? .9 : 1);
+    const x = f[0], y = f[1], red = V.kicks === 'red' || V.kicks === 'muddy', up = rgba(red ? '#e8503a' : V.shoes || '#f2f0f5', k < 1 ? .9 : 1);
+    if (V.kicks === 'socks') { g.fillStyle = rgba('#d9d5e2', k < 1 ? .85 : 1); g.strokeStyle = '#8e8aa0'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 10, y + 8); g.lineTo(x - 9, y - 5); g.lineTo(x + 5, y - 5); g.quadraticCurveTo(x + 19, y, x + 18, y + 8); g.closePath(); g.fill(); g.stroke(); return; }
     g.fillStyle = up; g.strokeStyle = '#8e8aa0'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(x - 10, y + 6); g.lineTo(x - 10, y - 3); g.quadraticCurveTo(x - 9, y - 6, x - 3, y - 6); g.lineTo(x + 4, y - 5);
     g.quadraticCurveTo(x + 19, y - 2, x + 20, y + 6); g.closePath(); g.fill(); g.stroke();          // upper with a rounded toe
     if (OF && OF.style !== 'hoodie' && OF.style !== 'tee' && OF.style !== 'jacket' && OF.style !== 'sport') {   // slippers and dress shoes: a plain sole, no laces
       g.fillStyle = OF.style === 'pajamas' ? '#b9c3d6' : '#16141f'; g.beginPath(); g.roundRect(x - 11, y + 5, 31, 4, 2); g.fill(); return;
     }
-    g.fillStyle = '#c94f3a'; g.beginPath(); g.roundRect(x - 12, y + 4, 33, 5, 2.5); g.fill();         // red sole
+    g.fillStyle = red ? '#f6f2fa' : V.kicks === 'plain' || OF && OF.style === 'cardigan' ? '#f0e9e0' : '#c94f3a'; g.beginPath(); g.roundRect(x - 12, y + 4, 33, 5, 2.5); g.fill();         // red sole (white on the running shoes Mum gave him)
     g.strokeStyle = '#a8a3b8'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x + 1, y - 4); g.lineTo(x + 4, y); g.moveTo(x + 5, y - 4); g.lineTo(x + 8, y); g.stroke();   // laces
     g.strokeStyle = '#8e8aa0'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + 11, y + 4); g.quadraticCurveTo(x + 14, y - 1, x + 19, y + 3); g.stroke();                    // toe cap
     g.fillStyle = '#c94f3a'; g.fillRect(x - 11, y - 4, 3, 7);                                          // heel tab
@@ -368,7 +381,7 @@ function kit(g, V, E, J, o = {}) {
   shoe(feet[0], 1, 0);
   // torso (rotated about the hip)
   g.save(); g.translate(0, hipY); g.rotate(lean); g.translate(0, -hipY);
-  const by = hipY + 62, long = OF && OF.style === 'coat' ? 20 : 0;
+  const by = hipY + 62, long = OF && OF.style === 'coat' ? 20 : OF && OF.style === 'cardigan' ? 26 : 0;
   const body = [[-34, -172 + by], [34, -172 + by], [45, -150 + by], [50, -96 + by], [48 + long * .1, -62 + by + long], [0, -56 + by + long], [-48 - long * .1, -62 + by + long], [-50, -96 + by], [-45, -150 + by]];
   const style = OF ? OF.style : 'hoodie';
   if (!SH && style === 'hoodie' && OF.hood !== 'up') { g.fillStyle = rgba(V.hood, .8); g.beginPath(); g.ellipse(J.back ? 0 : -6, -172 + by, 46, 20, 0, 0, 7); g.fill(); }

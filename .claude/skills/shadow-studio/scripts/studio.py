@@ -19,7 +19,7 @@ from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
 ENGINE = SKILL / "engine"
-ENGINE_FILES = ["lib.js", "env.js", "shots.js", "fight.js", "places.js", "stage.js"]
+ENGINE_FILES = ["lib.js", "env.js", "shots.js", "fight.js", "places.js", "stage.js", "home.js"]
 FONT = next((f"fontfile={p}:" for p in ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'] if os.path.exists(p)), '')
 HERO_MAX = 46          # characters per caption line
 # natural lengths of the signature scenes (their internal beats are timed to these)
@@ -113,7 +113,7 @@ def check_stage(name, s, lib):
     if s.get("place", "blank") not in lib["places"]: e.append(f"shot '{name}': unknown place '{s.get('place')}' (places: {', '.join(lib['places'])})")
     def names(v): return [k[1] for k in v] if isinstance(v, list) else ([v] if v is not None else [])
     for j, a in enumerate(s.get("actors", [])):
-        if a.get("who", "hero") not in ("hero", "villain", "folk", "dark"): e.append(f"shot '{name}' actor {j + 1}: who must be hero, villain, folk or dark")
+        if a.get("who", "hero") not in ("hero", "villain", "folk", "dark", "mum"): e.append(f"shot '{name}' actor {j + 1}: who must be hero, villain, folk, dark or mum")
         for p in names(a.get("pose")):
             if p not in lib["poses"]: e.append(f"shot '{name}' actor {j + 1}: unknown pose '{p}'")
         for p in names(a.get("gesture")):

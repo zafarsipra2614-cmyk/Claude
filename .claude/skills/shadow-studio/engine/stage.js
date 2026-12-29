@@ -117,10 +117,11 @@ function drawActor(g, a, lt, floor, T) {
   let r;
   if (a.who === 'villain' && a.bust) r = bustOf(g, S, L => at(L, S.x, S.y, S.s, S.dir, () => later(L, S.J, moodOf(a, lt, T))));
   else if (a.who === 'villain') r = at(g, S.x, S.y, S.s, S.dir, () => later(g, S.J, moodOf(a, lt, T)));
-  else if (a.who === 'folk') { const V = FOLK[(a.look_id ?? a.n ?? 0) % FOLK.length]; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
+  else if (a.who === 'folk') { const V = { ...FOLK[(a.look_id ?? a.n ?? 0) % FOLK.length], outfit: a.outfit, kicks: a.kicks }; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
   else if (a.who === 'dark') { const lau = a.laugh ? Math.abs(Math.sin(T * 7 + (a.n || 0))) * 6 : 0; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, DARKV, { ...EXPR.neutral, mc: .9, mo: a.laugh ? .6 : 0, lid: .5 }, { ...S.J, bob: -lau }));
     if (a.laugh) { const hx = S.x + r.head[0] * S.s * S.dir, hy = S.y + (r.head[1] - lau) * S.s; g.strokeStyle = 'rgba(255,70,55,.85)'; g.lineWidth = 4; g.beginPath(); g.arc(hx + 5 * S.dir, hy + 12, 11, .15 * Math.PI, .85 * Math.PI); g.stroke(); } }
-  else { const V = { ...KIT, outfit: a.outfit !== undefined ? kStep(a.outfit, lt, KIT.outfit) : KIT.outfit }; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
+  else if (a.who === 'mum') r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, { ...MUM, kicks: a.kicks }, faceOf(a, lt), S.J));
+  else { const V = { ...KIT, kicks: a.kicks, outfit: a.outfit !== undefined ? kStep(a.outfit, lt, KIT.outfit) : KIT.outfit }; r = at(g, S.x, S.y, S.s, S.dir, () => kit(g, V, faceOf(a, lt), S.J)); }
   g.restore();
   const head = [S.x + r.head[0] * S.s * S.dir, S.y + r.head[1] * S.s];
   if (a.who === 'villain' && a.eyeglow !== false) glow(g, head[0] + 6 * S.s * S.dir, head[1], 40 * S.s, VGLOW, .25 * clamp(S.alpha));
@@ -197,7 +198,7 @@ const PROPS = {
       g.save(); g.translate(x, y); g.rotate(a + u * (3 + i % 4)); g.globalAlpha = f; g.fillStyle = i % 6 === 0 ? `rgba(${VGLOW},.9)` : '#0b0810'; g.beginPath(); g.moveTo(-sz, -sz * .4); g.lineTo(sz * .8, -sz * .6); g.lineTo(sz * .3, sz * .7); g.closePath(); g.fill(); g.restore(); } },
   // a New Year firework, open in the sky; t: when it bursts (left out: already open)
   firework: (g, p, lt) => { const u = p.t === undefined ? 1 : clamp((lt - p.t) / .9); if (u <= 0) return; const R = (p.r ?? 120) * eout(u), n = p.n ?? 18, c = p.color || '255,181,71', fade = kNum(p.a ?? 1, lt) * (p.t === undefined ? 1 : 1 - ss(p.t + 1.2, p.t + 2.6, lt)); if (fade <= 0) return;
-    glow(g, p.x, p.y, R * 1.5, c, .35 * fade); g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    g.save(); if (p.clip) { g.beginPath(); g.rect(...p.clip); g.clip(); } glow(g, p.x, p.y, R * 1.5, c, .35 * fade); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
     for (let ring = 0; ring < 2; ring++) for (let i = 0; i < n; i++) { const a = (i + ring * .5) / n * 6.2832, r1 = R * (ring ? .6 : 1) * (.92 + .16 * hash(i * 3.7 + ring)), r0 = r1 * .45, dx = Math.cos(a), dy = Math.sin(a), sag = r1 * .1;
       const gr = g.createLinearGradient(p.x + dx * r0, p.y + dy * r0, p.x + dx * r1, p.y + dy * r1 + sag); gr.addColorStop(0, `rgba(${c},0)`); gr.addColorStop(1, `rgba(${c},${.95 * fade})`);
       g.strokeStyle = gr; g.lineWidth = (p.w ?? 3.2); g.beginPath(); g.moveTo(p.x + dx * r0, p.y + dy * r0); g.quadraticCurveTo(p.x + dx * r1 * .8, p.y + dy * r1 * .8, p.x + dx * r1, p.y + dy * r1 + sag); g.stroke();
@@ -209,7 +210,7 @@ const PROPS = {
     g.fillStyle = p.color || '#3f7fd6'; cone(); g.fill(); g.save(); cone(); g.clip(); g.strokeStyle = p.stripe || '#f4f0fa'; g.lineWidth = 9; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-40, -4 - i * 26); g.lineTo(40, -26 - i * 26); g.stroke(); } g.restore();
     g.strokeStyle = '#1b2440'; g.lineWidth = 4; cone(); g.stroke(); g.fillStyle = '#ffb547'; g.beginPath(); g.arc(0, -80, 11, 0, 7); g.fill(); g.lineWidth = 3; g.stroke(); g.restore(); },
   // a pair of running shoes hanging by their tied laces from x, y; dust 0-1 greys them
-  shoes: (g, p) => { const s = p.s ?? 1, k = p.dust ?? 0; g.save(); g.translate(p.x, p.y); g.scale(s, s); g.lineJoin = 'round'; g.lineCap = 'round';
+  shoes: (g, p, lt) => { const s = p.s ?? 1, k = p.dust ?? 0; g.save(); g.globalAlpha *= kNum(p.alpha ?? 1, lt); g.translate(p.x, p.y); g.scale(s, s); g.lineJoin = 'round'; g.lineCap = 'round';
     for (const [dx, len, rot, sh] of [[20, 34, .5, .82], [-12, 56, .75, 1]]) { g.strokeStyle = mix('#f4f0fa', '#8d8a99', k); g.lineWidth = 2.6; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(dx * .3, len * .6, dx, len); g.stroke();
       g.save(); g.translate(dx, len); g.rotate(rot); g.translate(-14, 2); const up = mix(sh < 1 ? '#c9402f' : '#e8503a', '#77707c', k), ink = '#1c1826';
       g.fillStyle = up; g.strokeStyle = ink; g.lineWidth = 3; g.beginPath(); g.moveTo(-18, -4); g.quadraticCurveTo(-8, 4, 6, -4); g.quadraticCurveTo(20, 10, 40, 13); g.quadraticCurveTo(52, 17, 52, 28); g.lineTo(-20, 28); g.quadraticCurveTo(-26, 12, -18, -4); g.closePath(); g.fill(); g.stroke();
