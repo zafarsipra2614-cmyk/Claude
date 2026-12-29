@@ -262,6 +262,11 @@ def m_triumph(t0, t1, o):   # victory groove in C, lifting a tone after 14 s
     if t1 - t0 > lift_at + 1: put(sfx, riser(1.6, .5), t0 + lift_at - 1.6); put(music, boom(.9), t0 + lift_at)
 def m_finale(t0, t1, o):   # the last chord rings out
     put(music, boom(1.0, 4), t0); put(music, brass([50, 57, 62, 66], 3.8, .05, 3, g=.16), t0); put(music, choir([50, 57, 62, 66, 69], 4, .05, 3.2, g=.18), t0); put(music, strings([62, 66, 69, 74], 4, .05, 3.2, g=.12), t0)
+    d = t1 - t0
+    if d > 6.5:   # a long end card: the hero motif comes home on piano over a held chord, and fades with the picture
+        put(music, strings([50, 57, 62, 66], d - 1.6, 1.8, 2.6, g=.1), t0 + 1.6); put(music, piano(50, 6, .34), t0 + 2.4)
+        for (q, m) in [(0, 66), (.8, 69), (1.6, 74), (2.5, 73), (3.3, 69), (4.2, 74)]:
+            if t0 + 2.4 + q < t1 - 1.2: put(music, piano(m, 4, .3), t0 + 2.4 + q, 1, .1)
 def m_none(t0, t1, o): pass
 MOODS = {"cold": m_cold, "loop": m_loop, "tension": m_tension, "weight": m_weight, "bottom": m_bottom, "turn": m_turn, "build": m_build, "groove": m_groove,
          "dread": m_dread, "fight": m_fight, "gather": m_gather, "resolve": m_resolve, "triumph": m_triumph, "finale": m_finale, "scene": m_none, "silence": m_none}

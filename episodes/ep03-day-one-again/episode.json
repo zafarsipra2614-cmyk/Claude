@@ -62,8 +62,7 @@
    "name": "dusty",
    "scene": "stage",
    "dur": 5.4,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "hallway",
    "opts": {
     "day": 0,
@@ -116,8 +115,7 @@
    "name": "lastrun",
    "scene": "stage",
    "dur": 5.0,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "blank",
    "opts": {
     "motes": 0,
@@ -165,8 +163,7 @@
    "name": "yes",
    "scene": "stage",
    "dur": 3.6,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "blank",
    "opts": {
     "motes": 0,
@@ -228,8 +225,7 @@
    "name": "lie",
    "scene": "stage",
    "dur": 5.6,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "hallway",
    "opts": {
     "day": 0,
@@ -308,8 +304,8 @@
    "name": "box",
    "scene": "stage",
    "dur": 7.2,
-   "in": "fade",
-   "d": 1.2,
+   "in": "dissolve",
+   "d": 1.4,
    "place": "hallway",
    "opts": {
     "day": 1,
@@ -433,8 +429,7 @@
    "name": "note",
    "scene": "stage",
    "dur": 5.4,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "blank",
    "opts": {
     "top": "#6e4c3c",
@@ -474,8 +469,8 @@
    "name": "run1",
    "scene": "stage",
    "dur": 7,
-   "in": "fade",
-   "d": 0.7,
+   "in": "dissolve",
+   "d": 0.9,
    "place": "road",
    "opts": {
     "speedlines": false,
@@ -487,8 +482,8 @@
      "who": "hero",
      "x": [
       [
-       0,
-       500
+       -0.5,
+       392
       ],
       [
        4,
@@ -562,8 +557,7 @@
    "name": "proud",
    "scene": "stage",
    "dur": 6.4,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "blank",
    "opts": {
     "motes": 0,
@@ -625,8 +619,8 @@
    "name": "rain",
    "scene": "stage",
    "dur": 5,
-   "in": "fade",
-   "d": 1,
+   "in": "dissolve",
+   "d": 1.1,
    "place": "hallway",
    "opts": {
     "grey": 1,
@@ -697,8 +691,8 @@
    "name": "rest",
    "scene": "stage",
    "dur": 7,
-   "in": "fade",
-   "d": 0.7,
+   "in": "dissolve",
+   "d": 0.6,
    "place": "hallway",
    "opts": {
     "grey": 1,
@@ -779,77 +773,11 @@
    }
   },
   {
-   "name": "jan",
-   "scene": "stage",
-   "dur": 5,
-   "in": "fade",
-   "d": 0.7,
-   "place": "hallway",
-   "opts": {
-    "day": 0.55,
-    "season": "winter",
-    "table": false
-   },
-   "actors": [
-    {
-     "who": "villain",
-     "x": 550,
-     "s": 1.0,
-     "pose": "stand",
-     "mood": "watch"
-    },
-    {
-     "who": "hero",
-     "x": 715,
-     "s": 1.15,
-     "pose": "stand",
-     "kicks": "socks",
-     "gesture": "holdUp",
-     "face": [
-      [
-       0,
-       "hopeful"
-      ],
-      [
-       2.6,
-       "doubt"
-      ],
-      [
-       4,
-       "sad"
-      ]
-     ]
-    }
-   ],
-   "props": [
-    {
-     "kind": "shoes",
-     "x": 799,
-     "y": 414,
-     "s": 1.0
-    }
-   ],
-   "camera": [
-    [
-     0,
-     700,
-     368,
-     1.06,
-     0
-    ]
-   ],
-   "notes": "He picks them up. He can't.",
-   "look": {
-    "vign": 0.45
-   },
-   "card": "JANUARY"
-  },
-  {
    "name": "apr",
    "scene": "stage",
    "dur": 4.4,
-   "in": "fade",
-   "d": 0.5,
+   "in": "dissolve",
+   "d": 0.9,
    "place": "hallway",
    "opts": {
     "day": 0.75,
@@ -925,8 +853,8 @@
    "name": "jul",
    "scene": "stage",
    "dur": 4,
-   "in": "fade",
-   "d": 0.5,
+   "in": "dissolve",
+   "d": 0.8,
    "place": "hallway",
    "opts": {
     "day": 1,
@@ -985,8 +913,8 @@
    "name": "oct",
    "scene": "stage",
    "dur": 7.6,
-   "in": "fade",
-   "d": 0.5,
+   "in": "dissolve",
+   "d": 0.8,
    "place": "hallway",
    "opts": {
     "day": 0.6,
@@ -1037,8 +965,8 @@
      "who": "hero",
      "x": [
       [
-       0,
-       640
+       0.6,
+       715
       ],
       [
        4.4,
@@ -1046,7 +974,16 @@
       ]
      ],
      "s": 1.15,
-     "pose": "walk",
+     "pose": [
+      [
+       0,
+       "stand"
+      ],
+      [
+       0.6,
+       "walk"
+      ]
+     ],
      "kicks": "plain",
      "outfit": "jacket",
      "face": "zoned",
@@ -1095,8 +1032,8 @@
    "name": "hearts",
    "scene": "stage",
    "dur": 3.5,
-   "in": "fade",
-   "d": 1.1,
+   "in": "dissolve",
+   "d": 1.2,
    "place": "blank",
    "opts": {
     "motes": 0,
@@ -1152,8 +1089,7 @@
    "name": "happy",
    "scene": "stage",
    "dur": 6,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "hallway",
    "opts": {
     "day": 0,
@@ -1232,8 +1168,7 @@
    "name": "ringing",
    "scene": "stage",
    "dur": 4.4,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "blank",
    "opts": {
     "motes": 0,
@@ -1277,8 +1212,7 @@
    "name": "ringout",
    "scene": "stage",
    "dur": 8,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "hallway",
    "opts": {
     "day": 0,
@@ -1357,9 +1291,9 @@
   {
    "name": "lidshut",
    "scene": "stage",
-   "dur": 9.6,
-   "in": "fade",
-   "d": 0.7,
+   "dur": 8.4,
+   "in": "dissolve",
+   "d": 0.9,
    "place": "hallway",
    "opts": {
     "day": 0,
@@ -1471,7 +1405,7 @@
      0
     ],
     [
-     9.6,
+     8.4,
      600,
      362,
      1.07,
@@ -1488,7 +1422,7 @@
    "scene": "stage",
    "dur": 8,
    "in": "fade",
-   "d": 1.6,
+   "d": 1.4,
    "place": "darkroom",
    "opts": {
     "beamX": 640,
@@ -1549,8 +1483,8 @@
    "name": "look",
    "scene": "stage",
    "dur": 5,
-   "in": "fade",
-   "d": 1.2,
+   "in": "dissolve",
+   "d": 1.4,
    "place": "hallway",
    "opts": {
     "day": 0,
@@ -1654,8 +1588,7 @@
    "name": "again",
    "scene": "stage",
    "dur": 11.4,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "street",
    "opts": {
     "rain": 0,
@@ -1784,8 +1717,8 @@
    "name": "lid",
    "scene": "stage",
    "dur": 8.6,
-   "in": "fade",
-   "d": 0.7,
+   "in": "dissolve",
+   "d": 0.8,
    "place": "blank",
    "opts": {
     "top": "#0c1022",
@@ -1854,8 +1787,7 @@
    "name": "lace",
    "scene": "stage",
    "dur": 6.6,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "blank",
    "opts": {
     "top": "#0f1430",
@@ -1907,8 +1839,7 @@
    "name": "stopagain",
    "scene": "stage",
    "dur": 7.5,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "hallway",
    "opts": {
     "day": 0,
@@ -1998,8 +1929,7 @@
    "name": "street",
    "scene": "stage",
    "dur": 9,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "street",
    "opts": {
     "rain": 0,
@@ -2128,8 +2058,7 @@
    "name": "truth",
    "scene": "stage",
    "dur": 7,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "blank",
    "opts": {
     "motes": 0,
@@ -2190,8 +2119,7 @@
    "name": "ashamed",
    "scene": "stage",
    "dur": 6,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "street",
    "opts": {
     "rain": 0,
@@ -2412,8 +2340,7 @@
    "name": "laugh",
    "scene": "stage",
    "dur": 4.4,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "street",
    "opts": {
     "rain": 0,
@@ -2495,8 +2422,8 @@
      "who": "hero",
      "x": [
       [
-       0,
-       400
+       -0.4,
+       320
       ],
       [
        2.8,
@@ -2587,8 +2514,7 @@
    "name": "d9",
    "scene": "stage",
    "dur": 4.8,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "blank",
    "opts": {
     "motes": 0,
@@ -2712,8 +2638,7 @@
    "name": "twelve",
    "scene": "stage",
    "dur": 9.4,
-   "in": "fade",
-   "d": 1.1,
+   "in": "cut",
    "place": "hallway",
    "opts": {
     "grey": 1,
@@ -2814,7 +2739,7 @@
    "scene": "stage",
    "dur": 3.4,
    "in": "fade",
-   "d": 1,
+   "d": 0.9,
    "place": "blank",
    "opts": {
     "top": "#000000",
@@ -3003,8 +2928,7 @@
    "name": "through",
    "scene": "stage",
    "dur": 11.4,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "hallway",
    "opts": {
     "day": 0.75,
@@ -3172,8 +3096,8 @@
    "name": "gate",
    "scene": "stage",
    "dur": 7.7,
-   "in": "fade",
-   "d": 1,
+   "in": "dissolve",
+   "d": 1.2,
    "place": "road",
    "opts": {
     "speedlines": false,
@@ -3216,8 +3140,8 @@
      "who": "hero",
      "x": [
       [
-       0,
-       260
+       -0.6,
+       145
       ],
       [
        2.4,
@@ -3295,8 +3219,8 @@
    "name": "eve",
    "scene": "stage",
    "dur": 11.7,
-   "in": "fade",
-   "d": 1.2,
+   "in": "dissolve",
+   "d": 1.5,
    "place": "blank",
    "opts": {
     "motes": 0,
@@ -3381,8 +3305,7 @@
    "name": "door",
    "scene": "stage",
    "dur": 7.4,
-   "in": "fade",
-   "d": 0.7,
+   "in": "cut",
    "place": "hallway",
    "opts": {
     "day": 0,
@@ -3616,9 +3539,8 @@
   {
    "name": "newyear",
    "scene": "stage",
-   "dur": 9.4,
-   "in": "fade",
-   "d": 0.7,
+   "dur": 12.8,
+   "in": "cut",
    "place": "street",
    "opts": {
     "rain": 0,
@@ -3630,16 +3552,25 @@
      "who": "mum",
      "x": [
       [
-       0,
-       420
+       -0.5,
+       325
       ],
       [
-       9.4,
-       2206
+       7,
+       1750
       ]
      ],
      "s": 0.98,
-     "pose": "run",
+     "pose": [
+      [
+       0,
+       "run"
+      ],
+      [
+       7,
+       "stand"
+      ]
+     ],
      "hat": {
       "color": "#e8b23a",
       "stripe": "#2f8f8a",
@@ -3654,6 +3585,44 @@
       [
        2,
        "joy"
+      ],
+      [
+       7.6,
+       "wonder"
+      ],
+      [
+       10,
+       "joy"
+      ]
+     ],
+     "look": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        7.4,
+        0
+       ],
+       [
+        8,
+        0.4
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        7.4,
+        0
+       ],
+       [
+        8,
+        -1
+       ]
       ]
      ]
     },
@@ -3661,19 +3630,71 @@
      "who": "hero",
      "x": [
       [
-       0,
-       560
+       -0.5,
+       465
       ],
       [
-       9.4,
-       2346
+       7,
+       1890
       ]
      ],
      "s": 1.0,
-     "pose": "run",
+     "pose": [
+      [
+       0,
+       "run"
+      ],
+      [
+       7,
+       "stand"
+      ]
+     ],
      "kicks": "muddy",
      "hat": true,
-     "face": "joy"
+     "face": [
+      [
+       0,
+       "joy"
+      ],
+      [
+       7.6,
+       "wonder"
+      ],
+      [
+       10,
+       "joy"
+      ]
+     ],
+     "look": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        7.4,
+        0
+       ],
+       [
+        8,
+        -0.4
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        7.4,
+        0
+       ],
+       [
+        8,
+        -1
+       ]
+      ]
+     ]
     }
    ],
    "props": [
@@ -3701,99 +3722,22 @@
     },
     {
      "kind": "firework",
-     "x": 1130,
-     "y": 170,
-     "r": 80,
-     "n": 16,
-     "t": 2.9,
-     "color": "255,190,90",
-     "layer": "back",
-     "w": 4
-    },
-    {
-     "kind": "firework",
-     "x": 1480,
-     "y": 210,
-     "r": 75,
-     "n": 16,
-     "t": 4.7,
-     "color": "255,140,150",
-     "layer": "back",
-     "w": 4
-    },
-    {
-     "kind": "firework",
-     "x": 1700,
-     "y": 200,
-     "r": 80,
-     "n": 16,
-     "t": 5.8,
-     "color": "150,190,255",
-     "layer": "back",
-     "w": 4
-    },
-    {
-     "kind": "firework",
-     "x": 1960,
-     "y": 200,
-     "r": 85,
-     "n": 16,
-     "t": 6.6,
-     "color": "255,140,150",
-     "layer": "back",
-     "w": 4
-    },
-    {
-     "kind": "firework",
-     "x": 2380,
-     "y": 60,
-     "r": 100,
-     "n": 16,
-     "t": 8.0,
-     "color": "150,190,255",
-     "layer": "back",
-     "w": 4
-    },
-    {
-     "kind": "firework",
-     "x": 2130,
-     "y": 210,
-     "r": 80,
-     "n": 16,
-     "t": 8.3,
-     "color": "255,190,90",
-     "layer": "back",
-     "w": 4
-    },
-    {
-     "kind": "firework",
      "x": 900,
      "y": 60,
      "r": 100,
      "n": 16,
-     "t": 1.4,
+     "t": 1.5,
      "color": "150,190,255",
      "layer": "back",
      "w": 4
     },
     {
      "kind": "firework",
-     "x": 980,
+     "x": 1010,
      "y": 190,
-     "r": 90,
+     "r": 85,
      "n": 16,
-     "t": 2.4,
-     "color": "255,140,150",
-     "layer": "back",
-     "w": 4
-    },
-    {
-     "kind": "firework",
-     "x": 1420,
-     "y": 90,
-     "r": 140,
-     "n": 16,
-     "t": 3.4,
+     "t": 2.3,
      "color": "255,190,90",
      "layer": "back",
      "w": 4
@@ -3801,18 +3745,40 @@
     {
      "kind": "firework",
      "x": 1230,
-     "y": 40,
-     "r": 90,
+     "y": 60,
+     "r": 130,
      "n": 16,
-     "t": 4.4,
+     "t": 3.1,
+     "color": "255,190,90",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 1090,
+     "y": 170,
+     "r": 75,
+     "n": 16,
+     "t": 3.8,
+     "color": "255,140,150",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 1420,
+     "y": 130,
+     "r": 100,
+     "n": 16,
+     "t": 4.5,
      "color": "150,190,255",
      "layer": "back",
      "w": 4
     },
     {
      "kind": "firework",
-     "x": 1820,
-     "y": 120,
+     "x": 1700,
+     "y": 90,
      "r": 130,
      "n": 16,
      "t": 5.4,
@@ -3822,9 +3788,9 @@
     },
     {
      "kind": "firework",
-     "x": 1640,
-     "y": 60,
-     "r": 100,
+     "x": 1560,
+     "y": 210,
+     "r": 80,
      "n": 16,
      "t": 6.2,
      "color": "255,140,150",
@@ -3833,8 +3799,8 @@
     },
     {
      "kind": "firework",
-     "x": 2060,
-     "y": 70,
+     "x": 1980,
+     "y": 80,
      "r": 120,
      "n": 16,
      "t": 7.0,
@@ -3844,12 +3810,100 @@
     },
     {
      "kind": "firework",
-     "x": 2280,
-     "y": 130,
-     "r": 150,
+     "x": 1700,
+     "y": 120,
+     "r": 140,
      "n": 16,
      "t": 7.7,
      "color": "255,190,90",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 2110,
+     "y": 190,
+     "r": 90,
+     "n": 16,
+     "t": 8.3,
+     "color": "255,140,150",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 1880,
+     "y": 40,
+     "r": 150,
+     "n": 16,
+     "t": 9.0,
+     "color": "255,190,90",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 1600,
+     "y": 190,
+     "r": 95,
+     "n": 16,
+     "t": 9.6,
+     "color": "150,190,255",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 2090,
+     "y": 90,
+     "r": 130,
+     "n": 16,
+     "t": 10.3,
+     "color": "255,190,90",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 1740,
+     "y": 100,
+     "r": 120,
+     "n": 16,
+     "t": 10.9,
+     "color": "255,140,150",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 1930,
+     "y": 150,
+     "r": 150,
+     "n": 16,
+     "t": 11.6,
+     "color": "255,190,90",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 1620,
+     "y": 90,
+     "r": 110,
+     "n": 16,
+     "t": 12.1,
+     "color": "255,190,90",
+     "layer": "back",
+     "w": 4
+    },
+    {
+     "kind": "firework",
+     "x": 2120,
+     "y": 200,
+     "r": 90,
+     "n": 16,
+     "t": 12.4,
+     "color": "150,190,255",
      "layer": "back",
      "w": 4
     }
@@ -3863,14 +3917,21 @@
      0
     ],
     [
-     9.4,
+     6.6,
      0,
-     286,
-     0.86,
+     290,
+     0.9,
+     0
+    ],
+    [
+     13.8,
+     0,
+     262,
+     0.84,
      0
     ]
    ],
-   "notes": "Midnight. The two of them, in step, and the whole sky lit. Day one again.",
+   "notes": "Midnight. The two of them, in step, and the whole sky lit. Then they stop and watch it.",
    "follow": 1,
    "followOffset": -70,
    "look": {
@@ -3880,9 +3941,9 @@
   {
    "name": "title",
    "scene": "stage",
-   "dur": 6,
-   "in": "fade",
-   "d": 1,
+   "dur": 9,
+   "in": "dissolve",
+   "d": 1.8,
    "place": "blank",
    "opts": {
     "top": "#05060c",
@@ -3894,22 +3955,55 @@
    "props": [
     {
      "kind": "firework",
-     "x": 250,
-     "y": 190,
+     "x": 230,
+     "y": 180,
      "r": 90,
      "n": 16,
-     "t": 1.2,
+     "t": 0.6,
+     "color": "255,190,90",
+     "layer": "back",
+     "a": 0.55
+    },
+    {
+     "kind": "firework",
+     "x": 1050,
+     "y": 170,
+     "r": 100,
+     "n": 16,
+     "t": 2,
+     "color": "255,190,90",
+     "layer": "back",
+     "a": 0.55
+    },
+    {
+     "kind": "firework",
+     "x": 300,
+     "y": 150,
+     "r": 80,
+     "n": 16,
+     "t": 3.6,
+     "color": "255,140,150",
+     "layer": "back",
+     "a": 0.45
+    },
+    {
+     "kind": "firework",
+     "x": 1010,
+     "y": 200,
+     "r": 85,
+     "n": 16,
+     "t": 5.0,
      "color": "255,190,90",
      "layer": "back",
      "a": 0.5
     },
     {
      "kind": "firework",
-     "x": 1040,
-     "y": 170,
-     "r": 100,
+     "x": 220,
+     "y": 200,
+     "r": 95,
      "n": 16,
-     "t": 2.4,
+     "t": 6.4,
      "color": "255,190,90",
      "layer": "back",
      "a": 0.5
@@ -3953,11 +4047,6 @@
   {
    "at": "happy+2.4",
    "text": "See? She's happy.",
-   "style": "soft"
-  },
-  {
-   "at": "lidshut+5.4",
-   "text": "Don't promise her again. It's kinder.",
    "style": "soft"
   },
   {
@@ -4006,8 +4095,8 @@
    "text": "Last year ended here."
   },
   {
-   "at": "newyear+4",
-   "d": 3.6,
+   "at": "newyear+8",
+   "d": 3.8,
    "text": "Day one. Again."
   }
  ],
@@ -4025,7 +4114,7 @@
    "mood": "weight"
   },
   {
-   "at": "jan",
+   "at": "apr",
    "mood": "loop"
   },
   {
@@ -4468,7 +4557,7 @@
    "at": "newyear",
    "kind": "crowd",
    "v": 0.45,
-   "d": 9
+   "d": 12
   },
   {
    "at": "newyear+0.3",
@@ -4476,12 +4565,12 @@
    "v": 0.5
   },
   {
-   "at": "newyear+1.4",
+   "at": "newyear+1.5",
    "kind": "boom",
    "v": 0.4
   },
   {
-   "at": "newyear+3.4",
+   "at": "newyear+3.1",
    "kind": "boom",
    "v": 0.6
   },
@@ -4491,12 +4580,22 @@
    "v": 0.5
   },
   {
-   "at": "newyear+7.0",
+   "at": "newyear+7.7",
    "kind": "boom",
-   "v": 0.4
+   "v": 0.6
   },
   {
-   "at": "newyear+7.7",
+   "at": "newyear+9.0",
+   "kind": "boom",
+   "v": 0.6
+  },
+  {
+   "at": "newyear+10.3",
+   "kind": "boom",
+   "v": 0.5
+  },
+  {
+   "at": "newyear+11.6",
    "kind": "boom",
    "v": 0.7
   }

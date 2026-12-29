@@ -22,7 +22,7 @@ Times inside the episode are written as **"shotname+seconds"** (e.g. `"pit+1.0"`
 
 ## Shots
 
-Every shot has `name` (unique), `scene`, `dur` (seconds), `in` (the transition into it: cut, fade, flash, whip, zoom, glitch) and optional `d` (the transition length), `card` (a "DAY 7" style card, top left), `titlecard: {}` (the end title), `off` (shifts a signature scene's internal clock) and `notes` (your intent; it is ignored by the renderer but read in reviews).
+Every shot has `name` (unique), `scene`, `dur` (seconds), `in` (the transition into it: `cut`, `dissolve`, `fade`, `flash`, `whip`, `zoom`, `glitch`. `fade` goes through black: use it at most two or three times in a film, where the story itself goes dark. Cut inside a scene, and `dissolve` when time or place changes) and optional `d` (the transition length), `card` (a "DAY 7" style card, top left), `titlecard: {}` (the end title), `off` (shifts a signature scene's internal clock) and `notes` (your intent; it is ignored by the renderer but read in reviews).
 
 ### Signature scenes
 `"scene": "lurefeed"` and the rest of `NATURAL` in studio.py. They are hand-built set pieces with their own camera, acting and sound, and each is timed for its natural length (the checker warns if you stray). See library.md for what each one shows.

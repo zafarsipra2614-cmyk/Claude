@@ -46,6 +46,7 @@ function composite(t) {
     S.fillStyle = type === 'fade' ? `rgba(0,0,0,${1 - Math.abs(k - .5) * 2})` : `rgba(255,250,240,${Math.pow(1 - Math.abs(k - .5) * 2, .6)})`; S.fillRect(0, 0, OW, OH); return;
   }
   draw(A, tr.a, t); draw(B, tr.b, t);
+  if (type === 'dissolve') { S.globalAlpha = 1; S.drawImage(bufA, 0, 0); S.globalAlpha = eio(k); S.drawImage(bufB, 0, 0); S.globalAlpha = 1; return; }   // one picture melts into the next, never through black
   if (type === 'whip') {
     const e = eio(k), off = e * OW, blur = Math.sin(k * Math.PI);
     S.fillStyle = '#000'; S.fillRect(0, 0, OW, OH);

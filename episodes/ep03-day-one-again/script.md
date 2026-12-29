@@ -2,10 +2,11 @@
 Shadow: **Vil**, wearing the excuse "you broke it, why bother"   Small action: run to the end of your own street
 For upload on Friday, January 1, 2027.
 
-**The film as built** (shot list in `build.py`, 45 shots, 4:59) follows this script with three changes:
+**The film as built** (shot list in `build.py`, 44 shots, 4:59) follows this script with four changes:
 1. **The turn.** At midnight Kit watches a neighbour's firework die twice and fly on the third try. That is what makes him open the box and read the note again.
-2. **The lost months.** Kit picks up the shoes, then only reaches for them, then only looks, then walks past.
+2. **The lost months.** April, July, October: Kit reaches for the shoes, then only looks at them, then walks past.
 3. **The ending is the next New Year's Eve.** After Mum's gate it is DECEMBER 31 again. Mum sends the same question that opened the film, and this time the answer is true: "Missed 41 days. Came back 41 times." "Me too. Open the door!" She is on the step in a party hat, and they run into the new year together under the fireworks. Caption: "Day one. Again." This replaces the walk, the two pairs of shoes on the mat, and January 3.
+4. **MJZ's notes on the first cut.** Vil no longer says "Don't promise her again. It's kinder.": Vil just stands over the closed box. Shots cut or dissolve, and only three go through black. The film ends on Kit and Mum stopping to watch the fireworks, and the end card holds longer.
 The times below are the script's, not the film's.
 
 ## The film in one line

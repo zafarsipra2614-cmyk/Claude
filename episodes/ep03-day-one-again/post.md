@@ -18,13 +18,13 @@ Kit promised Mum a year of running and stopped on January 12. Vil, Kit's own sha
 00:00 Still running, like you promised?
 00:24 For day one. Love, Mum
 00:50 January 12
-01:23 See? She's happy
-01:54 Alone at midnight
-02:27 Ten minutes into the new year
-02:50 I stopped, Mum
-03:24 Going back out
-03:41 January 12, again
-04:25 One year later
+01:18 See? She's happy
+01:48 Alone at midnight
+02:21 Ten minutes into the new year
+02:44 I stopped, Mum
+03:18 Going back out
+03:35 January 12, again
+04:19 One year later
 
 Tonight's brick: go back to the thing you stopped, for one day only. The end of your own street counts.
 

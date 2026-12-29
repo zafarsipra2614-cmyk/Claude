@@ -27,7 +27,7 @@ NATURAL = {"cold": 9, "city": 12, "overhead": 12, "eyes": 6, "snooze": 6, "calen
            "street": 16, "floor": 15.2, "notebook": 16.8, "phoneoff": 10, "shoes": 6, "window": 8, "run": 4.5, "study": 4.5,
            "pushups": 4.5, "checklist": 4.5, "voidopen": 6, "lurebed": 10, "lurefeed": 10, "luredoubt": 10, "luremirror": 8,
            "rage": 12, "gather": 10, "blow": 3.2, "shatter": 4, "aftermath": 10, "finish": 11, "hill": 9, "title": 4}
-TRANSITIONS = {"cut", "fade", "flash", "whip", "zoom", "glitch"}
+TRANSITIONS = {"cut", "dissolve", "fade", "flash", "whip", "zoom", "glitch"}
 MOODS = {"cold", "loop", "tension", "weight", "bottom", "turn", "build", "groove", "dread", "fight", "gather", "resolve",
          "triumph", "finale", "scene", "silence"}
 SOUNDS = {"boom", "crash", "braam", "riser", "whoosh", "thud", "heart", "glitch", "shatter", "thunder", "impact", "sting",
@@ -63,7 +63,7 @@ def timeline(ep, lib=None, voice_durations=None):
             warns.append(f"shot '{name}': signature scene '{scene}' is timed for {NATURAL[scene]}s; at {dur}s its beats will be cut or held")
         if scene == "stage" and lib: errs += check_stage(name, s, lib); warns += walk_notes(name, s)
         sh = {k: v for k, v in s.items() if k not in ("name", "dur", "notes")}
-        sh.update({"name": name, "scene": scene, "t0": round(t, 3), "t1": round(t + dur, 3), "in": s.get("in", "cut"), "d": s.get("d", {"cut": 0, "fade": .8, "flash": .5, "whip": .4, "zoom": .9, "glitch": .6}.get(s.get("in", "cut"), 0))})
+        sh.update({"name": name, "scene": scene, "t0": round(t, 3), "t1": round(t + dur, 3), "in": s.get("in", "cut"), "d": s.get("d", {"cut": 0, "dissolve": .8, "fade": .8, "flash": .5, "whip": .4, "zoom": .9, "glitch": .6}.get(s.get("in", "cut"), 0))})
         names[name] = sh; shots.append(sh); t += dur
     total = round(t, 3)
     def at(v, what):
