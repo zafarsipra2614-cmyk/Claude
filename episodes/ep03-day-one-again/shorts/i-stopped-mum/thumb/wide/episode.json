@@ -1,0 +1,215 @@
+{
+ "clean": true,
+ "black": true,
+ "title": "THE REBUILD",
+ "tagline": "",
+ "cast": {
+  "villain": {
+   "name": "Vil"
+  }
+ },
+ "shots": [
+  {
+   "name": "chat",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#040303"
+   },
+   "look": {
+    "vign": 0.1
+   },
+   "camera": [
+    [
+     0,
+     577,
+     323,
+     3.7,
+     0
+    ]
+   ],
+   "actors": [
+    {
+     "who": "hero",
+     "x": 640,
+     "s": 1.15,
+     "pose": "stand",
+     "face": "guilty",
+     "tilt": 0,
+     "look": [
+      -1,
+      0.1
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 620,
+     "y": 320,
+     "r": 150,
+     "color": "255,190,100",
+     "a": 0.35,
+     "layer": "back"
+    }
+   ],
+   "notes": "Thumbnail plate."
+  },
+  {
+   "name": "vil",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#040303"
+   },
+   "look": {
+    "vign": 0.1
+   },
+   "camera": [
+    [
+     0,
+     455,
+     279,
+     1.8,
+     0
+    ]
+   ],
+   "actors": [
+    {
+     "who": "villain",
+     "x": 522,
+     "y": 631,
+     "s": 1.67,
+     "pose": "stand",
+     "mood": "grin",
+     "layer": "back"
+    },
+    {
+     "who": "hero",
+     "x": 640,
+     "s": 1.15,
+     "pose": "stand",
+     "gesture": "phone",
+     "face": "scared",
+     "tilt": 0.06
+    }
+   ],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 522,
+     "y": 237,
+     "r": 190,
+     "color": "255,70,40",
+     "a": 0.5,
+     "layer": "back"
+    }
+   ],
+   "notes": "Thumbnail plate."
+  },
+  {
+   "name": "run",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#040303"
+   },
+   "look": {
+    "vign": 0.1
+   },
+   "camera": [
+    [
+     0,
+     475,
+     395,
+     1.35,
+     0
+    ]
+   ],
+   "actors": [
+    {
+     "who": "hero",
+     "x": [
+      [
+       0,
+       270
+      ],
+      [
+       3,
+       990
+      ]
+     ],
+     "s": 1.15,
+     "pose": "run",
+     "kicks": "red",
+     "face": "joy"
+    }
+   ],
+   "props": [
+    {
+     "kind": "firework",
+     "x": 530,
+     "y": 300,
+     "r": 105,
+     "n": 20,
+     "w": 5,
+     "t": 0.85,
+     "color": "255,190,90",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 765,
+     "y": 330,
+     "r": 85,
+     "n": 20,
+     "w": 4.5,
+     "t": 0.85,
+     "color": "255,110,80",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 655,
+     "y": 225,
+     "r": 50,
+     "n": 20,
+     "w": 3.5,
+     "t": 0.9,
+     "color": "255,232,195",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 785,
+     "y": 505,
+     "r": 48,
+     "n": 20,
+     "w": 3.5,
+     "t": 0.9,
+     "color": "255,232,195",
+     "layer": "back"
+    }
+   ],
+   "notes": "Thumbnail plate."
+  }
+ ],
+ "lines": [],
+ "thoughts": [],
+ "sfx": [],
+ "music": [
+  {
+   "at": "chat",
+   "mood": "silence"
+  }
+ ]
+}
