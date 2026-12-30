@@ -45,7 +45,7 @@ def merged_story(ep):
     story["hero"] = {**d["hero"], **ep.get("cast", {}).get("hero", {})}
     story["villain"] = {**d["villain"], **ep.get("cast", {}).get("villain", {})}
     story["voice"] = {**d["voice"], **ep.get("voice", {})}
-    story["title"] = ep.get("title", "Untitled"); story["tagline"] = ep.get("tagline", ""); story["brand"] = ep.get("brand", d.get("brand", "")); story["format"] = ep.get("format", "wide"); story["clean"] = bool(ep.get("clean"))
+    story["title"] = ep.get("title", "Untitled"); story["tagline"] = ep.get("tagline", ""); story["brand"] = ep.get("brand", d.get("brand", "")); story["format"] = ep.get("format", "wide"); story["clean"] = bool(ep.get("clean")); story["black"] = bool(ep.get("black"))
     return story
 
 def timeline(ep, lib=None, voice_durations=None):

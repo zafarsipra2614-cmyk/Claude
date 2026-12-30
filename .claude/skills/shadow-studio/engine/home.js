@@ -1,5 +1,6 @@
 // Kit's hallway, the shoe box, phone screens, and the other things built for Ep. 3 (Day One, Again). Loaded after stage.js.
 
+const bk = (a, b) => STORY.black ? b : a;   // "black": true swaps every night blue for a neutral black
 // ---------- the hallway (floor y 600): window x 215-385, table x 470-650 (top y 478), mat x 740-900, front door x 940-1100 ----------
 const HALL = { F: 600, win: [215, 215, 170, 230], table: [470, 650, 478], door: [940, 250, 160] };
 function seasonView(g, T, o) {   // what the hallway window looks out on
@@ -18,27 +19,27 @@ function seasonView(g, T, o) {   // what the hallway window looks out on
   if (o.rain) rain(g, T, x, y, w, h, 70, .5 * o.rain, .2, 520); g.restore();
 }
 PLACES.hallway = {
-  floor: 600, desc: 'Kit home, by the front door: window (centre 300, 330), a small table (x 470-650, top y 478), mat (x 740-900), front door (x 940-1100). Options: day 0-1 (night to warm morning), grey 0-1 (a rainy day), season winter | spring | summer | autumn, rain 0-1 (outside the window), lamp 0-1, door 0-1 (how far it is open), dawn 0-1 (what is outside the door: night to sunrise), table: false. All numbers can be keyed.',
+  floor: 600, desc: 'Kit home, by the front door: window (centre 300, 330), a small table (x 470-650, top y 478), mat (x 740-900), front door (x 940-1100). Options: day 0-1 (night to warm morning), grey 0-1 (a rainy day), season winter | spring | summer | autumn, rain 0-1 (outside the window), lamp 0-1, door 0-1 (how far it is open), dawn 0-1 (what is outside the door: night to sunrise), table: false, window: false. All numbers can be keyed.',
   look: { tint: '#4a4a8a', a: .06, vign: .6 },
   draw: (g, T, o) => {
     const F = 600, d = o.day ?? 0, gr = o.grey ?? 0, L = o.lamp ?? 0, tone = (n, w, c) => { const A = hx(n), B = hx(w), C = hx(c); return `rgb(${[0, 1, 2].map(i => lerp(lerp(A[i], B[i], d), C[i], gr) | 0).join(',')})`; };
-    const wl = g.createLinearGradient(0, 0, 0, F); wl.addColorStop(0, tone('#0c1022', '#a8826a', '#39424f')); wl.addColorStop(1, tone('#191f3a', '#d9ae84', '#525c69')); g.fillStyle = wl; g.fillRect(-900, -700, 3200, F + 700);
-    g.fillStyle = tone('#0a0c18', '#6e4c3c', '#2a3038'); g.fillRect(-900, F, 3200, 500); g.fillStyle = tone('#070912', '#583a30', '#20252c'); g.fillRect(-900, F - 14, 3200, 14);
+    const wl = g.createLinearGradient(0, 0, 0, F); wl.addColorStop(0, tone(bk('#0c1022', '#010101'), '#a8826a', '#39424f')); wl.addColorStop(1, tone(bk('#191f3a', '#080706'), '#d9ae84', '#525c69')); g.fillStyle = wl; g.fillRect(-900, -700, 3200, F + 700);
+    g.fillStyle = tone(bk('#0a0c18', '#040303'), '#6e4c3c', '#2a3038'); g.fillRect(-900, F, 3200, 500); g.fillStyle = tone(bk('#070912', '#0d0b0a'), '#583a30', '#20252c'); g.fillRect(-900, F - 14, 3200, 14);
     if (L > 0) { glow(g, 700, 150, 520, '255,190,110', .4 * L); g.strokeStyle = '#2a2433'; g.lineWidth = 4; g.beginPath(); g.moveTo(700, -200); g.lineTo(700, 118); g.stroke(); g.fillStyle = '#e8b56a'; g.beginPath(); g.moveTo(676, 118); g.lineTo(724, 118); g.lineTo(744, 152); g.lineTo(656, 152); g.closePath(); g.fill(); glow(g, 700, 156, 70, '255,225,170', .7 * L); }
-    seasonView(g, T, o);
+    if (o.window !== false) seasonView(g, T, o);
     if (d > .3 && !gr) { const [x, y, w, h] = HALL.win; beam(g, [[x + 10, y + h * .4], [x + w - 10, y + h * .4], [x + w + 330, F + 120], [x + 130, F + 120]], '255,214,150', .26 * d, .04 * d, [x + 80, y + 90], [x + 330, F + 120]); }
     // the front door, hinged on its right side
-    const [dx, dy, dw] = HALL.door, k = o.door ?? 0, dn = o.dawn ?? 0, fr = tone('#2a3152', '#f0dcc0', '#66717e');
+    const [dx, dy, dw] = HALL.door, k = o.door ?? 0, dn = o.dawn ?? 0, fr = tone(bk('#2a3152', '#1c1917'), '#f0dcc0', '#66717e');
     g.fillStyle = fr; g.fillRect(dx - 14, dy - 14, dw + 28, F - dy + 14);
     const out = g.createLinearGradient(0, dy, 0, F); out.addColorStop(0, mix('#101640', '#ffb27a', dn)); out.addColorStop(1, mix('#2a3470', '#ffe9b8', dn)); g.fillStyle = out; g.fillRect(dx, dy, dw, F - dy);
     if (k > .02) { glow(g, dx + dw / 2, 430, 330, dn > .4 ? '255,214,140' : '120,150,255', (.15 + .6 * dn) * k); beam(g, [[dx, 420], [dx + dw, 420], [dx + dw + 40, F + 160], [dx - 420 * k, F + 160]], dn > .4 ? '255,216,150' : '140,160,255', (.1 + .4 * dn) * k, .02, [dx + 60, 420], [dx - 160, F + 160]); }
-    const lw = lerp(dw, 26, k), lx = dx + dw - lw; g.fillStyle = tone('#3b2b45', '#8f4a3c', '#4a4550'); g.fillRect(lx, dy, lw, F - dy);
+    const lw = lerp(dw, 26, k), lx = dx + dw - lw; g.fillStyle = tone(bk('#3b2b45', '#2a1613'), '#8f4a3c', '#4a4550'); g.fillRect(lx, dy, lw, F - dy);
     if (lw > 60) { g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = 4; g.strokeRect(lx + lw * .16, dy + 26, lw * .68, 120); g.strokeRect(lx + lw * .16, dy + 172, lw * .68, 146); }
     g.fillStyle = '#e0b25a'; g.beginPath(); g.arc(lx + Math.min(16, lw * .3), 440, 7, 0, 7); g.fill();
-    g.fillStyle = tone('#1c2038', '#7d5a48', '#3a424c'); g.beginPath(); g.moveTo(748, F + 4); g.lineTo(900, F + 4); g.lineTo(918, F + 26); g.lineTo(730, F + 26); g.closePath(); g.fill();   // the mat
-    if (o.table !== false) { const [a, b, t] = HALL.table; g.fillStyle = tone('#262a46', '#8a5a40', '#474c56'); g.fillRect(a + 12, t, 12, F - t); g.fillRect(b - 24, t, 12, F - t); g.fillStyle = tone('#343a5e', '#a87250', '#5a606a'); g.beginPath(); g.roundRect(a, t, b - a, 16, 5); g.fill(); }
+    g.fillStyle = tone(bk('#1c2038', '#1d1917'), '#7d5a48', '#3a424c'); g.beginPath(); g.moveTo(748, F + 4); g.lineTo(900, F + 4); g.lineTo(918, F + 26); g.lineTo(730, F + 26); g.closePath(); g.fill();   // the mat
+    if (o.table !== false) { const [a, b, t] = HALL.table; g.fillStyle = tone(bk('#262a46', '#1f1712'), '#8a5a40', '#474c56'); g.fillRect(a + 12, t, 12, F - t); g.fillRect(b - 24, t, 12, F - t); g.fillStyle = tone(bk('#343a5e', '#2c211a'), '#a87250', '#5a606a'); g.beginPath(); g.roundRect(a, t, b - a, 16, 5); g.fill(); }
   },
-  front: (g, T, o) => { const [x, y, w, h] = HALL.win, d = o.day ?? 0, gr = o.grey ?? 0; g.strokeStyle = gr > .5 ? '#7a8592' : mix('#3a4270', '#f3e2c8', d); g.lineWidth = 11; g.strokeRect(x, y, w, h); g.lineWidth = 6; g.beginPath(); g.moveTo(x + w / 2, y); g.lineTo(x + w / 2, y + h); g.moveTo(x, y + h * .46); g.lineTo(x + w, y + h * .46); g.stroke(); g.fillStyle = g.strokeStyle; g.fillRect(x - 16, y + h + 4, w + 32, 11); },
+  front: (g, T, o) => { if (o.window === false) return; const [x, y, w, h] = HALL.win, d = o.day ?? 0, gr = o.grey ?? 0; g.strokeStyle = gr > .5 ? '#7a8592' : mix('#3a4270', '#f3e2c8', d); g.lineWidth = 11; g.strokeRect(x, y, w, h); g.lineWidth = 6; g.beginPath(); g.moveTo(x + w / 2, y); g.lineTo(x + w / 2, y + h); g.moveTo(x, y + h * .46); g.lineTo(x + w, y + h * .46); g.stroke(); g.fillStyle = g.strokeStyle; g.fillRect(x - 16, y + h + 4, w + 32, 11); },
 };
 
 // ---------- a running shoe in profile, toe to the right, sole on y 0 ----------
@@ -60,7 +61,7 @@ function bubble(g, T, m, y, k) {   // one message; returns its height
   const mum = m.from !== 'kit', rows = (m.text || '').split('\n'), size = m.size || 33; g.font = `400 ${size}px "Patrick Hand"`;
   const tw = m.photo ? 214 : Math.max(...rows.map(r => g.measureText(r).width)), w = tw + 34, h = m.photo ? 150 : rows.length * (size + 5) + 20, x = mum ? -PH.w / 2 + 24 : PH.w / 2 - 24 - w;
   g.save(); g.globalAlpha *= clamp(k * 1.6); const s = eback(k); g.translate(mum ? x : x + w, y + h); g.scale(s, s); g.translate(-(mum ? x : x + w), -(y + h));
-  g.fillStyle = mum ? '#343d66' : '#ffb547'; g.beginPath(); g.roundRect(x, y, w, h, 18); g.fill();
+  g.fillStyle = mum ? bk('#343d66', '#2b2927') : '#ffb547'; g.beginPath(); g.roundRect(x, y, w, h, 18); g.fill();
   if (m.photo) { g.save(); g.beginPath(); g.roundRect(x + 8, y + 8, w - 16, h - 16, 12); g.clip(); const sk = g.createLinearGradient(0, y, 0, y + h); sk.addColorStop(0, '#f0a08a'); sk.addColorStop(1, '#ffe0a0'); g.fillStyle = sk; g.fillRect(x, y, w, h);
     if (m.photo === 'run') { g.translate(x + w / 2 + 6, y + 92); g.scale(1.12, 1.12); g.fillStyle = KIT.hood; g.beginPath(); g.ellipse(0, 62, 62, 28, 0, 0, 7); g.fill(); head(g, KIT, EXPR.joy, {}); g.fillStyle = 'rgba(235,90,80,.4)'; for (const c of [-22, 34]) { g.beginPath(); g.ellipse(c, 14, 13, 9, 0, 0, 7); g.fill(); } }
     else { g.fillStyle = '#6a5a48'; g.fillRect(x, y + h - 46, w, 60); g.translate(x + 82, y + h - 30); g.scale(1.25, 1.25); trainer(g, { col: '#2f8f8a', mud: 1 }); g.translate(62, 8); trainer(g, { col: '#2f8f8a', mud: 1 }); }
@@ -76,9 +77,9 @@ const HOME_PROPS = {
   mobile: (g, p, lt, T) => {
     const on = kNum(p.on ?? 1, lt), w = PH.w, h = PH.h, app = p.app || 'chat', shake = app === 'call' && lt < (p.end ?? 99) && (lt % 1.6) < .7 ? Math.sin(lt * 70) * 1.6 : 0;
     g.save(); g.translate((p.x ?? 640) + shake, p.y ?? 360); g.rotate(p.rot ?? 0); g.scale(p.s ?? 1, p.s ?? 1); g.lineJoin = 'round';
-    glow(g, 0, 0, 430, '130,170,255', .34 * on); g.fillStyle = '#07080f'; g.strokeStyle = '#4a5274'; g.lineWidth = 5; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 36); g.fill(); g.stroke();
+    glow(g, 0, 0, 430, bk('130,170,255', '255,214,165'), bk(.34, .13) * on); g.fillStyle = bk('#07080f', '#050505'); g.strokeStyle = bk('#4a5274', '#403c39'); g.lineWidth = 5; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 36); g.fill(); g.stroke();
     g.save(); g.beginPath(); g.roundRect(-w / 2 + 11, -h / 2 + 11, w - 22, h - 22, 27); g.clip(); g.globalAlpha *= on;
-    const bg = g.createLinearGradient(0, -h / 2, 0, h / 2); bg.addColorStop(0, '#1c2340'); bg.addColorStop(1, '#141930'); g.fillStyle = bg; g.fillRect(-w / 2, -h / 2, w, h);
+    const bg = g.createLinearGradient(0, -h / 2, 0, h / 2); bg.addColorStop(0, bk('#1c2340', '#141312')); bg.addColorStop(1, bk('#141930', '#0a0a0a')); g.fillStyle = bg; g.fillRect(-w / 2, -h / 2, w, h);
     const face0 = (x, y, r) => { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#7fb0a8'; g.fill(); g.clip(); g.translate(x, y + r * .22); g.scale(r / 62, r / 62); g.fillStyle = MUM.hood; g.beginPath(); g.ellipse(0, 70, 60, 28, 0, 0, 7); g.fill(); head(g, MUM, EXPR.joy, { fx: 0 }); g.restore(); };
     if (app === 'chat') {
       let y = -h / 2 + 92;
@@ -86,17 +87,17 @@ const HOME_PROPS = {
       const typing = (p.typing || []).some(([a, b]) => lt >= a && lt < b), H = m => m.photo ? 150 : (m.text || '').split('\n').length * ((m.size || 33) + 5) + 20;
       const room = h - 92 - 76, need = msgs.reduce((s, m) => s + (H(m) + 12) * eio(clamp((lt - (m.t ?? -9)) / .35)), 0) + (typing ? 56 : 0); if (need > room) y -= need - room;
       for (const m of msgs) { const k = clamp((lt - (m.t ?? -9)) / .35), bh = bubble(g, T, m, y, k); if (m.hearts !== undefined) for (let i = 0; i < 3; i++) { const u = (lt - m.hearts - i * .22) / .35; if (u > 0) heart(g, w / 2 - 128 + i * 30, y + bh + 4, 1.35 * eback(clamp(u))); } y += (bh + 12) * eio(k); }
-      if (typing) { g.fillStyle = '#343d66'; g.beginPath(); g.roundRect(-w / 2 + 24, y, 92, 46, 20); g.fill(); for (let i = 0; i < 3; i++) { g.fillStyle = `rgba(246,243,251,${.45 + .5 * Math.max(0, Math.sin(lt * 5 - i * .9))})`; g.beginPath(); g.arc(-w / 2 + 48 + i * 22, y + 23 - Math.max(0, Math.sin(lt * 5 - i * .9)) * 5, 6, 0, 7); g.fill(); } }
-      g.fillStyle = '#262e52'; g.fillRect(-w / 2, -h / 2, w, 82); face0(-w / 2 + 52, -h / 2 + 46, 24); g.fillStyle = '#f6f3fb'; g.textAlign = 'left'; g.font = '400 36px "Patrick Hand"'; g.fillText('Mum', -w / 2 + 88, -h / 2 + 58);
-      const D = p.draft, typed = D && lt >= D.t && lt < (D.send ?? 99), rows = typed ? D.text.split('\n').length : 1, bh2 = 42 + (rows - 1) * 38; g.fillStyle = '#262e52'; g.fillRect(-w / 2, h / 2 - 30 - bh2, w, bh2 + 30); g.fillStyle = '#10142a'; g.beginPath(); g.roundRect(-w / 2 + 22, h / 2 - 18 - bh2, w - 100, bh2, 21); g.fill();
+      if (typing) { g.fillStyle = bk('#343d66', '#2b2927'); g.beginPath(); g.roundRect(-w / 2 + 24, y, 92, 46, 20); g.fill(); for (let i = 0; i < 3; i++) { g.fillStyle = `rgba(246,243,251,${.45 + .5 * Math.max(0, Math.sin(lt * 5 - i * .9))})`; g.beginPath(); g.arc(-w / 2 + 48 + i * 22, y + 23 - Math.max(0, Math.sin(lt * 5 - i * .9)) * 5, 6, 0, 7); g.fill(); } }
+      g.fillStyle = bk('#262e52', '#1c1a19'); g.fillRect(-w / 2, -h / 2, w, 82); face0(-w / 2 + 52, -h / 2 + 46, 24); g.fillStyle = '#f6f3fb'; g.textAlign = 'left'; g.font = '400 36px "Patrick Hand"'; g.fillText('Mum', -w / 2 + 88, -h / 2 + 58);
+      const D = p.draft, typed = D && lt >= D.t && lt < (D.send ?? 99), rows = typed ? D.text.split('\n').length : 1, bh2 = 42 + (rows - 1) * 38; g.fillStyle = bk('#262e52', '#1c1a19'); g.fillRect(-w / 2, h / 2 - 30 - bh2, w, bh2 + 30); g.fillStyle = bk('#10142a', '#0b0a0a'); g.beginPath(); g.roundRect(-w / 2 + 22, h / 2 - 18 - bh2, w - 100, bh2, 21); g.fill();
       g.font = `400 ${D && D.size || 31}px "Patrick Hand"`; if (typed) { const n = Math.ceil(D.text.length * clamp((lt - D.t) / (D.d ?? 1))), L = D.text.slice(0, n).split('\n'); g.fillStyle = '#ffe2b0'; L.forEach((s, i) => g.fillText(s, -w / 2 + 38, h / 2 - 18 - bh2 + 31 + i * 38)); if ((lt * 2 | 0) % 2) g.fillRect(-w / 2 + 42 + g.measureText(L[L.length - 1]).width, h / 2 - 18 - bh2 + 7 + (L.length - 1) * 38, 3, 29); }
-      const press = D && D.send !== undefined ? clamp(1 - Math.abs(lt - D.send) / .16) : 0; g.fillStyle = typed ? '#ffb547' : '#4a5274'; g.beginPath(); g.arc(w / 2 - 48, h / 2 - 39, 21 - press * 4, 0, 7); g.fill(); g.fillStyle = '#141930'; g.beginPath(); g.moveTo(w / 2 - 55, h / 2 - 49); g.lineTo(w / 2 - 37, h / 2 - 39); g.lineTo(w / 2 - 55, h / 2 - 29); g.closePath(); g.fill();
+      const press = D && D.send !== undefined ? clamp(1 - Math.abs(lt - D.send) / .16) : 0; g.fillStyle = typed ? '#ffb547' : bk('#4a5274', '#403c39'); g.beginPath(); g.arc(w / 2 - 48, h / 2 - 39, 21 - press * 4, 0, 7); g.fill(); g.fillStyle = bk('#141930', '#0a0a0a'); g.beginPath(); g.moveTo(w / 2 - 55, h / 2 - 49); g.lineTo(w / 2 - 37, h / 2 - 39); g.lineTo(w / 2 - 55, h / 2 - 29); g.closePath(); g.fill();
     } else if (app === 'run') {
-      g.textAlign = 'center'; g.fillStyle = '#9aa6d6'; g.font = '400 34px "Patrick Hand"'; g.fillText(p.title ?? 'Last run', 0, -120); g.fillStyle = '#f6f3fb'; g.font = '400 58px "Patrick Hand"'; g.fillText(p.big ?? '', 0, -48);
+      g.textAlign = 'center'; g.fillStyle = bk('#9aa6d6', '#aaa49d'); g.font = '400 34px "Patrick Hand"'; g.fillText(p.title ?? 'Last run', 0, -120); g.fillStyle = '#f6f3fb'; g.font = '400 58px "Patrick Hand"'; g.fillText(p.big ?? '', 0, -48);
       g.save(); g.translate(0, 44); g.scale(1.25, 1.25); trainer(g, { dust: 1 }); g.restore(); g.globalAlpha *= ss(p.t2 ?? 0, (p.t2 ?? 0) + .5, lt); g.fillStyle = '#ffb547'; g.font = '400 46px "Patrick Hand"'; g.fillText(p.small ?? '', 0, 142);
     } else { const live = lt < (p.end ?? 99);
       for (let i = 0; i < 3; i++) { const u = ((lt * .55 + i / 3) % 1); if (live) { g.strokeStyle = `rgba(160,190,255,${.5 * (1 - u)})`; g.lineWidth = 4; g.beginPath(); g.arc(0, -70, 68 + u * 74, 0, 7); g.stroke(); } }
-      face0(0, -70, 66); g.textAlign = 'center'; g.fillStyle = '#f6f3fb'; g.font = '400 56px "Patrick Hand"'; g.fillText('Mum', 0, 60); g.fillStyle = '#9aa6d6'; g.font = '400 32px "Patrick Hand"'; g.fillText(live ? 'calling...' : 'missed call', 0, 100);
+      face0(0, -70, 66); g.textAlign = 'center'; g.fillStyle = '#f6f3fb'; g.font = '400 56px "Patrick Hand"'; g.fillText('Mum', 0, 60); g.fillStyle = bk('#9aa6d6', '#aaa49d'); g.font = '400 32px "Patrick Hand"'; g.fillText(live ? 'calling...' : 'missed call', 0, 100);
       for (const [x, c, r] of [[-70, '#e2453a', 2.35], [70, '#4fae6a', 0]]) { g.fillStyle = c; g.beginPath(); g.arc(x, 180, 33, 0, 7); g.fill(); g.save(); g.translate(x, 180); g.rotate(r); g.strokeStyle = '#fff'; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.arc(8, -8, 17, 1.5, 3.3); g.stroke(); g.restore(); } }
     g.restore();
     if (p.thumb) { const D = p.draft || {}, near = D.send !== undefined ? ss(D.send - .7, D.send - .15, lt) * (1 - ss(D.send + .3, D.send + .9, lt)) : 0, tapping = D.t !== undefined && lt > D.t && lt < D.t + (D.d ?? 1) ? Math.abs(Math.sin(lt * 9)) * 8 : 0; hand2(g, lerp(210, w / 2 - 30, near), lerp(236, h / 2 - 18, near) - tapping, 1.05, KIT.skin, KIT.hood, -2.5); }

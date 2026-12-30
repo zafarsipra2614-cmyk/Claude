@@ -1,0 +1,88 @@
+{
+ "format": "vertical",
+ "clean": true,
+ "black": true,
+ "title": "THE REBUILD",
+ "tagline": "",
+ "cast": {
+  "villain": {
+   "name": "Vil"
+  }
+ },
+ "notes": "Thumbnail plates for the Ep. 2 Short, not a film.",
+ "shots": [
+  {
+   "name": "write",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "place": "kitchen",
+   "opts": {
+    "lamp": 0.6
+   },
+   "look": {
+    "vign": 0.45
+   },
+   "camera": [
+    [
+     0,
+     686,
+     370.5,
+     2.2,
+     0
+    ]
+   ],
+   "notes": "Kit keeps writing while the timer reads 5:00.",
+   "actors": [
+    {
+     "who": "hero",
+     "pose": "write",
+     "x": 592,
+     "s": 1.15,
+     "face": "determined",
+     "tilt": 0.1
+    }
+   ],
+   "props": [
+    {
+     "kind": "glow",
+     "x": 600,
+     "y": 370,
+     "r": 190,
+     "color": "255,225,185",
+     "a": 0.28,
+     "layer": "back"
+    },
+    {
+     "kind": "tower",
+     "x": 686,
+     "y": 490,
+     "w": 58,
+     "h": 8,
+     "seed": 3,
+     "lit": 0.95,
+     "thick": 8,
+     "neat": true,
+     "layer": "mid"
+    },
+    {
+     "kind": "timer",
+     "x": 776,
+     "y": 446,
+     "s": 0.66,
+     "left": 300,
+     "layer": "front"
+    }
+   ]
+  }
+ ],
+ "lines": [],
+ "thoughts": [],
+ "sfx": [],
+ "music": [
+  {
+   "at": "write",
+   "mood": "silence"
+  }
+ ]
+}
