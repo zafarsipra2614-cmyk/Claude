@@ -1,0 +1,76 @@
+{
+ "total": 3.0,
+ "shots": [
+  {
+   "scene": "stage",
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#050404"
+   },
+   "look": {
+    "vign": 0.35
+   },
+   "camera": [
+    [
+     0,
+     640,
+     292,
+     2.35,
+     0
+    ]
+   ],
+   "actors": [
+    {
+     "who": "hero",
+     "x": 640,
+     "s": 1.15,
+     "pose": "stand",
+     "gesture": "phone",
+     "face": "guilty",
+     "tilt": 0.12
+    }
+   ],
+   "props": [
+    {
+     "kind": "firework",
+     "x": 745,
+     "y": 372,
+     "r": 82,
+     "n": 18,
+     "w": 5,
+     "t": 0.6,
+     "color": "255,190,90",
+     "layer": "back"
+    },
+    {
+     "kind": "glow",
+     "x": 640,
+     "y": 400,
+     "r": 190,
+     "color": "255,225,185",
+     "a": 0.22,
+     "layer": "back"
+    }
+   ],
+   "name": "lied",
+   "t0": 0.0,
+   "t1": 3.0,
+   "d": 0
+  }
+ ],
+ "chapters": [],
+ "vo": [],
+ "kit": [],
+ "music": [
+  {
+   "mood": "silence",
+   "t0": 0.0,
+   "t1": 3.0
+  }
+ ],
+ "sfx": [],
+ "voQuiet": {},
+ "voDur": {}
+}

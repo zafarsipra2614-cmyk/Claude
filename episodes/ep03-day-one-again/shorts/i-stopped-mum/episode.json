@@ -1,0 +1,1187 @@
+{
+ "title": "Day One, Again",
+ "tagline": "Miss a day. Come back the next.",
+ "format": "vertical",
+ "clean": true,
+ "black": true,
+ "cast": {
+  "villain": {
+   "name": "Vil"
+  }
+ },
+ "shots": [
+  {
+   "name": "ask",
+   "scene": "stage",
+   "dur": 2.9,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#050404",
+    "floorColor": "#050404"
+   },
+   "actors": [],
+   "props": [
+    {
+     "kind": "mobile",
+     "x": 640,
+     "y": 356,
+     "s": 0.98,
+     "msgs": [
+      {
+       "from": "mum",
+       "text": "Almost New Year!\nStill running,\nlike you promised?",
+       "t": -0.2
+      }
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     384,
+     1.72,
+     0
+    ],
+    [
+     2.9,
+     640,
+     384,
+     1.7888,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "New Year's Eve. Mum asks. No voice."
+  },
+  {
+   "name": "dusty",
+   "scene": "stage",
+   "dur": 3.0,
+   "in": "cut",
+   "place": "hallway",
+   "opts": {
+    "day": 0,
+    "lamp": 0.55,
+    "table": false,
+    "window": false
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "x": 690,
+     "s": 1.15,
+     "pose": "stand",
+     "kicks": "socks",
+     "face": "guilty",
+     "tilt": 0.3
+    }
+   ],
+   "props": [
+    {
+     "kind": "pair",
+     "x": 820,
+     "y": 612,
+     "s": 1.05,
+     "dust": 1,
+     "layer": "mid"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     742,
+     468,
+     1.6,
+     0
+    ],
+    [
+     3,
+     750,
+     470,
+     1.62,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "His running shoes, grey with dust."
+  },
+  {
+   "name": "lastrun",
+   "scene": "stage",
+   "dur": 3.9,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#050404",
+    "floorColor": "#050404"
+   },
+   "actors": [],
+   "props": [
+    {
+     "kind": "mobile",
+     "x": 640,
+     "y": 356,
+     "s": 0.98,
+     "app": "run",
+     "title": "Last run",
+     "big": "January 11",
+     "small": "354 days ago",
+     "t2": 0.4
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     290,
+     1.55,
+     0
+    ],
+    [
+     3.9,
+     640,
+     290,
+     1.612,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "The app says it first."
+  },
+  {
+   "name": "yes",
+   "scene": "stage",
+   "dur": 2.5,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#050404",
+    "floorColor": "#050404"
+   },
+   "actors": [],
+   "props": [
+    {
+     "kind": "mobile",
+     "x": 640,
+     "y": 356,
+     "s": 0.98,
+     "msgs": [
+      {
+       "from": "mum",
+       "text": "Almost New Year!\nStill running,\nlike you promised?",
+       "t": -9
+      },
+      {
+       "from": "kit",
+       "text": "Yes",
+       "t": 1.6
+      }
+     ],
+     "draft": {
+      "text": "Yes",
+      "t": 0.4,
+      "d": 0.4,
+      "send": 1.5
+     },
+     "thumb": true
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     384,
+     1.72,
+     0
+    ],
+    [
+     2.5,
+     640,
+     384,
+     1.7888,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "He types Yes and sends it."
+  },
+  {
+   "name": "lie",
+   "scene": "stage",
+   "dur": 3.7,
+   "in": "cut",
+   "place": "hallway",
+   "opts": {
+    "day": 0,
+    "lamp": 0.55,
+    "table": false,
+    "window": false
+   },
+   "actors": [
+    {
+     "who": "villain",
+     "x": 540,
+     "s": 1.5,
+     "pose": "stand",
+     "layer": "back",
+     "mood": [
+      [
+       0,
+       "watch"
+      ],
+      [
+       1.4,
+       "sneer"
+      ]
+     ],
+     "alpha": [
+      [
+       0,
+       0
+      ],
+      [
+       0.7,
+       1
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 715,
+     "s": 1.15,
+     "pose": "stand",
+     "kicks": "socks",
+     "gesture": "phone",
+     "face": [
+      [
+       0,
+       "guilty"
+      ],
+      [
+       1.8,
+       "sad"
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "camera": [
+    [
+     0,
+     650,
+     330,
+     1.35,
+     0
+    ],
+    [
+     3.7,
+     650,
+     326,
+     1.42,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "His face after the lie. Vil is behind him."
+  },
+  {
+   "name": "hearts",
+   "scene": "stage",
+   "dur": 2.0,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#050404",
+    "floorColor": "#050404"
+   },
+   "actors": [],
+   "props": [
+    {
+     "kind": "mobile",
+     "x": 640,
+     "y": 356,
+     "s": 0.98,
+     "msgs": [
+      {
+       "from": "mum",
+       "text": "Almost New Year!\nStill running,\nlike you promised?",
+       "t": -9
+      },
+      {
+       "from": "kit",
+       "text": "Yes",
+       "t": -5,
+       "hearts": 0.3
+      }
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     384,
+     1.72,
+     0
+    ],
+    [
+     2.0,
+     640,
+     384,
+     1.7888,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "Three hearts come back at once."
+  },
+  {
+   "name": "happy",
+   "scene": "stage",
+   "dur": 6.7,
+   "in": "cut",
+   "place": "hallway",
+   "opts": {
+    "day": 0,
+    "lamp": 0.55,
+    "table": false,
+    "window": false
+   },
+   "actors": [
+    {
+     "who": "villain",
+     "x": 520,
+     "s": 1.7,
+     "pose": "stand",
+     "layer": "back",
+     "mood": [
+      [
+       0,
+       "calm"
+      ],
+      [
+       1,
+       "smug"
+      ],
+      [
+       4,
+       "watch"
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 715,
+     "s": 1.15,
+     "pose": "stand",
+     "kicks": "socks",
+     "gesture": [
+      [
+       0,
+       "phone"
+      ],
+      [
+       1,
+       null
+      ]
+     ],
+     "face": [
+      [
+       0,
+       "guilty"
+      ],
+      [
+       3.4,
+       "sad"
+      ]
+     ],
+     "tilt": [
+      [
+       0,
+       0.1
+      ],
+      [
+       3.2,
+       0.1
+      ],
+      [
+       4,
+       0.26
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "camera": [
+    [
+     0,
+     640,
+     322,
+     1.2,
+     0
+    ],
+    [
+     6.7,
+     670,
+     330,
+     1.5,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "Vil is pleased. Kit isn't."
+  },
+  {
+   "name": "truth",
+   "scene": "stage",
+   "dur": 5.0,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#050404",
+    "floorColor": "#050404"
+   },
+   "actors": [],
+   "props": [
+    {
+     "kind": "mobile",
+     "x": 640,
+     "y": 356,
+     "s": 0.98,
+     "msgs": [
+      {
+       "from": "mum",
+       "text": "Almost New Year!\nStill running,\nlike you promised?",
+       "t": -9
+      },
+      {
+       "from": "kit",
+       "text": "Yes",
+       "t": -5
+      }
+     ],
+     "draft": {
+      "text": "I stopped, Mum.\nLast January.\nI'm sorry.",
+      "t": 0.4,
+      "d": 3.4
+     },
+     "thumb": true
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     384,
+     1.72,
+     0
+    ],
+    [
+     5.0,
+     640,
+     384,
+     1.7888,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "He types the truth. We read all of it."
+  },
+  {
+   "name": "ashamed",
+   "scene": "stage",
+   "dur": 5.0,
+   "in": "cut",
+   "place": "hallway",
+   "opts": {
+    "day": 0,
+    "lamp": 0.55,
+    "table": false,
+    "window": false
+   },
+   "actors": [
+    {
+     "who": "villain",
+     "x": 530,
+     "s": 1.5,
+     "pose": "stand",
+     "layer": "back",
+     "mood": [
+      [
+       0,
+       "tense"
+      ],
+      [
+       1,
+       "hurt"
+      ]
+     ],
+     "gesture": [
+      [
+       0,
+       null
+      ],
+      [
+       0.5,
+       "offer"
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "x": 715,
+     "s": 1.15,
+     "pose": "stand",
+     "kicks": "socks",
+     "gesture": "phone",
+     "face": [
+      [
+       0,
+       "scared"
+      ],
+      [
+       4,
+       "determined"
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "camera": [
+    [
+     0,
+     650,
+     330,
+     1.4,
+     0
+    ],
+    [
+     5,
+     665,
+     326,
+     1.52,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "His thumb hangs over send."
+  },
+  {
+   "name": "send",
+   "scene": "stage",
+   "dur": 2.2,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#050404",
+    "floorColor": "#050404"
+   },
+   "actors": [],
+   "props": [
+    {
+     "kind": "mobile",
+     "x": 640,
+     "y": 356,
+     "s": 0.98,
+     "msgs": [
+      {
+       "from": "kit",
+       "text": "I stopped, Mum.\nLast January.\nI'm sorry.",
+       "t": 0.8
+      }
+     ],
+     "draft": {
+      "text": "I stopped, Mum.\nLast January.\nI'm sorry.",
+      "t": -9,
+      "d": 1,
+      "send": 0.7
+     },
+     "thumb": true
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     384,
+     1.72,
+     0
+    ],
+    [
+     2.2,
+     640,
+     384,
+     1.7888,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "He sends it anyway. Silence."
+  },
+  {
+   "name": "metoo",
+   "scene": "stage",
+   "dur": 8.9,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#050404",
+    "floorColor": "#050404"
+   },
+   "actors": [],
+   "props": [
+    {
+     "kind": "mobile",
+     "x": 640,
+     "y": 356,
+     "s": 0.98,
+     "msgs": [
+      {
+       "from": "kit",
+       "text": "I stopped, Mum.\nLast January.\nI'm sorry.",
+       "t": -9
+      },
+      {
+       "from": "mum",
+       "text": "Me too.",
+       "t": 3.7
+      },
+      {
+       "from": "mum",
+       "text": "I stopped in February.",
+       "t": 5.5,
+       "size": 30
+      },
+      {
+       "from": "mum",
+       "text": "Day one?",
+       "t": 7.3
+      }
+     ],
+     "typing": [
+      [
+       0.5,
+       1.6
+      ],
+      [
+       2.4,
+       3.7
+      ],
+      [
+       4.6,
+       5.5
+      ],
+      [
+       6.5,
+       7.3
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    [
+     0,
+     640,
+     384,
+     1.72,
+     0
+    ],
+    [
+     8.9,
+     640,
+     384,
+     1.8404,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "The dots come, and go, and come back."
+  },
+  {
+   "name": "laugh",
+   "scene": "stage",
+   "dur": 3.4,
+   "in": "cut",
+   "place": "hallway",
+   "opts": {
+    "day": 0,
+    "lamp": 1,
+    "table": false,
+    "window": false
+   },
+   "actors": [
+    {
+     "who": "villain",
+     "x": 540,
+     "s": 0.5,
+     "pose": "stand",
+     "layer": "back",
+     "mood": "scared"
+    },
+    {
+     "who": "hero",
+     "x": 715,
+     "s": 1.15,
+     "pose": "stand",
+     "kicks": "socks",
+     "feel": [
+      [
+       0,
+       "relief"
+      ],
+      [
+       0.8,
+       "joy"
+      ]
+     ],
+     "gesture": [
+      [
+       0,
+       "phone"
+      ],
+      [
+       1.6,
+       null
+      ]
+     ]
+    }
+   ],
+   "props": [],
+   "camera": [
+    [
+     0,
+     670,
+     350,
+     1.45,
+     0
+    ],
+    [
+     3.4,
+     675,
+     346,
+     1.55,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "He laughs. Vil is down to his waist."
+  },
+  {
+   "name": "midnight",
+   "scene": "stage",
+   "dur": 4.9,
+   "in": "cut",
+   "place": "street",
+   "opts": {
+    "rain": 0,
+    "lamps": 1,
+    "bare": 1,
+    "lampX": 1050
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "x": [
+      [
+       -0.3,
+       400
+      ],
+      [
+       4.9,
+       1648.0
+      ]
+     ],
+     "s": 1.1,
+     "pose": "run",
+     "kicks": "red",
+     "face": [
+      [
+       0,
+       "determined"
+      ],
+      [
+       1.6,
+       "joy"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "firework",
+     "x": 460.0,
+     "y": 230,
+     "r": 80,
+     "n": 16,
+     "w": 4,
+     "t": 0.2,
+     "color": "255,190,90",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 874.0,
+     "y": 130,
+     "r": 105,
+     "n": 16,
+     "w": 4,
+     "t": 0.8,
+     "color": "255,236,205",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 832.0,
+     "y": 40,
+     "r": 120,
+     "n": 16,
+     "w": 4,
+     "t": 1.5,
+     "color": "255,190,90",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 1286.0,
+     "y": 170,
+     "r": 75,
+     "n": 16,
+     "w": 4,
+     "t": 2.1,
+     "color": "255,120,100",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 990.0,
+     "y": 90,
+     "r": 95,
+     "n": 16,
+     "w": 4,
+     "t": 2.7,
+     "color": "255,236,205",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 1414.0,
+     "y": 180,
+     "r": 110,
+     "n": 16,
+     "w": 4,
+     "t": 3.3,
+     "color": "255,190,90",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 1408.0,
+     "y": 230,
+     "r": 75,
+     "n": 16,
+     "w": 4,
+     "t": 3.9,
+     "color": "255,120,100",
+     "layer": "back"
+    }
+   ],
+   "camera": [
+    [
+     0,
+     0,
+     330,
+     1.05,
+     0
+    ],
+    [
+     4.9,
+     0,
+     318,
+     1.0,
+     0
+    ]
+   ],
+   "look": {
+    "vign": 0.35
+   },
+   "notes": "Midnight. Shoes on, out of the door, the sky lit above him.",
+   "follow": 0,
+   "followOffset": 0
+  },
+  {
+   "name": "title",
+   "scene": "stage",
+   "dur": 3.4,
+   "in": "fade",
+   "d": 0.4,
+   "place": "blank",
+   "opts": {
+    "top": "#000000",
+    "bottom": "#030303"
+   },
+   "actors": [],
+   "props": [],
+   "camera": [
+    [
+     0,
+     640,
+     360,
+     1,
+     0
+    ]
+   ],
+   "titlecard": {},
+   "notes": "End card."
+  }
+ ],
+ "lines": [
+  {
+   "at": "dusty+0.5",
+   "text": "You broke one promise."
+  },
+  {
+   "at": "lastrun+0.5",
+   "text": "Then you lost 354 days."
+  },
+  {
+   "at": "lie+1.1",
+   "text": "But you never told her why.",
+   "style": "soft"
+  },
+  {
+   "at": "happy+0.5",
+   "text": "See? She's happy.",
+   "style": "soft"
+  },
+  {
+   "at": "ashamed+0.7",
+   "text": "Don't. She'll be ashamed of you.",
+   "style": "soft"
+  }
+ ],
+ "thoughts": [
+  {
+   "at": "happy+4.2",
+   "d": 1.9,
+   "text": "She's proud of someone I'm not."
+  },
+  {
+   "at": "midnight+1.4",
+   "d": 3.0,
+   "text": "Day one. Again."
+  }
+ ],
+ "music": [
+  {
+   "at": "ask",
+   "mood": "cold"
+  },
+  {
+   "at": "hearts",
+   "mood": "weight"
+  },
+  {
+   "at": "ashamed+4.2",
+   "mood": "silence"
+  },
+  {
+   "at": "metoo+3.7",
+   "mood": "turn"
+  },
+  {
+   "at": "laugh",
+   "mood": "resolve"
+  },
+  {
+   "at": "midnight",
+   "mood": "triumph"
+  },
+  {
+   "at": "title",
+   "mood": "finale"
+  }
+ ],
+ "sfx": [
+  {
+   "at": "ask+0.1",
+   "kind": "ping"
+  },
+  {
+   "at": "yes+0.45",
+   "kind": "click"
+  },
+  {
+   "at": "yes+0.6",
+   "kind": "click"
+  },
+  {
+   "at": "yes+0.75",
+   "kind": "click"
+  },
+  {
+   "at": "yes+1.5",
+   "kind": "whoosh",
+   "v": 0.3
+  },
+  {
+   "at": "hearts+0.3",
+   "kind": "ping"
+  },
+  {
+   "at": "truth+0.50",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+0.77",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+1.04",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+1.31",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+1.58",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+1.85",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+2.12",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+2.39",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+2.66",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+2.93",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+3.20",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+3.47",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "truth+3.74",
+   "kind": "click",
+   "v": 0.6
+  },
+  {
+   "at": "send+0.7",
+   "kind": "whoosh",
+   "v": 0.4
+  },
+  {
+   "at": "metoo+3.7",
+   "kind": "ping"
+  },
+  {
+   "at": "metoo+5.5",
+   "kind": "ping"
+  },
+  {
+   "at": "metoo+7.3",
+   "kind": "ping"
+  },
+  {
+   "at": "send+1.3",
+   "kind": "heart",
+   "v": 0.45
+  },
+  {
+   "at": "metoo+0.4",
+   "kind": "heart",
+   "v": 0.45
+  },
+  {
+   "at": "metoo+1.9",
+   "kind": "heart",
+   "v": 0.5
+  },
+  {
+   "at": "midnight",
+   "kind": "crowd",
+   "v": 0.4,
+   "d": 4.8
+  },
+  {
+   "at": "midnight+0.2",
+   "kind": "boom",
+   "v": 0.5
+  },
+  {
+   "at": "midnight+1.5",
+   "kind": "boom",
+   "v": 0.6
+  },
+  {
+   "at": "midnight+2.7",
+   "kind": "boom",
+   "v": 0.45
+  },
+  {
+   "at": "midnight+3.9",
+   "kind": "boom",
+   "v": 0.5
+  }
+ ]
+}
