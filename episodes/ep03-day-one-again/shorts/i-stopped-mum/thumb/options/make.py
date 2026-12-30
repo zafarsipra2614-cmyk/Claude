@@ -34,6 +34,6 @@ bubble(d, (170, 510, 1930, 1180), (52, 49, 47), "l")
 d.text((270, 800), "Still running, like", font=F(228), fill=WHITE, anchor="ls", stroke_width=2, stroke_fill=WHITE); d.text((270, 1070), "you promised?", font=F(228), fill=WHITE, anchor="ls", stroke_width=2, stroke_fill=WHITE)
 bubble(d, (1080, 1290, 1990, 1850), AMBER, "r"); d.text((1535, 1725), "Yes", font=F(470), fill=(30, 20, 8), anchor="ms", stroke_width=6, stroke_fill=(30, 20, 8))
 im.save(out / "option-1-the-lie.jpg", quality=93)
-im, d = plate(vil); a = np.asarray(im).astype(int); dark = (a.max(2) < 170) & (a[..., 2] > a[..., 0]) & (np.arange(W)[None, :] < 1050); a[dark] = a[dark].min(1, keepdims=True)   # Vil's edge light is grey, not blue
+im, d = plate(vil); a = np.asarray(im).astype(int); dark = (a.max(2) < 170) & (a[..., 2] > a[..., 0]) & ((np.arange(W)[None, :] < 1050) | (np.arange(H)[:, None] < 2200)); a[dark] = a[dark].min(1, keepdims=True)   # Vil's edge light is grey, not blue
 im = Image.fromarray(a.astype("uint8")); d = ImageDraw.Draw(im); words(d, "DON'T", 590, .56, AMBER); words(d, "TELL HER", 3560, .86, WHITE); im.save(out / "option-2-vil.jpg", quality=93)
 im, d = plate(run); words(d, "DAY ONE.", 720, .88, WHITE); words(d, "AGAIN.", 1290, .7, AMBER); im.save(out / "option-3-day-one.jpg", quality=93)
