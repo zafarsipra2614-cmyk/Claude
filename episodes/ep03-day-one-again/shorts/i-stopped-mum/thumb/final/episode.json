@@ -1,0 +1,103 @@
+{
+ "format": "vertical",
+ "clean": true,
+ "black": true,
+ "title": "THE REBUILD",
+ "tagline": "",
+ "cast": {
+  "villain": {
+   "name": "Vil"
+  }
+ },
+ "shots": [
+  {
+   "name": "sad",
+   "scene": "stage",
+   "dur": 3,
+   "in": "cut",
+   "place": "blank",
+   "opts": {
+    "top": "#010101",
+    "bottom": "#040303"
+   },
+   "look": {
+    "vign": 0.1
+   },
+   "camera": [
+    [
+     0,
+     640,
+     287,
+     3.0,
+     0
+    ]
+   ],
+   "notes": "Sad Kit, everyone else's fireworks behind him.",
+   "actors": [
+    {
+     "who": "hero",
+     "x": 640,
+     "s": 1.15,
+     "pose": "stand",
+     "face": "sad",
+     "tilt": 0.14
+    }
+   ],
+   "props": [
+    {
+     "kind": "firework",
+     "x": 740,
+     "y": 296,
+     "r": 70,
+     "n": 20,
+     "w": 4,
+     "t": 0.8,
+     "color": "255,190,90",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 545,
+     "y": 300,
+     "r": 54,
+     "n": 20,
+     "w": 3.4,
+     "t": 0.85,
+     "color": "255,190,90",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 738,
+     "y": 420,
+     "r": 40,
+     "n": 20,
+     "w": 2.8,
+     "t": 0.9,
+     "color": "255,232,195",
+     "layer": "back"
+    },
+    {
+     "kind": "firework",
+     "x": 542,
+     "y": 425,
+     "r": 34,
+     "n": 20,
+     "w": 2.6,
+     "t": 0.9,
+     "color": "255,232,195",
+     "layer": "back"
+    }
+   ]
+  }
+ ],
+ "lines": [],
+ "thoughts": [],
+ "sfx": [],
+ "music": [
+  {
+   "at": "sad",
+   "mood": "silence"
+  }
+ ]
+}

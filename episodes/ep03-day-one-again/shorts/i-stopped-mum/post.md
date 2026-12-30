@@ -29,7 +29,7 @@ the rebuild, new years resolution, broke my new years resolution, new years eve,
 What did you quietly stop doing this year? You can say it here. Then make tomorrow day one, again.
 ```
 
-**Thumbnail:** thumbnail-i-lied.jpg (2160x3840)
+**Thumbnail:** thumbnail-new-year-again.jpg (2160x3840)
 
 **Related video:** Ep. 3. In YouTube Studio: Content, this Short, Related video, Save. Ep. 3 must be public or unlisted first.
 
